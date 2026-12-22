@@ -15,7 +15,7 @@ import java.io.File
 /** Walks through the launcher the way a person would, and keeps a picture of every stop. */
 @RunWith(AndroidJUnit4::class) @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class TourTest {
-    private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx = inst.targetContext; private val dev = UiDevice.getInstance(inst); private val pkg = ctx.packageName
+    private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx = inst.targetContext; private val dev = run { Configurator.getInstance().uiAutomationFlags = android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES; UiDevice.getInstance(inst) }; private val pkg = ctx.packageName
     private val app get() = ctx.applicationContext as LauncherApp; private val store get() = app.desk.store
     private val dir = File(ctx.getExternalFilesDir(null), "shots").apply { mkdirs() }
     private fun shot(n: String) { dev.waitForIdle(1500); Thread.sleep(500); dev.takeScreenshot(File(dir, "$n.png"), .5f, 80) }
@@ -78,7 +78,7 @@ class TourTest {
     @Test fun l_power() {
         ready(); look(ReadyLooks.ALL[0]); tag("Apps").click(); tag("Settings").click(); tag("Power tools").click(); Thread.sleep(500); shot("90-power-without-shizuku"); dev.pressBack(); dev.pressBack(); dev.pressBack()
         // Shizuku isn't on the emulator. The test's own shell has the same rights, so the tools really change this phone.
-        val f = File(ctx.getExternalFilesDir(null), "line.sh"); val sh = com.uruj.launcher.power.Shell { l -> f.writeText("($l) 2>&1\necho \"#$?\"\n"); val o = android.os.ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand("sh ${f.path}")).bufferedReader().readText().trim(); com.uruj.launcher.power.Out(o.substringAfterLast('#').trim().toIntOrNull() ?: -1, o.substringBeforeLast('#').trim()) }
+        val f = File(ctx.getExternalFilesDir(null), "line.sh"); val sh = com.uruj.launcher.power.Shell { l -> f.writeText("($l) 2>&1\necho \"#$?\"\n"); val o = dev.executeShellCommand("sh ${f.path}").trim(); com.uruj.launcher.power.Out(o.substringAfterLast('#').trim().toIntOrNull() ?: -1, o.substringBeforeLast('#').trim()) }
         val p = app.desk.power; p.shell = sh; ui { app.desk.seeShizuku() }; fun run(what: String, b: suspend () -> String?) = assertNull(what, kotlinx.coroutines.runBlocking { b() }?.let { "$what: $it" })
         fun get(n: String, k: String) = sh.run("settings get $n $k").text; val before = listOf("global" to "animator_duration_scale", "secure" to "icon_blacklist", "secure" to "theme_customization_overlay_packages", "global" to "heads_up_notifications_enabled").associateWith { get(it.first, it.second) }
         tag("Apps").click(); tag("Settings").click(); tag("Power tools").click(); Thread.sleep(500); tag("Faster animations").click(); Thread.sleep(1500); shot("91-power"); assertEquals(.5f, get("global", "animator_duration_scale").toFloat()); dev.pressBack(); dev.pressBack(); dev.pressBack()
