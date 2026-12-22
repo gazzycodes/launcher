@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false } # this branch never sees the signing key, so its downloads are safe to keep
       - run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: "app/build/outputs/apk/**/*.apk", retention-days: 2, compression-level: 0 }
