@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
-# Runs on the emulator: the tests with their pictures, then the real (shrunk, signed) build with stops, updates and a monkey.
+# Runs on the emulator. walk0 and walk1 are halves of the tests with their pictures; release is the real (shrunk) build with stops and a monkey.
+# run.sh <api> <part>
 set -u
 mkdir -p e2e-out; code=0; P=com.uruj.launcher; D=$P.debug
 adb wait-for-device; adb logcat -c; adb shell settings put secure long_press_timeout 500; adb shell settings put global hide_error_dialogs 1
+if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow
-timeout 1200 adb shell am instrument -w -e api "$1" $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
+timeout 1200 adb shell am instrument -w -e numShards 2 -e shardIndex "${2#walk}" $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
 grep -q '^OK (' e2e-out/tests.txt || code=1
 adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true
 adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; grep -q "Process: $D" e2e-out/crashes.txt && code=1
 adb uninstall $D >/dev/null; adb uninstall $D.test >/dev/null
+exit $code
+fi
 
 echo "--- the release build ---"; adb logcat -c
 say() { echo "$*" | tee -a e2e-out/release.txt; }
