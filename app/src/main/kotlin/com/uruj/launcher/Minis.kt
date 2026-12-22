@@ -19,7 +19,7 @@ import java.util.concurrent.Executors
 
 /** Small true pictures of looks and icons, drawn with the same code as home, on a thread of their own. */
 class Minis(private val desk: Desk) {
-    private val thread: CoroutineDispatcher = Executors.newSingleThreadExecutor { Thread(it, "minis").apply { priority = Thread.MIN_PRIORITY + 1 } }.asCoroutineDispatcher()
+    private val thread: CoroutineDispatcher = Executors.newSingleThreadExecutor { Thread(it, "minis").apply { priority = Thread.NORM_PRIORITY - 1 } }.asCoroutineDispatcher()
     private val type = Type { f, v -> runCatching { Typeface.Builder(desk.ctx.assets, f).apply { v?.let { setFontVariationSettings(it) } }.build() }.getOrNull() }; private val painter = HomePainter(Pen(type)); private val density = desk.ctx.resources.displayMetrics.density
     private val looks = LruCache<String, Bitmap>(80); private val icons = LruCache<String, Bitmap>(400)
 

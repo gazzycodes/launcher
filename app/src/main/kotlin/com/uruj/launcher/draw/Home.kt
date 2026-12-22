@@ -116,7 +116,7 @@ class HomePainter(private val pen: Pen) {
             if (i.members.isNotEmpty()) { val s = gs * .46f; i.members.take(4).forEachIndexed { k, m -> val mx = gx + (k % 2) * (gs - s); val my = gy + (k / 2) * (gs - s); m?.mono?.let { pen.symbol(it, mx, my, s, col(2)) } ?: m?.full?.let { pen.picture(it, mx, my, s, s, null) } ?: pen.dot(mx + s / 2, my + s / 2, s * .3f, col(2)) } }
             else {
                 val art = i.art; val mono = art?.mono; val pic = art?.full
-                if (full > 0 && pic != null) { pen.alpha = a * ga * full; val inside = v.b[PA] > .5f; if (inside) { z2.reset(); Outline.add(z2, gx - gs * .15f, gy - gs * .15f, gs * 1.3f, gs * 1.3f, q.shape); pen.picture(pic, gx - gs * .15f, gy - gs * .15f, gs * 1.3f, gs * 1.3f, z2) } else pen.picture(pic, px, py, pw, ph, z) }
+                if (full > 0 && pic != null) { pen.alpha = a * ga * full; val inside = v.b[PA] > .5f || max(pw, ph) > min(pw, ph) * 1.3f; if (inside) { z2.reset(); Outline.add(z2, gx - gs * .15f, gy - gs * .15f, gs * 1.3f, gs * 1.3f, q.shape); pen.picture(pic, gx - gs * .15f, gy - gs * .15f, gs * 1.3f, gs * 1.3f, z2) } else pen.picture(pic, px, py, pw, ph, z) }
                 if (full < 1) { pen.alpha = a * ga * (1 - full); if (mono != null) pen.symbol(mono, gx, gy, gs, col(2)) else letter(q, i, gx, gy, gs, col(2)) }
             }
         }

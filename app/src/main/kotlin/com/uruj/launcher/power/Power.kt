@@ -31,6 +31,7 @@ class Power(private val ctx: Context, var shell: Shell) {
     fun on(id: String) = _changes.value.any { it.id == id }
     /** Every tool answers null when it worked, or what went wrong in words. */
     private suspend fun act(f: () -> String?): String? = withContext(Dispatchers.IO) { one.withLock { f() } }
+    private val me = android.os.Process.myUid() / 100_000 // the number of this Android user
     private fun go(line: String) = shell.run(line).let { if (it.ok) null else it.why }
 
     // ---- apps ----
@@ -42,15 +43,15 @@ class Power(private val ctx: Context, var shell: Shell) {
         val keyboards = runCatching { ctx.service(android.view.inputmethod.InputMethodManager::class.java).enabledInputMethodList.map { it.packageName } }.getOrDefault(emptyList())
         return when (pkg) { ctx.packageName, in homes -> "It's a home screen."; in keyboards -> "It's a keyboard you use."; "android", "com.android.systemui", "com.android.settings", "com.google.android.gms", "com.google.android.gsf", "com.android.shell", "com.android.vending", ShizukuShell.PKG -> "The phone needs it."
             runCatching { ctx.service(TelecomManager::class.java).defaultDialerPackage }.getOrNull() -> "It's your phone app."; runCatching { Telephony.Sms.getDefaultSmsPackage(ctx) }.getOrNull() -> "It's your messages app."; else -> null } }
-    suspend fun freeze(pkg: String, name: String) = act { keepOn(pkg) ?: run { val id = "freeze:$pkg"; note(id, "$name is frozen", "pm enable --user current ${q(pkg)}"); go("pm disable-user --user current ${q(pkg)}")?.also { forget(id) } } }
-    suspend fun thaw(pkg: String) = act { go("pm enable --user current ${q(pkg)}").also { if (it == null) forget("freeze:$pkg") } }
+    suspend fun freeze(pkg: String, name: String) = act { keepOn(pkg) ?: run { val id = "freeze:$pkg"; note(id, "$name is frozen", "pm enable --user $me ${q(pkg)}"); (go("pm disable-user --user $me ${q(pkg)}") ?: if (runCatching { ctx.packageManager.getApplicationInfo(pkg, 0).enabled }.getOrDefault(false)) "This phone didn't let it be frozen." else null)?.also { forget(id) } } }
+    suspend fun thaw(pkg: String) = act { go("pm enable --user $me ${q(pkg)}").also { if (it == null) forget("freeze:$pkg") } }
     /** Drops notes about apps that were turned on again in Android's own settings, or removed. */
     fun check() { frozen.forEach { p -> val on = runCatching { ctx.packageManager.getApplicationInfo(p, 0).enabled }.getOrDefault(true); if (on) forget("freeze:$p") } }
-    suspend fun stop(pkg: String) = act { go("am force-stop --user current ${q(pkg)}") }
+    suspend fun stop(pkg: String) = act { go("am force-stop --user $me ${q(pkg)}") }
     fun limited(pkg: String) = on("limit:$pkg")
     suspend fun limit(pkg: String, name: String, on: Boolean) = act { val id = "limit:$pkg"; val back = "cmd appops set ${q(pkg)} RUN_ANY_IN_BACKGROUND allow"; if (on) { note(id, "$name can't run in the background", back); go("cmd appops set ${q(pkg)} RUN_ANY_IN_BACKGROUND ignore")?.also { forget(id) } } else go(back).also { if (it == null) forget(id) } }
     val oneCache get() = Build.VERSION.SDK_INT >= 34
-    suspend fun clearCache(pkg: String) = act { if (!oneCache) "Android 14 or newer is needed to clear one app." else go("pm clear --cache-only --user current ${q(pkg)}") }
+    suspend fun clearCache(pkg: String) = act { if (!oneCache) "Android 14 or newer is needed to clear one app." else go("pm clear --cache-only --user $me ${q(pkg)}") }
     suspend fun clearCaches() = act { go("pm trim-caches 999999999999999") }
 
     // ---- settings ----

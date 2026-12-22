@@ -34,7 +34,7 @@ class Host(val ctx: Context) {
 
 /** One swipe from home: widgets from any app, stacked, each as tall as it needs. The controls stay at the top however long it gets. */
 @Composable fun BoardPage(items: List<BoardItem>, host: Host, add: () -> Unit, change: ((List<BoardItem>) -> List<BoardItem>) -> Unit, close: () -> Unit) { val s = LocalSkin.current; var edit by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().background(s.tray.copy(alpha = .94f)).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(s.tray).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.statusBarsPadding()) {
         Head("Widgets") { if (items.isNotEmpty()) Pill(if (edit) "Done" else "Arrange", { edit = !edit }, on = edit); Pill("Add", add, glyph = Glyphs.PLUS, main = true); Round(Glyphs.CLOSE, "Close", close) }
         if (items.isEmpty()) Note("Widgets from your other apps live here. Press Add to pick the first one.")
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 40.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { items(items, key = { it.id }) { w -> Column(Modifier.fillMaxWidth()) {

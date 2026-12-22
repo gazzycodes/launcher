@@ -64,15 +64,19 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private var wallKey = ""; private var wallNow: Bitmap? = null; private var wallOld: Bitmap? = null; private var fade = 1f; private var fader: ValueAnimator? = null; private val paint = Paint(Paint.FILTER_BITMAP_FLAG); private var asked = 0
     private fun wall(s: Snap, animate: Boolean) {
         val q = s.q; val key = listOf(q.wall, q.bg, q.wash, q.accent, q.second, q.seed, width, height, (q.e * 14).roundToInt(), q.s > .75, System.identityHashCode(s.photo).takeIf { q.wall == 12 }, s.dim).joinToString(); if (key == wallKey) return; wallKey = key; val n = ++asked; val w = width; val h = height
-        if (q.wall == 11) { swap(null, animate); return }
+        if (q.wall == 11) { flat = 0; swap(null, animate); return }
         fun make(): Bitmap? = runCatching { Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { b -> val c = Canvas(b); if (q.wall == 12 && s.photo != null) Wall.photo(c, s.photo, q, w.toFloat(), h.toFloat(), s.dim) else { c.scale(d, d); Wall.draw(c, q, w / d, h / d) } } }.getOrNull()
         if (wallNow == null) { swap(make(), false); return } // the very first one, so home never starts blank
-        THREAD.execute { if (n != asked) return@execute; val b = make(); post { if (n == asked) swap(b, animate) } }
+        // when the picture takes a moment, the plain background comes first, so words never sit on the last look's wallpaper
+        var here = false; postDelayed({ if (n == asked && !here && wallNow != null) { flat = q.bg or (0xff shl 24); swap(null, animate) } }, 110)
+        THREAD.execute { if (n != asked) return@execute; val b = make(); post { if (n == asked) { here = true; if (wallNow != null) flat = 0; swap(b, animate) } } }
     }
+    /** The plain background under a wallpaper that is still being drawn. Zero when the phone's own wallpaper should show. */
+    private var flat = 0
     private fun swap(b: Bitmap?, animate: Boolean) { fader?.cancel(); wallOld = wallNow; wallNow = b; if (animate && isShown) { fade = 0f; fader = ValueAnimator.ofFloat(0f, 1f).apply { duration = 260; addUpdateListener { fade = it.animatedValue as Float; if (fade == 1f) wallOld = null; invalidate() }; start() } } else { fade = 1f; wallOld = null }; invalidate() }
 
     override fun onDraw(c: Canvas) {
-        val s = snap ?: return; if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
+        val s = snap ?: return; if (flat != 0) c.drawColor(flat); if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
         painter.draw(c, d, t); if (editing) outlines(c, s.q)
     }
     private val ep = Paint(Paint.ANTI_ALIAS_FLAG); private val dash = DashPathEffect(floatArrayOf(5 * d, 4 * d), 0f)
@@ -142,7 +146,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {
             if (id == HOST_VIEW_ID) return AccessibilityNodeInfo.obtain(this@HomeView).also { n -> onInitializeAccessibilityNodeInfo(n); nodes.indices.forEach { n.addChild(this@HomeView, it) } }
             val h = nodes.getOrNull(id) ?: return null; val n = AccessibilityNodeInfo.obtain(this@HomeView, id); n.setParent(this@HomeView); n.packageName = context.packageName; n.className = "android.widget.Button"; n.contentDescription = say(h); n.isEnabled = true; n.isClickable = true; n.isLongClickable = h is Hit.AppHit; n.isFocusable = true; n.isVisibleToUser = isShown
-            val at = IntArray(2); getLocationOnScreen(at); val r = Rect(); h.box.roundOut(r); @Suppress("DEPRECATION") n.setBoundsInParent(Rect(r)); r.offset(at[0], at[1]); n.setBoundsInScreen(r); n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK); if (h is Hit.AppHit) n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK)
+            val at = IntArray(2); getLocationOnScreen(at); val r = Rect(); h.box.roundOut(r); @Suppress("DEPRECATION") n.setBoundsInParent(Rect(r)); n.setBoundsInScreen(Rect((r.left * scaleX).toInt() + at[0], (r.top * scaleY).toInt() + at[1], (r.right * scaleX).toInt() + at[0], (r.bottom * scaleY).toInt() + at[1])); n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK); if (h is Hit.AppHit) n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK)
             n.isAccessibilityFocused = focusNode == id; n.addAction(if (focusNode == id) AccessibilityNodeInfo.AccessibilityAction.ACTION_CLEAR_ACCESSIBILITY_FOCUS else AccessibilityNodeInfo.AccessibilityAction.ACTION_ACCESSIBILITY_FOCUS); return n
         }
         override fun performAction(id: Int, action: Int, args: Bundle?): Boolean {
@@ -154,5 +158,5 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     }
     override fun getAccessibilityNodeProvider() = provider
     override fun onDetachedFromWindow() { super.onDetachedFromWindow(); run?.cancel(); fader?.cancel(); removeCallbacks(hold) }
-    companion object { private val THREAD = Executors.newSingleThreadExecutor { Thread(it, "wallpaper").apply { priority = Thread.MIN_PRIORITY + 1 } } }
+    companion object { private val THREAD = Executors.newSingleThreadExecutor { Thread(it, "wallpaper") } }
 }

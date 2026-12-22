@@ -71,7 +71,7 @@ class TourTest {
     }
     @Test fun j_keepsItsSetup() { ready(); val k = Look(33, 44, 55, 6666); look(k); Thread.sleep(1200); assertEquals(k, HomeState.read(File(ctx.filesDir, "home.json").readText())!!.look) }
     @Test fun k_scenes() {
-        ready(); look(ReadyLooks.ALL[0]); val day = store.state.value.look; tag("Style").click(); tag("Scenes").click(); Thread.sleep(500); shot("80-scenes-empty"); tag("New scene").click(); Thread.sleep(1500); shot("81-ideas"); tag("Night").click(); tag("Show it now"); Thread.sleep(900); shot("82-night"); val id = store.state.value.scenes.single().id
+        ready(); look(ReadyLooks.ALL[0]); val day = store.state.value.look; tag("Style").click(); tag("Scenes").click(); Thread.sleep(500); shot("80-scenes-empty"); tag("New scene").click(); Thread.sleep(1500); shot("81-ideas"); tag("Night").click(); tag("Change its look"); val c0 = java.util.Calendar.getInstance(); val h0 = (c0.get(java.util.Calendar.HOUR_OF_DAY) + 4) % 24; ui { store.change { h -> h.copy(scenes = h.scenes.map { it.copy(from = h0 * 60, to = (h0 + 3) % 24 * 60) }) } }; tag("Show it now"); Thread.sleep(900); shot("82-night"); val id = store.state.value.scenes.single().id
         tag("Show it now").click(); Thread.sleep(1200); shot("83-night-on"); assertEquals(id, app.desk.worn.value); assertEquals(0, app.desk.derived().palette); assertEquals("the everyday look is untouched", day, store.state.value.look)
         tag("Style").click(); tag("Everyday look"); shot("84-changing-a-scene"); tag("Shuffle").click(); Thread.sleep(500); assertEquals(day, store.state.value.look); assertNotEquals("the scene changed", SceneIdeas.ALL[0].make(day).look, store.state.value.scenes[0].look); tag("Everyday look").click(); Thread.sleep(500); assertNull(app.desk.worn.value); dev.pressBack(); Thread.sleep(600); assertEquals("the scene is still on afterwards", id, app.desk.worn.value)
         ui { app.desk.wear(null) }; Thread.sleep(500); assertNull(app.desk.worn.value)
@@ -96,7 +96,7 @@ class TourTest {
     }
     @Test fun m_overOtherApps() {
         ready(); look(ReadyLooks.ALL[0]); fun sh(l: String) = dev.executeShellCommand(l).trim()
-        sh("cmd overlay enable com.android.internal.display.cutout.emulation.hole"); Thread.sleep(2500); home()
+        val holes = android.os.Build.VERSION.SDK_INT != 31; if (holes) sh("cmd overlay enable com.android.internal.display.cutout.emulation.hole"); Thread.sleep(2500); home()
         tag("Apps").click(); tag("Settings").click(); tag("Over other apps").click(); Thread.sleep(500); tag("Turn it on").click(); Thread.sleep(500); shot("a0-permit"); dev.pressBack(); shot("a1-over"); dev.pressBack(); dev.pressBack(); dev.pressBack()
         val me = "$pkg/com.uruj.launcher.Hands"; sh("settings put secure enabled_accessibility_services $me"); sh("settings put secure accessibility_enabled 1"); Thread.sleep(1500); ui { store.update { it.copy(prefs = it.prefs.copy(edge = true, ring = true)) } }; Thread.sleep(1200); shot("a2-ring")
         ctx.startActivity(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); dev.wait(Until.hasObject(By.pkg("com.android.settings")), 8000); Thread.sleep(800); val w = dev.displayWidth; val y = dev.displayHeight * 2 / 5 + 20; val d = ctx.resources.displayMetrics.density.toInt()
