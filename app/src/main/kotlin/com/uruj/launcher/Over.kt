@@ -28,8 +28,8 @@ import kotlin.math.*
  */
 class Over(private val s: Hands) {
     private val desk = (s.application as LauncherApp).desk; private val scope = MainScope(); private val wm = s.service(WindowManager::class.java); private val d = s.resources.displayMetrics.density
-    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
-    private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; fold(); fit() }; Intent.ACTION_SCREEN_ON -> { on = true; fit() } } } }
+    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
+    private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; fold(); shut(); fit() }; Intent.ACTION_SCREEN_ON -> { on = true; fit() } } } }
     private val power = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_BATTERY_CHANGED -> ring?.level(i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1).toFloat()); Intent.ACTION_POWER_CONNECTED -> ring?.sweep() } } }
 
     fun start() {
@@ -37,9 +37,9 @@ class Over(private val s: Hands) {
         scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
         scope.launch { var last = Alerts.live.value; Alerts.live.collect { n -> if (n.any { (p, c) -> c > (last[p] ?: 0) }) ring?.glow(); last = n } }
     }
-    fun stop() { scope.cancel(); runCatching { s.unregisterReceiver(screen) }; listen(false); drop(strip); drop(panel); drop(ring); strip = null; panel = null; ring = null }
+    fun stop() { scope.cancel(); runCatching { s.unregisterReceiver(screen) }; listen(false); drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
     /** The phone was turned. The ring only makes sense upright. */
-    fun turned() { fold(); fit() }
+    fun turned() { fold(); shut(); fit() }
     private fun drop(v: View?) { v?.let { runCatching { wm.removeViewImmediate(it) } } }
     private fun listen(want: Boolean) { if (want == listening) return; listening = want; if (want) s.registerReceiver(power, IntentFilter().apply { addAction(Intent.ACTION_BATTERY_CHANGED); addAction(Intent.ACTION_POWER_CONNECTED) }) else runCatching { s.unregisterReceiver(power) } }
     private fun window(w: Int, h: Int, flags: Int) = LP(w, h, LP.TYPE_ACCESSIBILITY_OVERLAY, flags or LP.FLAG_NOT_FOCUSABLE or LP.FLAG_LAYOUT_IN_SCREEN or LP.FLAG_LAYOUT_NO_LIMITS or LP.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT).apply { if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES; if (Build.VERSION.SDK_INT >= 30) fitInsetsTypes = 0 }
@@ -53,11 +53,16 @@ class Over(private val s: Hands) {
         // the ring
         val hole = if (on && p.ring && upright) hole(s) else null
         if (hole == null) { drop(ring); ring = null; listen(false) } else {
-            val r = hole.width() / 2f + (3 + p.ringSize * .12f) * d; val side = ((r + 5 * d) * 2).toInt(); val lp = window(side, side, LP.FLAG_NOT_TOUCHABLE).apply { gravity = Gravity.TOP or Gravity.LEFT; x = (hole.centerX() - side / 2f).toInt(); y = (hole.centerY() + (p.ringDown - 50) * .12f * d - side / 2f).toInt() }
-            val v = ring; if (v == null) ring = RingView(s).also { it.look(r, desk.derived().accent, desk.derived().second); runCatching { wm.addView(it, lp) } } else { v.look(r, desk.derived().accent, desk.derived().second); runCatching { wm.updateViewLayout(v, lp) } }; listen(true) }
+            val r = hole.width() / 2f + (3 + p.ringSize * .12f) * d; val side = ((r + 5 * d) * 2).toInt(); val lp = window(side, side, 0).apply { gravity = Gravity.TOP or Gravity.LEFT; x = (hole.centerX() - side / 2f).toInt(); y = (hole.centerY() + (p.ringDown - 50) * .12f * d - side / 2f).toInt() }
+            val v = ring; if (v == null) ring = RingView(s, { open(hole) }, ::shade).also { it.look(r, desk.derived().accent, desk.derived().second); runCatching { wm.addView(it, lp) } } else { v.look(r, desk.derived().accent, desk.derived().second); runCatching { wm.updateViewLayout(v, lp) } }; listen(true) }
     }
     private fun ink(k: Skin) = (if (Engine.lum(desk.derived().accent) > .12) desk.derived().accent else 0xffffff) or (0xff shl 24)
     private fun size() = Point().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(it) }
+
+    private fun shade() { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS) }
+    private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, Skin(desk.derived()), hole, desk.type.face("Hanken Grotesk", 600), ::shut, ::shade); island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0)) }.onFailure { island = null; return }
+        scope.launch { val f = withContext(Dispatchers.IO) { Island.pick(desk.phone.quick()) }; v.show(Playing.now(s), f) } }
+    private fun shut() { val v = island ?: return; island = null; v.leave { drop(v) } }
 
     // ---- the edge panel: pull it out, slide to an app and let go, or let go early and tap ----
     private fun pull(e: MotionEvent) { val p = panel; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> unfold(e.rawY); MotionEvent.ACTION_MOVE -> p?.drag(e.rawX, e.rawY); MotionEvent.ACTION_UP -> p?.let { it.drag(e.rawX, e.rawY); if (!it.letGo()) fold() }; MotionEvent.ACTION_CANCEL -> fold() } }
@@ -109,7 +114,9 @@ private class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit
 }
 
 /** The battery as a ring around the front camera. It glows when a notification arrives and runs round once when the charger goes in. */
-private class RingView(c: Context) : View(c) {
+@Suppress("ViewConstructor") private class RingView(c: Context, val tap: () -> Unit, val pull: () -> Unit) : View(c) {
+    private var y0 = 0f; init { contentDescription = "Camera ring. Opens what is playing and what is next." }
+    @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { when (e.actionMasked) { MotionEvent.ACTION_DOWN -> y0 = e.y; MotionEvent.ACTION_UP -> { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); if (e.y - y0 > 24 * resources.displayMetrics.density) pull() else tap() } }; return true }
     private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }; private var r = 0f; private var a = 0; private var b = 0; private var level = 1f; private var part = 1f; private var glow = 0f; private var anim: ValueAnimator? = null
     fun look(radius: Float, one: Int, two: Int) { r = radius; a = one or (0xff shl 24); b = two or (0xff shl 24); invalidate() }
     fun level(v: Float) { if (v != level) { level = v; invalidate() } }

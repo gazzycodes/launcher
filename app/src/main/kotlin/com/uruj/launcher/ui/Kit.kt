@@ -65,6 +65,7 @@ object Glyphs {
     const val UNDO = "M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"; const val REDO = "M16 5l4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"; const val HEART = "M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"
     const val MIX = "M3 7h4l9 10h5M3 17h4l2.5-2.8M13.500 9.800L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"; const val EDIT = "M4 20l1-4L16 5l3 3L8 19zM13.500 7.500l3 3"; const val SHARE = "M12 15V4M8 7.500L12 4l4 3.500M5 13v7h14v-7"; const val CLOSE = "M6 6l12 12M18 6L6 18"
     const val GEAR = "M12 8.5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"; const val PLUS = "M12 5v14M5 12h14"; const val TRASH = "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"; const val CHECK = "M5 12.500l4.500 4.500L19 7.500"; const val SEARCH = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.500 4.500"
+    const val PLAY = "M8 5l11 7-11 7z"; const val PAUSE = "M8 5v14M16 5v14"; const val SKIP = "M6 5l9 7-9 7zM18 5v14"; const val PREV = "M18 5l-9 7 9 7zM6 5v14"
     const val LOCK = "M6 11h12v9H6zM8.5 11V8a3.500 3.500 0 0 1 7 0v3"; const val SHOT = "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"
     private val cache = HashMap<String, Path>()
     fun path(d: String) = cache.getOrPut(d) { PathParser().parsePathString(d).toPath() }
