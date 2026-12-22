@@ -19,8 +19,12 @@ class TourTest {
     private val app get() = ctx.applicationContext as LauncherApp; private val store get() = app.desk.store
     private val dir = File(ctx.getExternalFilesDir(null), "shots").apply { mkdirs() }
     private fun shot(n: String) { dev.waitForIdle(1500); Thread.sleep(500); dev.takeScreenshot(File(dir, "$n.png"), .5f, 80) }
-    private fun tag(t: String, ms: Long = 5000): UiObject2 = dev.wait(Until.findObject(By.res(t)), ms) ?: run { shot("missing-${t.filter { it.isLetterOrDigit() }.take(20)}"); dev.dumpWindowHierarchy(File(dir, "missing-${t.filter { it.isLetterOrDigit() }.take(20)}.xml")); throw AssertionError("\"$t\" isn't on screen") }
-    private fun has(t: String, ms: Long = 3000) = dev.wait(Until.hasObject(By.res(t)), ms) == true
+    /** Compose only tells real screen readers what changed, so the test's own copy of the screen has to be thrown away before each look. */
+    private fun fresh() { runCatching { val a = inst.getUiAutomation(android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES); a.serviceInfo = a.serviceInfo } }
+    private fun look(b: BySelector, ms: Long): UiObject2? { val end = System.currentTimeMillis() + ms; while (true) { fresh(); dev.findObject(b)?.let { return it }; if (System.currentTimeMillis() > end) return null; Thread.sleep(120) } }
+    private fun app(name: String): UiObject2 = look(By.desc(name).pkg(pkg), 4000) ?: run { shot("missing-$name"); throw AssertionError("$name isn't on home") }
+    private fun tag(t: String, ms: Long = 5000): UiObject2 = look(By.res(t), ms) ?: run { shot("missing-${t.filter { it.isLetterOrDigit() }.take(20)}"); dev.dumpWindowHierarchy(File(dir, "missing-${t.filter { it.isLetterOrDigit() }.take(20)}.xml")); throw AssertionError("\"$t\" isn't on screen") }
+    private fun has(t: String, ms: Long = 3000) = look(By.res(t), ms) != null
     private fun ui(f: () -> Unit) { inst.runOnMainSync(f); inst.waitForIdleSync() }
     private fun home() { dev.pressHome(); dev.wait(Until.hasObject(By.pkg(pkg)), 5000); Thread.sleep(700) }
     private fun ready() { ui { store.update { it.copy(setupDone = true) } }; dev.executeShellCommand("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); home() }
@@ -41,18 +45,18 @@ class TourTest {
     @Test fun d_edit() {
         ready(); look(ReadyLooks.ALL[0]); tag("Style").click(); tag("Edit").click(); Thread.sleep(600); shot("30-edit"); tag("Clock").click(); tag("Segments").click(); Thread.sleep(500); shot("31-clock"); assertEquals(4, store.state.value.look.pins["clock"]); tag("Back").click()
         listOf("Layout", "Colours", "Font", "Icons", "Wallpaper").forEach { tag(it).click(); Thread.sleep(700); shot("32-$it"); tag("Back").click() }
-        val key = store.state.value.home[2]; val name = app.desk.app(key)!!.name; dev.wait(Until.findObject(By.desc(name).pkg(pkg)), 3000)?.click() ?: fail("$name can't be tapped while editing"); Thread.sleep(500); tag("colour 1").click(); Thread.sleep(400); shot("33-one-icon"); assertEquals(1, store.state.value.own[key]?.color); dev.pressBack(); dev.pressBack(); dev.pressBack()
+        val key = store.state.value.home[2]; val name = app.desk.app(key)!!.name; app(name).click(); Thread.sleep(500); tag("colour 1").click(); Thread.sleep(400); shot("33-one-icon"); assertEquals(1, store.state.value.own[key]?.color); dev.pressBack(); dev.pressBack(); dev.pressBack()
     }
     @Test fun e_apps() {
         ready(); look(ReadyLooks.ALL[0].pin("palette", 7)); tag("Apps").click(); tag("app list"); Thread.sleep(1500); shot("40-apps"); tag("App or command").click(); tag("App or command").text = "sett"; Thread.sleep(700); shot("41-search"); assertTrue(has("app Settings")); tag("App or command").text = "12*7"; Thread.sleep(500); shot("42-sum"); assertTrue("84 is offered", has("offer 84"))
         tag("App or command").text = "more minimal"; Thread.sleep(500); shot("43-command"); tag("App or command").text = "most used"; Thread.sleep(700); shot("44-most-used"); tag("App or command").text = "settings"; Thread.sleep(500); tag("app Settings").click(); assertTrue("Settings opens", dev.wait(Until.hasObject(By.pkg("com.android.settings")), 8000) == true); home(); assertTrue("home comes back clean", has("Apps"))
     }
     @Test fun f_holdAndFolder() {
-        ready(); look(ReadyLooks.ALL[0]); Thread.sleep(700); val (a, b) = store.state.value.home.let { it[0] to it[1] }; dev.findObject(By.desc(app.desk.app(a)!!.name).pkg(pkg)).longClick(); tag("Style this icon"); shot("50-hold"); dev.pressBack()
-        ui { store.change { it.group(b, a, "Folder") } }; Thread.sleep(900); shot("51-folder"); dev.findObject(By.desc("Folder").pkg(pkg)).click(); tag("Change").click(); tag("Folder name").text = "Daily"; Thread.sleep(500); shot("52-folder-open"); dev.pressBack(); Thread.sleep(600); assertEquals("Daily", store.state.value.folders.values.first().name); ui { store.undo() }
+        ready(); look(ReadyLooks.ALL[0]); Thread.sleep(700); val (a, b) = store.state.value.home.let { it[0] to it[1] }; app(app.desk.app(a)!!.name).longClick(); tag("Style this icon"); shot("50-hold"); dev.pressBack()
+        ui { store.change { it.group(b, a, "Folder") } }; Thread.sleep(900); shot("51-folder"); app("Folder").click(); tag("Change").click(); tag("Folder name").text = "Daily"; Thread.sleep(500); shot("52-folder-open"); dev.pressBack(); Thread.sleep(600); assertEquals("Daily", store.state.value.folders.values.first().name); ui { store.undo() }
     }
     @Test fun g_dragToReorder() {
-        ready(); look(ReadyLooks.ALL[0]); Thread.sleep(900); val h = store.state.value.home; val from = dev.findObject(By.desc(app.desk.app(h[0])!!.name).pkg(pkg)).visibleCenter; val to = dev.findObject(By.desc(app.desk.app(h[4])!!.name).pkg(pkg)).visibleBounds
+        ready(); look(ReadyLooks.ALL[0]); Thread.sleep(900); val h = store.state.value.home; val from = app(app.desk.app(h[0])!!.name).visibleCenter; val to = app(app.desk.app(h[4])!!.name).visibleBounds
         dev.swipe(arrayOf(from, from, from, from, from, from, Point(from.x + 40, from.y), Point(to.right - 4, to.centerY()), Point(to.right - 4, to.centerY())), 25); Thread.sleep(900); shot("53-dragged"); assertNotEquals("the app moved", h, store.state.value.home); assertEquals(h.toSet(), store.state.value.home.toSet())
     }
     @Test fun h_share() {

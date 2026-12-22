@@ -36,7 +36,7 @@ object Guard {
         fun button(t: String, f: () -> Unit) = root.addView(Button(a).apply { text = t; isAllCaps = false; setOnClickListener { f() } }, LinearLayout.LayoutParams(MATCH_PARENT, dp(52)))
         button("Try my home screen again") { fine(a); again() }; button("Start with a fresh look, keep my apps") { fine(a); fresh() }; button("Go to another home screen") { runCatching { a.startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) } }
         lastStop(a)?.let { log -> button("Send what went wrong") { runCatching { a.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, log), null)) } } }
-        val la = a.service(LauncherApps::class.java); val apps = runCatching { la.getActivityList(null, Process.myUserHandle()).sortedBy { it.label.toString().lowercase() } }.getOrDefault(emptyList())
+        val la = a.service(LauncherApps::class.java); val apps = runCatching { la.getActivityList(null, Process.myUserHandle()).filter { it.componentName.packageName != a.packageName }.sortedBy { it.label.toString().lowercase() } }.getOrDefault(emptyList())
         root.addView(ListView(a).apply { divider = null; adapter = object : BaseAdapter() { override fun getCount() = apps.size; override fun getItem(i: Int) = apps[i]; override fun getItemId(i: Int) = i.toLong(); override fun getView(i: Int, v: View?, p: android.view.ViewGroup?) = ((v as? TextView) ?: say("", 18f).apply { setPadding(0, dp(12), 0, dp(12)); gravity = Gravity.CENTER_VERTICAL }).apply { text = apps[i].label } }; setOnItemClickListener { _, _, i, _ -> runCatching { la.startMainActivity(apps[i].componentName, apps[i].user, null, null) } } }, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         a.setContentView(root)
     }
