@@ -1,0 +1,176 @@
+package com.uruj.launcher.core
+
+import com.uruj.launcher.core.Engine.clamp
+import com.uruj.launcher.core.Engine.jsRound
+import com.uruj.launcher.core.Engine.lerp
+import kotlin.math.*
+
+/** A box in dp. */
+data class Box(val x: Double, val y: Double, val w: Double, val h: Double)
+/** align: 's' start, 'm' middle, 'e' end. size in dp, w = the widest it may get. */
+data class Label(val x: Double, val y: Double, val size: Double, val align: Char, val w: Double = 0.0, val big: Boolean = false, val inside: Boolean = false)
+/** One app on the home screen. Every slot has the same parts, so any layout can fly into any other. Parts are relative to the slot. */
+data class Slot(
+    val x: Double, val y: Double, val w: Double, val h: Double, val plate: Box?, val glyph: Box?, val name: Label?, val meta: Label? = null,
+    val band: Boolean = false, val tile: Boolean = false, val hex: Boolean = false,
+)
+data class ClockSlot(val x: Double, val y: Double, val w: Double, val h: Double, val align: Char, val fill: Boolean = false, val mid: Boolean = false, val panel: Box? = null)
+data class WidgetSlot(val type: String, val x: Double, val y: Double, val w: Double, val h: Double, val kind: String = "", val align: Char = 's', val panel: Boolean = false, val panelText: Boolean = false)
+data class Deco(val type: String, val x: Double, val y: Double, val w: Double = 0.0, val h: Double = 0.0, val r: Double = 0.0, val faint: Boolean = false)
+class Arrangement(val clock: ClockSlot, val widgets: List<WidgetSlot>, val apps: List<Slot>, val deco: List<Deco> = emptyList())
+
+/** Where everything goes. A port of mockup/layouts.js, compared with it by golden tests. */
+object Layouts {
+    private class L(val q: Derived, val W: Double, val H: Double, val n: Int, val top: Double, val bot: Double) {
+        val d get() = q.d; val e get() = q.e; val s get() = q.s; val IS get() = q.iconSize; val ts get() = q.textSize
+        fun rand(a: Int, b: Int) = q.rand(a, b)
+    }
+
+    fun arrange(q: Derived, W: Double, H: Double, n: Int, top: Double, bot: Double): Arrangement = L(q, W, H, n, top, bot).run {
+        when (q.layout) { 0 -> whisper(); 1 -> horizon(); 2 -> poster(); 3 -> strata(); 4 -> rail(); 5 -> orbit(); 6 -> pebbles(); 7 -> bento(); 8 -> hive(); 9 -> cockpit(); else -> terminal() }
+    }
+    /** The same on screens wider than a phone (unfolded, tablets): the look keeps a phone's proportions, in the middle. */
+    fun arrangeWide(q: Derived, W: Double, H: Double, n: Int, top: Double, bot: Double): Arrangement {
+        val w = max(320.0, H * .7); if (W <= w) return arrange(q, W, H, n, top, bot)
+        val dx = (W - w) / 2; val a = arrange(q, w, H, n, top, bot)
+        return Arrangement(a.clock.copy(x = a.clock.x + dx, panel = a.clock.panel?.let { it.copy(x = it.x + dx) }), a.widgets.map { it.copy(x = it.x + dx) }, a.apps.map { it.copy(x = it.x + dx) }, a.deco.map { it.copy(x = it.x + dx) })
+    }
+    /** How many apps this look can show at once. */
+    fun capacity(q: Derived, W: Double, H: Double, top: Double, bot: Double) = arrange(q, W, H, 60, top, bot).apps.size
+
+    private fun icon(x: Double, y: Double, s: Double, name: Double) =
+        Slot(x - s / 2, y - s / 2, s, s, Box(0.0, 0.0, s, s), Box(s * .24, s * .24, s * .52, s * .52), if (name > 0) Label(s / 2, s + 5, name, 'm', s + 26) else null)
+
+    private fun L.whisper(): Arrangement {
+        val n = min(n, jsRound(lerp(4.0, 7.0, clamp(d * 4))).toInt()); val f = lerp(27.0, 36.0, e) * ts; val rh = f * 1.62; val m = 30.0; val right = rand(11, 0) > .62
+        val y0 = H - bot - n * rh - 14; val a = if (right) 'e' else 's'
+        return Arrangement(ClockSlot(m, top + H * .05, W - 2 * m, H * .12, a), listOf(WidgetSlot("date", m, top + H * .05 + H * .125 * max(1.0, q.clockSize) + 6, W - 2 * m, 20.0, align = a)),
+            List(n) { i -> Slot(m, y0 + i * rh, W - 2 * m, rh, null, null, Label(if (right) W - 2 * m else 0.0, rh / 2 - f * .6, f, a, W - 2 * m, big = true)) })
+    }
+
+    private fun L.horizon(): Arrangement {
+        val n = min(n, 5); val s = lerp(50.0, 60.0, e) * IS; val r = W * .98; val cx = W / 2; val cy = H - bot - 74 + r
+        return Arrangement(ClockSlot(40.0, top + H * .09, W - 80, H * .15, 'm'), listOf(WidgetSlot("date", 40.0, top + H * .09 + H * .155 * max(1.0, q.clockSize) + 4, W - 80, 20.0, align = 'm')),
+            List(n) { i -> val a = (i - (n - 1) / 2.0) * .19; icon(cx + sin(a) * r, cy - cos(a) * r, s, if (q.labels) 12 * ts else 0.0) }, listOf(Deco("arc", cx, cy, r = r)))
+    }
+
+    private fun L.poster(): Arrangement {
+        val n = min(n, 5); val s = lerp(50.0, 58.0, e) * IS; val y = H - bot - s / 2 - (if (q.labels) 26 else 12); val m = 26.0; val g = if (n > 1) (W - 2 * m - s) / (n - 1) else 0.0
+        return Arrangement(ClockSlot(14.0, top - 6, W - 28, y - s / 2 - top - 50, 's', fill = true),
+            listOf(WidgetSlot("date", m, y - s / 2 - 40, W * .55, 20.0), WidgetSlot("battery", W - m - 90, y - s / 2 - 40, 90.0, 20.0, "num", 'e')),
+            List(n) { i -> icon(m + s / 2 + i * g, y, s, if (q.labels) 11.5 * ts else 0.0) })
+    }
+
+    private fun L.strata(): Arrangement {
+        val n = min(n, 6); val flip = rand(11, 1) > .5; val w = List(n) { i -> 1 + (if (flip) n - 1 - i else i) * .16 }; val ch = H * .33; val k = (H - ch - bot * .9) / max(1.0, w.sum())
+        var y = ch
+        val apps = w.mapIndexed { i, v ->
+            val last = if (i == n - 1) bot * .9 else 0.0; val h = v * k + last; val f = min((h - last) * .62, 62.0) * ts; val yy = y; y += h
+            Slot(0.0, yy, W, h + 1, Box(0.0, 0.0, W, h + 1), Box(W - 24 - f * .8, (h - last - f * .8) / 2, f * .8, f * .8), Label(22.0, (h - last) / 2 - f * .6, f, 's', W - 90, big = true), band = true)
+        }
+        return Arrangement(ClockSlot(20.0, top, W - 40, ch - top - 34, 's', fill = true),
+            listOf(WidgetSlot("date", 22.0, ch - 29, W * .6, 20.0), WidgetSlot("battery", W - 112, ch - 29, 90.0, 20.0, "num", 'e')), apps)
+    }
+
+    private fun L.rail(): Arrangement {
+        val n = min(n, jsRound(lerp(6.0, 9.0, d)).toInt()); val s = lerp(44.0, 54.0, 1 - d) * IS; val left = rand(11, 2) > .7; val x = if (left) 22 + s / 2 else W - 22 - s / 2
+        val g = min(s + 22, (H - top - bot - 20) / max(1, n)); val y0 = H - bot - 16 - (n - 1) * g - s / 2; val cx = if (left) s + 46 else 26.0; val cw = W - s - 72
+        val ws = ArrayList<WidgetSlot>(); var y = H - bot - 14
+        fun put(t: String, h: Double, k: String) { y -= h; ws.add(0, WidgetSlot(t, cx, y, cw, h, k)); y -= 18 }
+        if (d > .5) put("storage", 40.0, "bar"); if (d > .3) put("battery", 40.0, "bar"); if (d > .2) put("event", 54.0, "")
+        return Arrangement(ClockSlot(cx - 4, top + 4, cw, H * .40, 's', fill = true), listOf(WidgetSlot("date", cx, top + H * .40 + 18, cw, 20.0)) + ws,
+            List(n) { i -> icon(x, y0 + i * g, s, 0.0) }, listOf(Deco("line", if (left) s + 32 else W - s - 34, top + 10, h = H - top - bot - 24)))
+    }
+
+    private fun L.orbit(): Arrangement {
+        val cx = W / 2; val cy = top + (H - top - bot) * .43; val r = min(W * .39, (H - top - bot) * .26); val s = lerp(58.0, 48.0, d) * IS; val k = min(n, 8); val phase = rand(11, 3) * PI / 4; val out = ArrayList<Slot>()
+        for (i in 0 until k) { val a = i.toDouble() / k * PI * 2 - PI / 2 + phase; out += icon(cx + cos(a) * r, cy + sin(a) * r, s, 0.0) }
+        val m = min(n - k, 5); val y = H - bot - s / 2 - 12; if (m > 1) for (i in 0 until m) out += icon(34 + s / 2 + i * (W - 68 - s) / (m - 1), y, s * .92, 0.0)
+        val low = cy + r + s / 2; val wy = low + (y - s / 2 - low) / 2 - 24; val ws = ArrayList<WidgetSlot>()
+        ws += if (q.clock == 3) WidgetSlot("date", 30.0, top + 2, W - 60, 18.0, align = 'm') else WidgetSlot("date", cx - r * .6, cy + r * .44, r * 1.2, 18.0, align = 'm')
+        if (d > .4 && y - s / 2 - low > 62) { ws += WidgetSlot("event", 30.0, wy, W / 2 - 36, 48.0); ws += WidgetSlot("steps", W / 2 + 12, wy + 4, W / 2 - 42, 40.0, "bar") }
+        val dc = arrayListOf(Deco("orbit", cx, cy, r = r), Deco("orbit", cx, cy, r = r * .66, faint = true)); if (d > .3) dc += Deco("orbit", cx, cy, r = r * 1.32, faint = true)
+        return Arrangement(ClockSlot(cx - r * .62, cy - r * .62, r * 1.24, r * 1.24, 'm', mid = true), ws, out, dc)
+    }
+
+    private fun L.pebbles(): Arrangement {
+        val n = min(n, jsRound(lerp(8.0, 14.0, d)).toInt()); val top0 = top + H * .24; val x0 = 14.0; val x1 = W - 14; val y1 = H - bot - 8
+        val w = DoubleArray(n) { .84.pow(it) + .3 }; val sum = w.sumOf { it * it }; var k = if (n > 0) sqrt((x1 - x0) * (y1 - top0) * .66 / (PI * sum)) else 0.0
+        val my = (top0 + y1) / 2; var out = ArrayList<DoubleArray>()
+        for (t in 0 until 40) { // biggest first, each as close to the middle as it fits
+            out = ArrayList(); var ok = true
+            for (i in 0 until n) {
+                val r = w[i] * k; var best: DoubleArray? = null; var bd = 1e9; val a0 = rand(12, i) * 6.28
+                for (z in 0 until 900) {
+                    val a = a0 + z * 2.39996; val dd = sqrt(z.toDouble()) * 11.5; val x = W / 2 + cos(a) * dd * .8; val y = my + sin(a) * dd * 1.15
+                    if (x - r < x0 || x + r > x1 || y - r < top0 || y + r > y1) continue
+                    if (out.all { hypot(it[0] - x, it[1] - y) >= it[2] + r + 5 }) { val v = hypot(x - W / 2, y - my); if (v < bd) { bd = v; best = doubleArrayOf(x, y, r); if (z > 200) break } }
+                }
+                if (best != null) out.add(best) else { ok = false; break }
+            }
+            if (ok) break
+            k *= .965
+        }
+        return Arrangement(ClockSlot(24.0, top + 4, W - 48, H * .17, 'm'), listOf(WidgetSlot("date", 24.0, top0 - 30, W - 48, 20.0, align = 'm')), out.map { o -> // corners stick out of the circle they were packed as
+            val s = o[2] * 2 * (1 - .24 * (1 - clamp(q.shape.r * 2))); val nm = q.labels && s > 74; val g = if (nm) Box(s * .31, s * .2, s * .38, s * .38) else Box(s * .28, s * .28, s * .44, s * .44)
+            icon(o[0], o[1], s, 0.0).copy(glyph = g, name = if (nm) Label(s / 2, s * .64, clamp(s * .13, 11.0, 17.0), 'm', s * .8, inside = true) else null)
+        })
+    }
+
+    private val BENTO = arrayOf(
+        arrayOf("cccc", "cccc", "01ww", "23ww", "44ee", "56bb", "789s"),
+        arrayOf("ccww", "ccww", "0123", "ee44", "ee56", "7bbs", "89ts"),
+        arrayOf("0ccc", "1ccc", "22ww", "34ww", "eeb5", "ee67", "89ss"),
+        arrayOf("wwcc", "wwcc", "0ee1", "2ee3", "44bb", "5678", "ss9t"),
+    )
+    private val KIND = mapOf('w' to ("weather" to ""), 'e' to ("event" to ""), 'b' to ("battery" to "bar"), 's' to ("storage" to "ring"), 't' to ("steps" to "ring"))
+
+    private fun L.bento(): Arrangement {
+        val t = BENTO[floor(rand(11, 4) * BENTO.size).toInt() % BENTO.size]; val m = 16.0; val g = lerp(12.0, 7.0, d); val hh = H - top - bot - 8; val cw = (W - 2 * m - 3 * g) / 4; val ch = min((hh - 6 * g) / 7, cw * 1.28); val y0 = top + (hh - 7 * ch - 6 * g) * .4
+        val b = sortedMapOf<Char, IntArray>()
+        t.forEachIndexed { j, row -> row.forEachIndexed { i, c -> val z = b.getOrPut(c) { intArrayOf(i, j, i, j) }; z[2] = max(z[2], i); z[3] = max(z[3], j) } }
+        fun box(z: IntArray) = Box(m + z[0] * (cw + g), y0 + z[1] * (ch + g), (z[2] - z[0] + 1) * (cw + g) - g, (z[3] - z[1] + 1) * (ch + g) - g)
+        val ws = ArrayList<WidgetSlot>(); val apps = ArrayList<Slot>(); var C = Box(0.0, 0.0, 0.0, 0.0)
+        for ((c, z) in b) {
+            val o = box(z); val k = KIND[c]
+            if (c == 'c') C = o else if (k != null) ws += WidgetSlot(k.first, o.x, o.y, o.w, o.h, k.second, panel = true) else {
+                val wide = o.w > o.h * 1.4; val s = min(o.w, o.h) * .42 * IS
+                apps += Slot(o.x, o.y, o.w, o.h, Box(0.0, 0.0, o.w, o.h), if (wide) Box(16.0, o.h / 2 - s / 2, s, s) else Box(o.w / 2 - s / 2, o.h / 2 - s / 2 - (if (q.labels) 7 else 0), s, s),
+                    if (!q.labels) null else if (wide) Label(26 + s, o.h / 2 - 10, 15 * ts, 's', o.w - s - 30, inside = true) else Label(o.w / 2, o.h - 21, 11 * ts, 'm', o.w, inside = true), tile = true)
+            }
+        }
+        val p = 14.0
+        return Arrangement(ClockSlot(C.x + p, C.y + p, C.w - 2 * p, C.h - 2 * p - 20, 's', fill = true, panel = C), listOf(WidgetSlot("date", C.x + p + 2, C.y + C.h - 30, C.w - 2 * p, 18.0, panelText = true)) + ws, apps.take(n))
+    }
+
+    private fun L.hive(): Arrangement {
+        val across = if (d > .8) 5 else 4; val hw = (W - 20) / across; val hh = hw * 1.1547; val pitch = hh * .75; val top0 = top + H * .23; val rows = min(if (across == 5) 6 else 5, floor((H - bot - top0 - hh * .25) / pitch).toInt())
+        val y0 = top0 + (H - bot - top0 - (rows - 1) * pitch - hh) / 2; val apps = ArrayList<Slot>()
+        for (j in 0 until rows) {
+            val c = across - j % 2; val left = min(c, n - apps.size); val pad = (c - left) * hw / 2
+            for (i in 0 until left) {
+                val w = hw * .93; val h = hh * .93; val x = 10 + pad + (if (j % 2 == 1) hw / 2 else 0.0) + i * hw + (hw - w) / 2; val y = y0 + j * pitch + (hh - h) / 2; val s = w * .4 * IS
+                apps += Slot(x, y, w, h, Box(0.0, 0.0, w, h), Box(w / 2 - s / 2, h / 2 - s / 2 - (if (q.labels) 6 else 0), s, s), if (q.labels) Label(w / 2, h * .64, 10.5 * ts, 'm', w * .9, inside = true) else null, hex = true)
+            }
+        }
+        return Arrangement(ClockSlot(26.0, top + 2, W - 52, H * .145, 's'), listOf(WidgetSlot("date", 28.0, top0 - 32, W * .5, 18.0), WidgetSlot("battery", W - 128, top0 - 32, 100.0, 18.0, "num", 'e')), apps)
+    }
+
+    private fun L.cockpit(): Arrangement {
+        val m = 16.0; val w = W - 2 * m; val cols = if (d > .85) 5 else 4; val pw = w / cols; val bar = 38.0; val y9 = H - bot - bar - 4; val y0 = top; val sh = 42.0; val y1 = y0 + sh + 12
+        val rows = min(min(cols, 5), ceil(n / cols.toDouble()).toInt()).coerceAtLeast(1); val lab = if (q.labels) 24.0 else 15.0; val room = y9 - 10 - y1 - 16; val s0 = min(pw - 14, 60.0); val sq = clamp(room - rows * (s0 + lab), 110.0, w * .47); val rh = min((room - sq) / rows, s0 + lab + 24)
+        val s = min(s0, rh - lab) * IS; val gy = y9 - 10 - rows * rh; val rx = m + sq + 12; val rw = w - sq - 12; val swap = rand(11, 5) > .55; val lx = if (swap) m + rw + 12 else m; val rx2 = if (swap) m else rx; val ch = sq * .5
+        val ws = arrayListOf<WidgetSlot>(); listOf("net", "mem", "temp", "screen").forEachIndexed { i, t -> ws += WidgetSlot(t, m + i * w / 4, y0, w / 4 - 8, sh, "stat") }
+        ws += WidgetSlot("radar", lx, y1, sq, sq); ws += WidgetSlot("date", rx2, y1 + ch - 10, rw, 16.0); ws += WidgetSlot("graph", rx2, y1 + ch + 14, rw, sq - ch - 14); ws += WidgetSlot("prompt", m, y9, w, bar)
+        return Arrangement(ClockSlot(rx2, y1 + 2, rw, ch - 18, 's', fill = true), ws,
+            List(min(n, rows * cols)) { i -> icon(m + pw * (i % cols + .5), gy + (i / cols) * rh + s / 2 + 4, s, if (q.labels) 10 * ts else 0.0) },
+            listOf(Deco("ticks", m, y0 + sh + 3, w), Deco("corners", 6.0, top - 8, W - 12, H - top - bot + 12)))
+    }
+
+    private fun L.terminal(): Arrangement {
+        val m = 20.0; val w = W - 2 * m; val bar = 34.0; val y9 = H - bot - bar; val ch = H * .115; val y1 = top + ch + 12; val sh = 74.0; val y2 = y1 + 20 + sh + 12; val f = 14.5 * ts
+        val n = min(n, floor((y9 - y2 - 6) / (f * 1.85)).toInt()); val rh = min((y9 - y2 - 6) / max(1, n), f * 2.4)
+        return Arrangement(ClockSlot(m, top, w, ch, 's'), listOf(WidgetSlot("date", m, y1 - 4, w, 18.0), WidgetSlot("text", m, y1 + 20, w, sh), WidgetSlot("prompt", m, y9, w, bar)),
+            List(n) { i -> Slot(m, y2 + i * rh, w, rh, null, Box(0.0, rh / 2 - f * .58, f * 1.16, f * 1.16), Label(f * 1.9, rh / 2 - f * .62, f, 's', w * .5), Label(w, rh / 2 - f * .55, f * .84, 'e', w * .45)) })
+    }
+}

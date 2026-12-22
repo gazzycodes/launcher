@@ -135,7 +135,8 @@ object Engine {
 
     // ---- colour: 0xRRGGBB ints, mixed the way the mockup mixes them ------------------------------
     private fun ch(c: Int, i: Int) = ((c shr (16 - 8 * i)) and 255) / 255.0
-    private fun pack(r: Double, g: Double, b: Double): Int { fun q(v: Double) = jsRound(clamp(v) * 255).toInt(); return (q(r) shl 16) or (q(g) shl 8) or q(b) }
+    private fun byte(v: Double) = jsRound(clamp(v) * 255).toInt()
+    private fun pack(r: Double, g: Double, b: Double): Int = (byte(r) shl 16) or (byte(g) shl 8) or byte(b)
     private fun lin(v: Double) = if (v <= .04045) v / 12.92 else ((v + .055) / 1.055).pow(2.4)
     private fun unlin(v: Double) = if (v <= .0031308) v * 12.92 else 1.055 * v.pow(1 / 2.4) - .055
     fun toLch(h: Int): DoubleArray {

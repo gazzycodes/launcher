@@ -36,7 +36,7 @@ const Layouts = (() => {
       apps: range(n).map(i => icon(x, y0 + i * g, s, 0)) };
   }
   function orbit(L) {
-    const cx = L.W / 2, cy = L.top + (L.H - L.top - L.bot) * .43, r = L.W * .39, s = lerp(58, 48, L.d) * L.is, n = Math.min(L.n, 8), out = [], phase = L.rand(11, 3) * Math.PI / 4;
+    const cx = L.W / 2, cy = L.top + (L.H - L.top - L.bot) * .43, r = Math.min(L.W * .39, (L.H - L.top - L.bot) * .26), s = lerp(58, 48, L.d) * L.is, n = Math.min(L.n, 8), out = [], phase = L.rand(11, 3) * Math.PI / 4;
     range(n).forEach(i => { const a = i / n * Math.PI * 2 - Math.PI / 2 + phase; out.push(icon(cx + Math.cos(a) * r, cy + Math.sin(a) * r, s, 0)); });
     const m = Math.min(L.n - n, 5), y = L.H - L.bot - s / 2 - 12; if (m > 1) range(m).forEach(i => out.push(icon(34 + s / 2 + i * (L.W - 68 - s) / (m - 1), y, s * .92, 0)));
     const wy = cy + r + s / 2 + (y - s / 2 - (cy + r + s / 2)) / 2 - 24, W = [];
@@ -60,7 +60,7 @@ const Layouts = (() => {
       if (ok) break;
     }
     return { clock: { x: 24, y: L.top + 4, w: L.W - 48, h: L.H * .17, a: 'm' }, widgets: [{ t: 'date', x: 24, y: top - 30, w: L.W - 48, h: 20, a: 'm' }],
-      apps: out.map(o => { const s = o.r * 2, nm = L.labels && s > 74; return icon(o.x, o.y, s, 0, { glyph: nm ? [s * .31, s * .2, s * .38] : [s * .28, s * .28, s * .44], name: nm ? { x: s / 2, y: s * .64, f: clamp(s * .13, 11, 17), a: 'm', w: s * .8, inside: 1 } : null }); }) };
+      apps: out.map(o => { const s = o.r * 2 * (1 - .24 * (1 - clamp(L.shape.r * 2))), nm = L.labels && s > 74; return icon(o.x, o.y, s, 0, { glyph: nm ? [s * .31, s * .2, s * .38] : [s * .28, s * .28, s * .44], name: nm ? { x: s / 2, y: s * .64, f: clamp(s * .13, 11, 17), a: 'm', w: s * .8, inside: 1 } : null }); }) };
   }
   const BENTO = [
     ['cccc', 'cccc', '01ww', '23ww', '44ee', '56bb', '789s'],
