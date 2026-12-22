@@ -14,13 +14,19 @@ data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = n
 /** A widget from another app on the board, one swipe from home. Height in dp. */
 @Serializable data class BoardItem(val id: Int, val height: Int, val half: Boolean = false)
 
+/** A spot on the map. [within] is how far off, in metres, the phone's own answer may be. */
+@Serializable data class Place(val lat: Double, val lon: Double, val within: Int = 0) {
+    fun metres(o: Place): Double { val r = Math.PI / 180; val a = Math.sin((o.lat - lat) * r / 2).let { it * it } + Math.cos(lat * r) * Math.cos(o.lat * r) * Math.sin((o.lon - lon) * r / 2).let { it * it }; return 2 * 6_371_000 * Math.asin(Math.sqrt(a.coerceIn(0.0, 1.0))) }
+    /** Near enough to count as there: 200 metres, or more when the phone only knows roughly where it is. */
+    fun near(o: Place) = metres(o) <= 200 + (within + o.within).coerceAtMost(2500)
+}
 /** A look that switches itself on. Every condition that is set must hold; days use 1 = Monday. */
 @Serializable
 data class Scene(
     val id: String, val name: String, val look: Look, val home: List<String>? = null, val on: Boolean = true,
-    val from: Int? = null, val to: Int? = null, val days: Set<Int> = emptySet(), val charging: Boolean? = null, val headphones: Boolean? = null, val wifi: Boolean? = null, val afterApp: String? = null,
+    val from: Int? = null, val to: Int? = null, val days: Set<Int> = emptySet(), val charging: Boolean? = null, val headphones: Boolean? = null, val wifi: Boolean? = null, val afterApp: String? = null, val place: Place? = null,
 ) {
-    val hasTrigger get() = from != null || days.isNotEmpty() || charging != null || headphones != null || wifi != null || afterApp != null
+    val hasTrigger get() = from != null || days.isNotEmpty() || charging != null || headphones != null || wifi != null || afterApp != null || place != null
 }
 
 /** Scenes to start from. Each keeps the person's own look and only moves it, so it still feels like theirs. */
@@ -38,7 +44,7 @@ object SceneIdeas {
 }
 
 /** What the phone is doing, for scenes. minute = minutes since midnight. */
-data class Moment(val minute: Int, val day: Int, val charging: Boolean, val headphones: Boolean, val wifi: Boolean, val lastApp: String?)
+data class Moment(val minute: Int, val day: Int, val charging: Boolean, val headphones: Boolean, val wifi: Boolean, val lastApp: String?, val place: Place? = null)
 
 object Scenes {
     fun clock(min: Int, h24: Boolean): String { val h = min / 60 % 24; val m = (min % 60).toString().padStart(2, '0'); return if (h24) "${h.toString().padStart(2, '0')}:$m" else "${(h + 11) % 12 + 1}:$m ${if (h < 12) "AM" else "PM"}" }
@@ -47,7 +53,7 @@ object Scenes {
         val w = listOfNotNull(
             s.from?.let { f -> if (f == s.to) null else "${clock(f, h24)} to ${clock(s.to ?: 0, h24)}" },
             when (s.days) { emptySet<Int>(), (1..7).toSet() -> null; (1..5).toSet() -> "Monday to Friday"; setOf(6, 7) -> "weekends"; else -> s.days.sorted().joinToString(" ") { n[it - 1] } },
-            s.charging?.let { if (it) "while charging" else "on battery" }, s.headphones?.let { if (it) "with headphones" else "without headphones" }, s.wifi?.let { if (it) "on Wi-Fi" else "off Wi-Fi" }, s.afterApp?.let { "after ${name(it) ?: "an app that is gone"}" })
+            s.charging?.let { if (it) "while charging" else "on battery" }, s.headphones?.let { if (it) "with headphones" else "without headphones" }, s.wifi?.let { if (it) "on Wi-Fi" else "off Wi-Fi" }, s.place?.let { "at its place" }, s.afterApp?.let { "after ${name(it) ?: "an app that is gone"}" })
         return if (w.isEmpty()) (if (s.hasTrigger) "All the time" else "Only when you turn it on") else w.joinToString(", ").replaceFirstChar { it.uppercase() } }
     fun newId(all: List<Scene>) = "s" + (1..9999).first { n -> all.none { it.id == "s$n" } }
     fun holds(s: Scene, m: Moment): Boolean {
@@ -59,10 +65,10 @@ object Scenes {
             val day = if (night && m.minute < t) (m.day + 5) % 7 + 1 else m.day
             if (s.days.isNotEmpty() && day !in s.days) return false
         } else if (s.days.isNotEmpty() && m.day !in s.days) return false
-        return (s.charging == null || s.charging == m.charging) && (s.headphones == null || s.headphones == m.headphones) && (s.wifi == null || s.wifi == m.wifi) && (s.afterApp == null || s.afterApp == m.lastApp)
+        return (s.charging == null || s.charging == m.charging) && (s.headphones == null || s.headphones == m.headphones) && (s.wifi == null || s.wifi == m.wifi) && (s.afterApp == null || s.afterApp == m.lastApp) && (s.place == null || m.place?.near(s.place) == true)
     }
     /** The scene with the most conditions wins, and the first in the list between equals. */
-    fun pick(all: List<Scene>, m: Moment): Scene? = all.filter { holds(it, m) }.maxByOrNull { s -> listOf(s.from, s.charging, s.headphones, s.wifi, s.afterApp).count { it != null } * 2 + (if (s.days.isNotEmpty()) 1 else 0) }
+    fun pick(all: List<Scene>, m: Moment): Scene? = all.filter { holds(it, m) }.maxByOrNull { s -> listOf(s.from, s.charging, s.headphones, s.wifi, s.afterApp, s.place).count { it != null } * 2 + (if (s.days.isNotEmpty()) 1 else 0) }
     /** Minutes until a time condition may change, so the phone sleeps until then. */
     fun nextCheck(all: List<Scene>, minute: Int): Int? = all.filter { it.on }.flatMap { listOfNotNull(it.from, it.to, if (it.days.isNotEmpty()) 0 else null) }.map { ((it - minute) % 1440 + 1440) % 1440 }.map { if (it == 0) 1440 else it }.minOrNull()
 }

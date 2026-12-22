@@ -19,8 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.uruj.launcher.core.*
 
-class SceneActions(val page: (String) -> Unit, val add: (Scene) -> Unit, val set: (String?, Scene) -> Unit, val drop: (Scene) -> Unit, val wear: (String?) -> Unit, val style: (Scene) -> Unit, val allowUsage: () -> Unit, val back: () -> Unit)
-class SceneData(val all: List<Scene>, val everyday: Look, val home: List<String>, val worn: String?, val h24: Boolean, val usage: Boolean, val name: (String) -> String?, val mini: @Composable (Look) -> State<ImageBitmap?>)
+class SceneActions(val page: (String) -> Unit, val add: (Scene) -> Unit, val set: (String?, Scene) -> Unit, val drop: (Scene) -> Unit, val wear: (String?) -> Unit, val style: (Scene) -> Unit, val allowUsage: () -> Unit, val here: (Scene) -> Unit, val back: () -> Unit)
+class SceneData(val all: List<Scene>, val everyday: Look, val home: List<String>, val worn: String?, val h24: Boolean, val usage: Boolean, val finding: Boolean, val name: (String) -> String?, val mini: @Composable (Look) -> State<ImageBitmap?>)
 
 @Composable private fun Mini(k: Look, d: SceneData, w: Int = 40) { val s = LocalSkin.current; val img by d.mini(k); Box(Modifier.size(w.dp, (w * 2.1f).dp).clip(RoundedCornerShape(10.dp)).background(s.soft).border(1.dp, s.soft2, RoundedCornerShape(10.dp))) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } } }
 @Composable private fun Title(t: String) = Text(t, Modifier.padding(16.dp, 16.dp, 16.dp, 6.dp), 15.sp, LocalSkin.current.dim)
@@ -58,6 +58,7 @@ private val DAYS = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
         Choose("Headphones", c.headphones, "Doesn't matter", "When connected", "When not") { a.set(null, c.copy(headphones = it)) }
         Choose("Wi-Fi", c.wifi, "Doesn't matter", "On Wi-Fi", "Off Wi-Fi") { a.set(null, c.copy(wifi = it)) }
         Title("After leaving an app"); Go(c.afterApp?.let { d.name(it) ?: "An app that is gone" } ?: "Doesn't matter", if (c.afterApp != null && !d.usage) "Needs usage access, which is off" else "Home wears this scene when you come back from that app") { if (!d.usage) a.allowUsage() else a.page("app:" + c.id) }
+        Title("At a place"); Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) { Pill(if (d.finding) "Finding you…" else if (c.place == null) "Use where I am now" else "Move it to where I am", { a.here(c) }, enabled = !d.finding, tag = "place here"); if (c.place != null) Pill("Any place", { a.set(null, c.copy(place = null)) }) }; Note("Within about 200 metres. The place stays on this phone, and is looked up only while home is on screen.")
         Title("Name"); Field(name, { name = it.take(24); if (name.isNotBlank()) a.set("name", c.copy(name = name.trim())) }, "Scene name", Modifier.padding(horizontal = 16.dp))
         Row(Modifier.padding(16.dp, 18.dp)) { Pill("Delete this scene", { a.drop(c) }, glyph = Glyphs.TRASH) }
     }

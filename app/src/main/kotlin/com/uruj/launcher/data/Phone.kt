@@ -2,6 +2,13 @@ package com.uruj.launcher.data
 
 import com.uruj.launcher.service
 import android.Manifest
+import android.annotation.SuppressLint
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.Bundle
+import android.os.Looper
+import android.os.SystemClock
 import android.app.ActivityManager
 import android.app.AlarmManager
 import android.app.AppOpsManager
@@ -32,6 +39,7 @@ import android.provider.CalendarContract
 import android.text.format.DateFormat
 import android.text.format.DateUtils
 import com.uruj.launcher.core.Moment
+import com.uruj.launcher.core.Place
 import com.uruj.launcher.draw.Reading
 import org.json.JSONObject
 import java.io.File
@@ -93,7 +101,19 @@ class Phone(private val ctx: Context) {
     private fun wifi() = runCatching { val m = ctx.service(ConnectivityManager::class.java); m.getNetworkCapabilities(m.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }.getOrDefault(false)
     /** Looks up which app was in front before home. Needs usage access; without it, scenes that wait for an app stay off. */
     fun left() { before = if (!canUsage()) null else runCatching { val now = System.currentTimeMillis(); val e = us.queryEvents(now - 6 * DateUtils.HOUR_IN_MILLIS, now + 1000); val x = UsageEvents.Event(); var p: String? = null; while (e.hasNextEvent()) { e.getNextEvent(x); if (x.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND && x.packageName != ctx.packageName && x.packageName != "com.android.systemui") p = x.packageName }; p }.getOrNull() }
-    fun moment(): Moment { val c = Calendar.getInstance(); return Moment(c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE), (c.get(Calendar.DAY_OF_WEEK) + 5) % 7 + 1, charging(), headphones(), wifi(), before) }
+    fun canPlace() = can(Manifest.permission.ACCESS_COARSE_LOCATION)
+    private var here: Place? = null; private var hereAt = 0L
+    /** Where the phone is, asked at most every five minutes, only while home is on screen and only when a scene waits for a place. */
+    @SuppressLint("MissingPermission") fun locate(done: () -> Unit) {
+        if (!canPlace()) { here = null; return }; val now = SystemClock.elapsedRealtime(); if (hereAt != 0L && now - hereAt < 300_000) return; hereAt = now; val m = ctx.service(LocationManager::class.java)
+        fun got(l: Location?) { if (l != null) { here = Place(l.latitude, l.longitude, l.accuracy.toInt()); done() } }
+        runCatching { val old = m.getProviders(true).mapNotNull { m.getLastKnownLocation(it) }.maxByOrNull { it.elapsedRealtimeNanos }; if (old != null && now - old.elapsedRealtimeNanos / 1_000_000 < 600_000) return got(old)
+            val p = listOf(if (Build.VERSION.SDK_INT >= 31) LocationManager.FUSED_PROVIDER else "", LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER).firstOrNull { it in m.getProviders(true) } ?: return
+            if (Build.VERSION.SDK_INT >= 30) m.getCurrentLocation(p, null, ctx.mainExecutor) { got(it) } else @Suppress("DEPRECATION") m.requestSingleUpdate(p, object : LocationListener { override fun onLocationChanged(l: Location) = got(l); @Deprecated("Old Android calls it") override fun onStatusChanged(p: String?, s: Int, e: Bundle?) {}; override fun onProviderEnabled(p: String) {}; override fun onProviderDisabled(p: String) {} }, Looper.getMainLooper()) }
+    }
+    val spot get() = here
+    fun forgetSpot() { hereAt = 0 }
+    fun moment(): Moment { val c = Calendar.getInstance(); return Moment(c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE), (c.get(Calendar.DAY_OF_WEEK) + 5) % 7 + 1, charging(), headphones(), wifi(), before, here) }
     fun listenPlugs(on: Boolean, changed: () -> Unit) { plugs?.let { sound.unregisterAudioDeviceCallback(it) }; plugs = null; if (on) plugs = object : AudioDeviceCallback() { override fun onAudioDevicesAdded(a: Array<AudioDeviceInfo>?) = changed(); override fun onAudioDevicesRemoved(a: Array<AudioDeviceInfo>?) = changed() }.also { sound.registerAudioDeviceCallback(it, null) } }
 
     // ---- network speed: only measured while a look that shows it is on screen ----

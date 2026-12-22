@@ -64,16 +64,18 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         scope.launch { combine(store.state, moment, hand, focus) { s, _, _, _ -> s }.collect { settle(it) } }
         scope.launch { visible.collectLatest { on -> if (on) awake() } }
     }
+    /** Only a scene that waits for a place makes the phone look up where it is. */
+    fun locate(force: Boolean = false) { if (force) phone.forgetSpot(); if (force || store.state.value.scenes.any { it.on && it.place != null }) phone.locate { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } } }
     private suspend fun firstApps(all: List<App>) { val used = withContext(Dispatchers.IO) { phone.usage()?.week ?: emptyMap() }; val pick = withContext(Dispatchers.IO) { apps.suggest(all, used) }; store.update { if (it.home.isEmpty()) it.copy(home = pick) else it } }
     private fun homes(s: HomeState) = (s.home + s.scenes.flatMap { it.home ?: emptyList() }).distinct()
     private fun needFull(s: HomeState) = Engine.derive(s.look).icon == 7 || s.own.values.any { it.icon == 7 } || s.scenes.any { Engine.derive(it.look).icon == 7 }
 
     // ---- while home is on screen ----
-    private val changed = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { scope.launch { if (i?.action != Intent.ACTION_BATTERY_CHANGED) minute.value++; moment.value = withContext(Dispatchers.IO) { phone.moment() }; quick.value = withContext(Dispatchers.IO) { phone.quick() } } } }
+    private val changed = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { scope.launch { if (i?.action != Intent.ACTION_BATTERY_CHANGED) { minute.value++; locate() }; moment.value = withContext(Dispatchers.IO) { phone.moment() }; quick.value = withContext(Dispatchers.IO) { phone.quick() } } } }
     private suspend fun awake(): Unit = coroutineScope {
         val f = IntentFilter().apply { listOf(Intent.ACTION_TIME_TICK, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_BATTERY_CHANGED, Intent.ACTION_POWER_CONNECTED, Intent.ACTION_POWER_DISCONNECTED).forEach { addAction(it) } }
         minute.value++; try {
-            launch(Dispatchers.IO) { phone.left(); moment.value = phone.moment() }; phone.listenPlugs(true) { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } }
+            launch(Dispatchers.IO) { phone.left(); moment.value = phone.moment() }; locate(); phone.listenPlugs(true) { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } }
             ctx.registerReceiver(changed, f); phone.listenSteps(true) { scope.launch(Dispatchers.IO) { quick.value = phone.quick() } }
             launch(Dispatchers.IO) { quick.value = phone.quick(); readUsage(); phone.noteSizes(apps.all.value?.map { it.pkg } ?: emptyList()); growth.value = phone.growth() }
             launch { store.state.combine(worn) { s, w -> shows(Engine.derive(s.seen(w).look), "net") }.distinctUntilChanged().collectLatest { on -> phone.speedReset(); if (!on) net.value = null else while (true) { net.value = withContext(Dispatchers.IO) { phone.speed() }; delay(5000) } } }

@@ -28,6 +28,8 @@ class StateTest {
         assertEquals("b", Scenes.pick(listOf(night, desk, both), m(23 * 60, 5, true))!!.id); assertEquals("d", Scenes.pick(listOf(night, desk), m(12 * 60, 2, true))!!.id); assertNull(Scenes.pick(listOf(night, desk), m(12 * 60, 2)))
         assertFalse("a scene with no condition never starts itself", Scenes.holds(Scene("x", "X", Look(1, 1, 1, 1)), m(1, 1))); assertEquals(60, Scenes.nextCheck(listOf(night.copy(days = emptySet())), 21 * 60))
         assertTrue(Scenes.holds(night.copy(days = setOf(7)), m(60, 1)))
+        val spot = Place(22.5726, 88.3639, 20); val there = Scene("p", "P", Look(1, 1, 1, 1), place = spot); fun at(p: Place?) = Moment(1, 1, false, false, true, null, p)
+        assertTrue(Scenes.holds(there, at(Place(22.5735, 88.3645, 30)))); assertFalse(Scenes.holds(there, at(Place(22.60, 88.3639, 30)))); assertFalse("unknown is not there", Scenes.holds(there, at(null))); assertEquals(111_195.0, Place(0.0, 0.0).metres(Place(1.0, 0.0)), 50.0)
     }
     @Test fun `state is saved, read back, and survives damage`() {
         val s = HomeState(home = listOf("a", "folder:1"), folders = mapOf("folder:1" to Folder("Games", listOf("b", "c"))), own = mapOf("a" to Own(icon = 2)), saved = ReadyLooks.ALL)
