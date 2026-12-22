@@ -1,0 +1,25 @@
+# The signing key. The first run made it and encrypted it into the repository (tools/signing/key.enc) with the secret
+# SIGNING_PASSPHRASE. It is never cached, printed or attached. Later runs only check that the secret still opens it.
+name: Signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: { SIGNING_PASSPHRASE: "${{ secrets.SIGNING_PASSPHRASE }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/signing/key.sh ready
+      - run: bash tools/signing/key.sh lock
+      - run: |
+          [ -n "$(git status --porcelain tools/signing)" ] || exit 0
+          [ -f tools/signing/key.enc ] || { echo "::error::Not locked, so nothing is committed."; exit 1; }
+          git add tools/signing
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Make the signing key, encrypted, and pin its certificate"
+          git push
