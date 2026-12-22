@@ -6,9 +6,7 @@
 #   key.sh lock        encrypt the key with the SIGNING_PASSPHRASE secret into tools/signing/key.enc
 #   key.sh apk FILE    check that a built app is signed with the right key
 #
-# Where the key lives:
-#   before SIGNING_PASSPHRASE exists: in the Actions cache of this repository (kept alive by keep-key.yml)
-#   after: in tools/signing/key.enc, encrypted (AES-256), which only that secret opens
+# The key lives in tools/signing/key.enc, encrypted (AES-256). Only the repository secret SIGNING_PASSPHRASE opens it.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 KEY="$HOME/launcher-key/launcher.keystore"
@@ -25,8 +23,8 @@ case "${1:-}" in
     if [ -f "$ENC" ]; then
       [ -n "${SIGNING_PASSPHRASE:-}" ] || fail "The signing key is locked and the secret SIGNING_PASSPHRASE is missing."
       (umask 077; crypt -d -in "$ENC" -out "$KEY") || fail "SIGNING_PASSPHRASE doesn't open the signing key."
-    elif [ ! -f "$KEY" ]; then
-      # Only the very first build may make a key. Once a certificate is pinned, a missing key stops the build.
+    else
+      # Only the very first run made a key. Now that a certificate is pinned, a missing key stops the build.
       [ ! -f "$PIN" ] || fail "The signing key is missing. No new one is made, because its builds would not install over the released ones."
       (umask 077; keytool -genkeypair -keystore "$KEY" -storepass android -keypass android -alias launcher \
         -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Launcher" 2>/dev/null)

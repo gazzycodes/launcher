@@ -1,0 +1,19 @@
+# Made the signing key once, and encrypted it into the repository (tools/signing/key.enc) with the secret SIGNING_PASSPHRASE.
+# Kept so the owner can check from the Actions tab that the secret still opens the key. It never touches a cache.
+name: Check the signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open the key and check that it is the right one
+        env: { SIGNING_PASSPHRASE: "${{ secrets.SIGNING_PASSPHRASE }}" }
+        run: bash tools/signing/key.sh ready
