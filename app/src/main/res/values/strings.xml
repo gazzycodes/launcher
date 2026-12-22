@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Facet</string>
     <string name="alerts_name">Facet: notification dots</string>
-    <string name="hands_name">Facet: lock gesture</string>
-    <string name="hands_why">Lets a gesture on your home screen lock the phone. It asks for no screen content, so it can\'t read anything you do.</string>
+    <string name="hands_name">Facet: edge panel, camera ring and lock</string>
+    <string name="hands_why">Draws the edge panel and the camera ring over other apps, and lets a gesture lock the phone. It asks for no screen content, so it can\'t read anything you do.</string>
 </resources>

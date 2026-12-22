@@ -89,4 +89,12 @@ class TourTest {
         run("limit") { p.limit(calc.pkg, calc.name, true) }; if (p.oneCache) run("clear one") { p.clearCache("com.android.chrome") }; run("clear all") { p.clearCaches() }; tag("Apps").click(); tag("App or command").text = "unfreeze ${calc.name.take(4)}"; Thread.sleep(600); shot("95-unfreeze"); tag("offer Unfreeze ${calc.name}").click(); Thread.sleep(3000); assertEquals(false, app.desk.app(calc.key)?.frozen)
         assertEquals("all of it goes back", 0, kotlinx.coroutines.runBlocking { p.undoAll() }); before.forEach { (k, v) -> assertEquals("$k is as it was", v, get(k.first, k.second)) }; assertTrue(p.changes.value.isEmpty()); p.shell = com.uruj.launcher.power.ShizukuShell; Thread.sleep(2500)
     }
+    @Test fun m_overOtherApps() {
+        ready(); look(ReadyLooks.ALL[0]); fun sh(l: String) = dev.executeShellCommand(l).trim(); sh("cmd overlay enable com.android.internal.display.cutout.emulation.hole"); Thread.sleep(2500); home()
+        tag("Apps").click(); tag("Settings").click(); tag("Over other apps").click(); Thread.sleep(500); tag("Turn it on").click(); Thread.sleep(500); shot("a0-permit"); dev.pressBack(); shot("a1-over"); dev.pressBack(); dev.pressBack(); dev.pressBack()
+        val me = "$pkg/com.uruj.launcher.Hands"; sh("settings put secure enabled_accessibility_services $me"); sh("settings put secure accessibility_enabled 1"); Thread.sleep(1500); ui { store.update { it.copy(prefs = it.prefs.copy(edge = true, ring = true)) } }; Thread.sleep(1200); shot("a2-ring")
+        ctx.startActivity(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); dev.wait(Until.hasObject(By.pkg("com.android.settings")), 8000); Thread.sleep(800); val w = dev.displayWidth; val y = dev.displayHeight * 2 / 5 + 20; val d = ctx.resources.displayMetrics.density.toInt()
+        dev.swipe(arrayOf(Point(w - 6, y), Point(w - 40 * d, y), Point(w - 90 * d, y)), 12); Thread.sleep(700); shot("a3-edge"); dev.click(w - 48 * d, y); Thread.sleep(2500); shot("a4-opened"); assertFalse("the edge panel opens an app over another", dev.currentPackageName == "com.android.settings")
+        home(); ui { store.update { it.copy(prefs = Prefs()) } }; sh("settings delete secure enabled_accessibility_services"); sh("cmd overlay disable com.android.internal.display.cutout.emulation.hole"); Thread.sleep(1500)
+    }
 }

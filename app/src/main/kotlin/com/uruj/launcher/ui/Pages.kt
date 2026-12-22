@@ -35,7 +35,7 @@ val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the ke
         Switch("Apps and Style buttons", "Without them, swipe up for apps and hold an empty spot for Style", s.prefs.navButtons) { v -> a.prefs { it.copy(navButtons = v) } }
         Switch("Status bar", "Android's own line of time and signal at the top", s.prefs.showStatusBar) { v -> a.prefs { it.copy(showStatusBar = v) } }
         Switch("24-hour clock", null, s.prefs.clock24 ?: true) { v -> a.prefs { it.copy(clock24 = v) } }
-        Group("Going deeper"); Go("Power tools", "Freeze apps, clear caches, colour the whole phone. Needs Shizuku, no root") { a.page("power") }
+        Group("Going deeper"); Go("Over other apps", "A panel at the edge, and a battery ring round the front camera") { a.page("over") }; Go("Power tools", "Freeze apps, clear caches, colour the whole phone. Needs Shizuku, no root") { a.page("power") }
         Group("What it may read"); Note("All of it stays on this phone. The app can't go online at all."); access.forEach { x -> Go(x.label, x.why, if (x.on) "Allowed" else "Off") { a.allow(x.id) } }
         Group("Your setup"); Go("Save a backup", "One file with your whole setup") { a.export() }; Go("Load a backup") { a.import() }
         Group("Leaving"); Go("Switch home screen", "Goes to Android's own list, so you can go back to your old one any time") { a.chooseHome() }
@@ -48,6 +48,20 @@ val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the ke
 }
 @Composable fun PacksPage(all: List<Pair<String, String>>?, cur: String?, pick: (String?) -> Unit, back: () -> Unit) = FullPage("Icon pack", back) { Note("Works with packs made for Nova and similar launchers. Looks still colour them, or pick Real icons in Style to see them as drawn."); LazyColumn { item { Go("None", "The apps' own icons", glyph = if (cur == null) Glyphs.CHECK else Glyphs.NEXT) { pick(null) } }; if (all == null) item { Note("Looking for icon packs…") } else if (all.isEmpty()) item { Note("No icon packs are installed.") } else items(all, key = { it.first }) { (p, n) -> Go(n, glyph = if (cur == p) Glyphs.CHECK else Glyphs.NEXT) { pick(p) } } } }
 @Composable fun HiddenPage(apps: List<DrawerApp>, icon: @Composable (String) -> State<androidx.compose.ui.graphics.ImageBitmap?>, show: (String) -> Unit, back: () -> Unit) = FullPage("Hidden apps", back) { Note(if (apps.isEmpty()) "Nothing is hidden. Hold any app and press Hide." else "Press an app to show it again. Typing a hidden app's full name finds it too."); LazyColumn { items(apps, key = { it.key }) { e -> Line(e, icon, { show(e.key) }, { show(e.key) }) } } }
+
+/** What is drawn over other apps. */
+@Composable fun OverPage(p: Prefs, allowed: Boolean, hole: Boolean, allow: () -> Unit, set: ((Prefs) -> Prefs) -> Unit, back: () -> Unit) = FullPage("Over other apps", back) { Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+    if (!allowed) { Note("Android only lets an accessibility service draw here. This one asks for no screen content, so it can't read anything."); Row(Modifier.padding(16.dp, 8.dp)) { Pill("Turn it on", allow, main = true) } }
+    Group("Edge panel"); Switch("Edge panel", "Pull the thin line at the edge inwards, slide to an app and let go", p.edge) { v -> set { it.copy(edge = v) }; if (v && !allowed) allow() }
+    if (p.edge) { Row(Modifier.padding(16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { Pill("Left side", { set { it.copy(edgeLeft = true) } }, on = p.edgeLeft); Pill("Right side", { set { it.copy(edgeLeft = false) } }, on = !p.edgeLeft) }; Slide("Height", p.edgeAt, 0..100) { v -> set { it.copy(edgeAt = v) } }; Note("It shows the first six apps on your home, then screenshot, quick settings and lock.") }
+    Group("Camera ring"); if (!hole) Note("This phone has no round camera hole in the screen, so there is nothing to put a ring around.") else { Switch("Camera ring", "Shows the battery, and glows when a notification arrives", p.ring) { v -> set { it.copy(ring = v) }; if (v && !allowed) allow() }
+        if (p.ring) { Slide("Size", p.ringSize, 0..100) { v -> set { it.copy(ringSize = v) } }; Slide("Up or down", p.ringDown, 0..100) { v -> set { it.copy(ringDown = v) } } } }
+} }
+/** How to turn on something Android keeps behind its own pages, step by step. */
+@Composable fun PermitPage(x: Access, restricted: Boolean, name: String, open: () -> Unit, info: () -> Unit, back: () -> Unit) = FullPage(x.label, back) { Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) { val s = LocalSkin.current
+    Text(x.why + ".", Modifier.padding(16.dp, 4.dp), 17.sp); Text("Find $name in Android's list and turn it on. Then come back here.", Modifier.padding(16.dp, 8.dp), 16.sp, s.dim); Row(Modifier.padding(16.dp, 6.dp)) { Pill("Open Android's list", open, main = true) }
+    if (restricted) { Group("If Android says it's restricted"); Text("Android does this for apps that don't come from a store. It takes three taps, once:\n1. Press App info below.\n2. Tap the three dots at the top right.\n3. Tap \"Allow restricted settings\", then come back and try again.", Modifier.padding(16.dp, 4.dp), 16.sp, s.dim); Note("The three dots only show after you tried the first time."); Row(Modifier.padding(16.dp, 8.dp)) { Pill("App info", info) } }
+} }
 
 /** A plain question over home. */
 @Composable fun Ask(title: String, text: String, yes: String, no: String, onYes: () -> Unit, onNo: () -> Unit) { val s = LocalSkin.current

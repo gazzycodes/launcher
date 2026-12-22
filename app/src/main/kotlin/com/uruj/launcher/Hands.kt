@@ -7,9 +7,12 @@ import android.os.Build
 import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
 
-/** Optional. Lets a gesture lock the phone or open the shade. It can't see what is on the screen: it asks Android for no content at all. */
+/** Optional. Draws the edge panel and the camera ring over other apps, and lets a gesture lock the phone or open the shade. It can't see what is on the screen: it asks Android for no content at all. */
 class Hands : AccessibilityService() {
-    override fun onServiceConnected() { me = this } ; override fun onAccessibilityEvent(e: AccessibilityEvent?) {} ; override fun onInterrupt() {} ; override fun onDestroy() { me = null; super.onDestroy() }
+    private var over: Over? = null
+    override fun onServiceConnected() { me = this; over?.stop(); over = Over(this).also { it.start() } }
+    override fun onConfigurationChanged(c: android.content.res.Configuration) { super.onConfigurationChanged(c); over?.turned() }
+    override fun onAccessibilityEvent(e: AccessibilityEvent?) {} ; override fun onInterrupt() {} ; override fun onDestroy() { me = null; over?.stop(); over = null; super.onDestroy() }
     companion object {
         private var me: Hands? = null
         fun allowed(c: Context) = Settings.Secure.getString(c.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)?.split(':')?.any { ComponentName.unflattenFromString(it) == ComponentName(c, Hands::class.java) } == true

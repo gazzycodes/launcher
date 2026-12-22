@@ -84,6 +84,9 @@ data class Prefs(
     val lockHome: Boolean = false,
     val drawerIcons: Boolean = true,
     val wallDim: Int = 0,
+    /** Drawn over other apps: a panel at the edge, and a ring round the front camera. Heights and sizes are 0 to 100. */
+    val edge: Boolean = false, val edgeLeft: Boolean = false, val edgeAt: Int = 40,
+    val ring: Boolean = false, val ringSize: Int = 20, val ringDown: Int = 50,
 ) {
     companion object { val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "none", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
 }
