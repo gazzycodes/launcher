@@ -10,6 +10,8 @@ data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = n
     val isEmpty get() = this == Own()
 }
 
+/** How far a piece was moved from where its layout puts it, in thousandths of the screen. */
+@Serializable data class Nudge(val x: Int, val y: Int)
 @Serializable data class Folder(val name: String, val apps: List<String>)
 /** A widget from another app on the board, one swipe from home. Height in dp. */
 @Serializable data class BoardItem(val id: Int, val height: Int, val half: Boolean = false)
@@ -105,12 +107,14 @@ data class HomeState(
     val taste: Taste = Taste(),
     val board: List<BoardItem> = emptyList(),
     val scenes: List<Scene> = emptyList(),
+    /** Moved pieces, by layout and piece: "9/clock". A layout keeps its own, so changing layouts and back loses nothing. */
+    val nudges: Map<String, Nudge> = emptyMap(),
     val prefs: Prefs = Prefs(),
     val setupDone: Boolean = false,
 ) {
     /** What one step of undo brings back. */
-    val style get() = Style(look, own, clockColor, home, folders, scenes)
-    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes)
+    val style get() = Style(look, own, clockColor, home, folders, scenes, nudges)
+    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes, nudges = s.nudges)
     /** Home as it is while the scene [id] is on. */
     fun seen(id: String?): HomeState { val c = scenes.find { it.id == id } ?: return this; return copy(look = c.look, home = c.home ?: home) }
     /** A change made while the scene [id] is on. Its look, and its own apps if it has any, change in the scene; the everyday home stays as it was. */
@@ -118,6 +122,7 @@ data class HomeState(
         val c = scenes.find { it.id == id } ?: return f(this); val a = f(seen(id))
         return a.copy(look = look, home = if (c.home == null) a.home else home, scenes = a.scenes.map { if (it.id == id) it.copy(look = a.look, home = if (c.home == null) null else a.home) else it }).tidy()
     }
+    fun nudge(layout: Int, id: String, n: Nudge?) = "$layout/$id".let { k -> copy(nudges = if (n == null || (n.x == 0 && n.y == 0)) nudges - k else nudges + (k to n)) }
     fun hide(key: String, on: Boolean) = if (!on) copy(hidden = hidden - key) else copy(hidden = hidden + key, home = home - key, scenes = scenes.map { if (it.home == null) it else it.copy(home = it.home - key) })
     /** A scene's own apps can use a folder that the everyday home doesn't show, so a folder goes only when no home has it. */
     private fun tidy(): HomeState { val used = (home + scenes.flatMap { it.home ?: emptyList() }).toSet(); return if (folders.keys.all { it in used }) this else copy(folders = folders.filterKeys { it in used }) }
@@ -148,7 +153,7 @@ data class HomeState(
     private fun Look.safe() = Look(d.coerceIn(0, 127), e.coerceIn(0, 127), s.coerceIn(0, 127), seed and 65535, pins.filter { (k, v) -> k in ShareCode.PINS && v in 0..63 })
     private fun safe() = copy(look = look.safe(), saved = saved.map { it.safe() }, scenes = scenes.map { it.copy(look = it.look.safe()) })
 }
-@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>, val scenes: List<Scene> = emptyList())
+@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>, val scenes: List<Scene> = emptyList(), val nudges: Map<String, Nudge> = emptyMap())
 
 /** The looks to start from, chosen to sit far apart. */
 object ReadyLooks {

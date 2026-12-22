@@ -3,7 +3,7 @@
 A home screen for Android that restyles itself from three dials: minimal to geek, calm to loud, soft to sharp. No root needed.
 
 - Every look sets the layout, colours, font, wallpaper, icons and clock together.
-- Tap any piece to change only that piece. Everything can be undone.
+- Tap any piece to change only that piece, or drag it anywhere. Everything can be undone.
 - Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
 - An edge panel and a battery ring round the camera work over every app.
 - Shuffle for a surprise, or share a look as a short code or a QR picture.

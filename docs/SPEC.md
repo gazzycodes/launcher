@@ -38,7 +38,7 @@ The same look is always the same code (`core/`), checked against the mockup's ve
 ### Stage 1: a launcher for every day
 - First run: keep or pass on finished looks, shown on your own apps. What you keep sets the start.
 - Dials, shuffle, undo and redo, saved looks, share codes and QR.
-- Tap any piece to change only that piece, down to one icon.
+- Tap any piece to change only that piece, down to one icon, or drag it anywhere on the screen.
 - All apps with search, hidden apps, icon packs, folders, drag to rearrange, hold menu with app shortcuts.
 - Command bar: sums, timers, settings pages, "what grew", "unused", "most used", "more geek".
 - Widgets from other apps on their own page. Built-in readings for battery, next event, steps, screen time and storage.

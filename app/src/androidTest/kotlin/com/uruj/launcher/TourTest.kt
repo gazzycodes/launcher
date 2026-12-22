@@ -103,4 +103,9 @@ class TourTest {
         dev.swipe(arrayOf(Point(w - 6, y), Point(w - 40 * d, y), Point(w - 90 * d, y)), 12); Thread.sleep(700); shot("a3-edge"); dev.click(w - 48 * d, y); Thread.sleep(2500); shot("a4-opened"); assertFalse("the edge panel opens an app over another", dev.currentPackageName == "com.android.settings")
         home(); ui { store.update { it.copy(prefs = Prefs()) } }; sh("settings delete secure enabled_accessibility_services"); sh("cmd overlay disable com.android.internal.display.cutout.emulation.hole"); Thread.sleep(1500)
     }
+    @Test fun n_movePieces() {
+        ready(); look(ReadyLooks.ALL[0]); tag("Style").click(); tag("Edit").click(); Thread.sleep(700); val name = app.desk.app(store.state.value.home[0])!!.name; val from = app(name).visibleCenter
+        dev.swipe(from.x, from.y, from.x + 200, from.y + 300, 30); Thread.sleep(600); shot("b0-moved"); assertEquals("one piece moved", 1, store.state.value.nudges.size); val now = app(name).visibleCenter; assertTrue("it is where it was dropped: $from to $now", kotlin.math.abs(now.x - from.x - 200) < 60 && kotlin.math.abs(now.y - from.y - 300) < 80)
+        tag("Put it back in its place").click(); Thread.sleep(400); assertTrue(store.state.value.nudges.isEmpty()); tag("Undo").click(); Thread.sleep(300); assertEquals(1, store.state.value.nudges.size); tag("Undo").click(); Thread.sleep(300); assertTrue(store.state.value.nudges.isEmpty()); dev.pressBack(); dev.pressBack(); dev.pressBack()
+    }
 }

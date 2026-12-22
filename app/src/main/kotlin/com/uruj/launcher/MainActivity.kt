@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
         @Suppress("DEPRECATION") run { window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION }
         if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false); if (Build.VERSION.SDK_INT >= 29) { window.isNavigationBarContrastEnforced = false; window.isStatusBarContrastEnforced = false }; if (Build.VERSION.SDK_INT >= 28) window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
         frame.setOnApplyWindowInsetsListener { _, i -> read(i); i }
-        home.onTap = ::tap; home.onHold = ::hold; home.onSwipe = { act(when (it) { 'u' -> "up"; 'd' -> "down"; 'l' -> "left"; else -> "right" }) }; home.onDouble = { act("double") }; home.onDragStart = { panel = Panel.None }
+        home.onTap = ::tap; home.onHold = ::hold; home.onSwipe = { act(when (it) { 'u' -> "up"; 'd' -> "down"; 'l' -> "left"; else -> "right" }) }; home.onDouble = { act("double") }; home.onNudge = { id, n -> val l = desk.derived().layout; desk.change { it.nudge(l, id, n) }; if (panel is Panel.Style) panel = Panel.Style(Page.Piece(id)) }; home.onDragStart = { panel = Panel.None }
         home.onMove = { k, i -> desk.change { it.move(k, i) } }; home.onGroup = { k, t -> desk.change { it.group(k, t, "Folder") }; Toast.makeText(this, "Folder made. Tap it to name it.", Toast.LENGTH_SHORT).show() }
         lifecycleScope.launch { desk.snaps.collect { (s, move) -> home.submit(s, move && panel !is Panel.All); bars(s) } }
         lifecycleScope.launch { store.state.collect { s -> pads(s); showBars(s.prefs.showStatusBar) } }
@@ -95,7 +95,7 @@ class MainActivity : ComponentActivity() {
 
     // ---- taps and gestures ----
     private fun tap(h: Hit) {
-        val p = panel; if (p is Panel.Style) { if (p.page is Page.Edit || p.page is Page.Piece) panel = Panel.Style(Page.Piece(home.idOf(h).let { if (it == "prompt") "text" else it })); return }; if (p !is Panel.None) return
+        val p = panel; if (p is Panel.Style) { if (p.page is Page.Edit || p.page is Page.Piece) panel = Panel.Style(Page.Piece(home.idOf(h))); return }; if (p !is Panel.None) return
         when (h) { is Hit.AppHit -> open(h.key, h.box); is Hit.ClockHit -> act("clock"); is Hit.Prompt -> panel = Panel.All("", true); is Hit.Empty -> Unit; is Hit.WidgetHit -> widget(h) }
     }
     private fun widget(h: Hit.WidgetHit) { val miss = when (h.slot.type) { "radar", "graph" -> if (desk.usage.value == null) "usage" else null; else -> need(h.what)?.takeIf { it in missing() } }

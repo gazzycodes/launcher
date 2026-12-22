@@ -36,6 +36,11 @@ class StateTest {
         assertEquals(s, HomeState.read(HomeState.write(s))); assertNull(HomeState.read("{\"look\":")); assertNull(HomeState.read("")); assertNotNull(HomeState.read("{\"new_thing\":1}"))
         val odd = HomeState.read("""{"look":{"d":900,"e":-4,"s":3,"seed":-1,"pins":{"layout":99,"palette":63,"bad":1}}}""")!!; Engine.derive(odd.look); assertEquals(127, odd.look.d)
     }
+    @Test fun `moved pieces stay on the screen and in their own layout`() {
+        val q = Engine.derive(ReadyLooks.ALL[0]); val a = Layouts.arrange(q, 400.0, 850.0, 8, 40.0, 60.0); val keys = List(8) { "k$it" }; var s = HomeState().nudge(9, "k2", Nudge(100, -50)).nudge(9, "clock", Nudge(5000, 5000)); assertEquals(2, s.nudges.size)
+        val m = Layouts.moved(a, 9, keys, s.nudges, 400.0, 850.0); assertEquals(a.apps[2].x + 40, m.apps[2].x, .01); assertEquals(a.apps[2].y - 42.5, m.apps[2].y, .01); assertEquals(a.apps[1], m.apps[1]); assertTrue(m.clock.x <= 360 && m.clock.y <= 810)
+        assertEquals("another layout keeps its places", a.apps[2], Layouts.moved(a, 3, keys, s.nudges, 400.0, 850.0).apps[2]); val was = s; s = s.nudge(9, "k2", null); assertEquals(1, s.nudges.size); assertEquals(was, s.with(was.style)); assertEquals(was, HomeState.read(HomeState.write(was)))
+    }
     @Test fun `folders and removed apps`() {
         var s = HomeState(home = listOf("a", "b", "c", "d")); s = s.group("b", "a", "Folder"); assertEquals(listOf("folder:1", "c", "d"), s.home); s = s.group("c", "folder:1", ""); assertEquals(listOf("a", "b", "c"), s.folders["folder:1"]!!.apps)
         assertEquals(listOf("b", "d"), s.without { it == "a" || it == "c" }.home); assertEquals(listOf("d"), s.without { it in "abc" }.home); assertSame(s, s.without { false })

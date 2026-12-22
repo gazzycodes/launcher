@@ -35,6 +35,15 @@ object Layouts {
         val dx = (W - w) / 2; val a = arrange(q, w, H, n, top, bot)
         return Arrangement(a.clock.copy(x = a.clock.x + dx, panel = a.clock.panel?.let { it.copy(x = it.x + dx) }), a.widgets.map { it.copy(x = it.x + dx) }, a.apps.map { it.copy(x = it.x + dx) }, a.deco.map { it.copy(x = it.x + dx) })
     }
+    /** Puts moved pieces where the person left them, and keeps every one of them on the screen. [keys] are the apps in slot order. */
+    fun moved(a: Arrangement, layout: Int, keys: List<String>, n: Map<String, Nudge>, W: Double, H: Double): Arrangement {
+        if (n.isEmpty()) return a
+        fun by(id: String, x: Double, y: Double, w: Double, h: Double): Pair<Double, Double>? { val k = n["$layout/$id"] ?: return null; val seen = 40.0
+            return (x + k.x * W / 1000).coerceIn(min(x, seen - w), max(x, W - seen)) - x to (y + k.y * H / 1000).coerceIn(min(y, seen - h), max(y, H - seen)) - y }
+        val c = a.clock; val cm = by("clock", c.x, c.y, c.w, c.h)
+        return Arrangement(if (cm == null) c else c.copy(x = c.x + cm.first, y = c.y + cm.second, panel = c.panel?.let { it.copy(x = it.x + cm.first, y = it.y + cm.second) }),
+            a.widgets.map { w -> by(w.type + w.kind, w.x, w.y, w.w, w.h)?.let { w.copy(x = w.x + it.first, y = w.y + it.second) } ?: w }, a.apps.mapIndexed { i, s -> keys.getOrNull(i)?.let { by(it, s.x, s.y, s.w, s.h) }?.let { s.copy(x = s.x + it.first, y = s.y + it.second) } ?: s }, a.deco)
+    }
     /** How many apps this look can show at once. */
     fun capacity(q: Derived, W: Double, H: Double, top: Double, bot: Double) = arrange(q, W, H, 60, top, bot).apps.size
 

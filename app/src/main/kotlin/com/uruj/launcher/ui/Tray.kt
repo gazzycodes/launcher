@@ -56,8 +56,10 @@ class TrayData(val s: HomeState, val q: Derived, val undo: Int, val redo: Int, v
 
 private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font" to "Font", "clock" to "Clock", "icon" to "Icons", "wall" to "Wallpaper")
 @Composable private fun Edit(d: TrayData, a: TrayActions) {
-    Head("Tap any piece above") { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Pill("Done", { a.go(Page.Dials) }, main = true) }
+    val here = "${d.q.layout}/"; val shifted = d.s.nudges.keys.any { it.startsWith(here) }
+    Head("Tap or drag any piece") { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Pill("Done", { a.go(Page.Dials) }, main = true) }
     PIECES.chunked(3).forEach { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { r.forEach { (k, n) -> Pill(if (k in d.s.look.pins) "$n •" else n, { a.go(Page.Piece(k)) }, Modifier.weight(1f), tag = n) } } }
+    if (shifted) Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Put moved pieces back", { a.change(null) { h -> h.copy(nudges = h.nudges.filterKeys { !it.startsWith(here) }) } }) }
     Note("What you change here stays put when you turn a dial or shuffle. A dot marks what you changed.")
 }
 
@@ -69,7 +71,7 @@ private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font"
         if (kind == "app") { if (id in s.own) Pill("Auto", { a.change(null) { it.copy(own = it.own - id) } }) } else if (kind in look.pins || (kind == "clock" && s.clockColor != null)) Pill("Auto", { a.change(null) { it.copy(look = it.look.pin(kind, null).let { l -> if (kind == "clock") l.pin("clockSize", null) else l }, clockColor = if (kind == "clock") null else it.clockColor) } })
         Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0)
     }
-    val q = d.q
+    val q = d.q; if ("${q.layout}/$id" in s.nudges) Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Put it back in its place", { a.change(null) { it.nudge(q.layout, id, null) } }) }
     when (kind) {
         "layout" -> LazyRow(Modifier.fillMaxWidth().height(142.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { itemsIndexed(Engine.LAYOUTS) { i, c -> Column(horizontalAlignment = Alignment.CenterHorizontally) { LookCard(look.pin("layout", i), d, q.layout == i, c.name) { pin("layout", i) }; Text(c.name, Modifier.padding(top = 4.dp), 13.sp) } } }
         "palette" -> { Scroller { Engine.PALETTES.forEachIndexed { i, p -> if (i % 2 == 0) Pill(p.name, { pin("palette", i) }, on = q.palette == i) { Swatch(p.bg, p.accent, p.second, p.ink) } } }; Spacer(Modifier.height(8.dp)); Scroller { Engine.PALETTES.forEachIndexed { i, p -> if (i % 2 == 1) Pill(p.name, { pin("palette", i) }, on = q.palette == i) { Swatch(p.bg, p.accent, p.second, p.ink) } } } }
