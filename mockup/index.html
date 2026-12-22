@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Launcher mockup</title>
+<meta name="claude:search" content="A tappable Android home screen that restyles itself. Turn three dials (minimal to geek, calm to loud, soft to sharp), shuffle, tap any piece to change just that piece, and load or copy a look as a short code. Eleven layouts from a bare text list to a dense cockpit. A launcher or theme-maker prototype with sample apps.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500&family=Instrument+Serif&family=Instrument+Sans:wght@500&family=Nunito:wght@700;800&family=Fredoka:wght@500;600&family=Unbounded:wght@400;700&family=Anton&family=Archivo:wght@600&family=Syne:wght@600;800&family=Space+Grotesk:wght@500&family=Chakra+Petch:wght@500;600&family=Oxanium:wght@500;600&family=JetBrains+Mono:wght@500&family=Doto:wght@900&family=Space+Mono&family=Big+Shoulders+Display:wght@800&family=Big+Shoulders+Text:wght@600&family=Quicksand:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{background:var(--page);color:var(--ui);font:16px/1.4 'Hanken Grotesk',system-ui,sans-serif;transition:background .5s;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+#view{position:fixed;inset:0}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;contain:strict;transition:transform .45s cubic-bezier(.2,.9,.25,1),border-radius .45s;touch-action:none}
+#stage canvas,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage canvas{transition:opacity .45s}
+.b{position:absolute;left:0;top:0;transition:transform var(--ms) var(--ease),opacity .3s}
+.app{transition:transform var(--ms) var(--ease),width var(--ms) var(--ease),height var(--ms) var(--ease),opacity .3s;display:block;text-align:left}
+.app svg.p{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.app svg.p path,.app svg.p circle{transition:fill .4s,stroke .4s,d var(--ms) var(--ease),opacity .3s}
+.app .g{position:absolute;left:0;top:0;width:24px;height:24px;transform-origin:0 0;overflow:visible;transition:transform var(--ms) var(--ease),opacity .25s,color .4s;fill:none;stroke:currentColor}
+.app .n,.app .m{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.2;transition:opacity .25s,color .4s;pointer-events:none}
+.app:active{filter:brightness(1.15)}
+.w svg,.ck svg{display:block;overflow:visible;transition:none}
+.fade{animation:f .4s}@keyframes f{from{opacity:0}}
+#stage.edit .hit{outline:1.5px dashed var(--pop);outline-offset:4px;border-radius:8px}
+#stage.edit .hit::after{content:'';position:absolute;right:-9px;top:-9px;width:18px;height:18px;border-radius:9px;background:var(--pop)}
+#stage.edit .app.hit{outline-offset:1px;outline-width:1px}#stage.edit .app.hit::after{width:10px;height:10px;right:-3px;top:-3px}
+#stage.edit .hit.on{outline:3px solid var(--pop)}
+#nav{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;transition:opacity .3s,transform .3s}
+#nav button,.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ui);color:var(--page);font-weight:500;font-size:15px}
+#nav svg,.pill svg,.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#nav button.q{background:var(--soft);color:var(--ui)}
+.open #nav,.deck #nav,.drawer #nav{opacity:0;pointer-events:none;transform:translateY(20px)}
+#tray{position:fixed;left:0;right:0;bottom:0;padding:6px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--tray);color:var(--ui);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.25,1),background .5s;max-height:62%;overflow:auto;overscroll-behavior:contain}
+.open #tray,.deck #tray{transform:none}
+.grab{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:500}
+.grab b{font-weight:500;font-size:19px}.grab span{display:flex;gap:8px}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:22px;background:var(--soft)}
+.ic[disabled]{opacity:.35}
+.dial{display:grid;grid-template-columns:62px 1fr 62px;align-items:center;gap:6px;height:56px}
+.dial i{font-style:normal;font-size:15px;opacity:calc(.45 + .55*var(--a,0))}.dial i:last-child{text-align:right}
+.wheel{height:44px;position:relative;touch-action:none;cursor:ew-resize;border-radius:12px;background:var(--soft);overflow:hidden}
+.wheel svg{width:100%;height:100%;display:block}
+.acts{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin:8px 0 12px}
+.acts button{min-height:50px;border-radius:25px;background:var(--soft);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500}
+.acts button.main{background:var(--pop);color:var(--onpop)}
+.acts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
+.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 15px;border-radius:22px;background:var(--soft);display:flex;align-items:center;gap:8px;font-size:15px}
+.chip.on{background:var(--ui);color:var(--page)}
+.sw{display:flex;border-radius:9px;overflow:hidden}.sw s{width:12px;height:20px}
+.look{flex:none;width:58px;height:92px;border-radius:12px;overflow:hidden;position:relative;border:2px solid transparent;background:var(--soft)}
+.look svg{width:100%;height:100%;display:block}.look.on{border-color:var(--ui)}
+.lay{flex:none;width:76px;text-align:center;font-size:13px;border-radius:12px;padding:6px 4px;background:var(--soft)}.lay svg{width:44px;height:78px;display:block;margin:0 auto 4px}.lay.on{background:var(--ui);color:var(--page)}
+h3{font-size:14px;font-weight:500;margin:10px 0 6px;opacity:.75}
+.sl{display:flex;align-items:center;gap:12px;min-height:46px}.sl span{width:78px;font-size:15px}
+input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--soft2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:13px;background:var(--pop);margin-top:-10px}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--soft2)}input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:13px;background:var(--pop)}
+input[type=text]{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--soft2);background:none;padding:0 14px;user-select:text;-webkit-user-select:text}
+input::placeholder{color:inherit;opacity:.6}
+.code{font:500 clamp(22px,7vw,30px)/1.2 'JetBrains Mono',monospace;word-break:break-word;margin:6px 0 12px;user-select:text;-webkit-user-select:text}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two button{min-height:58px;border-radius:29px;background:var(--soft);font-weight:500;font-size:17px}.two button.main{background:var(--pop);color:var(--onpop)}
+.note{font-size:14px;opacity:.75;margin:6px 0}
+.sheet{position:absolute;inset:0;z-index:5;background:var(--sheet);color:var(--ui);padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.9,.25,1),visibility 0s .35s;visibility:hidden}
+.sheet.up{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.sheet .list{flex:1;overflow:auto;margin:10px 0}
+.row{display:flex;width:100%;min-height:52px;align-items:center;gap:14px;text-align:left}.row svg{width:36px;height:36px;flex:none}.row small{margin-left:auto;font-size:13px;opacity:.75;text-align:right}
+#menu{position:absolute;z-index:6;width:250px;background:var(--tray);color:var(--ui);border-radius:20px;padding:10px;display:none;box-shadow:0 14px 40px #0006}#menu.up{display:block}#menu button{display:flex;width:100%;min-height:46px;align-items:center;padding:0 10px;border-radius:12px;gap:10px}#menu button:active{background:var(--soft)}#menu p{margin:4px 10px 8px;font-size:14px;opacity:.8}#menu em{margin-left:auto;font-style:normal;font-size:13px;opacity:.7}
+#toast{position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top,0px));transform:translate(-50%,-90px);background:var(--ui);color:var(--page);padding:11px 18px;border-radius:22px;font-size:15px;transition:transform .3s;z-index:20;text-align:center;max-width:88%}#toast.up{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(min-width:820px){
+ #view{right:430px}#nav{display:none}
+ #stage{box-shadow:0 0 0 9px #0b0b0c,0 0 0 11px #55565a,0 40px 90px #0008}
+ #tray{left:auto;top:0;width:430px;max-height:none;border-radius:0;transform:none;padding:26px 28px}
+ .dial{height:68px}.look{width:74px;height:118px}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style></head><body>
+<div id="view"><div id="stage" aria-label="Home screen preview"></div></div>
+<div id="nav"><button class="q" id="bApps"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>Apps</button><button id="bStyle"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Style</button></div>
+<div id="tray"></div><div id="toast" role="status"></div>
+<script src="engine.js"></script><script src="layouts.js"></script><script src="app.js"></script>
+</body></html>
