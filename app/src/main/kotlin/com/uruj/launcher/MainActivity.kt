@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
         if (!store.state.value.setupDone) panel = Panel.Deck(0); take(intent)
     }
     private fun restart() { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)); finish(); android.os.Process.killProcess(android.os.Process.myPid()) }
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (!started) return; if (!take(i) && panel !is Panel.Deck && panel !is Panel.Setup && panel !is Panel.Permit) panel = Panel.None }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (!started) return; if (!take(i) && panel !is Panel.Deck && panel !is Panel.Setup && !(panel is Panel.Permit && !desk.visible.value)) panel = Panel.None }
     /** A look's link or code, from a scanned QR or another app. */
     private fun take(i: Intent?): Boolean { val t = i?.takeIf { it.action == Intent.ACTION_VIEW }?.dataString ?: return false; val k = ShareCode.find(t.removePrefix(Minis.SCHEME)) ?: return false; if (store.state.value.setupDone) panel = Panel.Load(k) else store.update { it.copy(look = k) }; i.action = Intent.ACTION_MAIN; i.data = null; return true }
     override fun onStart() { super.onStart(); if (!started) return; desk.visible.value = true; widgets.listen(true); check() }
