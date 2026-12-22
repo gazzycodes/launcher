@@ -1,0 +1,68 @@
+
+com.uruj.launcher.TourTest:...
+Error in d_edit(com.uruj.launcher.TourTest):
+java.lang.AssertionError: "Back" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.d_edit(TourTest.kt:43)
+.
+Error in f_holdAndFolder(com.uruj.launcher.TourTest):
+java.lang.NullPointerException: Attempt to invoke virtual method 'void androidx.test.uiautomator.UiObject2.click()' on a null object reference
+	at com.uruj.launcher.TourTest.f_holdAndFolder(TourTest.kt:52)
+
+Error in g_dragToReorder(com.uruj.launcher.TourTest):
+java.lang.NullPointerException
+	at com.uruj.launcher.TourTest.g_dragToReorder(TourTest.kt:55)
+.
+Error in i_settings(com.uruj.launcher.TourTest):
+java.lang.AssertionError: "Double tap" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.i_settings(TourTest.kt:64)
+.
+Error in k_scenes(com.uruj.launcher.TourTest):
+java.lang.AssertionError: "Night" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.k_scenes(TourTest.kt:70)
+
+Error in l_power(com.uruj.launcher.TourTest):
+java.lang.AssertionError: "Settings" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.l_power(TourTest.kt:79)
+.
+
+Time: 241.634
+There were 6 failures:
+1) d_edit(com.uruj.launcher.TourTest)
+java.lang.AssertionError: "Back" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.d_edit(TourTest.kt:43)
+2) f_holdAndFolder(com.uruj.launcher.TourTest)
+java.lang.NullPointerException: Attempt to invoke virtual method 'void androidx.test.uiautomator.UiObject2.click()' on a null object reference
+	at com.uruj.launcher.TourTest.f_holdAndFolder(TourTest.kt:52)
+3) g_dragToReorder(com.uruj.launcher.TourTest)
+java.lang.NullPointerException
+	at com.uruj.launcher.TourTest.g_dragToReorder(TourTest.kt:55)
+4) i_settings(com.uruj.launcher.TourTest)
+java.lang.AssertionError: "Double tap" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.i_settings(TourTest.kt:64)
+5) k_scenes(com.uruj.launcher.TourTest)
+java.lang.AssertionError: "Night" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.k_scenes(TourTest.kt:70)
+6) l_power(com.uruj.launcher.TourTest)
+java.lang.AssertionError: "Settings" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:22)
+	at com.uruj.launcher.TourTest.l_power(TourTest.kt:79)
+
+FAILURES!!!
+Tests run: 13,  Failures: 6
+
+
