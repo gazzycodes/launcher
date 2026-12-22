@@ -1,0 +1,69 @@
+# Product spec
+
+Working name: Facet. App id: `com.uruj.launcher`.
+
+## What it is
+A home screen that looks like nobody else's after about a minute, with nothing to design by hand.
+It is made for one person's daily use first. It goes from almost empty to full instrument panel, and moving between them is one drag.
+
+## Rules that hold everywhere
+1. Works without root. Everything except the power tools also works without Shizuku.
+2. Works offline by design. The app has no internet permission, so nothing it reads can leave the phone.
+3. Never shows made-up data. Without a permission, that spot says "Allow" or shows something else.
+4. A change is one step to undo.
+5. Nothing moves or redraws while the phone is idle or the home screen is hidden.
+6. Settings never sit below a list that grows. Things you can tap look tappable.
+7. It can't leave you without a home screen: after two stops in a row, a plain list of apps takes over.
+8. Going back to the old home screen is one button in Settings.
+
+## The look engine
+A look is three dials, a seed and a few pinned choices.
+
+| Dial | From | To |
+|---|---|---|
+| d | Minimal | Geek |
+| e | Calm | Loud |
+| s | Soft | Sharp |
+
+The dials and the seed decide layout, colours, font, wallpaper, icon style, clock and shapes together, so they always fit each other.
+Text colours are checked for contrast on every look. A pinned choice stays put while the dials move.
+The same look is always the same code (`core/`), checked against the mockup's version (`mockup/`) on 400 looks.
+
+**Layouts:** Whisper, Horizon, Poster, Strata, Rail, Orbit, Pebbles, Bento, Hive, Cockpit, Terminal.
+
+**Share code:** the whole look in about ten characters, or a picture with a QR code. It holds no apps and nothing personal.
+
+## Stages
+
+### Stage 1: a launcher for every day
+- First run: keep or pass on finished looks, shown on your own apps. What you keep sets the start.
+- Dials, shuffle, undo and redo, saved looks, share codes and QR.
+- Tap any piece to change only that piece, down to one icon.
+- All apps with search, hidden apps, icon packs, folders, drag to rearrange, hold menu with app shortcuts.
+- Command bar: sums, timers, settings pages, "what grew", "unused", "most used", "more geek".
+- Widgets from other apps on their own page. Built-in readings for battery, next event, steps, screen time and storage.
+- Gestures, backup and restore, simple home after repeated stops.
+
+### Stage 2: scenes and living icons
+- Scenes: a different look, and different apps if you want, by time, day, charging, headphones, Wi-Fi or the app you just left. Later by place.
+- Icons that show what an app does: used today, growing, silent for months, waiting notifications.
+- Shared readings from Tracker Map and Storage X-ray, if they are installed.
+
+### Stage 3: power tools (need Shizuku)
+- Freeze and unfreeze apps, clear caches, limit background use.
+- System colours matched to the look, status bar icons, hidden settings.
+- Each tool says what it will do first and has a way back.
+
+### Stage 4: beyond the home screen
+- Edge touch layer over any app, live bar around the camera, replacement notification shade.
+
+## What Android keeps closed
+- The system font on most brands.
+- The real lock screen.
+- The insides of other apps.
+- Clearing caches or freezing apps without Shizuku.
+
+## How it is checked
+- `core`: rules and share codes, on every build.
+- Emulator run (`.github/workflows/emulator.yml`): the app is used like a person would, with a picture of every screen, then the real build is stopped on purpose, hammered with random taps and measured while idle.
+- Only a real phone can show: battery over a day, how the brand's own gesture bar behaves, real icon packs, and feel.

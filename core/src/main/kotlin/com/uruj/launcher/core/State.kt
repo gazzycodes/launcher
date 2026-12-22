@@ -23,10 +23,33 @@ data class Scene(
     val hasTrigger get() = from != null || days.isNotEmpty() || charging != null || headphones != null || wifi != null || afterApp != null
 }
 
+/** Scenes to start from. Each keeps the person's own look and only moves it, so it still feels like theirs. */
+object SceneIdeas {
+    class Idea(val name: String, val why: String, val make: (Look) -> Scene)
+    private fun turn(k: Look, d: Int, e: Int, s: Int, vararg p: Pair<String, Int?>): Look { val n = Look((k.d + d).coerceIn(0, 127), (k.e + e).coerceIn(0, 127), (k.s + s).coerceIn(0, 127), k.seed, k.pins); return p.fold(n) { a, (key, v) -> a.pin(key, v) } }
+    val ALL = listOf(
+        Idea("Night", "Black and quiet from 10 PM to 6 AM") { k -> Scene("", "Night", turn(k, -70, -80, -20, "palette" to 0, "layout" to 0, "wall" to 0, "icon" to 0), from = 22 * 60, to = 6 * 60) },
+        Idea("Morning", "Light and simple from 6 to 9 AM") { k -> Scene("", "Morning", turn(k, -30, -20, -20, "palette" to 6, "layout" to 1, "wall" to null), from = 6 * 60, to = 9 * 60) },
+        Idea("Work", "Every reading at hand on weekdays, 10 AM to 6 PM") { k -> Scene("", "Work", turn(k, 60, -10, 20, "layout" to 9), from = 10 * 60, to = 18 * 60, days = setOf(1, 2, 3, 4, 5)) },
+        Idea("Weekend", "Loud on Saturday and Sunday") { k -> Scene("", "Weekend", turn(k, -10, 60, -10, "layout" to 6), days = setOf(6, 7)) },
+        Idea("Charging", "Big clock while it charges") { k -> Scene("", "Charging", turn(k, -40, 20, 0, "layout" to 2), charging = true) },
+        Idea("Headphones", "Bold colour when headphones are on") { k -> Scene("", "Headphones", turn(k, 0, 70, 0, "layout" to 5), headphones = true) },
+    )
+}
+
 /** What the phone is doing, for scenes. minute = minutes since midnight. */
 data class Moment(val minute: Int, val day: Int, val charging: Boolean, val headphones: Boolean, val wifi: Boolean, val lastApp: String?)
 
 object Scenes {
+    fun clock(min: Int, h24: Boolean): String { val h = min / 60 % 24; val m = (min % 60).toString().padStart(2, '0'); return if (h24) "${h.toString().padStart(2, '0')}:$m" else "${(h + 11) % 12 + 1}:$m ${if (h < 12) "AM" else "PM"}" }
+    /** When a scene starts, in words. */
+    fun words(s: Scene, h24: Boolean, name: (String) -> String? = { it }): String { val n = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+        val w = listOfNotNull(
+            s.from?.let { f -> if (f == s.to) null else "${clock(f, h24)} to ${clock(s.to ?: 0, h24)}" },
+            when (s.days) { emptySet<Int>(), (1..7).toSet() -> null; (1..5).toSet() -> "Monday to Friday"; setOf(6, 7) -> "weekends"; else -> s.days.sorted().joinToString(" ") { n[it - 1] } },
+            s.charging?.let { if (it) "while charging" else "on battery" }, s.headphones?.let { if (it) "with headphones" else "without headphones" }, s.wifi?.let { if (it) "on Wi-Fi" else "off Wi-Fi" }, s.afterApp?.let { "after ${name(it) ?: "an app that is gone"}" })
+        return if (w.isEmpty()) (if (s.hasTrigger) "All the time" else "Only when you turn it on") else w.joinToString(", ").replaceFirstChar { it.uppercase() } }
+    fun newId(all: List<Scene>) = "s" + (1..9999).first { n -> all.none { it.id == "s$n" } }
     fun holds(s: Scene, m: Moment): Boolean {
         if (!s.on || !s.hasTrigger) return false
         val f = s.from; val t = s.to
@@ -77,15 +100,25 @@ data class HomeState(
     val setupDone: Boolean = false,
 ) {
     /** What one step of undo brings back. */
-    val style get() = Style(look, own, clockColor, home, folders)
-    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders)
+    val style get() = Style(look, own, clockColor, home, folders, scenes)
+    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes)
+    /** Home as it is while the scene [id] is on. */
+    fun seen(id: String?): HomeState { val c = scenes.find { it.id == id } ?: return this; return copy(look = c.look, home = c.home ?: home) }
+    /** A change made while the scene [id] is on. Its look, and its own apps if it has any, change in the scene; the everyday home stays as it was. */
+    fun edit(id: String?, f: (HomeState) -> HomeState): HomeState {
+        val c = scenes.find { it.id == id } ?: return f(this); val a = f(seen(id))
+        return a.copy(look = look, home = if (c.home == null) a.home else home, scenes = a.scenes.map { if (it.id == id) it.copy(look = a.look, home = if (c.home == null) null else a.home) else it }).tidy()
+    }
+    fun hide(key: String, on: Boolean) = if (!on) copy(hidden = hidden - key) else copy(hidden = hidden + key, home = home - key, scenes = scenes.map { if (it.home == null) it else it.copy(home = it.home - key) })
+    /** A scene's own apps can use a folder that the everyday home doesn't show, so a folder goes only when no home has it. */
+    private fun tidy(): HomeState { val used = (home + scenes.flatMap { it.home ?: emptyList() }).toSet(); return if (folders.keys.all { it in used }) this else copy(folders = folders.filterKeys { it in used }) }
     fun own(key: String, f: (Own) -> Own): HomeState { val o = f(own[key] ?: Own()); return copy(own = if (o.isEmpty) own - key else own + (key to o)) }
 
     /** Drops apps that are gone and folders that emptied. [gone] is asked per app, so a phone that is still starting up loses nothing. */
     fun without(gone: (String) -> Boolean): HomeState {
         val f = folders.mapValues { (_, v) -> v.copy(apps = v.apps.filterNot(gone)) }; val dead = f.filterValues { it.apps.isEmpty() }.keys
-        val h = home.filterNot { it in dead || (!it.startsWith(FOLDER) && gone(it)) }.flatMap { k -> val a = f[k]; if (a != null && a.apps.size == 1) a.apps else listOf(k) }.distinct()
-        val keep = f.filterKeys { it in h }; return if (h == home && keep == folders) this else copy(home = h, folders = keep)
+        fun clean(l: List<String>) = l.filterNot { it in dead || (!it.startsWith(FOLDER) && gone(it)) }.flatMap { k -> val a = f[k]; if (a != null && a.apps.size == 1) a.apps else listOf(k) }.distinct()
+        val n = copy(home = clean(home), folders = f - dead, scenes = scenes.map { c -> if (c.home == null) c else c.copy(home = clean(c.home)) }).tidy(); return if (n == this) this else n
     }
     /** Puts [key] on [target]: joins its folder, or makes one of the two apps. */
     fun group(key: String, target: String, name: String): HomeState {
@@ -106,7 +139,7 @@ data class HomeState(
     private fun Look.safe() = Look(d.coerceIn(0, 127), e.coerceIn(0, 127), s.coerceIn(0, 127), seed and 65535, pins.filter { (k, v) -> k in ShareCode.PINS && v in 0..63 })
     private fun safe() = copy(look = look.safe(), saved = saved.map { it.safe() }, scenes = scenes.map { it.copy(look = it.look.safe()) })
 }
-@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>)
+@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>, val scenes: List<Scene> = emptyList())
 
 /** The looks to start from, chosen to sit far apart. */
 object ReadyLooks {

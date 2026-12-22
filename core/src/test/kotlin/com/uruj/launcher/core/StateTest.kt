@@ -39,4 +39,12 @@ class StateTest {
         assertEquals(listOf("b", "d"), s.without { it == "a" || it == "c" }.home); assertEquals(listOf("d"), s.without { it in "abc" }.home); assertSame(s, s.without { false })
         assertEquals(listOf("d", "folder:1"), s.move("d", 0).home); assertEquals(s, s.group("d", "d", ""))
     }
+    @Test fun `changes made while a scene is on stay in the scene`() {
+        val day = Look(9, 9, 9, 9); val dark = Look(1, 1, 1, 1); val s = HomeState(look = day, home = listOf("a", "b", "c"), scenes = listOf(Scene("n", "Night", dark), Scene("w", "Work", dark, home = listOf("c", "b"))))
+        val n = s.edit("n") { it.copy(look = it.look.dial('d', 50)) }; assertEquals(day, n.look); assertEquals(50, n.scenes[0].look.d); assertEquals(1, n.scenes[1].look.d); assertEquals("without its own apps, home is shared", listOf("b", "c"), s.edit("n") { it.copy(home = it.home - "a") }.home)
+        val w = s.edit("w") { it.group("b", "c", "F") }; assertEquals(listOf("folder:1"), w.scenes[1].home); assertEquals(s.home, w.home); assertEquals("a folder only a scene shows is kept", setOf("folder:1"), w.folders.keys); assertEquals(listOf("c"), w.without { it == "b" }.scenes[1].home); assertTrue(w.without { it == "b" }.folders.isEmpty())
+        assertEquals(s, s.edit("n") { it }); assertEquals(s.copy(home = listOf("a")), s.edit("gone") { it.copy(home = listOf("a")) }); assertEquals(dark, s.seen("w").look); assertSame(s, s.seen(null)); assertEquals(listOf("c"), s.hide("b", true).scenes[1].home); assertEquals(s, n.with(s.style))
+        assertEquals(listOf("10:00 PM to 6:00 AM", "6:00 AM to 9:00 AM", "10:00 AM to 6:00 PM, Monday to Friday", "Weekends", "While charging", "With headphones"), SceneIdeas.ALL.map { Scenes.words(it.make(day), false) }); assertEquals("00:05", Scenes.clock(5, true)); assertEquals("12:05 AM", Scenes.clock(5, false))
+        SceneIdeas.ALL.forEach { val c = it.make(ReadyLooks.ALL[0]); assertTrue(it.name, c.hasTrigger); Engine.derive(c.look); assertEquals(c.look, ShareCode.decode(ShareCode.encode(c.look))) }
+    }
 }

@@ -32,7 +32,7 @@ object Commands {
         after("unfreeze", "thaw")?.let { return Command.Freeze(it, false) }; after("freeze")?.let { return Command.Freeze(it, true) }
         after("uninstall")?.let { return Command.Uninstall(it) }; after("info", "app info")?.let { return Command.Info(it) }
         after("unhide", "show")?.let { return Command.Hide(it, false) }; after("hide")?.let { return Command.Hide(it, true) }
-        after("scene")?.let { return Command.SceneNamed(it) }
+        if (q == "scene" || q == "scenes") return Command.SceneNamed(""); after("scene")?.let { return Command.SceneNamed(it) }
         after("more")?.let { DIALS[it] }?.let { return Command.Dial(it.first, it.second) }; after("less")?.let { DIALS[it] }?.let { return Command.Dial(it.first, -it.second) }
         after("timer")?.let { seconds(it) }?.let { return Command.Timer(it) }
         (after("settings") ?: q.removeSuffix(" settings").takeIf { it != q })?.let { SETTINGS[it] }?.let { return Command.Settings(it) }

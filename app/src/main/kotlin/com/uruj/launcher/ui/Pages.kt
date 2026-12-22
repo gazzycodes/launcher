@@ -35,6 +35,7 @@ val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the ke
         Switch("Apps and Style buttons", "Without them, swipe up for apps and hold an empty spot for Style", s.prefs.navButtons) { v -> a.prefs { it.copy(navButtons = v) } }
         Switch("Status bar", "Android's own line of time and signal at the top", s.prefs.showStatusBar) { v -> a.prefs { it.copy(showStatusBar = v) } }
         Switch("24-hour clock", null, s.prefs.clock24 ?: true) { v -> a.prefs { it.copy(clock24 = v) } }
+        Group("Going deeper"); Go("Power tools", "Freeze apps, clear caches, colour the whole phone. Needs Shizuku, no root") { a.page("power") }
         Group("What it may read"); Note("All of it stays on this phone. The app can't go online at all."); access.forEach { x -> Go(x.label, x.why, if (x.on) "Allowed" else "Off") { a.allow(x.id) } }
         Group("Your setup"); Go("Save a backup", "One file with your whole setup") { a.export() }; Go("Load a backup") { a.import() }
         Group("Leaving"); Go("Switch home screen", "Goes to Android's own list, so you can go back to your old one any time") { a.chooseHome() }

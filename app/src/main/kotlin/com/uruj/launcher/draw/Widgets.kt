@@ -31,7 +31,7 @@ object Widgets {
             "radar" -> return radar(pen, q, w, data); "graph" -> return graph(pen, q, w, h, data, ts); "text" -> return lines(pen, q, w, data, ts)
             "prompt" -> { pen.shape(.5f, .5f, w - 1, h - 1, q.shape, q.surface, Engine.mix(q.bg, q.accent, .6)); pen.text("›", 14f, h / 2 + 5, 18f, q.accent, 's', tx); pen.text("Type an app or a command", 30f, h / 2 + 5, 13.5f * ts, mu, 's', tx, w - 40); return }
         }
-        val r = data.of[what] ?: Reading(what.replaceFirstChar { it.uppercase() }, "–"); val p = if (b.panel) min(18f, w * .14f) else 0f
+        val r = data.of[if (what == "steps" && data.of.isNotEmpty() && what !in data.of) "screen" else what] ?: Reading(what.replaceFirstChar { it.uppercase() }, "–"); val p = if (b.panel) min(18f, w * .14f) else 0f
         if (b.panel) pen.shape(0f, 0f, w, h, q.shape, if (q.icon <= 1) null else q.surface, if (q.icon == 1 || q.icon == 6) ink(q, .4) else null, maxR = .34)
         val value = if (r.missing) "Allow" else r.value; val share = r.share ?: 0f
         when {
@@ -42,7 +42,7 @@ object Widgets {
             }
             b.kind == "ring" || (b.kind == "bar" && b.panel && w < h * 1.4f) -> {
                 val R = min(w, h) * .3f; val wide = w > h * 1.4f; val cx = if (wide) h / 2 else w / 2; val cy = h / 2 - (if (wide) 0f else 6f)
-                pen.ring(cx, cy, R, ink(q, .16), 5f); if (r.share != null && !r.missing) pen.arc(cx, cy, R, share, q.accent, 5f, rd); pen.text(if (r.missing) "Allow" else r.value + r.unit.takeIf { it == "%" }.orEmpty(), cx, cy + 5, min(14f, R * .62f) * ts, if (r.missing) q.accent else q.ink, 'm', tx, R * 1.7f)
+                pen.ring(cx, cy, R, ink(q, .16), 5f); if (r.share != null && !r.missing) pen.arc(cx, cy, R, share, q.accent, 5f, rd); pen.text(if (r.missing) "Allow" else r.value + r.unit.takeIf { it == "%" }.orEmpty(), cx, cy + 5, min(14f, R * .62f) * ts * min(1f, 1.62f * R / pen.width(if (r.missing) "Allow" else r.value + r.unit.takeIf { it == "%" }.orEmpty(), tx, min(14f, R * .62f) * ts)), if (r.missing) q.accent else q.ink, 'm', tx)
                 if (wide) pen.text(r.label, h - 2, h / 2 + 5, 14 * ts, mu, 's', tx, w - h - 8) else pen.text(r.label, w / 2, h - 8, 11 * ts, mu, 'm', tx, w - 6)
             }
             b.kind == "bar" -> {

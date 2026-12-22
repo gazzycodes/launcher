@@ -102,7 +102,7 @@ class Icons(private val ctx: Context) {
     @Volatile var pack: IconPack? = null; private set
     fun usePack(p: String?) { if (p == pack?.pkg) return; pack = p?.let { IconPack.load(ctx, it) }; mono.clear(); full.evictAll() }
     fun forget(pkg: String) { mono.keys.removeAll { it.startsWith("$pkg/") }; full.snapshot().keys.filter { it.startsWith("$pkg/") }.forEach { full.remove(it) } }
-    private fun drawable(a: App): Drawable? = pack?.icon(a.info.componentName.flattenToString()) ?: runCatching { a.info.getIcon(480) }.getOrNull()
+    private fun drawable(a: App): Drawable? = pack?.icon(a.component.flattenToString()) ?: runCatching { a.icon() }.getOrNull()
 
     /** What is already in memory. Never waits. */
     fun ready(key: String): Art? { val m = mono[key] ?: return null; return Art(m as? Bitmap, full.get(key)) }

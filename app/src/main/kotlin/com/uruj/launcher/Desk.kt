@@ -13,6 +13,7 @@ import android.text.format.DateUtils
 import com.uruj.launcher.core.*
 import com.uruj.launcher.data.*
 import com.uruj.launcher.draw.*
+import com.uruj.launcher.power.*
 import com.uruj.launcher.ui.Snap
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -22,42 +23,62 @@ import java.util.Locale
 
 /** Brings the look, the apps and the phone's readings together into one picture of home, and keeps it current. */
 class Desk(val ctx: Context, val scope: CoroutineScope) {
-    val store = Store(ctx, scope); val apps = Apps(ctx, scope); val icons = Icons(ctx); val phone = Phone(ctx)
+    val store = Store(ctx, scope); val apps = Apps(ctx, scope); val icons = Icons(ctx); val phone = Phone(ctx); val power = Power(ctx, ShizukuShell); val shizuku = MutableStateFlow(ShizukuShell.State.STOPPED)
     val type = Type { f, v -> runCatching { Typeface.Builder(ctx.assets, f).apply { v?.let { setFontVariationSettings(it) } }.build() }.getOrNull() }
     val usage = MutableStateFlow<Usage?>(null); val usageKnown = MutableStateFlow(false); val growth = MutableStateFlow<Pair<Int, Map<String, Long>>?>(null)
     private val quick = MutableStateFlow<Map<String, Reading>>(emptyMap()); private val slow = MutableStateFlow<Map<String, Reading>>(emptyMap()); private val net = MutableStateFlow<Reading?>(null)
     private val art = MutableStateFlow(0); private val minute = MutableStateFlow(0L); val photo = MutableStateFlow<Bitmap?>(null)
     /** Which part of home is on screen, so nothing runs for a home nobody sees. */
     val visible = MutableStateFlow(false)
-    /** A look being tried on without keeping it, such as a scene that switched itself on. */
-    val worn = MutableStateFlow<Scene?>(null)
+
+    // ---- scenes: worked out only while home is on screen, so they cost nothing the rest of the time ----
+    val moment = MutableStateFlow<Moment?>(null)
+    /** A scene the person switched on or off by hand, and the one that would have been on by itself then. It holds until that one changes. */
+    class Hand(val id: String?, val auto: String?)
+    private val keep = ctx.getSharedPreferences("scene", 0)
+    private val hand = MutableStateFlow(if (keep.contains("auto")) Hand(keep.getString("id", null), keep.getString("auto", "")!!.ifEmpty { null }) else null)
+    /** What the Style panel is changing: a scene's id, or "" for the everyday home. Null leaves it to the scenes. */
+    val focus = MutableStateFlow<String?>(null)
+    /** The scene that is on, by id. */
+    val worn = MutableStateFlow<String?>(null)
+    private fun auto(s: HomeState = store.state.value) = moment.value?.let { Scenes.pick(s.scenes, it)?.id }
+    fun wear(id: String?) { val h = Hand(id, auto()); hand.value = h; keep.edit().putString("id", id).putString("auto", h.auto ?: "").apply() }
+    private fun letGo() { hand.value = null; keep.edit().clear().apply() }
+    private fun settle(s: HomeState) { val a = if (moment.value == null) worn.value else auto(s); val h = hand.value; if (h != null && moment.value != null && h.auto != a) letGo(); val f = focus.value
+        val id = if (f != null) f.ifEmpty { null } else if (hand.value != null) hand.value!!.id else a; worn.value = id?.takeIf { i -> s.scenes.any { it.id == i } } }
+    /** A change to how home looks now, whichever scene is on. */
+    fun change(tag: String? = null, f: (HomeState) -> HomeState) { val id = worn.value; store.change(tag) { it.edit(id, f) } }
+    val seen: HomeState get() = store.state.value.seen(worn.value)
 
     val home: Flow<List<String>> get() = store.state.map { it.home }.distinctUntilChanged()
     fun app(key: String): App? = apps.all.value?.find { it.key == key }
-    fun look(): Look = worn.value?.look ?: store.state.value.look
+    fun look(): Look = seen.look
     fun derived(): Derived = Engine.derive(look())
 
     fun start() {
-        apps.onChanged = { icons.forget(it) }; apps.start(); loadPhoto()
+        apps.onChanged = { icons.forget(it) }; power.check(); apps.off = { power.frozen }; apps.start(); ShizukuShell.watch { seeShizuku() }; seeShizuku(); loadPhoto()
         scope.launch { store.state.map { it.prefs.iconPack }.distinctUntilChanged().collect { p -> withContext(Dispatchers.IO) { icons.usePack(p) }; loadArt() } }
         scope.launch { apps.all.filterNotNull().collect { all -> store.update { s -> s.without { k -> all.none { it.key == k } && apps.isGone(k) } }; if (store.state.value.home.isEmpty()) firstApps(all); loadArt() } }
-        scope.launch { store.state.map { s -> needFull(s) to s.home }.distinctUntilChanged().collect { loadArt() } }
+        scope.launch { store.state.map { s -> needFull(s) to homes(s) }.distinctUntilChanged().collect { loadArt() } }
         scope.launch { Alerts.live.collect { quick.value = withContext(Dispatchers.IO) { phone.quick() } } }
+        scope.launch { combine(store.state, moment, hand, focus) { s, _, _, _ -> s }.collect { settle(it) } }
         scope.launch { visible.collectLatest { on -> if (on) awake() } }
     }
     private suspend fun firstApps(all: List<App>) { val used = withContext(Dispatchers.IO) { phone.usage()?.week ?: emptyMap() }; val pick = withContext(Dispatchers.IO) { apps.suggest(all, used) }; store.update { if (it.home.isEmpty()) it.copy(home = pick) else it } }
+    private fun homes(s: HomeState) = (s.home + s.scenes.flatMap { it.home ?: emptyList() }).distinct()
     private fun needFull(s: HomeState) = Engine.derive(s.look).icon == 7 || s.own.values.any { it.icon == 7 } || s.scenes.any { Engine.derive(it.look).icon == 7 }
 
     // ---- while home is on screen ----
-    private val changed = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { scope.launch { if (i?.action != Intent.ACTION_BATTERY_CHANGED) minute.value++; quick.value = withContext(Dispatchers.IO) { phone.quick() } } } }
+    private val changed = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { scope.launch { if (i?.action != Intent.ACTION_BATTERY_CHANGED) minute.value++; moment.value = withContext(Dispatchers.IO) { phone.moment() }; quick.value = withContext(Dispatchers.IO) { phone.quick() } } } }
     private suspend fun awake(): Unit = coroutineScope {
         val f = IntentFilter().apply { listOf(Intent.ACTION_TIME_TICK, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_BATTERY_CHANGED, Intent.ACTION_POWER_CONNECTED, Intent.ACTION_POWER_DISCONNECTED).forEach { addAction(it) } }
         minute.value++; try {
+            launch(Dispatchers.IO) { phone.left(); moment.value = phone.moment() }; phone.listenPlugs(true) { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } }
             ctx.registerReceiver(changed, f); phone.listenSteps(true) { scope.launch(Dispatchers.IO) { quick.value = phone.quick() } }
             launch(Dispatchers.IO) { quick.value = phone.quick(); readUsage(); phone.noteSizes(apps.all.value?.map { it.pkg } ?: emptyList()); growth.value = phone.growth() }
-            launch { store.state.combine(worn) { s, w -> shows(Engine.derive(w?.look ?: s.look), "net") }.distinctUntilChanged().collectLatest { on -> phone.speedReset(); if (!on) net.value = null else while (true) { net.value = withContext(Dispatchers.IO) { phone.speed() }; delay(5000) } } }
+            launch { store.state.combine(worn) { s, w -> shows(Engine.derive(s.seen(w).look), "net") }.distinctUntilChanged().collectLatest { on -> phone.speedReset(); if (!on) net.value = null else while (true) { net.value = withContext(Dispatchers.IO) { phone.speed() }; delay(5000) } } }
             awaitCancellation()
-        } finally { runCatching { ctx.unregisterReceiver(changed) }; phone.listenSteps(false) {}; store.flush() }
+        } finally { runCatching { ctx.unregisterReceiver(changed) }; phone.listenSteps(false) {}; phone.listenPlugs(false) {}; store.flush() }
     }
     /** Whether this look has a place for a reading, so it is only measured when something shows it. */
     private fun shows(q: Derived, what: String): Boolean = Layouts.arrange(q, 400.0, 850.0, 20, 40.0, 40.0).widgets.any { (picks.value[it.type + it.kind] ?: Widgets.DEFAULTS[it.type]) == what }
@@ -67,7 +88,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     // ---- art ----
     private var artJob: Job? = null
     private fun loadArt() { artJob?.cancel(); artJob = scope.launch(Dispatchers.IO) {
-        val s = store.state.value; val all = apps.all.value ?: return@launch; val by = all.associateBy { it.key }; val first = s.home.flatMap { s.folders[it]?.apps ?: listOf(it) }.mapNotNull { by[it] }; val full = needFull(s)
+        val s = store.state.value; val all = apps.all.value ?: return@launch; val by = all.associateBy { it.key }; val first = homes(s).flatMap { s.folders[it]?.apps ?: listOf(it) }.mapNotNull { by[it] }; val full = needFull(s)
         first.forEach { ensureActive(); icons.load(it, full) }; art.value++; var n = 0
         (all - first.toSet()).forEach { ensureActive(); if (icons.ready(it.key) == null) { icons.load(it, false); if (++n % 24 == 0) art.value++ } }; if (n > 0) art.value++
     } }
@@ -89,22 +110,21 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     fun choose(place: String, what: String?) { picks.value = if (what == null) picks.value - place else picks.value + (place to what); ctx.getSharedPreferences("picks", 0).edit().apply { if (what == null) remove(place) else putString(place, what) }.apply() }
 
     fun now(s: HomeState = store.state.value): Now { val c = Calendar.getInstance(); return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString()) }
-    val frozen = MutableStateFlow<Set<String>>(emptySet())
+    fun seeShizuku() { shizuku.value = if (power.shell === ShizukuShell) ShizukuShell.state(ctx) else ShizukuShell.State.READY }
 
     fun items(s: HomeState): List<Item> {
         val all = apps.all.value?.associateBy { it.key } ?: emptyMap(); val u = usage.value; val g = growth.value; val alerts = Alerts.live.value; val top = (u?.today?.filterKeys { it != ctx.packageName }?.values?.maxOrNull() ?: 0L).coerceAtLeast(600_000L); val now = System.currentTimeMillis()
         fun item(key: String): Item? {
             val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; return Item(key, f.name, null, s.own[key], alerts = m.any { (alerts[it.pkg] ?: 0) > 0 }, members = m.map { icons.ready(it.key) }) }
-            val a = all[key] ?: return null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val last = u?.lastUsed?.get(a.pkg)
-            val idle = if (u == null || !a.main) null else if (last == null) 90 else ((now - last) / DateUtils.DAY_IN_MILLIS).toInt(); val grew = g?.second?.get(a.pkg)
-            return Item(key, o?.label ?: a.name, icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, grew?.let { Phone.grewShare(it) }?.takeIf { it > .02f && a.main }, idle, a.main && (alerts[a.pkg] ?: 0) > 0, a.pkg in frozen.value,
-                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle in 1..89) "$idle d ago" else if (idle != null && idle >= 90) "90+ d ago" else "")
+            val a = all[key] ?: return null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val rest = u?.idle(a); val idle = rest?.first; val grew = g?.second?.get(a.pkg)
+            return Item(key, o?.label ?: a.name, icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, grew?.let { Phone.grewShare(it) }?.takeIf { it > .02f && a.main }, idle, a.main && (alerts[a.pkg] ?: 0) > 0, a.frozen,
+                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "")
         }
         return s.home.mapNotNull { item(it) }
     }
     fun readings(items: List<Item>): Readings = Readings(quick.value + slow.value + (net.value?.let { mapOf("net" to it) } ?: emptyMap()), usage.value?.hours, items.filter { (it.used ?: 0f) > 0 }.map { Readings.AppUse(it.used!!, it.alerts, it.key) }, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
 
-    fun snap(s: HomeState, l: Look = worn.value?.look ?: s.look): Snap { val st = worn.value?.home?.let { s.copy(home = it) } ?: s; val it = items(st); return Snap(Engine.derive(l), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome || worn.value?.home != null) }
+    fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome) }
     /** A new picture of home whenever anything it shows has changed. The flag says whether to animate: looks fly, readings just update. */
-    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, frozen, usage) { _, _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val key = listOf(look(), s.own, s.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value?.id); emit(snap(s) to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
+    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value); emit(snap(s) to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
 }

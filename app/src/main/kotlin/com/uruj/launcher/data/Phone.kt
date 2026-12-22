@@ -16,6 +16,11 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.TrafficStats
 import android.os.BatteryManager
 import android.os.Build
@@ -26,6 +31,7 @@ import android.os.storage.StorageManager
 import android.provider.CalendarContract
 import android.text.format.DateFormat
 import android.text.format.DateUtils
+import com.uruj.launcher.core.Moment
 import com.uruj.launcher.draw.Reading
 import org.json.JSONObject
 import java.io.File
@@ -34,7 +40,10 @@ import java.util.Locale
 import kotlin.math.log10
 
 /** What each app did, as Android reported it. Times in ms, sizes in bytes. */
-class Usage(val today: Map<String, Long>, val lastUsed: Map<String, Long>, val week: Map<String, Long>, val hours: FloatArray, val unlocks: Int, val total: Long)
+class Usage(val today: Map<String, Long>, val lastUsed: Map<String, Long>, val week: Map<String, Long>, val hours: FloatArray, val unlocks: Int, val total: Long, val since: Long = 0) {
+    /** Days since an app was opened, and whether that is a real day (true) or only how far back Android's own record goes (false). */
+    fun idle(a: App, now: Long = System.currentTimeMillis()): Pair<Int, Boolean>? { if (!a.main) return null; val l = lastUsed[a.pkg]; return ((now - (l ?: maxOf(since, a.installed))) / DateUtils.DAY_IN_MILLIS).toInt().coerceAtLeast(0) to (l != null) }
+}
 
 /**
  * Reads the phone. Every number here comes from Android itself. What the phone hasn't allowed comes back as "missing",
@@ -45,6 +54,7 @@ class Phone(private val ctx: Context) {
     fun can(p: String) = ctx.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
     fun canUsage(): Boolean = runCatching { val m = ctx.service(AppOpsManager::class.java); @Suppress("DEPRECATION") val r = m.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), ctx.packageName); if (r == AppOpsManager.MODE_DEFAULT) can("android.permission.PACKAGE_USAGE_STATS") else r == AppOpsManager.MODE_ALLOWED }.getOrDefault(false)
     val stepPermission get() = if (Build.VERSION.SDK_INT >= 29) Manifest.permission.ACTIVITY_RECOGNITION else null
+    val hasSteps get() = counter != null
     fun canSteps() = stepPermission?.let { can(it) } ?: true
 
     // ---- cheap ones, read when home shows and when Android says they changed ----
@@ -77,6 +87,15 @@ class Phone(private val ctx: Context) {
         }.getOrDefault(none)
     }
 
+    // ---- what the phone is doing, for scenes ----
+    private val sound = ctx.service(AudioManager::class.java); private var before: String? = null; private var plugs: AudioDeviceCallback? = null
+    private fun headphones() = runCatching { sound.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type in HEADPHONES } }.getOrDefault(false)
+    private fun wifi() = runCatching { val m = ctx.service(ConnectivityManager::class.java); m.getNetworkCapabilities(m.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }.getOrDefault(false)
+    /** Looks up which app was in front before home. Needs usage access; without it, scenes that wait for an app stay off. */
+    fun left() { before = if (!canUsage()) null else runCatching { val now = System.currentTimeMillis(); val e = us.queryEvents(now - 6 * DateUtils.HOUR_IN_MILLIS, now + 1000); val x = UsageEvents.Event(); var p: String? = null; while (e.hasNextEvent()) { e.getNextEvent(x); if (x.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND && x.packageName != ctx.packageName && x.packageName != "com.android.systemui") p = x.packageName }; p }.getOrNull() }
+    fun moment(): Moment { val c = Calendar.getInstance(); return Moment(c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE), (c.get(Calendar.DAY_OF_WEEK) + 5) % 7 + 1, charging(), headphones(), wifi(), before) }
+    fun listenPlugs(on: Boolean, changed: () -> Unit) { plugs?.let { sound.unregisterAudioDeviceCallback(it) }; plugs = null; if (on) plugs = object : AudioDeviceCallback() { override fun onAudioDevicesAdded(a: Array<AudioDeviceInfo>?) = changed(); override fun onAudioDevicesRemoved(a: Array<AudioDeviceInfo>?) = changed() }.also { sound.registerAudioDeviceCallback(it, null) } }
+
     // ---- network speed: only measured while a look that shows it is on screen ----
     private var rx = -1L; private var at = 0L
     fun speed(): Reading { val n = TrafficStats.getTotalRxBytes() + TrafficStats.getTotalTxBytes(); val t = System.nanoTime(); val v = if (rx in 0..n && t > at) (n - rx) * 1e9 / (t - at) else null; rx = n; at = t; if (v == null) return Reading("Network", "–"); val k = v / 1024; return if (k < 1000) Reading("Network", Math.round(k).toString(), "KB/s") else Reading("Network", String.format(Locale.getDefault(), "%.1f", k / 1024), "MB/s") }
@@ -96,10 +115,10 @@ class Phone(private val ctx: Context) {
         if (!canUsage()) return null
         return runCatching {
             val now = System.currentTimeMillis(); val from = today(); val (day, hours, unlocks) = Timeline.read(us.queryEvents(from, now), from, now); val last = HashMap<String, Long>(); val week = HashMap<String, Long>()
-            us.queryAndAggregateUsageStats(now - 90 * DateUtils.DAY_IN_MILLIS, now).forEach { (p, s) -> if (s.lastTimeUsed > 0) last[p] = s.lastTimeUsed }
+            var since = now; us.queryAndAggregateUsageStats(now - 90 * DateUtils.DAY_IN_MILLIS, now).forEach { (p, s) -> if (s.firstTimeStamp in 1 until since) since = s.firstTimeStamp; if (s.lastTimeUsed > 0) last[p] = s.lastTimeUsed }
             us.queryAndAggregateUsageStats(now - 7 * DateUtils.DAY_IN_MILLIS, now).forEach { (p, s) -> if (s.totalTimeInForeground > 0) week[p] = s.totalTimeInForeground }
             day.keys.forEach { last[it] = maxOf(last[it] ?: 0, from) }
-            Usage(day, last, week, hours, unlocks, day.filterKeys { it != ctx.packageName }.values.sum())
+            Usage(day, last, week, hours, unlocks, day.filterKeys { it != ctx.packageName }.values.sum(), since)
         }.getOrNull()
     }
     fun usageReadings(u: Usage?): Map<String, Reading> = if (u == null) mapOf("screen" to Reading("Screen time", "", missing = true), "unlocks" to Reading("Unlocks", "", missing = true)) else mapOf("screen" to Reading("Screen time", span(u.total), sub = "today"), "unlocks" to Reading("Unlocks", u.unlocks.toString(), sub = "today"))
@@ -124,6 +143,8 @@ class Phone(private val ctx: Context) {
     private fun day(t: Long): String = when ((Calendar.getInstance().apply { timeInMillis = t }.apply { set(Calendar.HOUR_OF_DAY, 12) }.timeInMillis - today()) / DateUtils.DAY_IN_MILLIS) { 0L -> "Today"; 1L -> "Tomorrow"; in 2L..6L -> DateUtils.formatDateTime(ctx, t, DateUtils.FORMAT_SHOW_WEEKDAY); else -> DateUtils.formatDateTime(ctx, t, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH) }
 
     companion object {
+        /** Wired, Bluetooth and USB headphones. 22, 26 and 30 only exist on newer Android versions. */
+        private val HEADPHONES = setOf(AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, 22, 26, 30)
         fun span(ms: Long): String { val m = ms / 60_000; return if (m < 1) "0m" else if (m < 60) "${m}m" else if (m % 60 == 0L) "${m / 60}h" else "${m / 60}h ${m % 60}m" }
         fun size(b: Long): String { val g = b / 1e9; return if (g >= 10) "${Math.round(g)} GB" else if (g >= 1) String.format(Locale.getDefault(), "%.1f GB", g) else if (b >= 1_000_000) "${b / 1_000_000} MB" else "${b / 1000} KB" }
         /** Growth as a share of a ring: 1 MB barely shows, 1 GB fills it. */

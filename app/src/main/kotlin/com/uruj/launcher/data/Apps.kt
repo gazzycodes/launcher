@@ -10,6 +10,7 @@ import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
 import android.graphics.Rect
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -28,12 +29,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /** One app someone can open. [key] stays the same across restarts and updates, and tells a work app from its personal twin. */
-class App(val info: LauncherActivityInfo, val serial: Long, val main: Boolean, val quiet: Boolean = false) {
-    val pkg: String = info.componentName.packageName
-    val key = "$pkg/${info.componentName.className}#$serial"
-    val name: String = info.label?.toString()?.trim()?.ifEmpty { null } ?: pkg
-    val user: UserHandle get() = info.user
-    val system get() = info.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0
+class App(val component: ComponentName, val user: UserHandle, label: CharSequence?, private val flags: Int, val serial: Long, val main: Boolean, val quiet: Boolean = false, val frozen: Boolean = false, val installed: Long = 0, val icon: () -> Drawable?) {
+    constructor(i: LauncherActivityInfo, serial: Long, main: Boolean, quiet: Boolean) : this(i.componentName, i.user, i.label, i.applicationInfo.flags, serial, main, quiet, false, i.firstInstallTime, { i.getIcon(480) })
+    val pkg: String = component.packageName
+    val key = "$pkg/${component.className}#$serial"
+    val name: String = label?.toString()?.trim()?.ifEmpty { null } ?: pkg
+    val system get() = flags and ApplicationInfo.FLAG_SYSTEM != 0
 }
 
 /** The apps on the phone, kept up to date by Android itself. Nothing is polled. */
@@ -53,9 +54,12 @@ class Apps(private val ctx: Context, private val scope: CoroutineScope) {
     fun start() { runCatching { la.registerCallback(callback, Handler(Looper.getMainLooper())) }; load(null) }
 
     fun load(changed: String?) { changed?.let { onChanged(it) }; scope.launch(Dispatchers.IO) { read()?.let { _all.value = it } } }
+    /** Packages this launcher turned off. Android leaves them out of its list, so they are looked up one by one. */
+    var off: () -> Set<String> = { emptySet() }
+    private fun frozen(serial: Long, u: UserHandle): List<App> { val pm = ctx.packageManager; return off().flatMap { p -> runCatching { pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(p), android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS).filter { !it.activityInfo.applicationInfo.enabled && it.activityInfo.enabled }.map { r -> App(ComponentName(p, r.activityInfo.name), u, r.loadLabel(pm), r.activityInfo.applicationInfo.flags, serial, true, frozen = true) { r.loadIcon(pm) } } }.getOrDefault(emptyList()) } }
     private fun read(): List<App>? = runCatching {
         val me = Process.myUserHandle()
-        la.profiles.flatMap { u -> val quiet = runCatching { um.isQuietModeEnabled(u) }.getOrDefault(false); val serial = um.getSerialNumberForUser(u); runCatching { la.getActivityList(null, u) }.getOrDefault(emptyList()).map { App(it, serial, u == me, quiet) } }
+        la.profiles.flatMap { u -> val quiet = runCatching { um.isQuietModeEnabled(u) }.getOrDefault(false); val serial = um.getSerialNumberForUser(u); runCatching { la.getActivityList(null, u) }.getOrDefault(emptyList()).map { App(it, serial, u == me, quiet) } + if (u == me) frozen(serial, u) else emptyList() }
             .filter { it.pkg != ctx.packageName }.distinctBy { it.key }.sortedBy { com.uruj.launcher.core.Search.fold(it.name) }
     }.getOrNull()?.takeIf { it.isNotEmpty() }
 
@@ -67,9 +71,9 @@ class Apps(private val ctx: Context, private val scope: CoroutineScope) {
         return runCatching { la.getApplicationInfo(pkg, android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES, u)?.let { it.flags and ApplicationInfo.FLAG_INSTALLED == 0 || (it.enabled && la.getActivityList(pkg, u).isEmpty()) } ?: true }.getOrDefault(true)
     }
 
-    fun open(a: App, from: Rect?): Boolean = runCatching { la.startMainActivity(a.info.componentName, a.user, from, options(from)); true }.getOrDefault(false)
+    fun open(a: App, from: Rect?): Boolean = runCatching { la.startMainActivity(a.component, a.user, from, options(from)); true }.getOrDefault(false)
     private fun options(from: Rect?): Bundle? = null.takeIf { from == null } ?: ActivityOptions.makeBasic().toBundle()
-    fun details(a: App, from: Rect?) = runCatching { la.startAppDetailsActivity(a.info.componentName, a.user, from, null) }.isSuccess
+    fun details(a: App, from: Rect?) = runCatching { la.startAppDetailsActivity(a.component, a.user, from, null) }.isSuccess
     fun uninstall(a: App) = runCatching { ctx.startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:${a.pkg}")).putExtra(Intent.EXTRA_USER, a.user).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
     fun limit(a: App) = start(Intent("android.settings.action.APP_USAGE_SETTINGS").putExtra(Intent.EXTRA_PACKAGE_NAME, a.pkg)) || details(a, null)
     fun start(i: Intent) = runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
@@ -77,7 +81,7 @@ class Apps(private val ctx: Context, private val scope: CoroutineScope) {
     /** An app's own shortcuts. Android only gives these to the phone's current home app. */
     fun shortcuts(a: App): List<ShortcutInfo> = runCatching {
         if (!la.hasShortcutHostPermission()) return emptyList()
-        la.getShortcuts(LauncherApps.ShortcutQuery().setPackage(a.pkg).setActivity(a.info.componentName).setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED), a.user)?.filter { it.isEnabled }?.distinctBy { it.id }?.sortedBy { it.rank }?.take(4) ?: emptyList()
+        la.getShortcuts(LauncherApps.ShortcutQuery().setPackage(a.pkg).setActivity(a.component).setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED), a.user)?.filter { it.isEnabled }?.distinctBy { it.id }?.sortedBy { it.rank }?.take(4) ?: emptyList()
     }.getOrDefault(emptyList())
     fun openShortcut(s: ShortcutInfo, from: Rect?) = runCatching { la.startShortcut(s, from, null) }.isSuccess
 

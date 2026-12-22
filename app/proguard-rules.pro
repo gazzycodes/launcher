@@ -3,3 +3,4 @@
 -keepclassmembers class com.uruj.launcher.** { *** Companion; }
 -keepclasseswithmembers class com.uruj.launcher.** { kotlinx.serialization.KSerializer serializer(...); }
 -dontwarn org.slf4j.**
+-keep class rikka.shizuku.** { *; }
