@@ -34,7 +34,7 @@ case "${1:-}" in
     fi
     found=$(print_of "$KEY")
     if [ -f "$PIN" ]; then [ "$found" = "$(plain < "$PIN")" ] || fail "This is not the key the releases are signed with."
-    else echo "Certificate SHA-256 (public): $found"; fi
+    else echo "$found" > "$PIN"; echo "Certificate SHA-256 (public): $found"; fi
     [ -z "${GITHUB_ENV:-}" ] || echo "LAUNCHER_KEYSTORE=$KEY" >> "$GITHUB_ENV"
     ;;
   lock)

@@ -22,6 +22,7 @@ const Engine = (() => {
     ['Plain', .05, .05, .5], ['Sun', .15, .55, .1], ['Hills', .25, .35, .1], ['Contours', .75, .35, .3],
     ['Rings', .5, .6, .35], ['Halftone', .45, .85, .55], ['Grid', .92, .3, .9], ['Facets', .55, .75, .95],
     ['Beams', .3, .9, .85], ['Blobs', .3, .75, .02], ['Columns', .7, .8, .75],
+    ['Phone', 9, 9, 9], ['Photo', 9, 9, 9], // centres out of reach: only ever picked by hand
   ];
   // display family, weight, text family, weight, centre, width factor for big numerals
   const FONTS = [
@@ -44,6 +45,7 @@ const Engine = (() => {
   const ICONS = [
     ['Bare', .10, .15, .60], ['Line', .55, .18, .80], ['Tint', .40, .30, .15], ['Invert', .35, .62, .75],
     ['Accent', .45, .82, .45], ['Spectrum', .60, .98, .20], ['Glass', .85, .55, .50],
+    ['Original', 9, 9, 9],
   ];
   // name, bg, ink, accent, second, centre
   const PALETTES = [

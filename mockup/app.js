@@ -69,7 +69,7 @@ function wall(cv, L, w, h, scale) {
     () => { [[acc, .2, .2], [strong, .85, .45], [wash, .2, .75], [acc, .9, .95]].forEach(([col, x, y], k) => { const R = w * lerp(.45, .85, r(k + 5)), px = w * (x + (r(k) - .5) * .4), py = h * (y + (r(k + 2) - .5) * .2), g = c.createRadialGradient(px, py, 0, px, py, R); const f = mix(bg, col, .85); g.addColorStop(0, f); g.addColorStop(.45, f + '99'); g.addColorStop(1, f + '00'); c.fillStyle = g; c.fillRect(0, 0, w, h); }); },
     () => { const n = 18, g = w / n; for (let i = 0; i < n; i++) { const v = .12 + .5 * Math.abs(Math.sin(i * .5 + r(1) * 6) * .6 + r(i + 4) * .5); c.fillStyle = i % 5 === 2 ? strong : wash; c.fillRect(i * g + 1, h - h * v, g - 2, h * v); } },
   ];
-  F[L.wall]();
+  (F[L.wall] || F[0])();
 }
 
 // ---- clocks --------------------------------------------------------------------
@@ -129,7 +129,7 @@ function paint(L, i, slot) {
     () => ({ fill: col || L.accent, line: 'none', glyph: inkOn(col || L.accent) }),
     () => { const c = col || S[(i * 5 + L.seed) % 6]; return { fill: c, line: 'none', glyph: inkOn(c) }; },
     () => ({ fill: mix(L.bg, col || L.ink, .1), line: mix(L.bg, col || L.ink, .34), glyph: col || L.ink }),
-  ][ic]();
+  ][ic > 6 ? 2 : ic]();
   R.name = slot.name && slot.name.inside ? R.glyph : L.ink; return R;
 }
 
@@ -198,7 +198,7 @@ function wheels() {
   const g = $('#tray .grab b'); if (g) g.textContent = name();
   document.querySelectorAll('.wheel').forEach(w => { const v = look[w.dataset.dial], s = w.firstElementChild, wd = w.clientWidth || 240, h = 44, R = wd * .54, st = getComputedStyle(document.documentElement), ink = st.getPropertyValue('--ui'), pop = st.getPropertyValue('--pop'); let o = ''; for (let i = -40; i <= 168; i += 4) { const a = (i - v) * .0245; if (Math.abs(a) > 1.45) continue; const x = wd / 2 + Math.sin(a) * R, k = Math.cos(a), end = i < 0 || i > 127, big = i % 16 === 0; if (end) continue; o += `<rect x="${(x - 1).toFixed(1)}" y="${big ? 9 : 14}" width="${(.8 + 1.6 * k).toFixed(1)}" height="${big ? 26 : 16}" rx="1" fill="${ink}" opacity="${(.12 + .62 * k * k).toFixed(2)}"/>`; } s.setAttribute('viewBox', `0 0 ${wd} ${h}`); s.innerHTML = o + `<rect x="${wd / 2 - 2}" y="4" width="4" height="36" rx="2" fill="${pop}"/>`; w.setAttribute('aria-valuenow', v); w.previousElementSibling.style.setProperty('--a', 1 - v / 127); w.nextElementSibling.style.setProperty('--a', v / 127); });
 }
-const GROUPS = { layout: ['Layout', Engine.LAYOUTS], palette: ['Colours', Engine.PALETTES], font: ['Font', Engine.FONTS], clock: ['Clock', Engine.CLOCKS], icon: ['Icons', Engine.ICONS], wall: ['Wallpaper', Engine.WALLS], widgets: ['Text and widgets', []] };
+const GROUPS = { layout: ['Layout', Engine.LAYOUTS], palette: ['Colours', Engine.PALETTES], font: ['Font', Engine.FONTS], clock: ['Clock', Engine.CLOCKS], icon: ['Icons', Engine.ICONS.slice(0, 7)], wall: ['Wallpaper', Engine.WALLS.slice(0, 11)], widgets: ['Text and widgets', []] };
 const slider = (k, l, lo, hi) => `<label class="sl"><span>${l}</span><input type="range" id="r-${k}" min="${lo}" max="${hi}" value="${look.pins[k] ?? 32}" data-range="${k}"></label>`;
 function chips(k) {
   const list = GROUPS[k][1], cur = L[k]; return `<div class="scroll">${list.map((q, i) => { const n = Array.isArray(q) ? q[0] : q; if (k === 'layout') return `<button class="lay ${i === cur ? 'on' : ''}" data-pin="layout" data-v="${i}">${mini({ ...look, pins: { ...look.pins, layout: i } })}${n}</button>`; if (k === 'palette') return `<button class="chip ${i === cur ? 'on' : ''}" data-pin="palette" data-v="${i}"><span class="sw"><s style="background:${q[1]}"></s><s style="background:${q[3]}"></s><s style="background:${q[4]}"></s><s style="background:${q[2]}"></s></span>${n}</button>`; return `<button class="chip ${i === cur ? 'on' : ''}" data-pin="${k}" data-v="${i}" ${k === 'font' ? `style="font-family:${fam(q[0])};font-weight:${q[1]}"` : ''}>${n}</button>`; }).join('')}</div>`;
@@ -207,7 +207,7 @@ const colours = (attr, cur) => `<div class="scroll"><button class="chip ${cur ==
 function pieceUI() {
   const app = piece.startsWith('app') ? +piece.slice(3) : null, k = app != null ? 'icon' : piece, title = app != null ? APPS[app].name : GROUPS[k][0];
   let h = `<div class="grab"><button class="ic" data-do="edit" aria-label="Back">${sv('back')}</button><b>${title}</b><span>${app != null ? (own[app] ? '<button class="chip" data-do="autoApp">Auto</button>' : '') : look.pins[k] != null ? `<button class="chip" data-auto="${k}">Auto</button>` : ''}<button class="ic" data-do="undo" aria-label="Undo" ${undo.length ? '' : 'disabled'}>${sv('undo')}</button></span></div>`;
-  if (app != null) { const o = own[app] || {}; h += `<div class="scroll">${Engine.ICONS.map((q, i) => `<button class="chip ${(o.icon ?? L.icon) === i ? 'on' : ''}" data-own="icon" data-v="${i}">${q[0]}</button>`).join('')}</div>` + colours('data-owncolor', o.color) + `<label class="sl"><span>Size</span><input type="range" id="r-own" min="20" max="50" value="${o.size ?? 32}" data-ownrange="size"></label><label class="sl"><span>Shape</span><input type="range" id="r-own2" min="0" max="127" value="${o.shape ?? look.s}" data-ownrange="shape"></label><div class="acts" style="grid-template-columns:1fr 1fr"><button data-do="allIcons">Style all icons</button><button data-do="hide">Hide it</button></div>`; }
+  if (app != null) { const o = own[app] || {}; h += `<div class="scroll">${Engine.ICONS.slice(0, 7).map((q, i) => `<button class="chip ${(o.icon ?? L.icon) === i ? 'on' : ''}" data-own="icon" data-v="${i}">${q[0]}</button>`).join('')}</div>` + colours('data-owncolor', o.color) + `<label class="sl"><span>Size</span><input type="range" id="r-own" min="20" max="50" value="${o.size ?? 32}" data-ownrange="size"></label><label class="sl"><span>Shape</span><input type="range" id="r-own2" min="0" max="127" value="${o.shape ?? look.s}" data-ownrange="shape"></label><div class="acts" style="grid-template-columns:1fr 1fr"><button data-do="allIcons">Style all icons</button><button data-do="hide">Hide it</button></div>`; }
   else if (k === 'widgets') h += slider('textSize', 'Text size', 24, 44) + `<h3>Font</h3>` + chips('font');
   else { h += chips(k); if (k === 'clock') h += colours('data-clockcolor', own.clockColor) + slider('clockSize', 'Size', 14, 48); if (k === 'icon') h += slider('iconSize', 'Size', 20, 46) + `<div class="scroll"><button class="chip ${L.labels ? 'on' : ''}" data-pin="labels" data-v="1">Names</button><button class="chip ${L.labels ? '' : 'on'}" data-pin="labels" data-v="0">No names</button></div>`; if (k === 'font') h += slider('textSize', 'Text size', 24, 44); if (k === 'wall') h += '<p class="note">Drawn from your colours, so it always matches.</p>'; }
   return h;
