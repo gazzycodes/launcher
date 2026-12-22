@@ -45,6 +45,8 @@ object Commands {
         return calc(q)?.let { Command.Answer(it) }
     }
 
+    fun say(s: Int) = listOf(s / 3600 to "hour", s / 60 % 60 to "minute", s % 60 to "second").filter { it.first > 0 }.joinToString(" ") { "${it.first} ${it.second}" }
+
     /** "5", "5m", "90 s", "1h 30m", "1:30" */
     fun seconds(s: String): Int? {
         Regex("(\\d{1,3}):(\\d{2})").matchEntire(s)?.let { return (it.groupValues[1].toInt() * 60 + it.groupValues[2].toInt()).takeIf { v -> v in 1..86400 } }

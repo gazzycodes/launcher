@@ -27,6 +27,10 @@ class HomePainter(private val pen: Pen) {
     private companion object { const val N = 25; const val X = 0; const val Y = 1; const val W = 2; const val H = 3; const val PX = 4; const val PY = 5; const val PW = 6; const val PH = 7; const val GX = 8; const val GY = 9; const val GS = 10; const val NX = 11; const val NY = 12; const val NS = 13; const val AL = 14; const val PA = 15; const val GA = 16; const val NA = 17; const val RX = 18; const val RY = 19; const val RC = 20; const val RR = 21; const val LA = 22; const val LIVE = 23; const val FULL = 24 }
     private val vis = LinkedHashMap<String, Vis>(); private var cur: Frame? = null; private var old: Frame? = null
     val frame get() = cur
+    /** An app being dragged, and how far from its place. */
+    var lift: String? = null; var liftX = 0f; var liftY = 0f
+    /** The app under the dragged one, about to become a folder. */
+    var over: String? = null
     private fun lerp(a: Float, b: Float, t: Float) = a + (b - a) * t
     private fun ease(v: Vis, i: Int, t: Float) = lerp(v.a[i], v.b[i], t)
 
@@ -83,7 +87,8 @@ class HomePainter(private val pen: Pen) {
         val f = cur ?: return; val u = t.coerceIn(0f, 1f); pen.c = canvas; canvas.save(); canvas.scale(density, density)
         val o = old.takeIf { u < 1 }; val same = o != null && o.q.layout == f.q.layout
         if (o != null && !same) under(o, f, (1 - u * 2).coerceAtLeast(0f), 1f, null); under(f, f, if (o == null || same) 1f else (u * 2 - 1).coerceAtLeast(0f), u, if (same) o else null)
-        for (pass in 0..1) for (v in vis.values) if (v.slot.band == (pass == 0)) item(f.q, v, t, u)
+        for (pass in 0..1) for (v in vis.values) if (v.slot.band == (pass == 0) && v.item.key != lift) item(f.q, v, t, u)
+        vis[lift]?.let { item(f.q, it, t, u) }
         clock(f, o, u); pen.alpha = 1f; canvas.restore()
     }
 
@@ -100,7 +105,7 @@ class HomePainter(private val pen: Pen) {
     }
 
     private fun item(q: Derived, v: Vis, t: Float, u: Float) {
-        val a = ease(v, AL, u).coerceIn(0f, 1f); if (a <= .01f) return; val x = ease(v, X, t); val y = ease(v, Y, t); val c = pen.c; c.save(); c.translate(x, y); pen.alpha = a; val i = v.item
+        val a = ease(v, AL, u).coerceIn(0f, 1f); if (a <= .01f) return; val up = v.item.key == lift; val x = ease(v, X, t) + (if (up) liftX else 0f); val y = ease(v, Y, t) + (if (up) liftY else 0f); val c = pen.c; c.save(); c.translate(x, y); if (up || v.item.key == over) c.scale(1.12f, 1.12f, v.b[W] / 2, v.b[H] / 2); pen.alpha = a; val i = v.item
         fun col(k: Int) = if (u >= 1) v.cb[k] else mix(v.ca[k], v.cb[k], u.toDouble())
         val px = ease(v, PX, t); val py = ease(v, PY, t); val pw = max(1f, ease(v, PW, t)); val ph = max(1f, ease(v, PH, t))
         val pa = ease(v, PA, u); val la = ease(v, LA, u); val full = ease(v, FULL, u); z.reset(); Outline.add(z, px, py, pw, ph, ease(v, RX, t).coerceIn(0f, pw / 2), ease(v, RY, t).coerceIn(0f, ph / 2), ease(v, RC, u), ease(v, RR, u))
@@ -121,6 +126,11 @@ class HomePainter(private val pen: Pen) {
             if (i.alerts && pa + la + full == 0f && s != null) pen.dot(if (s.align == 'e') -10f + v.b[W] + 18f else -10f, ease(v, NY, t) + ease(v, NS, t) * .6f, 3.5f, q.accent) }
         val meta = v.slot.meta; if (meta != null && !v.going && i.meta.isNotEmpty()) { pen.alpha = a * u; pen.label(i.meta, meta.x.toFloat(), meta.y.toFloat(), meta.size.toFloat(), if ((i.used ?: 0f) > .6f) q.accent else q.muted, 'e', pen.words(q), meta.w.toFloat()) }
         c.restore()
+    }
+    /** One app's icon on its own, as this look draws it: for lists, menus and pictures. */
+    fun icon(canvas: Canvas, scale: Float, q: Derived, i: Item, n: Int, size: Double) {
+        val v = Vis(i); v.slot = Slot(0.0, 0.0, size, size, Box(0.0, 0.0, size, size), Box(size * .24, size * .24, size * .52, size * .52), null); aim(v, q, i, n, v.slot); v.b[LIVE] = 0f; v.b[AL] = 1f; v.b.copyInto(v.a); v.cb.copyInto(v.ca)
+        pen.c = canvas; canvas.save(); canvas.scale(scale, scale); item(q, v, 1f, 1f); canvas.restore(); pen.alpha = 1f
     }
     /** For an app with no usable symbol: its first letter in the look's own type. */
     private fun letter(q: Derived, i: Item, x: Float, y: Float, s: Float, rgb: Int) { val t = i.name.trim().let { if (it.isEmpty()) "?" else it.substring(0, it.offsetByCodePoints(0, 1)).uppercase() }; val f = pen.display(q); pen.label(t, x + s / 2, y - s * .1f, s, rgb, 'm', f, s * 1.3f) }

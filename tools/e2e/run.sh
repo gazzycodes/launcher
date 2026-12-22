@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Runs on the emulator: the tests with their pictures, then the real (shrunk, signed) build with stops, updates and a monkey.
+set -u
+mkdir -p e2e-out; code=0; P=com.uruj.launcher; D=$P.debug
+adb wait-for-device; adb logcat -c; adb shell settings put secure long_press_timeout 500
+adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell appops set $D GET_USAGE_STATS allow
+timeout 1200 adb shell am instrument -w -e api "$1" $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
+grep -q '^OK (' e2e-out/tests.txt || code=1
+adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true
+adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; grep -q "Process: $D" e2e-out/crashes.txt && code=1
+adb uninstall $D >/dev/null; adb uninstall $D.test >/dev/null
+
+echo "--- the release build ---"; adb logcat -c
+say() { echo "$*" | tee -a e2e-out/release.txt; }
+shot() { adb exec-out screencap -p > "e2e-out/release-$1.png"; }
+adb install -r app/build/outputs/apk/release/app-release.apk || code=1
+adb shell cmd package set-home-activity $P/.MainActivity; adb shell input keyevent HOME; sleep 6; shot start
+front() { adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity:' | head -1; }
+front | grep -q "$P" && say "ok: it is the home screen" || { say "FAIL: not in front: $(front)"; code=1; }
+if [ "$1" -ge 26 ]; then
+  for i in 1 2; do adb shell am crash $P; sleep 4; adb shell input keyevent HOME; sleep 4; done; shot simple
+  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -q 'Simple home' && say "ok: two stops in a row bring the simple home" || { say "FAIL: no simple home after two stops"; code=1; }
+  adb shell pm clear $P >/dev/null; adb shell cmd package set-home-activity $P/.MainActivity; adb logcat -c
+fi
+adb shell input keyevent HOME; sleep 5
+timeout 240 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 2 --throttle 60 -s 7 --ignore-security-exceptions 2500 2>&1 | tail -3 | tee -a e2e-out/release.txt
+adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/release-crashes.txt; if grep -q "Process: $P" e2e-out/release-crashes.txt; then say "FAIL: stopped during the monkey run"; code=1; else say "ok: no stop during the monkey run"; fi
+adb shell am force-stop $P; adb shell input keyevent HOME; sleep 5; shot after
+adb shell dumpsys gfxinfo $P reset >/dev/null; sleep 15; F=$(adb shell dumpsys gfxinfo $P | grep -m1 'Total frames rendered' | tr -dc 0-9); say "frames drawn in 15 idle seconds: ${F:-?}"
+adb shell dumpsys meminfo $P | grep -E 'TOTAL PSS|TOTAL:' | head -1 | tee -a e2e-out/release.txt
+exit $code

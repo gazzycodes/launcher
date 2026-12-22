@@ -1,0 +1,121 @@
+package com.uruj.launcher.ui
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.uruj.launcher.core.Derived
+import com.uruj.launcher.core.Engine
+import com.uruj.launcher.core.Engine.contrast
+import com.uruj.launcher.core.Engine.mix
+import kotlin.math.*
+
+/** The colours of the launcher's own panels. They follow the look, so the controls never clash with what they change. */
+class Skin(q: Derived) {
+    private val sheet = if (q.dark) mix(q.bg, 0xffffff, .09) else mix(q.bg, 0xffffff, .55)
+    private val text = if (contrast(q.ink, sheet) > 6) q.ink else Engine.on(sheet, 0xffffff, 0x0b0b0b)
+    private val strong = if (contrast(q.accent, sheet) < 1.7) text else q.accent
+    val tray = c(sheet); val ink = c(text); val soft = c(mix(sheet, text, .10)); val soft2 = c(mix(sheet, text, .30)); val dim = c(mix(sheet, text, .72)); val pop = c(strong); val onPop = c(Engine.on(strong, 0xffffff, 0x0b0b0b)); val onInk = tray
+    val page = if (q.dark) mix(q.bg, 0, .25) else mix(q.bg, 0, .08); val warn = c(if (contrast(0xe5484d, sheet) > 3) 0xe5484d else if (q.dark) 0xff8f8f else 0xa3122a)
+    val lightBars = !q.dark
+    companion object { fun c(rgb: Int) = Color(rgb or (0xff shl 24)) }
+}
+val LocalSkin = staticCompositionLocalOf<Skin> { error("no skin") }
+val LocalFace = staticCompositionLocalOf<FontFamily> { FontFamily.Default }
+
+object Glyphs {
+    const val UP = "M6 15l6-6 6 6"; const val DOWN = "M6 9l6 6 6-6"; const val BACK = "M14 6l-6 6 6 6"; const val NEXT = "M10 6l6 6-6 6"; const val STYLE = "M4 7h9M19 7h1M4 17h1M11 17h9M19 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM11 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+    const val UNDO = "M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"; const val REDO = "M16 5l4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"; const val HEART = "M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"
+    const val MIX = "M3 7h4l9 10h5M3 17h4l2.5-2.8M13.500 9.800L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"; const val EDIT = "M4 20l1-4L16 5l3 3L8 19zM13.500 7.500l3 3"; const val SHARE = "M12 15V4M8 7.500L12 4l4 3.500M5 13v7h14v-7"; const val CLOSE = "M6 6l12 12M18 6L6 18"
+    const val GEAR = "M12 8.5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"; const val PLUS = "M12 5v14M5 12h14"; const val TRASH = "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"; const val CHECK = "M5 12.500l4.500 4.500L19 7.500"; const val SEARCH = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.500 4.500"
+    private val cache = HashMap<String, Path>()
+    fun path(d: String) = cache.getOrPut(d) { PathParser().parsePathString(d).toPath() }
+}
+@Composable fun Glyph(d: String, size: Dp = 20.dp, color: Color = LocalSkin.current.ink) = Canvas(Modifier.size(size)) { scale(this.size.width / 24f, Offset.Zero) { drawPath(Glyphs.path(d), color, style = Stroke(2f, cap = StrokeCap.Round, join = StrokeJoin.Round)) } }
+
+@Composable fun Text(t: String, m: Modifier = Modifier, size: TextUnit = 16.sp, color: Color = LocalSkin.current.ink, weight: FontWeight = FontWeight.Medium, lines: Int = Int.MAX_VALUE, face: FontFamily = LocalFace.current, align: androidx.compose.ui.text.style.TextAlign? = null) =
+    androidx.compose.foundation.text.BasicText(t, m, TextStyle(color = color, fontSize = size, fontWeight = weight, fontFamily = face, lineHeight = size * 1.3f, textAlign = align ?: androidx.compose.ui.text.style.TextAlign.Unspecified), maxLines = lines, overflow = TextOverflow.Ellipsis)
+
+/** Every button in the app is one of these two, so what can be pressed always looks it. */
+@Composable fun Pill(label: String, onClick: () -> Unit, m: Modifier = Modifier, glyph: String? = null, main: Boolean = false, on: Boolean = false, enabled: Boolean = true, tag: String? = null, face: FontFamily = LocalFace.current, lead: (@Composable () -> Unit)? = null) {
+    val s = LocalSkin.current; val bg by animateColorAsState(if (main) s.pop else if (on) s.ink else s.soft, tween(200)); val fg = if (main) s.onPop else if (on) s.onInk else s.ink
+    Row(m.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(bg).clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button; selected = on }.testTag(tag ?: label).alpha(if (enabled) 1f else .4f).padding(horizontal = 17.dp), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) { lead?.invoke(); glyph?.let { Glyph(it, 20.dp, fg) }; if (label.isNotEmpty()) Text(label, color = fg, lines = 1, face = face) }
+}
+@Composable fun Round(glyph: String, label: String, onClick: () -> Unit, enabled: Boolean = true, m: Modifier = Modifier) { val s = LocalSkin.current; Box(m.size(48.dp).clip(RoundedCornerShape(24.dp)).background(s.soft).clickable(enabled = enabled, onClick = onClick).semantics { contentDescription = label; role = Role.Button }.testTag(label).alpha(if (enabled) 1f else .35f), Alignment.Center) { Glyph(glyph, 20.dp) } }
+
+@Composable fun Scroller(m: Modifier = Modifier, content: @Composable RowScope.() -> Unit) = Row(m.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically, content)
+@Composable fun Head(title: String, back: (() -> Unit)? = null, content: @Composable RowScope.() -> Unit = {}) = Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).heightIn(min = 56.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { back?.let { Round(Glyphs.BACK, "Back", it) }; Text(title, Modifier.weight(1f).padding(start = if (back != null) 4.dp else 0.dp).semantics { heading() }, 20.sp, lines = 1); content() }
+@Composable fun Note(t: String, m: Modifier = Modifier) = Text(t, m.padding(horizontal = 16.dp, vertical = 4.dp), 14.sp, LocalSkin.current.dim)
+
+/** A ridged wheel to turn sideways. It says which end it is nearer to by how strongly the two words show. */
+@Composable fun Dial(low: String, high: String, value: Int, onStart: () -> Unit, onChange: (Int) -> Unit) {
+    val s = LocalSkin.current; val v by rememberUpdatedState(value); val start by rememberUpdatedState(onStart); val change by rememberUpdatedState(onChange); val f = value / 127f
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(low, Modifier.width(66.dp).alpha(.5f + .5f * (1 - f)), 15.sp, lines = 1)
+        Canvas(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(12.dp)).background(s.soft).testTag("dial $low")
+            .semantics { contentDescription = "$low to $high"; progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), 0f..127f); setProgress { change(it.roundToInt()); true } }
+            .pointerInput(Unit) { var at = 0f; detectHorizontalDragGestures(onDragStart = { at = v.toFloat(); start() }) { ch, dx -> ch.consume(); at = (at - dx / (size.width / 110f)).coerceIn(0f, 127f); val n = at.roundToInt(); if (n != v) change(n) } }) {
+            val w = size.width; val h = size.height; val R = w * .54f; val u = density
+            for (i in 0..127 step 4) { val a = (i - value) * .0245f; if (abs(a) > 1.45f) continue; val k = cos(a); val x = w / 2 + sin(a) * R; val big = i % 16 == 0; val hh = h * (if (big) .58f else .36f); val ww = (.8f + 1.6f * k) * u; drawRoundRect(s.ink.copy(alpha = .12f + .62f * k * k), Offset(x - ww / 2, (h - hh) / 2), Size(ww, hh), CornerRadius(ww / 2)) }
+            drawRoundRect(s.pop, Offset(w / 2 - 2 * u, 4 * u), Size(4 * u, h - 8 * u), CornerRadius(2 * u))
+        }
+        Text(high, Modifier.width(66.dp).alpha(.5f + .5f * f), 15.sp, lines = 1, align = androidx.compose.ui.text.style.TextAlign.End)
+    }
+}
+
+@Composable fun Slide(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
+    val s = LocalSkin.current; val change by rememberUpdatedState(onChange)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(52.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.width(92.dp), 15.sp, lines = 1)
+        Canvas(Modifier.weight(1f).height(48.dp).testTag("slider $label").semantics { contentDescription = label; progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), range.first.toFloat()..range.last.toFloat()); setProgress { change(it.roundToInt().coerceIn(range)); true } }
+            .pointerInput(range) { fun at(x: Float) { val r = 13.dp.toPx(); change((range.first + ((x - r) / (size.width - 2 * r)).coerceIn(0f, 1f) * (range.last - range.first)).roundToInt()) }; detectHorizontalDragGestures(onDragStart = { at(it.x) }) { ch, _ -> ch.consume(); at(ch.position.x) } }
+            .pointerInput(range) { detectTapGestures { val r = 13.dp.toPx(); change((range.first + ((it.x - r) / (size.width - 2 * r)).coerceIn(0f, 1f) * (range.last - range.first)).roundToInt()) } }) {
+            val r = 13.dp.toPx(); val y = size.height / 2; val f = (value - range.first) / (range.last - range.first).toFloat(); val x = r + f.coerceIn(0f, 1f) * (size.width - 2 * r); val t = 3.dp.toPx(); drawRoundRect(s.soft2, Offset(0f, y - t), Size(size.width, 2 * t), CornerRadius(t)); drawRoundRect(s.pop, Offset(0f, y - t), Size(x, 2 * t), CornerRadius(t)); drawCircle(s.pop, r, Offset(x, y))
+        }
+    }
+}
+
+@Composable fun Switch(label: String, sub: String?, on: Boolean, onChange: (Boolean) -> Unit) { val s = LocalSkin.current; Row(Modifier.fillMaxWidth().clickable { onChange(!on) }.semantics(mergeDescendants = true) { role = Role.Switch; stateDescription = if (on) "On" else "Off" }.testTag(label).padding(horizontal = 16.dp, vertical = 10.dp).heightIn(min = 36.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(label); sub?.let { Text(it, size = 14.sp, color = s.dim) } }; Box(Modifier.size(50.dp, 30.dp).clip(RoundedCornerShape(15.dp)).background(if (on) s.pop else s.soft2).padding(4.dp), if (on) Alignment.CenterEnd else Alignment.CenterStart) { Box(Modifier.size(22.dp).clip(RoundedCornerShape(11.dp)).background(if (on) s.onPop else s.tray)) } } }
+/** A row that opens something. The arrow says so. */
+@Composable fun Go(label: String, sub: String? = null, end: String? = null, glyph: String = Glyphs.NEXT, onClick: () -> Unit) { val s = LocalSkin.current; Row(Modifier.fillMaxWidth().clickable(onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button }.testTag(label).padding(horizontal = 16.dp, vertical = 10.dp).heightIn(min = 36.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(label); sub?.let { Text(it, size = 14.sp, color = s.dim) } }; end?.let { Text(it, size = 14.sp, color = s.dim, lines = 1) }; Glyph(glyph, 18.dp, s.dim) } }
+
+@Composable fun Field(value: String, onChange: (String) -> Unit, hint: String, m: Modifier = Modifier, focus: FocusRequester? = null, action: ImeAction = ImeAction.Go, onGo: () -> Unit = {}) { val s = LocalSkin.current
+    BasicTextField(value, onChange, m.fillMaxWidth().heightIn(min = 54.dp).clip(RoundedCornerShape(16.dp)).background(s.soft).border(1.5.dp, s.soft2, RoundedCornerShape(16.dp)).let { if (focus != null) it.focusRequester(focus) else it }.testTag(hint).semantics { contentDescription = hint }, textStyle = TextStyle(color = s.ink, fontSize = 18.sp, fontFamily = LocalFace.current, fontWeight = FontWeight.Medium), singleLine = true, cursorBrush = SolidColor(s.pop), keyboardOptions = KeyboardOptions(imeAction = action, autoCorrectEnabled = false), keyboardActions = KeyboardActions(onAny = { onGo() }), decorationBox = { f -> Box(Modifier.padding(horizontal = 16.dp), Alignment.CenterStart) { if (value.isEmpty()) Text(hint, color = s.dim, size = 18.sp, lines = 1); f() } }) }
+@Composable fun Swatch(vararg c: Int) = Row(Modifier.clip(RoundedCornerShape(8.dp))) { c.forEach { Box(Modifier.size(if (c.size == 1) 28.dp else 13.dp, 22.dp).background(Skin.c(it))) } }

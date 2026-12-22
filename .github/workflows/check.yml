@@ -1,0 +1,19 @@
+# Quick check of work in progress on any other branch: tests and a compile of everything.
+name: Check
+
+on:
+  push:
+    branches-ignore: [main, emulator, "review-*"]
+
+concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :core:test :app:assembleDebug :app:compileDebugAndroidTestKotlin
