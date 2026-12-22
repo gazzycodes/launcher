@@ -63,6 +63,15 @@ The same look is always the same code (`core/`), checked against the mockup's ve
 - The insides of other apps.
 - Clearing caches or freezing apps without Shizuku.
 
+### State of the stages
+Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and Storage X-ray. From stage 4, the edge panel and a battery ring round the camera are written. The replacement shade isn't started.
+
+### What a data link needs
+Tracker Map and Storage X-ray would each offer a small read-only provider that only apps signed with the same key can open:
+- Tracker Map: for each package, how many trackers it reached today and how many times.
+- Storage X-ray: for each package, its size and how much it grew in the last 7 days.
+Android only lets same-key apps talk like this when all of them are signed with one key, or when each app checks the other's certificate. The second way fits here, because the apps have their own keys.
+
 ## How it is checked
 - `core`: rules and share codes, on every build.
 - Emulator run (`.github/workflows/emulator.yml`): the app is used like a person would, with a picture of every screen, then the real build is stopped on purpose, hammered with random taps and measured while idle.

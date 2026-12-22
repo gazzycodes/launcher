@@ -4,6 +4,8 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 
 - Every look sets the layout, colours, font, wallpaper, icons and clock together.
 - Tap any piece to change only that piece. Everything can be undone.
+- Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
+- An edge panel and a battery ring round the camera work over every app.
 - Shuffle for a surprise, or share a look as a short code or a QR picture.
 - It has no internet permission, so it can't send anything anywhere.
 
@@ -26,7 +28,9 @@ Everything is optional and can be left off.
 | Notifications | Marks on icons, and what is playing |
 | Calendar | Your next event |
 | Physical activity | Steps today |
-| Accessibility service | Only the "Lock the phone" gesture and opening the shade. It can't read your screen |
+| Accessibility service | The edge panel, the camera ring and the lock gesture. It asks for no screen content, so it can't read your screen |
+| Location | Only for a scene that waits for a place, looked up only while home is on screen |
+| Shizuku | Only for the power tools: freezing apps, clearing caches, colouring the phone, hiding status bar icons |
 
 ## For developers
 - [Product spec](docs/SPEC.md)
