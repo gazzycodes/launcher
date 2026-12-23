@@ -44,7 +44,7 @@ fun PendingIntent.go() = runCatching { if (Build.VERSION.SDK_INT >= 34) send(Act
 private fun ago(at: Long): String { val m = (System.currentTimeMillis() - at) / 60_000; return if (m < 1) "now" else if (m < 60) "${m}m" else if (m < 24 * 60) "${m / 60}h" else "${m / 1440}d" }
 
 /** The launcher's own notification shade, in the look. It is the same one on home and over other apps. */
-@Composable fun ShadePage(desk: Desk, start: (Intent) -> Unit, close: () -> Unit) {
+@Composable fun ShadePage(desk: Desk, start: (Intent) -> Unit, style: () -> Unit, close: () -> Unit) {
     val s = LocalSkin.current; val scope = rememberCoroutineScope(); val notes by Alerts.notes.collectAsState(); val apps by desk.apps.all.collectAsState(); val art by desk.artVersion.collectAsState(); var turn by remember { mutableIntStateOf(0) }; val quick = desk.quickly
     DisposableEffect(Unit) { quick.watch(true); onDispose { quick.watch(false) } }
     LaunchedEffect(Unit) { while (true) { delay(3000); turn++ } } // while it is open, so the switches and the clock stay true
@@ -53,7 +53,7 @@ private fun ago(at: Long): String { val m = (System.currentTimeMillis() - at) / 
     LaunchedEffect(turn) { vol = quick.volume; light = quick.light }
     val cells = remember(notes.map { it.pkg }.toSet(), apps, art, s.q) { val by = apps?.filter { it.main }?.associateBy { it.pkg } ?: emptyMap(); val all = desk.items(desk.seen, notes.mapNotNull { by[it.pkg]?.key }.distinct()).associateBy { it.key }; notes.map { it.pkg }.distinct().associateWith { p -> by[p]?.let { all[it.key] }?.let { Item(it.key, it.name, it.art, null) } } }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("shade")) {
-        Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("${now.hh}:${now.mm}", size = 40.sp * s.headSize, face = s.display, lines = 1); Text(now.date, size = 14.sp, color = s.dim, lines = 1) }; Round(Glyphs.GEAR, "Phone settings", { start(Intent(android.provider.Settings.ACTION_SETTINGS)) }); Round(Glyphs.UP, "Close", close) }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("${now.hh}:${now.mm}", size = 40.sp * s.headSize, face = s.display, lines = 1); Text(now.date, size = 14.sp, color = s.dim, lines = 1) }; Round(Glyphs.STYLE, "Style", style); Round(Glyphs.GEAR, "Phone settings", { start(Intent(android.provider.Settings.ACTION_SETTINGS)) }); Round(Glyphs.UP, "Close", close) }
         tiles.chunked(4).forEach { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { r.forEach { t -> Knob(t, Modifier.weight(1f), { quick.page(t.id).let { close(); start(it) } }) { scope.launch { val go = withContext(Dispatchers.IO) { quick.press(t) }; if (go != null) { close(); start(go) } else repeat(3) { turn++; delay(700) } } } }; repeat(4 - r.size) { Spacer(Modifier.weight(1f)) } } }
         Slide("Volume", vol, 0..100) { vol = it; quick.volume(it) }
         if (canLight) Slide("Brightness", light, 0..100) { v -> light = v; scope.launch(Dispatchers.IO) { quick.light(v) } }

@@ -72,6 +72,6 @@ class ShadeWindow(private val s: Context, private val desk: Desk, private val cl
         val q = remember { Engine.dress(desk.derived(), desk.seen.pieces[Piece.SHADE]) }; val f = Engine.FONTS[q.font]; val skin = remember { Skin(q, faceOf(desk.type.face(f.name, f.weight)), faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))), true, desk.seen.pieces[Piece.SHADE] ?: Piece()) }; val painter = remember { HomePainter(Pen(desk.type)) }
         CompositionLocalProvider(LocalSkin provides skin, LocalBare provides skin, LocalFace provides skin.words, LocalPainter provides painter, LocalIndication provides Press(skin.ink)) {
             Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * skin.solid * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull, "d", false) {}) {
-                ShadePage(desk, { i -> desk.apps.start(i) }) { shut() } } } }
+                ShadePage(desk, { i -> desk.apps.start(i) }, { shut(); MainActivity.edit(s, "wear shade") }) { shut() } } } }
     }
 }
