@@ -8,7 +8,7 @@ if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow
 timeout 700 adb shell am instrument -w -e numShards 2 -e shardIndex "${2#walk}" $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
-grep -q '^OK (' e2e-out/tests.txt || code=1
+adb logcat -d -v brief | grep -i "delete_cache\|silently ignoring" | tail -5 > e2e-out/cache.txt; grep -q '^OK (' e2e-out/tests.txt || code=1
 adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true
 adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; grep -q "Process: $D" e2e-out/crashes.txt && code=1
 adb uninstall $D >/dev/null; adb uninstall $D.test >/dev/null
