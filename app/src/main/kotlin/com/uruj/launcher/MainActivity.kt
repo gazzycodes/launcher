@@ -249,6 +249,7 @@ class MainActivity : ComponentActivity() {
         val look = s.look; val q = remember(look) { Engine.derive(look) }; val skins = remember(look) { val f = Engine.FONTS[q.font]; val d = faceOf(desk.type.face(f.name, f.weight)); val w = faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))); Skin(q, d, w) to Skin(q, d, w, true) }; val skin = skins.first; val p = panel; val styling = p is Panel.Style || p is Panel.Deck; val under = (p as? Panel.Style)?.from; val paged = p is Panel.Setting || under is Panel.Setting || p is Panel.SceneP || p is Panel.PowerP || p is Panel.Permit || p is Panel.Setup || p is Panel.Picker; val over = animateFloatAsState(if (paged) 1f else 0f, tween(260), label = "page")
         // where each page was scrolled to, kept until home is back
         val keep = androidx.compose.runtime.saveable.rememberSaveableStateHolder(); LaunchedEffect(p is Panel.None) { if (p is Panel.None) listOf("", "gestures", "icons", "packs", "hidden", "over", "ring", "edge", "edge add", "extras").forEach { keep.removeState("setting $it") } }
+        LaunchedEffect(p, pull.page) { where = "$p over ${pull.page} at ${pull.at}" }
         LaunchedEffect(p is Panel.Away) { if (p is Panel.Away) { runCatching { moveTaskToBack(true) }; delay(350); panel = Panel.None } }
         pull.scope = rememberCoroutineScope(); pull.bounce = q.bounce.toFloat(); pull.tall = home.height.coerceAtLeast(1).toFloat(); pull.wide = home.width.coerceAtLeast(1).toFloat()
         LaunchedEffect(p) { if (p is Panel.All || p is Panel.Board || p is Panel.Shade) { if (pull.page != p) { val from = side(p); if (pull.page == null || pull.page!!::class != p::class) pull.grab(p, from) else pull.page = p }; pull.settle(true) } else if (!((p is Panel.Hold && !p.home) || ((p as? Panel.Style)?.from ?: (p as? Panel.Setting)?.from).let { it is Panel.All || it is Panel.Board || it is Panel.Shade } || (p is Panel.Picker && pull.page is Panel.Board))) pull.settle(false) }
@@ -314,6 +315,8 @@ class MainActivity : ComponentActivity() {
     @Composable private fun <T : Panel> Slide(p: T?, m: Modifier = Modifier, content: @Composable (T) -> Unit) { var last by remember { mutableStateOf(p) }; if (p != null) last = p; val sideways = last is Panel.Setting || last is Panel.SceneP || last is Panel.PowerP || last is Panel.Permit || last is Panel.Picker; AnimatedVisibility(p != null, m, (if (sideways) slideInHorizontally(tween(280)) { it / 4 } else slideInVertically(tween(280)) { it / 3 }) + fadeIn(tween(200)), (if (sideways) slideOutHorizontally(tween(200)) { it / 4 } else slideOutVertically(tween(220)) { it / 3 }) + fadeOut(tween(150))) { last?.let { content(it) } } }
 
     companion object { const val EDIT = "com.uruj.launcher.EDIT"
+        /** What is on top right now, for the tests' notes. */
+        @Volatile var where = ""; private set
         /** Opens the editor of something that is drawn over other apps. */
         fun edit(c: android.content.Context, page: String) { runCatching { c.startActivity(Intent(c, MainActivity::class.java).setAction(EDIT).putExtra("page", page).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
          private const val CONFIGURE = 77
