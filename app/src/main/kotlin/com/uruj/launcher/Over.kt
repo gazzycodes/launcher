@@ -107,6 +107,7 @@ class Over(private val s: Context, private val hands: Hands?) {
     private fun tool(key: String) { fun go(a: Int) { if (!Above.act(a)) MainActivity.edit(s, "extras") }
         when (key.removePrefix(EdgeTools.TOOL)) { "shot" -> scope.launch { delay(350); if (Build.VERSION.SDK_INT >= 28) go(AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT) }; "quick" -> Hands.shade(s, true); "lock" -> if (!Above.lock(s)) MainActivity.edit(s, "extras"); "notes" -> Hands.shade(s, false); "shade" -> scope.launch { delay(260); drop() }; "recents" -> go(AccessibilityService.GLOBAL_ACTION_RECENTS); "power" -> go(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG); "home" -> Above.home(s); "split" -> go(AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN); "pay" -> { Hands.off(); android.widget.Toast.makeText(s.applicationContext, "The accessibility extras are off.", android.widget.Toast.LENGTH_SHORT).show() }
             "torch" -> desk.quickly.flip(); "sound" -> s.service(android.media.AudioManager::class.java).adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_SAME, android.media.AudioManager.FLAG_SHOW_UI) } }
+    fun open() = listOfNotNull(panel?.let { "edge panel" }, island?.let { "ring card" }, shade?.let { "shade" })
     private fun fold() { val v = panel ?: return; panel = null; v.leave { drop(v) } }
 
     companion object {

@@ -21,6 +21,8 @@ object Above {
     fun demo() { (Hands.over() ?: mine)?.demo() }
     /** The launcher's own shade, over whatever is open. */
     fun shade(): Boolean = (Hands.over() ?: mine)?.let { it.drop(); true } ?: false
+    /** What is open over other apps right now. */
+    fun open(): List<String> = (Hands.over() ?: mine)?.open() ?: emptyList()
     /** Things only the accessibility service can do. */
     fun act(what: Int): Boolean = Hands.act(what)
     /** Locks the phone. With Shizuku it is the same as the power button. Without it, it takes the accessibility extras. */
