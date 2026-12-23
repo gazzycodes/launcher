@@ -1,0 +1,34 @@
+--------- beginning of main
+12-23 20:08:25.811 I/TestRunner( 2391): run started: 2 tests
+12-23 20:08:25.823 I/TestRunner( 2391): started: d_rushTwo(com.uruj.launcher.RushTest)
+12-23 20:08:54.719 I/Tour    ( 2391): good home after rush 2.0 [13 10 10 6 6 ]
+12-23 20:09:04.611 I/Tour    ( 2391): good home after rush 2.1 [10 2 10 12 ]
+12-23 20:09:23.232 I/Tour    ( 2391): good home after rush 2.2 [9 12 8 4 8 ]
+12-23 20:09:30.502 I/Tour    ( 2391): good home after rush 2.3 [11 4 0 ]
+12-23 20:09:52.560 I/Tour    ( 2391): good home after rush 2.4 [12 1 4 12 7 11 10 ]
+12-23 20:09:59.849 I/Tour    ( 2391): good home after rush 2.5 [9 2 9 ]
+12-23 20:10:11.562 I/Tour    ( 2391): good home after rush 2.6 [5 5 9 3 9 ]
+12-23 20:10:20.756 I/Tour    ( 2391): good home after rush 2.7 [6 2 10 4 7 7 11 ]
+12-23 20:10:25.821 I/Tour    ( 2391): good home after rush 2.8 [12 5 8 13 6 4 ]
+12-23 20:10:33.963 I/Tour    ( 2391): good home after rush 2.9 [9 8 6 5 ]
+12-23 20:10:44.901 I/Tour    ( 2391): good home after rush 2.10 [1 8 3 8 4 0 12 ]
+12-23 20:10:51.652 I/Tour    ( 2391): good home after rush 2.11 [2 9 12 ]
+12-23 20:10:58.760 I/Tour    ( 2391): good home after rush 2.12 [5 6 1 ]
+12-23 20:11:06.182 I/Tour    ( 2391): good home after rush 2.13 [7 2 1 12 10 13 12 ]
+12-23 20:11:16.280 I/Tour    ( 2391): good home after rush 2.14 [4 10 3 4 12 7 13 ]
+12-23 20:11:23.826 I/Tour    ( 2391): good home after rush 2.15 [0 4 3 ]
+12-23 20:11:31.757 I/Tour    ( 2391): good home after rush 2.16 [6 8 1 6 0 ]
+12-23 20:11:39.897 I/Tour    ( 2391): good home after rush 2.17 [13 4 10 0 ]
+12-23 20:11:51.303 I/Tour    ( 2391): good home after rush 2.18 [1 6 9 10 9 0 3 ]
+12-23 20:11:58.669 I/Tour    ( 2391): good home after rush 2.19 [4 2 7 11 8 ]
+12-23 20:12:07.427 I/Tour    ( 2391): good home after rush 2.20 [0 7 0 5 11 7 ]
+12-23 20:12:15.382 I/Tour    ( 2391): good home after rush 2.21 [8 6 12 0 1 ]
+12-23 20:12:24.161 I/Tour    ( 2391): good home after rush 2.22 [10 13 11 6 8 ]
+12-23 20:12:36.196 I/Tour    ( 2391): good home after rush 2.23 [2 5 10 3 5 1 ]
+12-23 20:12:42.220 I/Tour    ( 2391): good home after rush 2.24 [4 6 12 ]
+12-23 20:12:48.977 I/Tour    ( 2391): good home after rush 2.25 [7 0 1 ]
+12-23 20:12:59.462 I/TestRunner( 2391): finished: d_rushTwo(com.uruj.launcher.RushTest)
+12-23 20:13:01.377 I/TestRunner( 2391): started: f_everyTap(com.uruj.launcher.RushTest)
+12-23 20:16:54.302 I/Tour    ( 2391): 0 of 70 taps were lost
+12-23 20:17:04.987 I/TestRunner( 2391): finished: f_everyTap(com.uruj.launcher.RushTest)
+12-23 20:17:05.907 I/TestRunner( 2391): run finished: 2 tests, 0 failed, 0 ignored
