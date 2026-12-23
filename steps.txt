@@ -1,0 +1,5 @@
+--------- beginning of main
+--------- beginning of system
+12-23 19:34:00.761 I/TestRunner( 3458): run started: 2 tests
+12-23 19:34:00.763 I/TestRunner( 3458): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+--------- beginning of crash
