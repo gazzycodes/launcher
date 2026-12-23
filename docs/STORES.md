@@ -52,7 +52,7 @@ Text for the form: "Unplain is a home screen. It uses the AccessibilityService A
 Not a rejection, but it takes time: a new personal developer account first needs a closed test with at least 12 testers who stay in it for 14 days without a break. After that Google asks how the test went, and usually answers within seven days ([Google's page](https://support.google.com/googleplay/android-developer/answer/14151465)).
 
 ## F-Droid
-- Needs a free and open licence. None is chosen yet, so it can't be submitted.
+- The licence is the GNU GPL, version 3 (`LICENSE`).
 - Builds from source with `./gradlew :app:assembleRelease`, with no secret: without the key it signs with a test key.
 - Libraries: AndroidX and Compose, Kotlin, kotlinx (all Apache 2.0), ZXing core (Apache 2.0), Shizuku API (MIT). The fonts are under the SIL Open Font License. No trackers, no ads, no Google Play services.
 - One of the download addresses in `settings.gradle.kts` is Google's copy of Maven Central. F-Droid may want only the original.

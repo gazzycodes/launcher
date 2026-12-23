@@ -55,7 +55,7 @@ val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the ke
         Group("What it may read"); Card { access.forEach { x -> Go(x.label, x.why, if (x.on) "Allowed" else "Off") { if (x.id == "lock") a.page("extras") else if (x.on && x.id == "over") a.page("over") else if (x.on && x.id == "alerts") a.page("icons") else a.allow(x.id) } } }; Note("All of it stays on this phone. The app can't go online at all.")
         Group("Your setup"); Tiles { Tile("Save a backup", "One file with all of it", Glyphs.SAVE, Modifier.weight(1f)) { a.export() }; Tile("Load a backup", "Undo brings back what you had", Glyphs.LOAD, Modifier.weight(1f)) { a.import() } }
         Card { Go("Switch home screen", "Android's own list, so you can go back to your old one any time") { a.chooseHome() } }
-        Card { Go("Privacy", "What it reads, what it saves, and that nothing leaves the phone") { a.page("privacy") } }
+        Card { Go("Privacy", "What it reads, what it saves, and that nothing leaves the phone") { a.page("privacy") }; Go("Licences", "Open source, under the GNU GPL, version 3") { a.page("licences") } }
         Note("Version $version", Modifier.padding(vertical = 12.dp))
     }
 }
@@ -123,8 +123,8 @@ class OverActions(val allow: (String) -> Unit, val page: (String) -> Unit, val l
     Text("If you agree, Android's accessibility list opens. Find \"$name\" there and turn it on.", Modifier.padding(16.dp, 8.dp), 16.sp, s.dim); Agree(false, agree, back); Hardly(restricted, info)
 } }
 
-/** The privacy policy, as it also stands in the repository. */
-@Composable fun PrivacyPage(text: String, back: () -> Unit) = FullPage("Privacy", back) { val s = LocalSkin.current; Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp).testTag("privacy")) { text.lines().filter { it.isNotBlank() }.forEach { l -> when { l.startsWith("# ") -> Text(l.drop(2), Modifier.padding(16.dp, 4.dp), 20.sp, face = s.display); l.startsWith("## ") -> Group(l.drop(3)); l.startsWith("- ") -> Row(Modifier.padding(16.dp, 5.dp), Arrangement.spacedBy(10.dp)) { Text("•", size = 16.sp, color = s.say); Text(l.drop(2), Modifier.weight(1f), 16.sp) }; else -> Text(l, Modifier.padding(16.dp, 5.dp), 16.sp) } } } }
+/** The privacy policy or the licences, as they also stand in the repository. */
+@Composable fun TextPage(title: String, text: String, back: () -> Unit) = FullPage(title, back) { val s = LocalSkin.current; Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp).testTag(title.lowercase())) { text.lines().filter { it.isNotBlank() }.forEach { l -> when { l.startsWith("# ") -> Text(l.drop(2), Modifier.padding(16.dp, 4.dp), 20.sp, face = s.display); l.startsWith("## ") -> Group(l.drop(3)); l.startsWith("- ") -> Row(Modifier.padding(16.dp, 5.dp), Arrangement.spacedBy(10.dp)) { Text("•", size = 16.sp, color = s.say); Text(l.drop(2), Modifier.weight(1f), 16.sp) }; else -> Text(l, Modifier.padding(16.dp, 5.dp), 16.sp) } } } }
 
 /** A plain question over home. */
 @Composable fun Ask(title: String, text: String, yes: String, no: String, onYes: () -> Unit, onNo: () -> Unit, close: () -> Unit = onNo) = Sheet(close) { Head(title); Text(text, Modifier.padding(horizontal = 16.dp), 16.sp, LocalSkin.current.dim); Row(Modifier.fillMaxWidth().padding(16.dp, 14.dp, 16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { Pill(no, onNo, Modifier.weight(1f)); Pill(yes, onYes, Modifier.weight(1f), main = true) } }
