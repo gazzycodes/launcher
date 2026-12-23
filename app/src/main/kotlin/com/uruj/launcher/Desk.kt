@@ -66,7 +66,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         scope.launch { store.state.map { s -> needFull(s) to homes(s) }.distinctUntilChanged().collect { loadArt() } }
         scope.launch { Alerts.live.collect { quick.value = withContext(Dispatchers.IO) { phone.quick() } } }
         scope.launch { combine(store.state, moment, hand, focus) { s, _, _, _ -> s }.collect { settle(it) } }
-        scope.launch { store.state.map { it.prefs.shade }.distinctUntilChanged().collect { Alerts.words(it) } }
+        scope.launch { store.state.map { it.prefs.shade || it.prefs.peek }.distinctUntilChanged().collect { Alerts.words(it) } }
         scope.launch { visible.collectLatest { on -> if (on) awake() } }
     }
     /** Only a scene that waits for a place makes the phone look up where it is. */

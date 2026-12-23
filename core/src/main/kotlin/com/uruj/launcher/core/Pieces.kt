@@ -50,6 +50,6 @@ data class Setup(val look: Look, val prefs: Prefs = Prefs(), val pieces: Map<Str
         fun find(text: String): Setup? = Regex(Regex.escape(MARK) + "[0-9A-Za-z_-]{20,60000}").find(text)?.value?.let { c -> runCatching { val b = Base64.getUrlDecoder().decode(c.removePrefix(MARK)); val i = InflaterInputStream(ByteArrayInputStream(b), Inflater(true)); val o = ByteArrayOutputStream(); val buf = ByteArray(8192); while (true) { val n = i.read(buf); if (n < 0) break; o.write(buf, 0, n); if (o.size() > MOST) return null }; clean(json.decodeFromString<Setup>(o.toString("UTF-8"))) }.getOrNull() }
         /** Puts [n] on [s]. Apps, folders and everything personal stay, and so does what this person allowed or has seen. */
         fun wear(s: HomeState, n: Setup): HomeState { val p = n.prefs; val old = s.prefs; return s.copy(look = n.look, pieces = n.pieces, scenes = n.scenes, saved = (n.saved + s.saved).distinctBy { ShareCode.encode(it) }.take(60),
-            prefs = p.copy(iconPack = old.iconPack, clock24 = p.clock24 ?: old.clock24, lockHome = old.lockHome, drawerIcons = old.drawerIcons, edgeItems = old.edgeItems, met = old.met)) }
+            prefs = p.copy(iconPack = old.iconPack, clock24 = p.clock24 ?: old.clock24, lockHome = old.lockHome, drawerIcons = old.drawerIcons, edgeItems = old.edgeItems, peek = old.peek, met = old.met)) }
     }
 }

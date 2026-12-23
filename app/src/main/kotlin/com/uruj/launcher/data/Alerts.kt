@@ -21,7 +21,7 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
     override fun hashCode() = key.hashCode()
 }
 
-/** Knows which apps have a notification waiting, for the badges. What notifications say is only looked at while the launcher's own shade is switched on, and is never kept. */
+/** Knows which apps have a notification waiting, for the badges. What notifications say is only looked at while the launcher's own shade or Peek is switched on, and is never kept. */
 class Alerts : NotificationListenerService() {
     override fun onListenerConnected() { me = this; read() }
     override fun onListenerDisconnected() { me = null; live.value = emptyMap(); notes.value = emptyList() }

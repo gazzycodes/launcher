@@ -101,6 +101,8 @@ data class Prefs(
     val navButtons: Boolean = true,
     /** A row above the search bar with what is usually opened around this time. */
     val soon: Boolean = true,
+    /** Holding an app shows what its notifications say. Off until someone asks for it. */
+    val peek: Boolean = false,
     val lockHome: Boolean = false,
     val drawerIcons: Boolean = true,
     val wallDim: Int = 0,
