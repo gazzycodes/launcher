@@ -1,0 +1,24 @@
+--------- beginning of main
+12-23 21:16:13.713 I/TestRunner( 3534): run started: 2 tests
+12-23 21:16:13.714 I/TestRunner( 3534): started: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-23 21:16:41.047 I/Tour    ( 3534): good home after list, home, taken
+12-23 21:16:51.980 I/Tour    ( 3534): good home after list, back, taken
+12-23 21:17:00.715 I/Tour    ( 3534): good home after list, home, lifted
+12-23 21:17:09.446 I/Tour    ( 3534): good home after list, back, lifted
+12-23 21:17:17.863 I/Tour    ( 3534): good home after board, home, taken
+12-23 21:17:25.874 I/Tour    ( 3534): good home after board, back, taken
+12-23 21:17:34.294 I/Tour    ( 3534): good home after board, home, lifted
+12-23 21:17:41.559 I/Tour    ( 3534): good home after board, back, lifted
+12-23 21:17:48.913 I/Tour    ( 3534): good home after shade, home, taken
+12-23 21:17:56.004 I/Tour    ( 3534): good home after shade, back, taken
+12-23 21:18:03.561 I/Tour    ( 3534): good home after shade, home, lifted
+12-23 21:18:10.211 I/Tour    ( 3534): good home after shade, back, lifted
+12-23 21:18:15.187 I/Tour    ( 3534): good home after half a pull, taken
+12-23 21:18:20.080 I/Tour    ( 3534): good home after half a pull, lifted
+12-23 21:18:20.260 I/TestRunner( 3534): finished: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-23 21:18:22.028 I/TestRunner( 3534): started: b_sheets(com.uruj.launcher.RushTest)
+12-23 21:18:37.673 I/Tour    ( 3534): good home after the sheet of a held app
+12-23 21:18:45.707 I/Tour    ( 3534): good home after the dials
+12-23 21:18:56.006 I/Tour    ( 3534): good home after a settings page
+12-23 21:18:56.197 I/TestRunner( 3534): finished: b_sheets(com.uruj.launcher.RushTest)
+12-23 21:18:57.037 I/TestRunner( 3534): run finished: 2 tests, 0 failed, 0 ignored
