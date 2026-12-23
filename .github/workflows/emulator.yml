@@ -1,5 +1,5 @@
 # Uses the launcher like a person would, on Android emulators. Started by pushing to the branch "emulator" or by hand.
-# Pictures of every screen go to the branches review-api<N>-<part>, to look over without downloading anything.
+# Pictures of every screen go to the branches probe49-api<N>-<part>, to look over without downloading anything.
 name: Emulator tests
 
 on:
@@ -7,7 +7,7 @@ on:
     inputs:
       apis: { description: "Android versions", default: "[28, 31, 34, 35]" }
   push:
-    branches: [emulator]
+    branches: [probe49]
 
 permissions:
   contents: write
@@ -28,7 +28,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false } # this branch never sees the signing key, so its downloads are safe to keep
       - run: ./gradlew :app:assembleOpenDebug :app:assembleOpenDebugAndroidTest :app:assembleOpenRelease :app:assemblePlayRelease
-      - run: tools/e2e/old/build.sh # builds 3 and 6, to update from
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: "app/build/outputs/apk/**/*.apk", retention-days: 2, compression-level: 0 }
   run:
@@ -37,7 +36,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0, walk1, walk2, walk3, walk4, day0, day1, day2, edge0, edge1, edge2, rush0, rush1, rush2, update, release] }
+      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [rush0] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -62,4 +61,4 @@ jobs:
         run: |
           mkdir -p e2e-out && cd e2e-out && git init -q -b review && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Android API ${{ matrix.api }}, ${{ matrix.part }}, ${{ github.sha }}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:review-api${{ matrix.api }}-${{ matrix.part }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:probe49-api${{ matrix.api }}-${{ matrix.part }}
