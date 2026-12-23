@@ -11,6 +11,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -26,7 +28,10 @@ import com.uruj.launcher.draw.Item
 val LocalBare = staticCompositionLocalOf<Skin> { error("no skin") }
 /** A full page over home, on the same wallpaper, with its title and way back always in the same place. A swipe to the right goes back too. */
 @Composable fun FullPage(title: String, back: () -> Unit, end: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) = CompositionLocalProvider(LocalSkin provides LocalBare.current) {
-    Column(Modifier.fillMaxSize().flickAway('r', back).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.statusBarsPadding()) { Head(title, back, content = end); content() } }
+    Column(Modifier.fillMaxSize().flickAway('r', back).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.fadeUnderButtons().statusBarsPadding()) { Head(title, back, content = end); content() } }
+/** Where Android shows three buttons at the bottom, what scrolls beneath them fades away, so the buttons stay readable. The thin line for gestures needs no such thing. */
+@Composable private fun Modifier.fadeUnderButtons(): Modifier { val d = androidx.compose.ui.platform.LocalDensity.current; val h = WindowInsets.navigationBars.getBottom(d); if (h < with(d) { 40.dp.toPx() }) return this
+    return graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }.drawWithContent { drawContent(); val t = size.height - h * 1.25f; drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to androidx.compose.ui.graphics.Color.Black, .55f to androidx.compose.ui.graphics.Color(0x22000000), 1f to androidx.compose.ui.graphics.Color.Transparent, startY = t, endY = size.height), androidx.compose.ui.geometry.Offset(0f, t), androidx.compose.ui.geometry.Size(size.width, size.height - t), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn) } }
 @Composable private fun Group(t: String) = Text(t, Modifier.padding(16.dp, 18.dp, 16.dp, 4.dp), 15.sp, LocalSkin.current.say)
 
 /** What the launcher may read, and what each one is for. */

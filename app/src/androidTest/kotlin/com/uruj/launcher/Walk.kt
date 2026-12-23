@@ -53,9 +53,10 @@ abstract class Walk {
     /** Home, and nothing but home: in front, no keyboard, no page, sheet, card or panel left over, and the same picture as before. It has to stay so, too. */
     protected fun clean(why: String) {
         val end = System.currentTimeMillis() + 9000; var bad: String; while (true) { fresh()
-            bad = when { front != pkg -> "$front is in front"; keys() -> "the keyboard is up"; !Regex("\\S*None@\\S* over null.*").matches(MainActivity.where) -> "still open: ${MainActivity.where}"; dev.findObject(By.res("Apps")) == null -> "home's buttons aren't there"; left().isNotEmpty() -> "left over: ${left()}"; off() > 14 -> "home looks different: ${off()}%"; else -> "" }
+            bad = when { front != pkg -> "$front is in front"; keys() -> "the keyboard is up"; !atHome() || " over null" !in MainActivity.where -> "still open: ${MainActivity.where}"; dev.findObject(By.res("Apps")) == null -> "home's buttons aren't there"; left().isNotEmpty() -> "left over: ${left()}"; off() > 14 -> "home looks different: ${off()}%"; else -> "" }
             if (bad.isEmpty()) break; if (System.currentTimeMillis() > end) { shot("bad-" + why.filter { it.isLetterOrDigit() }.take(40)); say("BAD $why: $bad"); wrong += "$why: $bad"; return }; Thread.sleep(200) }
         Thread.sleep(1100); if (keys() || front != pkg) { shot("bad-later-" + why.filter { it.isLetterOrDigit() }.take(40)); say("BAD $why: later"); wrong += "$why: clean at first, then ${if (keys()) "the keyboard came up" else front}" } else say("good $why") }
+    protected fun atHome() = MainActivity.where.matches(Regex("^\\S*None@\\S* over .*"))
     /** Everything that went wrong, so one fault doesn't hide the next. */
     protected val wrong = mutableListOf<String>()
     @After fun all() { ui { store.update { it.copy(prefs = Prefs(), board = emptyList()) } }; if (wrong.isNotEmpty()) fail(wrong.joinToString("\n", "\n")) }
