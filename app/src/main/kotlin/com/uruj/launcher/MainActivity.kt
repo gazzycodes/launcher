@@ -249,6 +249,8 @@ class MainActivity : ComponentActivity() {
         val look = s.look; val q = remember(look) { Engine.derive(look) }; val skins = remember(look) { val f = Engine.FONTS[q.font]; val d = faceOf(desk.type.face(f.name, f.weight)); val w = faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))); Skin(q, d, w) to Skin(q, d, w, true) }; val skin = skins.first; val p = panel; val styling = p is Panel.Style || p is Panel.Deck; val under = (p as? Panel.Style)?.from; val paged = p is Panel.Setting || under is Panel.Setting || p is Panel.SceneP || p is Panel.PowerP || p is Panel.Permit || p is Panel.Setup || p is Panel.Picker; val over = animateFloatAsState(if (paged) 1f else 0f, tween(260), label = "page")
         // where each page was scrolled to, kept until home is back
         val keep = androidx.compose.runtime.saveable.rememberSaveableStateHolder(); LaunchedEffect(p is Panel.None) { if (p is Panel.None) listOf("", "gestures", "icons", "packs", "hidden", "over", "ring", "edge", "edge add", "extras").forEach { keep.removeState("setting $it") } }
+        // home never keeps a keyboard, however someone came back to it
+        LaunchedEffect(p is Panel.None) { if (p is Panel.None) { service(android.view.inputmethod.InputMethodManager::class.java).hideSoftInputFromWindow(window.decorView.windowToken, 0); currentFocus?.clearFocus() } }
         LaunchedEffect(p, pull.page) { where = "$p over ${pull.page} at ${pull.at}" }
         LaunchedEffect(p is Panel.Away) { if (p is Panel.Away) { runCatching { moveTaskToBack(true) }; delay(350); panel = Panel.None } }
         pull.scope = rememberCoroutineScope(); pull.bounce = q.bounce.toFloat(); pull.tall = home.height.coerceAtLeast(1).toFloat(); pull.wide = home.width.coerceAtLeast(1).toFloat()
