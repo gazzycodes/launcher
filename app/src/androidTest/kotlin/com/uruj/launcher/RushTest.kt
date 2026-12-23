@@ -34,7 +34,7 @@ class RushTest : Walk() {
     }
     /** Android 12 and later can photograph a page while it scrolls, and a page that closed meanwhile stopped the whole launcher. */
     @Test fun aa_longScreenshots() { if (sdk < 31) return; ready(p = every)
-        fun offered(): Int { val all = ArrayList<android.view.ScrollCaptureTarget>(); ui { for (v in android.view.inspector.WindowInspector.getGlobalWindowViews().filter { it.width > w / 2 && it.height > h / 2 }) v.dispatchScrollCaptureSearch(Rect(0, 0, v.width, v.height), android.graphics.Point(0, 0), java.util.function.Consumer { t: android.view.ScrollCaptureTarget -> all += t }) }; Thread.sleep(300); return all.size }
+        fun offered(): Int { var n = 0; ui { n = LongShots.offered(w.toInt(), h.toInt()) }; Thread.sleep(300); return n }
         list(); assertEquals("a page that may close can't be photographed while it scrolls", 0, offered()); tag("Settings").click(); tag("Gestures"); assertEquals(0, offered())
         // as someone would: a screenshot on the way home
         for (i in 0..5) { list(); sh("input keyevent 120"); Thread.sleep(150L * i); button() }; Thread.sleep(3000); clean("home after screenshots on the way") }
@@ -100,3 +100,7 @@ class RushTest : Walk() {
         sh("appops set $pkg SYSTEM_ALERT_WINDOW deny"); ui { Above.check(ctx) }
     }
 }
+
+/** In a class of its own, because Android 9 doesn't know these and would refuse the whole test. */
+@android.annotation.TargetApi(31)
+private object LongShots { fun offered(w: Int, h: Int): Int { var n = 0; for (v in android.view.inspector.WindowInspector.getGlobalWindowViews().filter { it.width > w / 2 && it.height > h / 2 }) v.dispatchScrollCaptureSearch(Rect(0, 0, v.width, v.height), android.graphics.Point(0, 0), java.util.function.Consumer { _: android.view.ScrollCaptureTarget -> n++ }); return n } }
