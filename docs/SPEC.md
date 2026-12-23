@@ -105,4 +105,6 @@ Android only lets same-key apps talk like this when all of them are signed with 
 ## How it is checked
 - `core`: rules and share codes, on every build.
 - Emulator run (`.github/workflows/emulator.yml`): the app is used like a person would, with a picture of every screen, then the real build is stopped on purpose, hammered with random taps and measured while idle.
+- An ordinary day, on Android 9, 12, 14, 15 and 16: leaving home and coming back in every usual way, while typing, in full screen, on its side, in a split screen, after a call, a lock or a restart. Home has to be clean each time: no keyboard, no page, card or panel left over.
+- Updates are tried from older builds that were set up and used. Nothing may be lost.
 - Only a real phone can show: battery over a day, how the brand's own gesture bar behaves, real icon packs, and feel.
