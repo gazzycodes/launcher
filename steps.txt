@@ -1,0 +1,72 @@
+--------- beginning of main
+12-23 20:27:48.403 I/TestRunner( 2536): run started: 2 tests
+12-23 20:27:48.404 I/TestRunner( 2536): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 20:28:06.915 I/Tour    ( 2536): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:28:07.329 I/Tour    ( 2536): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:28:07.739 I/Tour    ( 2536): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:28:07.910 I/Tour    ( 2536): c0-charging 192:0/0 843:0/5 1367:0/12 1791:0/21 2244:29/38 2467:66/45 
+12-23 20:28:09.553 I/Tour    ( 2536): sound mode 1
+12-23 20:28:10.457 I/Tour    ( 2536): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:28:10.777 I/Tour    ( 2536): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:28:11.217 I/Tour    ( 2536): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:28:14.407 I/Tour    ( 2536): c1-ringing 294:0/89 556:0/96 720:6/99 1100:51/113 1527:0/127 1908:0/136 2200:0/145 2447:51/151 2761:52/159 3169:0/170 3495:0/176 4037:3/187 4405:51/193 4849:0/204 
+12-23 20:29:15.218 I/Tour    ( 2536): gone 1047 ms after the screen went off
+12-23 20:29:18.953 I/Tour    ( 2536): good after the screen went off
+12-23 20:29:19.084 I/TestRunner( 2536): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 20:29:19.558 I/TestRunner( 2536): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 20:29:52.265 I/Tour    ( 2536): locked true
+12-23 20:29:53.561 I/Tour    ( 2536): windows 
+12-23 20:29:53.803 I/Tour    ( 2536): windows 
+12-23 20:29:54.373 I/Tour    ( 2536): windows 
+12-23 20:29:54.696 I/Tour    ( 2536): windows 
+12-23 20:29:58.086 I/Tour    ( 2536): d0-dark 223:0/1688 507:0/1688 940:-1/1688 1455:0/1688 1832:9/1688 2173:100/1688 2342:100/1688 2466:100/1688 2603:100/1688 2699:100/1688 2853:100/1688 3089:100/1688 3297:100/1688 3467:100/1688 3619:62/1688 3872:26/1688 4128:0/1688 4643:off 0/1688 4987:off -1/1688 5263:off -1/1688 
+12-23 20:30:43.592 I/Tour    ( 2536): dark again after 45 s: false
+12-23 20:30:43.640 I/Tour    ( 2536): power mWakefulness=Awake mStayOn=false mMinimumScreenOffTimeoutConfig=10000 mAttentiveTimeoutConfig=-1 mAttentiveTimeoutSetting=-1 mScreenOffTimeoutSetting=60000 mSleepTimeoutSetting=-1 mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false) mStayOnWhilePluggedInSetting=0 mUserActivityTimeoutOverrideFromWindowManager=-1 PARTIAL_WAKE_LOCK              '*job*/com.android.dialer/com.android.voicemail.impl.scheduling.TaskSchedulerJobService' ACQ=-1m25s798ms LONG (uid=1000 pid=517 ws=WorkSource{10097}) mEffectivePostDimTimeout=0
+12-23 20:30:43.640 I/Tour    ( 2536): keyguard false
+12-23 20:31:00.386 I/Tour    ( 2536): battery saver true
+12-23 20:31:09.275 I/Tour    ( 2536): good after lights in the dark
+12-23 20:31:09.278 I/Tour    ( 2536): asleep: false
+12-23 20:31:22.859 I/Tour    ( 2536): good touched while they shine
+12-23 20:31:24.191 E/TestRunner( 2536): failed: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 20:31:24.192 E/TestRunner( 2536): ----- begin exception -----
+12-23 20:31:24.192 E/TestRunner( 2536): java.lang.AssertionError: 
+12-23 20:31:24.192 E/TestRunner( 2536): the screen stayed on
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 20:31:24.192 E/TestRunner( 2536): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-23 20:31:24.192 E/TestRunner( 2536): ----- end exception -----
+12-23 20:31:24.193 I/TestRunner( 2536): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 20:31:24.486 I/TestRunner( 2536): run finished: 2 tests, 1 failed, 0 ignored
