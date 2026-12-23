@@ -1,0 +1,64 @@
+--------- beginning of main
+12-23 21:27:05.612 I/TestRunner( 2418): run started: 7 tests
+12-23 21:27:05.613 I/TestRunner( 2418): started: g_dragToReorder(com.uruj.launcher.TourTest)
+12-23 21:27:28.596 I/TestRunner( 2418): finished: g_dragToReorder(com.uruj.launcher.TourTest)
+12-23 21:27:29.860 I/TestRunner( 2418): started: h_share(com.uruj.launcher.TourTest)
+12-23 21:27:49.651 I/TestRunner( 2418): finished: h_share(com.uruj.launcher.TourTest)
+12-23 21:27:51.897 I/TestRunner( 2418): started: k_scenes(com.uruj.launcher.TourTest)
+12-23 21:28:23.616 I/TestRunner( 2418): finished: k_scenes(com.uruj.launcher.TourTest)
+12-23 21:28:24.881 I/TestRunner( 2418): started: l_power(com.uruj.launcher.TourTest)
+12-23 21:28:45.772 I/Tour    ( 2418): pop-ups
+12-23 21:28:46.052 I/Tour    ( 2418): icons
+12-23 21:28:47.723 I/Tour    ( 2418): colours
+12-23 21:28:58.953 I/Tour    ( 2418): freeze
+12-23 21:29:03.098 I/Tour    ( 2418): limit
+12-23 21:29:03.157 I/Tour    ( 2418): clear all
+12-23 21:29:12.957 I/TestRunner( 2418): finished: l_power(com.uruj.launcher.TourTest)
+12-23 21:29:13.947 I/TestRunner( 2418): started: o_swipes(com.uruj.launcher.TourTest)
+12-23 21:29:59.080 I/TestRunner( 2418): finished: o_swipes(com.uruj.launcher.TourTest)
+12-23 21:30:00.075 I/TestRunner( 2418): started: w_doubleTap(com.uruj.launcher.TourTest)
+12-23 21:31:16.118 I/TestRunner( 2418): finished: w_doubleTap(com.uruj.launcher.TourTest)
+12-23 21:31:17.003 I/TestRunner( 2418): started: za_thumb(com.uruj.launcher.TourTest)
+12-23 21:31:56.382 E/TestRunner( 2418): failed: za_thumb(com.uruj.launcher.TourTest)
+12-23 21:31:56.382 E/TestRunner( 2418): ----- begin exception -----
+12-23 21:31:56.382 E/TestRunner( 2418): java.lang.AssertionError: the row is there
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at com.uruj.launcher.TourTest.za_thumb(TourTest.kt:267)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 21:31:56.382 E/TestRunner( 2418): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+12-23 21:31:56.383 E/TestRunner( 2418): ----- end exception -----
+12-23 21:31:56.383 I/TestRunner( 2418): finished: za_thumb(com.uruj.launcher.TourTest)
+12-23 21:31:57.135 I/TestRunner( 2418): run finished: 7 tests, 1 failed, 0 ignored
