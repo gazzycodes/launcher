@@ -35,15 +35,15 @@ class FilmTest : Walk() {
 
     // ---- the camera ----
     private inner class Cam(name: String) {
-        private inner class Shot(val b: Bitmap) { private var users = 2; @Synchronized fun drop() { if (--users == 0) b.recycle() } }
         private val dir = File(ctx.getExternalFilesDir(null), "film/$name").apply { deleteRecursively(); mkdirs() }; private val log = StringBuffer("slow $slow size ${dev.displayWidth} ${dev.displayHeight}\n"); @Volatile private var on = true; private var n = 0
-        private val pool = ThreadPoolExecutor(3, 3, 1, TimeUnit.SECONDS, ArrayBlockingQueue(5), ThreadPoolExecutor.CallerRunsPolicy())
-        private val eye = Thread { var last: Shot? = null
+        // pictures go to the disk just as they are, because squeezing them would take the time that the launcher needs to draw
+        private val free = ArrayBlockingQueue<java.nio.ByteBuffer>(6).apply { repeat(6) { add(java.nio.ByteBuffer.allocateDirect(dev.displayWidth * dev.displayHeight * 4)) } }; private val pen = Executors.newFixedThreadPool(2)
+        private val eye = Thread { var last: Bitmap? = null
             while (on) { val a = SystemClock.uptimeMillis(); val b = ua.takeScreenshot() ?: continue; val z = SystemClock.uptimeMillis()
-                if (last != null && last.b.sameAs(b)) b.recycle() else { val s = Shot(b); last?.drop(); last = s; val i = n++; pool.execute { File(dir, "%05d.webp".format(i)).outputStream().buffered(1 shl 16).use { o -> @Suppress("NewApi") s.b.compress(Bitmap.CompressFormat.WEBP_LOSSLESS, 0, o) }; s.drop() } }
+                if (last != null && last.sameAs(b)) b.recycle() else { last?.recycle(); last = b; val i = n++; val m = free.take(); m.clear(); b.copyPixelsToBuffer(m); m.flip(); pen.execute { java.io.FileOutputStream(File(dir, "%05d.raw".format(i))).channel.use { it.write(m) }; free.put(m) } }
                 log.append("F ${n - 1} $a $z\n") } }.apply { priority = Thread.MAX_PRIORITY; start() }
         fun mark(what: String, x: Float = -1f, y: Float = -1f) { log.append("M ${SystemClock.uptimeMillis()} $what $x $y\n") }
-        fun cut() { on = false; eye.join(); pool.shutdown(); pool.awaitTermination(120, TimeUnit.SECONDS); File(dir, "log.txt").writeText(log.toString()); note("take done: $n pictures") }
+        fun cut() { on = false; eye.join(); pen.shutdown(); pen.awaitTermination(120, TimeUnit.SECONDS); File(dir, "log.txt").writeText(log.toString()); note("take done: $n pictures") }
     }
     private var cam: Cam? = null
     private fun film(name: String, f: Cam.() -> Unit) { note("take $name"); val c = Cam(name); cam = c; Thread.sleep(400); try { c.mark("start"); c.f(); c.mark("end") } catch (e: Throwable) { shot("fail-$name"); note("take $name: $e"); c.mark("failed"); wrong += "$name: $e" } finally { c.cut(); cam = null } }
@@ -85,10 +85,10 @@ class FilmTest : Walk() {
     private var keeper: Job? = null
     private fun stage(k: HomeState.() -> HomeState = { this }, p: Prefs = Prefs(), h: Int = 10, m: Int = 9) {
         com.uruj.launcher.ui.Meet.quiet = true; sh("settings put secure immersive_mode_confirmations confirmed"); sh("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); dev.pressHome(); val end = SystemClock.uptimeMillis() + 60_000; while ((desk.apps.all.value?.count { it.pkg.startsWith("app.demo.") } ?: 0) < 28 && SystemClock.uptimeMillis() < end) Thread.sleep(300)
-        demo("enter"); demo("notifications", "-e visible false"); demo("network", "-e wifi show -e level 4 -e fully true"); demo("network", "-e mobile show -e datatype none -e level 4 -e fully true"); demo("battery", "-e level 82 -e plugged false -e powersave false"); demo("status", "-e alarm hide -e bluetooth hide -e location hide -e volume hide -e mute hide -e sync hide -e eri hide -e tty hide -e speakerphone hide")
+        demo("enter"); demo("notifications", "-e visible false"); demo("network", "-e wifi show -e level 4 -e fully true"); demo("network", "-e mobile show -e datatype not -e level 4 -e fully true"); demo("battery", "-e level 82 -e plugged false -e powersave false"); demo("status", "-e alarm hide -e bluetooth hide -e location hide -e volume hide -e mute hide -e sync hide -e eri hide -e tty hide -e speakerphone hide")
         clock(h, m); desk.choose("net", "unlocks"); val apps = desk.apps.all.value!!; ui { store.update { it.copy(setupDone = true, home = names.map(::key), hidden = apps.filter { !it.pkg.startsWith("app.demo.") }.map { it.key }.toSet(), board = emptyList(), pieces = emptyMap(), scenes = emptyList(), saved = emptyList(), own = emptyMap(), folders = emptyMap(), nudges = emptyMap(), clockColor = null, prefs = p.copy(met = setOf("pay", "ring", "hint"))).k() } }
         keeper?.cancel(); keeper = scope.launch { while (isActive) { runCatching { day() }; delay(40) } }
-        ui { com.uruj.launcher.Above.check(ctx) }; home(); if (keys()) dev.pressBack(); home(); Thread.sleep(2500)
+        ui { com.uruj.launcher.Above.check(ctx) }; home(); if (keys()) dev.pressBack(); home(); if ("Deck" in MainActivity.where || has("Skip to the dials", 600)) { tag("Skip to the dials").click(); tag("Shuffle"); dev.pressBack(); home() }; Thread.sleep(2500)
     }
     @After fun strike() { keeper?.cancel(); speedBack() }
     private fun speedBack() { sh("settings put global animator_duration_scale 1") }
@@ -118,7 +118,7 @@ class FilmTest : Walk() {
     /** The list of all apps comes with the finger, scrolls, jumps to a letter and leaves. */
     @Test fun apps() { stage({ set("Candy shop").wear(this) }, bare); speed(14f); sh("settings put secure long_press_timeout 30000")
         film("apps") { rest(100); Hand(w * .55f, h * .8f).nudge(0f, -50f).to(w * .55f, h * .24f, 900).lift(); rest(700); clock(10, 9); Hand(w * .6f, h * .72f).nudge(0f, -45f).to(w * .6f, h * .3f, 900).lift(); rest(250); clock(10, 9)
-            val b = tag("App or command").visibleBounds; val f = Hand(b.left + 60f, b.exactCenterY()).nudge(45f, 0f).to(b.left + b.width() * .52f, b.exactCenterY(), 1100).stay(250); f.lift(); rest(700); clock(10, 9); dev.pressBack(); rest(350); Hand(w * .5f, h * .3f).nudge(0f, 45f).to(w * .5f, h * .85f, 800).lift(); rest(500) }
+            val b = tag("App or command").visibleBounds; val f = Hand(b.left + 60f, b.exactCenterY()).nudge(45f, 0f).to(b.left + b.width() * .455f, b.exactCenterY(), 1100).stay(250); f.lift(); rest(700); clock(10, 9); dev.pressBack(); rest(350); Hand(w * .5f, h * .3f).nudge(0f, 45f).to(w * .5f, h * .85f, 800).lift(); rest(500) }
         sh("settings put secure long_press_timeout 400") }
     @Test fun lists() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Cobalt arcade", "Poppy print", "Monolith", "Neon noir", "Deep sea", "Rice paper")) { speed(1f); stage({ set(n).wear(this) }, bare); speed(14f); film("list-" + n.lowercase().replace(' ', '-')) { rest(60); Hand(w * .55f, h * .8f).nudge(0f, -50f).to(w * .55f, h * .24f, 750).lift(); rest(600) } }; sh("settings put secure long_press_timeout 400") }
     /** The ring: a notification, a call, and the card it opens. */

@@ -20,6 +20,6 @@ adb shell am force-stop com.google.android.gms 2>/dev/null
 for t in "$@"; do
   timeout 1500 adb shell am instrument -w -e class com.uruj.launcher.FilmTest#$t $P.test/androidx.test.runner.AndroidJUnitRunner | tee $O/$t.txt; grep -q '^OK (' $O/$t.txt || code=1
   adb exec-out screencap -p > $O/$t-end.png
-  adb pull /sdcard/Android/data/$P/files/film $O/ >/dev/null 2>&1; adb pull /sdcard/Android/data/$P/files/shots $O/ >/dev/null 2>&1; adb shell rm -rf /sdcard/Android/data/$P/files/film
+  adb pull /sdcard/Android/data/$P/files/film $O/ >/dev/null 2>&1; adb pull /sdcard/Android/data/$P/files/shots $O/ >/dev/null 2>&1; adb shell rm -rf /sdcard/Android/data/$P/files/film; python3 tools/promo/pack.py $O; rm -rf $O/film
 done
 adb logcat -d -v brief AndroidRuntime:E '*:S' > $O/crashes.txt; adb logcat -d -v time Film:I '*:S' > $O/steps.txt; exit $code
