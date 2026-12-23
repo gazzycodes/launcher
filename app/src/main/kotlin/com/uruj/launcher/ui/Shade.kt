@@ -13,6 +13,7 @@ import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +59,8 @@ private fun ago(at: Long): String { val m = (System.currentTimeMillis() - at) / 
         Slide("Volume", vol, 0..100) { vol = it; quick.volume(it) }
         if (canLight) Slide("Brightness", light, 0..100) { v -> light = v; scope.launch(Dispatchers.IO) { quick.light(v) } }
         play?.let { p -> Card { Row(Modifier.fillMaxWidth().padding(12.dp, 4.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f).clickable { if (p.open()) close() }) { Text(p.title, lines = 1); if (p.by.isNotEmpty()) Text(p.by, size = 14.sp, color = s.dim, lines = 1) }; Round(Glyphs.PREV, "Previous", { p.back() }); Round(if (p.on) Glyphs.PAUSE else Glyphs.PLAY, if (p.on) "Pause" else "Play", { p.toggle() }, on = true); Round(Glyphs.SKIP, "Next", { p.next() }) } } }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("notes"), contentPadding = PaddingValues(vertical = 6.dp)) {
+        val list = rememberLazyListState(); remember(notes.firstOrNull()?.key) { androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation { if (!list.canScrollBackward) list.requestScrollToItem(0) } } // something new comes in on top, in view
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("notes"), list, contentPadding = PaddingValues(vertical = 6.dp)) {
             if (notes.isEmpty()) item(key = "none") { val ok = remember(turn) { Alerts.allowed(desk.ctx) }; Column(Modifier.padding(16.dp, 18.dp), Arrangement.spacedBy(10.dp)) { Text(if (ok) "Nothing is waiting." else "It can't see your notifications yet.", size = 16.sp, color = s.dim); if (!ok) Pill("Allow it", { close(); start(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }, main = true) } }
             items(notes, key = { it.key }) { n -> NoteCard(n, cells[n.pkg], apps?.firstOrNull { it.pkg == n.pkg }?.name ?: n.pkg.substringAfterLast('.'), { if (n.open?.go() == true) { if (!n.stays) Alerts.dismiss(n.key); close() } }, { a, w -> if (w != null) Alerts.reply(desk.ctx, a, w) else if (a.run.go() && Build.VERSION.SDK_INT >= 31 && a.run.isActivity) close() }) }
         }
