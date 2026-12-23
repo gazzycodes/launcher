@@ -1,0 +1,62 @@
+
+com.uruj.launcher.EdgeTest:
+Error in a_editor(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: it says what it needs first
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.EdgeTest.a_editor(EdgeTest.kt:36)
+
+Error in b_notice(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:46)
+
+Error in d_darkPhone(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: 
+the screen stayed on
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+Error in f_asksFirst(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: "Apps" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.EdgeTest.f_asksFirst(EdgeTest.kt:75)
+.
+
+Time: 256.579
+There were 5 failures:
+1) a_editor(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: it says what it needs first
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.EdgeTest.a_editor(EdgeTest.kt:36)
+2) b_notice(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:46)
+3) d_darkPhone(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: not again at once
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.EdgeTest.d_darkPhone(EdgeTest.kt:62)
+4) d_darkPhone(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: 
+the screen stayed on
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+5) f_asksFirst(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: "Apps" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.EdgeTest.f_asksFirst(EdgeTest.kt:75)
+
+FAILURES!!!
+Tests run: 5,  Failures: 5
+
+
