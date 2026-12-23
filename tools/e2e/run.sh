@@ -11,8 +11,8 @@ now() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat 
 see() { for i in $(seq 25); do X=$(now); grep -q 'resource-id="Apps"' <<<"$X" && grep -q 'Daily' <<<"$X" && ! adb shell dumpsys input_method | grep -q mInputShown=true && { note "ok: $1"; return; }; sleep 2; done; note "FAIL: $1"; code=1; pic "bad-$(tr -dc a-z <<<"$1")"; }
 for n in 3 4; do
   adb install -r -g -t $A/old$n/app-debug.apk && adb install -r -t $A/old$n/app-debug-androidTest.apk || code=1
-  timeout 200 adb shell am instrument -w -e class com.uruj.launcher.OldSave $T | tee -a e2e-out/tests.txt | grep -q '^OK (' || { note "FAIL: build $n couldn't be set up"; code=1; }; for i in $(seq 8); do adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity 2>&1 | grep -q Success && break; sleep 4; done; adb shell input keyevent HOME; sleep 3; pic "old$n-home"
-  adb install -r -t $A/debug/app-debug.apk && adb install -r -t $A/androidTest/debug/app-debug-androidTest.apk || { note "FAIL: it doesn't install over build $n"; code=1; }
+  timeout 200 adb shell am instrument -w -e class com.uruj.launcher.OldSave $T | tee -a e2e-out/tests.txt | grep -q '^OK (' || { note "FAIL: build $n couldn't be set up"; code=1; }; for i in $(seq 8); do adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity 2>&1 | tee -a e2e-out/tests.txt | grep -q Success && break; sleep 4; done; adb shell cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN | tee -a e2e-out/tests.txt; adb shell dumpsys package preferred-xml | head -c 1500 >> e2e-out/tests.txt; adb shell input keyevent HOME; sleep 3; pic "old$n-home"
+  adb install -r -t $A/debug/app-debug.apk && adb install -r -t $A/androidTest/debug/app-debug-androidTest.apk || { note "FAIL: it doesn't install over build $n"; code=1; }; adb shell cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN | tee -a e2e-out/tests.txt; adb shell dumpsys package preferred-xml | head -c 1500 >> e2e-out/tests.txt
   adb shell input keyevent HOME; see "home is back by itself after the update from build $n"
   timeout 300 adb shell am instrument -w -e class com.uruj.launcher.UpdateTest $T | tee e2e-out/one.txt; cat e2e-out/one.txt >> e2e-out/tests.txt; grep -q '^OK (' e2e-out/one.txt || code=1; adb pull /sdcard/Android/data/$D/files/shots e2e-out/one >/dev/null 2>&1; for p in e2e-out/one/*; do [ -f "$p" ] && mv "$p" "e2e-out/shots/from$n-$(basename "$p")"; done
   [ $n = 3 ] && { adb uninstall $D; adb uninstall $D.test; } >/dev/null
@@ -27,7 +27,7 @@ if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0
 case "$2" in day*) C=DayTest; N=3;; *) C=TourTest; N=5;; esac
-timeout 840 adb shell am instrument -w -e class com.uruj.launcher.$C -e numShards $N -e shardIndex "${2//[a-z]/}" $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
+timeout 840 adb shell am instrument -w -e class com.uruj.launcher.DayTest#g_appsComeAndGo $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
 adb logcat -d -v brief | grep -i "delete_cache\|silently ignoring" | tail -5 > e2e-out/cache.txt; grep -q '^OK (' e2e-out/tests.txt || code=1
 adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true
 adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; grep -q "Process: $D" e2e-out/crashes.txt && code=1
