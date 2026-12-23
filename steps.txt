@@ -1,0 +1,99 @@
+--------- beginning of main
+12-23 11:53:31.351 I/TestRunner( 2638): run started: 5 tests
+12-23 11:53:31.355 I/TestRunner( 2638): started: b2_nothingHiddenTakesTheKeys(com.uruj.launcher.DayTest)
+12-23 11:53:52.911 I/Tour    ( 2638): good typed, then home
+12-23 11:53:56.481 I/Tour    ( 2638): good the Tab key on home
+12-23 11:53:58.742 I/Tour    ( 2638): good a letter from a real keyboard on home
+12-23 11:54:02.969 I/Tour    ( 2638): good home from an app that was used with keys
+12-23 11:54:07.194 I/TestRunner( 2638): finished: b2_nothingHiddenTakesTheKeys(com.uruj.launcher.DayTest)
+12-23 11:54:08.565 I/TestRunner( 2638): started: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-23 11:54:26.740 I/Tour    ( 2638): good opened from search, home button
+12-23 11:54:36.635 I/Tour    ( 2638): good opened from search, back
+12-23 11:54:56.775 I/Tour    ( 2638): that swipe ended in the recent apps
+12-23 11:54:59.332 I/Tour    ( 2638): good opened from search, swipe home
+12-23 11:55:17.826 I/Tour    ( 2638): good opened with the keyboard's own button
+12-23 11:55:17.861 I/TestRunner( 2638): finished: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-23 11:55:18.226 I/TestRunner( 2638): started: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-23 11:55:29.453 I/Tour    ( 2638): good opened from the list
+12-23 11:55:35.931 I/Tour    ( 2638): good opened from home
+12-23 11:55:44.315 I/Tour    ( 2638): good opened from a folder
+12-23 11:55:56.551 I/Tour    ( 2638): good home with the edge panel open
+12-23 11:56:12.013 I/Tour    ( 2638): that swipe ended in the recent apps
+12-23 11:56:14.509 I/Tour    ( 2638): good swipe home with the edge panel open
+12-23 11:56:21.089 I/Tour    ( 2638): good home with the shade open
+12-23 11:56:26.815 I/Tour    ( 2638): that swipe ended in the recent apps
+12-23 11:56:29.260 I/Tour    ( 2638): good swipe home with the shade open
+12-23 11:56:36.844 I/Tour    ( 2638): good home while answering in the shade
+12-23 11:56:45.398 I/Tour    ( 2638): good opened from a notification
+12-23 11:56:49.094 I/Tour    ( 2638): good home on home with the shade open
+12-23 11:56:59.010 I/Tour    ( 2638): good a widget on home
+12-23 11:56:59.033 I/TestRunner( 2638): finished: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-23 11:56:59.514 I/TestRunner( 2638): started: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 11:57:21.363 I/Tour    ( 2638): updating com.google.android.calendar: Success
+12-23 11:57:26.334 I/Tour    ( 2638): good after an app was updated
+12-23 11:57:37.894 I/Tour    ( 2638): good after an app was off and on
+12-23 11:57:37.918 I/TestRunner( 2638): finished: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 11:57:38.417 I/TestRunner( 2638): started: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 11:58:05.127 I/Tour    ( 2638): good back button from Explore
+12-23 11:58:13.818 I/Tour    ( 2638): good back button from Finished sets
+12-23 11:58:22.246 I/Tour    ( 2638): good back button from Gestures
+12-23 11:58:30.878 I/Tour    ( 2638): good back button from Icons and badges
+12-23 11:58:38.711 I/Tour    ( 2638): good back button from Scenes
+12-23 11:58:47.059 I/Tour    ( 2638): good back button from Power tools
+12-23 11:58:55.460 I/Tour    ( 2638): good back button from Over other apps
+12-23 11:59:03.355 I/Tour    ( 2638): good back button from Hidden apps
+12-23 11:59:09.877 I/Tour    ( 2638): good back button from Apps on home
+12-23 11:59:14.043 I/Tour    ( 2638): good back button from the list
+12-23 11:59:16.953 I/Tour    ( 2638): good back button from the dials
+12-23 11:59:20.563 I/Tour    ( 2638): good back button from a held app
+12-23 11:59:25.319 I/Tour    ( 2638): good back button from the widgets page
+12-23 11:59:28.339 I/Tour    ( 2638): good back button on home itself
+12-23 11:59:46.365 I/Tour    ( 2638): Android let that back swipe pass, so once more
+12-23 11:59:51.996 I/Tour    ( 2638): good back swipe from Explore
+12-23 12:00:00.817 I/Tour    ( 2638): good back swipe from Finished sets
+12-23 12:00:08.675 I/Tour    ( 2638): good back swipe from Gestures
+12-23 12:00:15.399 E/TestRunner( 2638): failed: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 12:00:15.399 E/TestRunner( 2638): ----- begin exception -----
+12-23 12:00:15.399 E/TestRunner( 2638): java.lang.AssertionError: "app list" isn't on screen
+12-23 12:00:15.399 E/TestRunner( 2638): 	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at com.uruj.launcher.Walk.list(Walk.kt:81)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at com.uruj.launcher.DayTest.i_backEverywhere(DayTest.kt:114)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 12:00:15.399 E/TestRunner( 2638): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-23 12:00:15.399 E/TestRunner( 2638): ----- end exception -----
+12-23 12:00:15.400 I/TestRunner( 2638): finished: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 12:00:15.971 I/TestRunner( 2638): run finished: 5 tests, 1 failed, 0 ignored

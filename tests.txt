@@ -1,0 +1,23 @@
+
+com.uruj.launcher.DayTest:....
+Error in i_backEverywhere(com.uruj.launcher.DayTest):
+java.lang.AssertionError: "app list" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Walk.list(Walk.kt:81)
+	at com.uruj.launcher.DayTest.i_backEverywhere(DayTest.kt:114)
+
+
+Time: 404.619
+There was 1 failure:
+1) i_backEverywhere(com.uruj.launcher.DayTest)
+java.lang.AssertionError: "app list" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Walk.list(Walk.kt:81)
+	at com.uruj.launcher.DayTest.i_backEverywhere(DayTest.kt:114)
+
+FAILURES!!!
+Tests run: 5,  Failures: 1
+
+
