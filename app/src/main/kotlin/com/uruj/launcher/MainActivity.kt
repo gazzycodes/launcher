@@ -83,7 +83,12 @@ class MainActivity : ComponentActivity() {
         if (!store.state.value.setupDone) panel = Panel.Deck(0); take(intent)
     }
     private fun restart() { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)); finish(); android.os.Process.killProcess(android.os.Process.myPid()) }
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (!started) return; if (!take(i) && panel !is Panel.Deck && panel !is Panel.Setup && !(panel is Panel.Permit && away)) { home.swipes?.forget(); panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false) } }
+    private fun l(t: String) = android.util.Log.i("Tour", t + " panel " + panel::class.simpleName)
+    override fun onPause() { super.onPause(); l("PAUSE") }
+    override fun onResume() { super.onResume(); l("RESUME") }
+    override fun onUserLeaveHint() { super.onUserLeaveHint(); l("LEAVEHINT") }
+    override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { if (e.actionMasked != 2) l("touch ${e.actionMasked} ${e.x.toInt()} ${e.y.toInt()} src ${e.source}"); return super.dispatchTouchEvent(e) }
+    override fun onNewIntent(i: Intent) { l("NEWINTENT $i"); super.onNewIntent(i); if (!started) return; if (!take(i) && panel !is Panel.Deck && panel !is Panel.Setup && !(panel is Panel.Permit && away)) { home.swipes?.forget(); panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false) } }
     /** A look's link or code, from a scanned QR or another app. */
     private fun take(i: Intent?): Boolean { val page = if (i?.component?.className?.endsWith(".OverSettings") == true) "over" else i?.takeIf { it.action == EDIT }?.getStringExtra("page"); if (page != null && page in setOf("over", "ring", "edge", "extras")) { i!!.action = Intent.ACTION_MAIN; if (store.state.value.setupDone) { val now = android.os.SystemClock.elapsedRealtime(); panel = Panel.Setting(page, if (!shown || now - shownAt < 900) Panel.Away else panel.let { if (it is Panel.Setting) it.from else it }) }; return store.state.value.setupDone }
         val t = i?.takeIf { it.action == Intent.ACTION_VIEW }?.dataString ?: return false; val k = ShareCode.find(t.removePrefix(Minis.SCHEME)) ?: return false; if (store.state.value.setupDone) panel = Panel.Load(k) else store.update { it.copy(look = k) }; i.action = Intent.ACTION_MAIN; i.data = null; return true }
@@ -92,7 +97,7 @@ class MainActivity : ComponentActivity() {
     private var shown = false; private var shownAt = 0L
     override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check() }
     override fun onStop() { super.onStop(); if (!started) return; shown = false; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() } }
-    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
+    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); l("FOCUS $f"); if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
 
     // ---- bars and room ----
     private fun read(i: WindowInsets) { if (Build.VERSION.SDK_INT >= 30) { val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); insetTop = b.top; insetBottom = b.bottom } else @Suppress("DEPRECATION") { val r = frame.rootWindowInsets ?: i; insetTop = maxOf(r.systemWindowInsetTop, r.stableInsetTop.takeIf { store.state.value.prefs.showStatusBar } ?: 0); insetBottom = maxOf(r.stableInsetBottom, r.systemWindowInsetBottom.takeIf { it < 100 * resources.displayMetrics.density } ?: 0) }; pads(store.state.value) }

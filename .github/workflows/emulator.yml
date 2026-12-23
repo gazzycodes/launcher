@@ -7,7 +7,7 @@ on:
     inputs:
       apis: { description: "Android versions", default: "[28, 31, 34, 35]" }
   push:
-    branches: [emulator]
+    branches: [emulator, probe2]
 
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0, walk1, walk2, walk3, release] }
+      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -61,4 +61,4 @@ jobs:
         run: |
           mkdir -p e2e-out && cd e2e-out && git init -q -b review && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Android API ${{ matrix.api }}, ${{ matrix.part }}, ${{ github.sha }}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:review-api${{ matrix.api }}-${{ matrix.part }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:probe2-api${{ matrix.api }}-${{ matrix.part }}
