@@ -1,0 +1,23 @@
+
+com.uruj.launcher.EdgeTest:
+Error in b_notice(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: a swipe that begins on the lights moves home's pages
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:53)
+....
+
+Time: 145.636
+There was 1 failure:
+1) b_notice(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: a swipe that begins on the lights moves home's pages
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:53)
+
+FAILURES!!!
+Tests run: 5,  Failures: 1
+
+
