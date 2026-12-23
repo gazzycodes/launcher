@@ -34,20 +34,22 @@ class FilmTest : Walk() {
     private fun note(t: String) = android.util.Log.i("Film", t)
 
     // ---- the camera ----
-    private inner class Cam(name: String) {
+    private inner class Cam(name: String, steady: Boolean = false) {
+        // the card shows how much room is left: a file as big as the pictures to come makes way for them, so that number stands still
+        private val each = dev.displayWidth * dev.displayHeight * 4L; private val sand = if (steady) java.io.RandomAccessFile(File(app.cacheDir, "sand"), "rw").also { android.system.Os.posix_fallocate(it.fd, 0, each * 140); note("sand ${it.length()}") } else null; private var left = 140L
         private val dir = File(ctx.getExternalFilesDir(null), "film/$name").apply { deleteRecursively(); mkdirs() }; private val log = StringBuffer("slow $slow size ${dev.displayWidth} ${dev.displayHeight}\n"); @Volatile private var on = true; private var n = 0
         // pictures go to the disk just as they are, because squeezing them would take the time that the launcher needs to draw
         private val free = ArrayBlockingQueue<java.nio.ByteBuffer>(6).apply { repeat(6) { add(java.nio.ByteBuffer.allocateDirect(dev.displayWidth * dev.displayHeight * 4)) } }; private val pen = Executors.newFixedThreadPool(2)
         private val eye = Thread { var last: Bitmap? = null
             // sixty and a few pictures for each second of the finished film, and the rest of the time is the launcher's
             while (on) { val a = SystemClock.uptimeMillis(); val b = ua.takeScreenshot() ?: continue; val z = SystemClock.uptimeMillis(); val spare = (slow * 13f).toLong() - (z - a)
-                if (last != null && last.sameAs(b)) b.recycle() else { last?.recycle(); last = b; val i = n++; val m = free.take(); m.clear(); b.copyPixelsToBuffer(m); m.flip(); pen.execute { java.io.FileOutputStream(File(dir, "%05d.raw".format(i))).channel.use { it.write(m) }; free.put(m) } }
+                if (last != null && last.sameAs(b)) b.recycle() else { last?.recycle(); last = b; val i = n++; val m = free.take(); m.clear(); b.copyPixelsToBuffer(m); m.flip(); pen.execute { java.io.FileOutputStream(File(dir, "%05d.raw".format(i))).channel.use { it.write(m) }; free.put(m); if (sand != null) synchronized(sand) { if (left > 0) sand.setLength(--left * each) } } }
                 log.append("F ${n - 1} $a $z\n"); if (spare > 0) Thread.sleep(spare) } }.apply { priority = Thread.MAX_PRIORITY; start() }
         fun mark(what: String, x: Float = -1f, y: Float = -1f) { log.append("M ${SystemClock.uptimeMillis()} $what $x $y\n") }
-        fun cut() { on = false; eye.join(); pen.shutdown(); pen.awaitTermination(120, TimeUnit.SECONDS); File(dir, "log.txt").writeText(log.toString()); note("take done: $n pictures") }
+        fun cut() { on = false; eye.join(); pen.shutdown(); pen.awaitTermination(120, TimeUnit.SECONDS); File(dir, "log.txt").writeText(log.toString()); note("take done: $n pictures"); sand?.close(); File(app.cacheDir, "sand").delete() }
     }
     private var cam: Cam? = null
-    private fun film(name: String, f: Cam.() -> Unit) { note("take $name"); val c = Cam(name); cam = c; Thread.sleep(400); try { c.mark("start"); c.f(); c.mark("end") } catch (e: Throwable) { shot("fail-$name"); note("take $name: $e"); c.mark("failed"); wrong += "$name: $e" } finally { c.cut(); cam = null } }
+    private fun film(name: String, steady: Boolean = false, f: Cam.() -> Unit) { note("take $name"); val c = Cam(name, steady); cam = c; Thread.sleep(400); try { c.mark("start"); c.f(); c.mark("end") } catch (e: Throwable) { shot("fail-$name"); note("take $name: $e"); c.mark("failed"); wrong += "$name: $e" } finally { c.cut(); cam = null } }
     /** Waits as long as [ms] will take in the finished video. */
     private fun rest(ms: Number) = Thread.sleep((ms.toFloat() * slow).toLong())
 
@@ -89,7 +91,7 @@ class FilmTest : Walk() {
     private fun stage(k: HomeState.() -> HomeState = { this }, p: Prefs = Prefs(), h: Int = 10, m: Int = 9) {
         com.uruj.launcher.ui.Meet.quiet = true; sh("settings put secure immersive_mode_confirmations confirmed"); sh("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); dev.pressHome(); val end = SystemClock.uptimeMillis() + 60_000; while ((desk.apps.all.value?.count { it.pkg.startsWith("app.demo.") } ?: 0) < 28 && SystemClock.uptimeMillis() < end) Thread.sleep(300)
         if (!store.state.value.setupDone || has("Skip to the dials", 900)) { tag("Skip to the dials", 15000).click(); tag("Done", 9000).click(); tag("Shuffle", 9000); dev.pressBack(); home() }
-        for (n in 1..2) { demo("enter"); Thread.sleep(700); demo("notifications", "-e visible false"); demo("network", "-e wifi show -e level 4 -e fully true"); demo("network", "-e mobile show -e datatype 5g -e level 4 -e fully true"); demo("battery", "-e level 82 -e plugged false -e powersave false"); demo("status", "-e alarm hide -e bluetooth hide -e location hide -e volume hide -e mute hide -e sync hide -e eri hide -e tty hide -e speakerphone hide"); Thread.sleep(500) }
+        for (n in 1..2) { demo("enter"); Thread.sleep(700); demo("notifications", "-e visible false"); demo("network", "-e wifi show -e level 4 -e fully true"); demo("network", "-e mobile show -e datatype lte -e level 4 -e fully true"); demo("battery", "-e level 82 -e plugged false -e powersave false"); demo("status", "-e alarm hide -e bluetooth hide -e location hide -e volume hide -e mute hide -e sync hide -e eri hide -e tty hide -e speakerphone hide"); Thread.sleep(500) }
         clock(h, m); desk.choose("net", "unlocks"); val apps = desk.apps.all.value!!; ui { store.update { it.copy(setupDone = true, home = names.map(::key), hidden = apps.filter { !it.pkg.startsWith("app.demo.") }.map { it.key }.toSet(), board = emptyList(), pieces = emptyMap(), scenes = emptyList(), saved = emptyList(), own = emptyMap(), folders = emptyMap(), nudges = emptyMap(), clockColor = null, prefs = p.copy(met = setOf("pay", "ring", "hint"))).k() } }
         keeper?.cancel(); hold = null; keeper = scope.launch { launch { while (isActive) { delay(15_000); hold?.let { (h, m) -> runCatching { sh("date 1220%02d%02d2026.01".format(h, m)) } } } }; while (isActive) { runCatching { day() }; delay(40) } }
         ui { com.uruj.launcher.Above.check(ctx) }; home(); if (keys()) dev.pressBack(); home(); Thread.sleep(2500); freeze(h, m)
@@ -134,7 +136,7 @@ class FilmTest : Walk() {
         ui { player.setCallback(object : android.media.session.MediaSession.Callback() { override fun onSkipToNext() { i++; song() } }); song(); player.isActive = true }; Thread.sleep(1500); clock(10, 9); val d = ctx.resources.displayMetrics.density
         // The card goes away by itself after six real seconds, and one opening lasts longer than that here: while it's filmed, it stays.
         val stay = scope.launch { while (true) { ui { for (v in android.view.inspector.WindowInspector.getGlobalWindowViews()) if (v is com.uruj.launcher.Island) runCatching { v.removeCallbacks(com.uruj.launcher.Island::class.java.getDeclaredField("away").apply { isAccessible = true }.get(v) as Runnable) } }; kotlinx.coroutines.delay(700) } }
-        speed(34f); film("card") { rest(120); press(u.exactCenterX(), u.exactCenterY()); rest(750); val hole = com.uruj.launcher.Over.hole(app)!!; val y = max(hole.bottom + 8 * d, 40 * d) + 25 * d; val x = w - 12 * d - 16 * d - 44 * d * .5f; press(x, y); rest(750); press(x, y); rest(750); press(w / 2, h * .7f); rest(450) }; stay.cancel(); ui { player.isActive = false; player.release() } }
+        speed(34f); film("card", true) { rest(120); press(u.exactCenterX(), u.exactCenterY()); rest(750); val hole = com.uruj.launcher.Over.hole(app)!!; val y = max(hole.bottom + 8 * d, 40 * d) + 25 * d; val x = w - 12 * d - 16 * d - 44 * d * .5f; press(x, y); rest(750); press(x, y); rest(750); press(w / 2, h * .7f); rest(450) }; stay.cancel(); ui { player.isActive = false; player.release() } }
     /** The edge panel over another app. */
     @Test fun edge() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Gold leaf", "Cobalt arcade")) { speed(1f); stage({ set(n).wear(this) }, bare.copy(edge = true)); journal(); clock(10, 9); val y = h * .43f; val d = ctx.resources.displayMetrics.density; speed(34f)
         film("edge-" + n.lowercase().replace(' ', '-')) { rest(100); val f = Hand(w - 8, y).nudge(-20 * d, 0f).to(w - 92 * d, y, 450).stay(250); f.to(w - 74 * d, y + 150 * d, 900).to(w - 74 * d, y - 60 * d, 700).stay(120); f.to(w - 6 * d, y - 60 * d, 260).lift(); rest(80); press(w * .2f, h * .8f); rest(350) } }; sh("settings put secure long_press_timeout 400") }
