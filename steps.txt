@@ -1,0 +1,89 @@
+--------- beginning of main
+12-23 11:03:08.650 I/TestRunner( 3007): run started: 2 tests
+12-23 11:03:08.651 I/TestRunner( 3007): started: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-23 11:03:29.149 I/Tour    ( 3007): BAD list, home with a finger down that is taken: All lies over home
+12-23 11:03:32.610 I/Tour    ( 3007): good home after list, home, taken
+12-23 11:03:41.591 I/Tour    ( 3007): good home after list, back, taken
+12-23 11:03:49.930 I/Tour    ( 3007): good home after list, home, lifted
+12-23 11:04:00.804 I/Tour    ( 3007): good home after list, back, lifted
+12-23 11:04:09.722 I/Tour    ( 3007): good home after board, home, taken
+12-23 11:04:17.282 I/Tour    ( 3007): good home after board, back, taken
+12-23 11:04:25.240 I/Tour    ( 3007): good home after board, home, lifted
+12-23 11:04:33.633 I/Tour    ( 3007): good home after board, back, lifted
+12-23 11:04:41.936 I/Tour    ( 3007): good home after shade, home, taken
+12-23 11:04:49.396 I/Tour    ( 3007): good home after shade, back, taken
+12-23 11:04:56.347 I/Tour    ( 3007): good home after shade, home, lifted
+12-23 11:05:03.560 I/Tour    ( 3007): good home after shade, back, lifted
+12-23 11:05:08.780 I/Tour    ( 3007): good home after half a pull, taken
+12-23 11:05:14.649 I/Tour    ( 3007): good home after half a pull, lifted
+12-23 11:05:16.027 E/TestRunner( 3007): failed: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-23 11:05:16.028 E/TestRunner( 3007): ----- begin exception -----
+12-23 11:05:16.028 E/TestRunner( 3007): java.lang.AssertionError: 
+12-23 11:05:16.028 E/TestRunner( 3007): list, home with a finger down that is taken: All lies over home
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 11:05:16.028 E/TestRunner( 3007): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 11:05:16.028 E/TestRunner( 3007): ----- end exception -----
+12-23 11:05:16.030 I/TestRunner( 3007): finished: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-23 11:05:18.046 I/TestRunner( 3007): started: c_rushOne(com.uruj.launcher.RushTest)
+12-23 11:05:45.185 I/Tour    ( 3007): good home after rush 1.0 [2 12 6 2 5 11 ]
+12-23 11:05:52.924 I/Tour    ( 3007): good home after rush 1.1 [4 9 0 8 6 ]
+12-23 11:06:00.611 I/Tour    ( 3007): good home after rush 1.2 [11 5 7 7 5 11 11 ]
+12-23 11:06:06.403 I/Tour    ( 3007): good home after rush 1.3 [6 9 12 3 ]
+12-23 11:06:13.892 I/Tour    ( 3007): good home after rush 1.4 [5 0 1 2 10 4 10 ]
+12-23 11:06:19.916 I/Tour    ( 3007): good home after rush 1.5 [5 4 3 ]
+12-23 11:06:33.451 I/Tour    ( 3007): good home after rush 1.6 [11 7 13 8 9 ]
+12-23 11:06:41.405 I/Tour    ( 3007): good home after rush 1.7 [11 6 6 13 5 ]
+12-23 11:06:46.880 I/Tour    ( 3007): good home after rush 1.8 [1 1 2 ]
+12-23 11:06:54.412 I/Tour    ( 3007): good home after rush 1.9 [2 8 13 5 1 9 10 ]
+12-23 11:07:04.844 I/Tour    ( 3007): good home after rush 1.10 [13 12 8 11 3 6 ]
+12-23 11:07:12.303 I/Tour    ( 3007): good home after rush 1.11 [13 8 3 0 1 ]
+12-23 11:07:18.236 I/Tour    ( 3007): good home after rush 1.12 [10 4 2 ]
+12-23 11:07:24.875 I/Tour    ( 3007): good home after rush 1.13 [13 5 12 ]
+12-23 11:07:34.209 I/Tour    ( 3007): good home after rush 1.14 [0 0 11 9 9 8 ]
+12-23 11:07:41.287 I/Tour    ( 3007): good home after rush 1.15 [4 8 6 4 12 ]
+12-23 11:07:48.480 I/Tour    ( 3007): good home after rush 1.16 [0 8 5 0 0 ]
+12-23 11:07:57.523 I/Tour    ( 3007): good home after rush 1.17 [10 13 7 6 9 ]
+12-23 11:08:04.322 I/Tour    ( 3007): good home after rush 1.18 [8 0 9 ]
+12-23 11:08:12.050 I/Tour    ( 3007): good home after rush 1.19 [1 6 1 13 6 5 ]
+12-23 11:08:18.125 I/Tour    ( 3007): good home after rush 1.20 [4 6 6 ]
+12-23 11:08:25.744 I/Tour    ( 3007): good home after rush 1.21 [13 1 5 10 7 ]
+12-23 11:08:32.370 I/Tour    ( 3007): good home after rush 1.22 [4 7 12 13 ]
+12-23 11:08:37.282 I/Tour    ( 3007): good home after rush 1.23 [12 13 10 ]
+12-23 11:08:44.231 I/Tour    ( 3007): good home after rush 1.24 [3 2 7 7 ]
+12-23 11:08:52.231 I/Tour    ( 3007): good home after rush 1.25 [0 9 0 13 7 12 ]
+12-23 11:08:52.473 I/TestRunner( 3007): finished: c_rushOne(com.uruj.launcher.RushTest)
+12-23 11:08:53.335 I/TestRunner( 3007): run finished: 2 tests, 1 failed, 0 ignored
