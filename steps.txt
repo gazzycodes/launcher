@@ -1,0 +1,47 @@
+--------- beginning of main
+--------- beginning of system
+12-23 11:53:55.410 I/TestRunner( 3475): run started: 5 tests
+12-23 11:53:55.413 I/TestRunner( 3475): started: b2_nothingHiddenTakesTheKeys(com.uruj.launcher.DayTest)
+12-23 11:54:18.103 I/Tour    ( 3475): good typed, then home
+12-23 11:54:21.986 I/Tour    ( 3475): good the Tab key on home
+12-23 11:54:24.523 I/Tour    ( 3475): good a letter from a real keyboard on home
+12-23 11:54:30.889 I/Tour    ( 3475): good home from an app that was used with keys
+12-23 11:54:35.514 I/TestRunner( 3475): finished: b2_nothingHiddenTakesTheKeys(com.uruj.launcher.DayTest)
+12-23 11:54:36.684 I/TestRunner( 3475): started: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-23 11:54:57.063 I/Tour    ( 3475): good opened from search, home button
+12-23 11:55:07.550 I/Tour    ( 3475): good opened from search, back
+12-23 11:55:18.075 I/Tour    ( 3475): good opened with the keyboard's own button
+12-23 11:55:18.296 I/TestRunner( 3475): finished: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-23 11:55:19.017 I/TestRunner( 3475): started: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-23 11:55:33.675 I/Tour    ( 3475): good opened from the list
+12-23 11:55:40.626 I/Tour    ( 3475): good opened from home
+12-23 11:55:48.827 I/Tour    ( 3475): good opened from a folder
+12-23 11:56:02.137 I/Tour    ( 3475): good home with the edge panel open
+12-23 11:56:06.817 I/Tour    ( 3475): good swipe home with the edge panel open
+12-23 11:56:12.778 I/Tour    ( 3475): good home with the shade open
+12-23 11:56:18.625 I/Tour    ( 3475): good swipe home with the shade open
+12-23 11:56:25.993 I/Tour    ( 3475): good home while answering in the shade
+12-23 11:56:33.863 I/Tour    ( 3475): good opened from a notification
+12-23 11:56:38.124 I/Tour    ( 3475): good home on home with the shade open
+12-23 11:56:47.051 I/Tour    ( 3475): good a widget on home
+12-23 11:56:47.073 I/TestRunner( 3475): finished: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-23 11:56:47.894 I/TestRunner( 3475): started: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 11:57:17.872 I/Tour    ( 3475): good after an app was off and on
+12-23 11:57:17.874 I/TestRunner( 3475): finished: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 11:57:18.786 I/TestRunner( 3475): started: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 11:57:36.082 I/Tour    ( 3475): good back button from Explore
+12-23 11:57:43.331 I/Tour    ( 3475): good back button from Finished sets
+12-23 11:57:51.016 I/Tour    ( 3475): good back button from Gestures
+12-23 11:57:58.508 I/Tour    ( 3475): good back button from Icons and badges
+12-23 11:58:07.578 I/Tour    ( 3475): good back button from Scenes
+12-23 11:58:16.214 I/Tour    ( 3475): good back button from Power tools
+12-23 11:58:23.367 I/Tour    ( 3475): good back button from Over other apps
+12-23 11:58:31.125 I/Tour    ( 3475): good back button from Hidden apps
+12-23 11:58:39.775 I/Tour    ( 3475): good back button from Apps on home
+12-23 11:58:44.142 I/Tour    ( 3475): good back button from the list
+12-23 11:58:47.437 I/Tour    ( 3475): good back button from the dials
+12-23 11:58:51.205 I/Tour    ( 3475): good back button from a held app
+12-23 11:58:56.271 I/Tour    ( 3475): good back button from the widgets page
+12-23 11:58:59.228 I/Tour    ( 3475): good back button on home itself
+12-23 11:58:59.231 I/TestRunner( 3475): finished: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 11:58:59.783 I/TestRunner( 3475): run finished: 5 tests, 0 failed, 0 ignored
