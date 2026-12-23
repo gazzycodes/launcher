@@ -185,6 +185,6 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     override fun getAccessibilityNodeProvider() = provider
     override fun onDetachedFromWindow() { super.onDetachedFromWindow(); run?.cancel(); fader?.cancel(); removeCallbacks(hold) }
     companion object { /** How far a page has come when home has faded away behind it. */
-        const val GONE = .42f
+        const val GONE = .3f
          private val THREAD = Executors.newSingleThreadExecutor { Thread(it, "wallpaper") } }
 }

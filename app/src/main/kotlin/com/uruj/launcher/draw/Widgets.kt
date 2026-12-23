@@ -47,7 +47,8 @@ object Widgets {
             }
             b.kind == "bar" -> {
                 val y = if (b.panel) h / 2 + 8 else h - 9; val bh = if (q.s > .75) 5f else 8f; val bw = w - 2 * p; val v = value + (if (r.missing) "" else r.unit.let { if (it.length > 1) " $it" else it }); val vw = pen.width(v, tx, 15 * ts)
-                pen.text(r.label, p, y - 9, 13 * ts, mu, 's', tx, bw - vw - 8); pen.text(v, w - p, y - 9, 15 * ts, if (r.missing) q.accent else q.ink, 'e', tx, bw * .6f); pen.rect(p, y, bw, bh, ink(q, .16), if (rd) bh / 2 else 0f); if (r.share != null && !r.missing) pen.rect(p, y, max(bw * share, if (share > 0) bh else 0f), bh, q.accent, if (rd) bh / 2 else 0f)
+                val room = bw - vw - 8 > 30 // squeezed, the number alone is worth more than half a word
+                if (room) pen.text(r.label, p, y - 9, 13 * ts, mu, 's', tx, bw - vw - 8); pen.text(v, w - p, y - 9, 15 * ts, if (r.missing) q.accent else q.ink, 'e', tx, if (room) bw * .6f else bw); pen.rect(p, y, bw, bh, ink(q, .16), if (rd) bh / 2 else 0f); if (r.share != null && !r.missing) pen.rect(p, y, max(bw * share, if (share > 0) bh else 0f), bh, q.accent, if (rd) bh / 2 else 0f)
             }
             b.type == "weather" -> { // the big tile
                 val cr = min(w * .13f, h * .15f); val f = q.pair(); val dp = pen.display(q); val e = pen.type.edges(value, f.name, f.weight); val fs = min(h * .42f / e.up, (w - 2 * p - (if (w > h * 1.15f) 2 * cr + 12 else 0f)) / e.advance)
