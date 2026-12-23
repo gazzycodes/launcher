@@ -1,0 +1,60 @@
+E/ActivityManager(  525):    +0% 2939/binder:1306_4: 0% user + 0% kernel
+E/ActivityManager(  525):   4.3% 1659/com.google.android.providers.media.module: 4.3% user + 0% kernel / faults: 44 minor
+E/ActivityManager(  525):   4.3% 1696/com.google.android.googlequicksearchbox:interactor: 4.3% user + 0% kernel / faults: 178 minor
+E/ActivityManager(  525):   4.3% 1713/com.google.android.apps.youtube.music: 4.3% user + 0% kernel / faults: 300 minor 8 major
+E/ActivityManager(  525):     4.3% 1713/s.youtube.music: 4.3% user + 0% kernel
+E/ActivityManager(  525):     4.3% 2613/BG Thread #10: 4.3% user + 0% kernel
+E/ActivityManager(  525):    +0% 2950/BG Thread #5: 0% user + 0% kernel
+E/ActivityManager(  525):    +0% 2963/BG Thread #5: 0% user + 0% kernel
+E/ActivityManager(  525):   4.3% 1751/com.google.android.youtube: 4.3% user + 0% kernel / faults: 320 minor
+E/ActivityManager(  525):   4.4% 2577/com.google.android.gm: 4.4% user + 0% kernel / faults: 324 minor 1 major
+E/ActivityManager(  525):     4.4% 2577/ogle.android.gm: 4.4% user + 0% kernel
+E/ActivityManager(  525):    +0% 2930/Primes-1: 0% user + 0% kernel
+E/ActivityManager(  525):    +0% 2941/Primes-2: 0% user + 0% kernel
+E/ActivityManager(  525):    +0% 2943/Primes-nativecr: 0% user + 0% kernel
+E/ActivityManager(  525):    +0% 2948/ogle.android.gm: 0% user + 0% kernel
+E/ActivityManager(  525):    +0% 2960/Primes-1: 0% user + 0% kernel
+E/ActivityManager(  525):    +0% 2965/Primes-1: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 2952/zygote64: 0% user + 0% kernel
+E/ActivityManager(  525): 100% TOTAL: 72% user + 25% kernel + 1.8% irq
+E/ActivityManager(  525): Unable to freeze binder for 3828: -11
+E/ActivityManager(  525): Unable to freeze binder for 4152: -11
+--------- beginning of main
+E/ActivityManager(  525): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1055:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  525): java.lang.Throwable
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  525): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  525): Cannot find package for uid: 1013
+E/ActivityManager(  525): Unable to freeze binder for 4206: -11
+E/ActivityManager(  525): Cancel pending or running compactions as system is awake
+E/ActivityManager(  525): Cancel pending or running compactions as system is awake
+E/ActivityManager(  525): Cancel pending or running compactions as system is awake
+E/ActivityManager(  525): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_UNPLUGGING from system 835:com.android.systemui/u0a165 pkg com.android.systemui
+E/ActivityManager(  525): java.lang.Throwable
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  525): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  525): Cancel pending or running compactions as system is awake
+E/ActivityManager(  525): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_PLUGGING from system 835:com.android.systemui/u0a165 pkg com.android.systemui
+E/ActivityManager(  525): java.lang.Throwable
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  525): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  525): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  525): Cancel pending or running compactions as system is awake
+E/ActivityManager(  525): Unable to freeze binder for 3879: -11
