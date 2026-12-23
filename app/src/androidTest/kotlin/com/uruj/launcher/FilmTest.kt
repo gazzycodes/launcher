@@ -159,9 +159,11 @@ class FilmTest : Walk() {
     private fun words(field: String, t: String, ms: Int = 95) { val f = tag(field); for (i in 1..t.length) { f.text = t.take(i); mark("key"); rest(ms) } }
     private fun mark(t: String) = cam?.mark(t) ?: Unit
     /** Light runs round the screen: a message on home, then the charger, then a message over another app. */
-    @Test fun lights() { for ((n, kind) in listOf("Neon noir" to com.uruj.launcher.draw.Lights.GLOW, "Deep sea" to com.uruj.launcher.draw.Lights.COMETS)) { speed(1f); val p = bare.copy(lights = true, lightKind = kind, lightWide = 70); stage({ set(n).wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); speed(34f)
+    @Test fun lightsGlow() = lights("Neon noir", com.uruj.launcher.draw.Lights.GLOW)
+    @Test fun lightsComets() = lights("Deep sea", com.uruj.launcher.draw.Lights.COMETS)
+    private fun lights(n: String, kind: Int) { speed(1f); val p = bare.copy(lights = true, lightKind = kind, lightWide = 70); stage({ set(n).wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); speed(34f)
         film("lights-" + n.lowercase().replace(' ', '-')) { rest(150); mark("note"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.NOTE) }; rest(3200); clock(10, 9); mark("power"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.POWER) }; rest(2900) } }
-        speed(1f); val p = bare.copy(lights = true, lightKind = com.uruj.launcher.draw.Lights.DASHES, lightWide = 70); stage({ set("Cobalt arcade").wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); journal(); clock(10, 9); speed(34f)
+    @Test fun lightsOver() { speed(1f); val p = bare.copy(lights = true, lightKind = com.uruj.launcher.draw.Lights.DASHES, lightWide = 70); stage({ set("Cobalt arcade").wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); journal(); clock(10, 9); speed(34f)
         film("lights-app") { rest(150); mark("note"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.NOTE) }; rest(3200) } }
     /** Words in the search bar: an app, a timer, a sum, and a wish. */
     @Test fun command() { stage({ set("Carbon").wear(this) }); tag("Apps").click(); tag("app list"); Thread.sleep(900); speed(34f)
