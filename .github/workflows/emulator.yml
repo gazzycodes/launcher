@@ -1,5 +1,5 @@
 # Uses the launcher like a person would, on Android emulators. Started by pushing to the branch "emulator" or by hand.
-# Pictures of every screen go to the branches probe11-api<N>-<part>, to look over without downloading anything.
+# Pictures of every screen go to the branches probe12-api<N>-<part>, to look over without downloading anything.
 name: Emulator tests
 
 on:
@@ -7,7 +7,7 @@ on:
     inputs:
       apis: { description: "Android versions", default: "[28, 31, 34, 35]" }
   push:
-    branches: [probe11]
+    branches: [probe12]
 
 permissions:
   contents: write
@@ -61,4 +61,4 @@ jobs:
         run: |
           mkdir -p e2e-out && cd e2e-out && git init -q -b review && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Android API ${{ matrix.api }}, ${{ matrix.part }}, ${{ github.sha }}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:probe11-api${{ matrix.api }}-${{ matrix.part }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:probe12-api${{ matrix.api }}-${{ matrix.part }}
