@@ -9,13 +9,14 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 - Widgets from any app, and a set that wears your look. Hold one to move or resize it, or to put it on home.
 - Badges as numbers or dots, or none.
 - Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
-- An edge panel and a battery ring round the camera work over every app.
+- Over every app: an edge panel with up to 24 apps and tools of your choice, your own notification shade, and a ring round the camera that follows your look, moves during calls and opens a live card. Each part of the ring can be changed.
+- Editing starts from any screen, and back returns to the same spot.
 - Shuffle for a surprise, or share a look as a short code or a QR picture.
 - It has no internet permission, so it can't send anything anywhere.
 
 ## Install
 1. Open [Releases](../../releases) on your phone and tap the `.apk` file of the newest build.
-2. Allow your browser to install apps if Android asks.
+2. Allow your browser to install apps if Android asks. In some countries Play Protect stops apps from outside a store when they can ask for accessibility or notifications. That is about where the app comes from. Turn Play Protect back on after installing.
 3. Open it, keep the looks you like, then press **Make it my home screen**.
 
 Needs Android 8 or newer. New builds install over old ones and keep your setup.
@@ -32,7 +33,8 @@ Everything is optional and can be left off.
 | Notifications | Badges on icons, and what is playing. If you switch on its own shade, it also shows what your notifications say. That stays in memory while they wait and is never saved |
 | Calendar | Your next event |
 | Physical activity | Steps today |
-| Accessibility service | The edge panel, the camera ring and the lock gesture. It asks for no screen content, so it can't read your screen |
+| Display over other apps | The camera ring, the edge panel and your own shade on top of other apps |
+| Accessibility service | Extras only: lock with a double tap, screenshots and split screen from the edge panel, and taps right on the ring. It asks for no screen content, so it can't read your screen. Google Pay and some other payment apps may refuse to pay while it is on, so leave it off if you pay by phone. One press turns it off |
 | Location | Only for a scene that waits for a place, looked up only while home is on screen |
 | Shizuku | Only for the power tools: freezing apps, clearing caches, colouring the phone, hiding status bar icons |
 

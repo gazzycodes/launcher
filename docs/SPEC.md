@@ -69,7 +69,19 @@ The same look is always the same code (`core/`), checked against the mockup's ve
 - Clearing the cache of one app from outside. Even with Shizuku, Android 14 and 15 ignore it, so the launcher opens Android's own page.
 
 ### State of the stages
-Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and Storage X-ray. From stage 4, the edge panel and a battery ring round the camera are written. The replacement shade is written: it opens on home and from the top left corner over other apps, and the top right corner still opens Android's.
+Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and Storage X-ray. Stage 4 is written.
+
+### Over other apps
+- The usual way is Android's plain permission to display over other apps. The status bar lies above such a window and takes every touch there, so a small unseen spot right under the camera stands in for the ring: tap for the card, pull for the shade, hold for the editor. It can be switched off.
+- With the accessibility extras on, the service draws instead: the ring itself takes the finger, the shade can be pulled from the top left corner of the status bar, and a double tap there locks the phone. The top right corner still opens Android's shade.
+- Turning the extras off hands everything back to the plain way at once. Some payment apps refuse to pay while any accessibility service from an unknown app is on, so nothing but the extras depends on it.
+- Locking without the extras works with Shizuku, the same as the power button. A device admin could lock too, but Android then asks for the PIN instead of a finger the next time, so that way isn't used.
+- Calls are noticed by the phone's sound mode, without any call permission. An app that calls without that mode isn't noticed.
+- The card listens to the player only while it is open.
+
+### Editing
+- Editing starts from home, the app list, the widgets page, the shade, settings or a scene. That place stays on screen above the tray and changes with it. Done, back and pushing the tray down all return there, scrolled to where it was.
+- Nothing in the editor closes when another piece is tapped; it moves to that piece.
 
 ### What a data link needs
 Tracker Map and Storage X-ray would each offer a small read-only provider that only apps signed with the same key can open:
