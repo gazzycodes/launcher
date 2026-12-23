@@ -21,6 +21,8 @@ object Above {
     fun demo() { (Hands.over() ?: mine)?.demo() }
     /** The launcher's own shade, over whatever is open. */
     fun shade(): Boolean = (Hands.over() ?: mine)?.let { it.drop(); true } ?: false
+    /** Closes whatever is open over other apps, because someone went home. */
+    fun tidy() { (Hands.over() ?: mine)?.tidy() }
     /** What is open over other apps right now. */
     fun open(): List<String> = (Hands.over() ?: mine)?.open() ?: emptyList()
     /** Things only the accessibility service can do. */

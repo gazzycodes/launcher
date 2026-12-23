@@ -1,9 +1,28 @@
 #!/usr/bin/env bash
-# Runs on the emulator. walk0 to walk4 are parts of the tests with their pictures; day0 to day2 are an ordinary day of leaving and coming home; release is the real (shrunk) build with stops and a monkey.
+# Runs on the emulator. walk0 to walk4 are parts of the tests with their pictures; day0 to day2 are an ordinary day of leaving and coming home; update puts this build over older ones and restarts the phone; release is the real (shrunk) build with stops and a monkey.
 # run.sh <api> <part>
 set -u
 mkdir -p e2e-out; code=0; P=com.uruj.launcher; D=$P.debug
 adb wait-for-device; adb logcat -c; adb shell settings put secure long_press_timeout 500; adb shell settings put global hide_error_dialogs 1
+if [ "$2" = update ]; then
+# an older build, set up and used, then this one on top; after that the launcher is stopped and the phone restarted
+A=app/build/outputs/apk; T="$D.test/androidx.test.runner.AndroidJUnitRunner"; mkdir -p e2e-out/shots; note() { echo "$*" | tee -a e2e-out/tests.txt; }
+now() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml; }; pic() { adb exec-out screencap -p > "e2e-out/shots/$1.png"; }
+see() { for i in $(seq 25); do X=$(now); grep -q 'resource-id="Apps"' <<<"$X" && grep -q 'Daily' <<<"$X" && ! adb shell dumpsys input_method | grep -q mInputShown=true && { note "ok: $1"; return; }; sleep 2; done; note "FAIL: $1"; code=1; pic "bad-$(tr -dc a-z <<<"$1")"; }
+for n in 3 4; do
+  adb install -r -g -t $A/old$n/app-debug.apk && adb install -r -t $A/old$n/app-debug-androidTest.apk || code=1
+  timeout 200 adb shell am instrument -w -e class com.uruj.launcher.OldSave $T | tee -a e2e-out/tests.txt | grep -q '^OK (' || { note "FAIL: build $n couldn't be set up"; code=1; }; adb shell input keyevent HOME; sleep 3; pic "old$n-home"
+  adb install -r -t $A/debug/app-debug.apk && adb install -r -t $A/androidTest/debug/app-debug-androidTest.apk || { note "FAIL: it doesn't install over build $n"; code=1; }
+  adb shell input keyevent HOME; see "home is back by itself after the update from build $n"
+  timeout 300 adb shell am instrument -w -e class com.uruj.launcher.UpdateTest $T | tee e2e-out/one.txt; cat e2e-out/one.txt >> e2e-out/tests.txt; grep -q '^OK (' e2e-out/one.txt || code=1; adb pull /sdcard/Android/data/$D/files/shots e2e-out/one >/dev/null 2>&1; for p in e2e-out/one/*; do [ -f "$p" ] && mv "$p" "e2e-out/shots/from$n-$(basename "$p")"; done
+  [ $n = 3 ] && { adb uninstall $D; adb uninstall $D.test; } >/dev/null
+done
+adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity; adb shell input keyevent HOME; sleep 2
+adb shell am start -W -n $D.test/com.uruj.launcher.Typer --es as chat >/dev/null; sleep 3; adb shell am kill $D; sleep 1; adb shell "ps -A | grep -c '$D\$'" | grep -q '^0' && note "it was stopped while away" || note "it was still running while away"; adb shell input keyevent HOME; see "home after Android stopped the launcher, from a chat"; pic after-stop
+adb shell am start -W -n $D.test/com.uruj.launcher.Typer --es as chat >/dev/null; sleep 2; adb shell am crash $D; sleep 1; adb shell input keyevent HOME; see "home after it crashed once"
+adb reboot; adb wait-for-device; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 12; adb shell wm dismiss-keyguard; see "home after the phone restarted"; pic after-restart; adb shell input keyevent HOME; sleep 1; see "and home again"
+adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; exit $code
+fi
 if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0

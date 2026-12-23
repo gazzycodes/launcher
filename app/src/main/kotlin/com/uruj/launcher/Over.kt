@@ -36,15 +36,17 @@ class Over(private val s: Context, private val hands: Hands?) {
     private val desk = (s.applicationContext as LauncherApp).desk; private val scope = MainScope(); private val wm = s.service(WindowManager::class.java); private val d = s.resources.displayMetrics.density
     private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var top: View? = null; private var spot: Corner? = null; private var shade: ShadeWindow? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
     private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; fold(); shut(); shade?.gone(); fit() }; Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> { on = true; fit() } } } }
+    /** Going home or to the recent apps closes what is open here, just as it does for Android's own. */
+    private val leaving = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { if (i?.getStringExtra("reason") in setOf("homekey", "recentapps")) tidy() } }
     private val calls = Calls(s) { ring?.call(it); fit() }
     private val power = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_BATTERY_CHANGED -> ring?.level(i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1).toFloat()); Intent.ACTION_POWER_CONNECTED -> ring?.sweep() } } }
 
     fun start() {
-        on = s.service(PowerManager::class.java).isInteractive; s.registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT) })
+        on = s.service(PowerManager::class.java).isInteractive; s.registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT) }); @Suppress("DEPRECATION") IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS).let { if (Build.VERSION.SDK_INT >= 33) s.registerReceiver(leaving, it, Context.RECEIVER_NOT_EXPORTED) else s.registerReceiver(leaving, it) }
         scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.edgeLine, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.ringKind, h.prefs.ringTint, h.prefs.ringBattery, h.prefs.ringRests, h.prefs.ringColor, h.prefs.ringWide, h.prefs.ringMove, h.prefs.ringCalls, h.prefs.spot, h.prefs.shade, h.pieces, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
         scope.launch { var last = Alerts.live.value; Alerts.live.collect { n -> if (n.any { (p, c) -> c > (last[p] ?: 0) }) ring?.glow(); last = n } }
     }
-    fun stop() { scope.cancel(); calls.watch(false); runCatching { s.unregisterReceiver(screen) }; listen(false); player?.stop(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
+    fun stop() { scope.cancel(); calls.watch(false); runCatching { s.unregisterReceiver(screen) }; runCatching { s.unregisterReceiver(leaving) }; listen(false); player?.stop(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
     /** The phone was turned. The ring only makes sense upright. */
     fun turned() { fold(); shut(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; fit() }
     private fun drop(v: View?) { v?.let { runCatching { wm.removeViewImmediate(it) } } }
@@ -107,6 +109,7 @@ class Over(private val s: Context, private val hands: Hands?) {
     private fun tool(key: String) { fun go(a: Int) { if (!Above.act(a)) MainActivity.edit(s, "extras") }
         when (key.removePrefix(EdgeTools.TOOL)) { "shot" -> scope.launch { delay(350); if (Build.VERSION.SDK_INT >= 28) go(AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT) }; "quick" -> Hands.shade(s, true); "lock" -> if (!Above.lock(s)) MainActivity.edit(s, "extras"); "notes" -> Hands.shade(s, false); "shade" -> scope.launch { delay(260); drop() }; "recents" -> go(AccessibilityService.GLOBAL_ACTION_RECENTS); "power" -> go(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG); "home" -> Above.home(s); "split" -> go(AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN); "pay" -> { Hands.off(); android.widget.Toast.makeText(s.applicationContext, "The accessibility extras are off.", android.widget.Toast.LENGTH_SHORT).show() }
             "torch" -> desk.quickly.flip(); "sound" -> s.service(android.media.AudioManager::class.java).adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_SAME, android.media.AudioManager.FLAG_SHOW_UI) } }
+    fun tidy() { fold(); shut(); shade?.shut() }
     fun open() = listOfNotNull(panel?.let { "edge panel" }, island?.let { "ring card" }, shade?.let { "shade" })
     private fun fold() { val v = panel ?: return; panel = null; v.leave { drop(v) } }
 

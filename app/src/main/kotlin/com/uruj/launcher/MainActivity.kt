@@ -84,7 +84,20 @@ class MainActivity : ComponentActivity() {
     }
     private fun restart() { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)); finish(); android.os.Process.killProcess(android.os.Process.myPid()) }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (!started) return; if (!take(i) && panel !is Panel.Deck && panel !is Panel.Setup && !(panel is Panel.Permit && away)) goHome() }
-    private fun goHome() { home.swipes?.forget(); panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false) }
+    private fun goHome() { home.swipes?.forget(); panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false); alone(); quietly() }
+    /** Nothing that was open over other apps comes along to home. */
+    private fun alone() = Above.tidy()
+
+    // ---- the keyboard: home has nothing to type in, so it never has one, whoever left it open ----
+    private val keys by lazy { service(android.view.inputmethod.InputMethodManager::class.java) }
+    private fun keysShown(i: WindowInsets? = frame.rootWindowInsets) = if (i == null) false else if (Build.VERSION.SDK_INT >= 30) i.isVisible(WindowInsets.Type.ime()) else @Suppress("DEPRECATION") (i.systemWindowInsetBottom - i.stableInsetBottom > 100 * resources.displayMetrics.density)
+    /** Tells Android beforehand what to do when it comes back to this window: put the keyboard away on home, leave it be on a page. */
+    @Suppress("DEPRECATION") private fun manners() { val want = android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or (if (panel is Panel.None) android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN else android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED); if (window.attributes.softInputMode != want) window.setSoftInputMode(want) }
+    private fun quiet() { if (!started) return; manners(); if (panel !is Panel.None) return; currentFocus?.clearFocus(); keys.hideSoftInputFromWindow(window.decorView.windowToken, 0); if (Build.VERSION.SDK_INT >= 30) window.insetsController?.hide(WindowInsets.Type.ime()) }
+    /** A keyboard that is still on its way in, from here or from the app before, only listens once it has arrived. */
+    private fun quietly() { quiet(); for (ms in longArrayOf(80, 300, 800, 1600)) window.decorView.postDelayed({ if (panel is Panel.None && hasWindowFocus() && keysShown()) quiet() }, ms) }
+    /** Coming back to a page with a keyboard that some other app left and nobody types with. */
+    private fun stray() { window.decorView.postDelayed({ if (panel !is Panel.None && hasWindowFocus() && keysShown() && !keys.isAcceptingText) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }, 400) }
     // The phone's own swipe up from the bottom takes the finger away from us, and Android doesn't always say that it meant home. So a swipe that began down there and was taken away counts as going home
     private var low = -1f; private var high = 0f
     override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { val took = super.dispatchTouchEvent(e); if (!started) return took
@@ -99,17 +112,19 @@ class MainActivity : ComponentActivity() {
     /** Android's own settings are open for the page that asked, so coming back by Home still lands on that page. */
     private var away = false
     private var shown = false; private var shownAt = 0L
-    override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check() }
-    override fun onStop() { super.onStop(); if (!started) return; shown = false; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() } }
+    override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check(); alone(); if (panel is Panel.None) quietly() }
+    // while this window is still in front, a keyboard of ours can be put away for certain. An app that opens next then starts without it
+    override fun onPause() { super.onPause(); if (started && panel is Panel.All && keysShown()) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }
+    override fun onStop() { super.onStop(); if (!started) return; shown = false; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() }; if (panel is Panel.None) { home.swipes?.forget(); if (pull.page != null) pull.drop(); currentFocus?.clearFocus() }; manners() }
     // Over the keyboard the finger is never ours, so all that shows of a swipe home there is Android looking away from the list and straight back
     private var typing = false; private var typedAt = 0L; private var lostAt = 0L
     /** Whether the phone uses Android's swipes in place of its three buttons. */
     private fun swipesHome() = resources.getIdentifier("config_navBarInteractionMode", "integer", "android").let { it > 0 && resources.getInteger(it) == 2 }
     private fun blink(f: Boolean) { val now = android.os.SystemClock.elapsedRealtime(); if (!f) lostAt = if (panel is Panel.All && (typing || now - typedAt < 700)) now else 0L else { val quick = lostAt > 0 && now - lostAt < 1500; lostAt = 0L; if (quick && shown && panel is Panel.All && swipesHome()) goHome() } }
-    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (started) blink(f); if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
+    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (started) blink(f); if (f && started) { if (panel is Panel.None) quietly() else stray() }; if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
 
     // ---- bars and room ----
-    private fun read(i: WindowInsets) { if (Build.VERSION.SDK_INT >= 30) { val on = i.isVisible(WindowInsets.Type.ime()); if (typing && !on) typedAt = android.os.SystemClock.elapsedRealtime(); typing = on; val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); insetTop = b.top; insetBottom = b.bottom } else @Suppress("DEPRECATION") { val r = frame.rootWindowInsets ?: i; insetTop = maxOf(r.systemWindowInsetTop, r.stableInsetTop.takeIf { store.state.value.prefs.showStatusBar } ?: 0); insetBottom = maxOf(r.stableInsetBottom, r.systemWindowInsetBottom.takeIf { it < 100 * resources.displayMetrics.density } ?: 0) }; pads(store.state.value) }
+    private fun read(i: WindowInsets) { if (panel is Panel.None && keysShown(i) && hasWindowFocus()) window.decorView.post { quiet() }; if (Build.VERSION.SDK_INT >= 30) { val on = i.isVisible(WindowInsets.Type.ime()); if (typing && !on) typedAt = android.os.SystemClock.elapsedRealtime(); typing = on; val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); insetTop = b.top; insetBottom = b.bottom } else @Suppress("DEPRECATION") { val r = frame.rootWindowInsets ?: i; insetTop = maxOf(r.systemWindowInsetTop, r.stableInsetTop.takeIf { store.state.value.prefs.showStatusBar } ?: 0); insetBottom = maxOf(r.stableInsetBottom, r.systemWindowInsetBottom.takeIf { it < 100 * resources.displayMetrics.density } ?: 0) }; pads(store.state.value) }
     private fun pads(s: HomeState) { val d = resources.displayMetrics.density; val top = (insetTop / d).coerceAtLeast(24f) + 14f; val bot = insetBottom / d + (if (s.prefs.navButtons) 64f else 18f); roomTop = top; roomBottom = bot
         fun band(at: Int) = Shelf.height(Shelf.place(s.board.filter { it.at == at })).let { if (it > 0) it + 14f else 0f }
         home.pads(top + band(BoardItem.TOP), bot + band(BoardItem.BOTTOM)) }
@@ -270,7 +285,7 @@ class MainActivity : ComponentActivity() {
         // where each page was scrolled to, kept until home is back
         val keep = androidx.compose.runtime.saveable.rememberSaveableStateHolder(); LaunchedEffect(p is Panel.None) { if (p is Panel.None) listOf("", "gestures", "icons", "packs", "hidden", "over", "ring", "edge", "edge add", "extras", "wear card", "wear edge", "wear shade", "wear pages", "explore", "gallery", "give").forEach { keep.removeState("setting $it") } }
         // home never keeps a keyboard, however someone came back to it
-        LaunchedEffect(p is Panel.None) { if (p is Panel.None) { service(android.view.inputmethod.InputMethodManager::class.java).hideSoftInputFromWindow(window.decorView.windowToken, 0); currentFocus?.clearFocus() } }
+        LaunchedEffect(p is Panel.None) { if (p is Panel.None) quietly() else manners() }
         LaunchedEffect(p, pull.page) { where = "$p over ${pull.page} at ${pull.at}" }
         LaunchedEffect(p is Panel.Away) { if (p is Panel.Away) { runCatching { moveTaskToBack(true) }; delay(350); panel = Panel.None } }
         pull.scope = rememberCoroutineScope(); pull.bounce = q.bounce.toFloat(); pull.tall = home.height.coerceAtLeast(1).toFloat(); pull.wide = home.width.coerceAtLeast(1).toFloat()
