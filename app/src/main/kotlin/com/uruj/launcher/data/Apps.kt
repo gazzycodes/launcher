@@ -68,7 +68,8 @@ class Apps(private val ctx: Context, private val scope: CoroutineScope) {
         if (all.value?.any { it.key == key } == true) return false
         val pkg = key.substringBefore('/'); val u = key.substringAfter('#', "").toLongOrNull()?.let { um.getUserForSerialNumber(it) } ?: return true
         if (runCatching { um.isQuietModeEnabled(u) }.getOrDefault(false) || !um.isUserUnlocked(u)) return false
-        return runCatching { la.getApplicationInfo(pkg, android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES, u)?.let { it.flags and ApplicationInfo.FLAG_INSTALLED == 0 || (it.enabled && la.getActivityList(pkg, u).isEmpty()) } ?: true }.getOrDefault(true)
+        val from = { runCatching { la.getApplicationInfo(pkg, android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES, u) }.getOrNull() ?: if (u == Process.myUserHandle()) runCatching { ctx.packageManager.getApplicationInfo(pkg, android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS) }.getOrNull() else null }
+        return runCatching { from()?.let { it.flags and ApplicationInfo.FLAG_INSTALLED == 0 || (it.enabled && la.getActivityList(pkg, u).isEmpty()) } ?: true }.getOrDefault(true)
     }
 
     fun open(a: App, from: Rect?): Boolean = runCatching { la.startMainActivity(a.component, a.user, from, options(from)); true }.getOrDefault(false)

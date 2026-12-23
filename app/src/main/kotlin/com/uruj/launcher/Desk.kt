@@ -62,7 +62,10 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     fun start() {
         apps.onChanged = { icons.forget(it) }; power.check(); apps.off = { power.frozen }; apps.start(); ShizukuShell.watch { seeShizuku() }; seeShizuku(); loadPhoto()
         scope.launch { store.state.map { it.prefs.iconPack }.distinctUntilChanged().collect { p -> withContext(Dispatchers.IO) { icons.usePack(p) }; loadArt() } }
-        scope.launch { apps.all.filterNotNull().collect { all -> store.update { s -> s.without { k -> all.none { it.key == k } && apps.isGone(k) } }; if (store.state.value.home.isEmpty()) firstApps(all); loadArt() } }
+        scope.launch { apps.all.filterNotNull().collectLatest { all ->
+            if (store.state.value.home.isEmpty()) firstApps(all); loadArt()
+            // an app that is being updated is away for a moment. Only one that is still gone a little later loses its place
+            val s = store.state.value; if (s.without(apps::isGone) != s) { delay(2500); val gone = HashMap<String, Boolean>(); store.update { x -> x.without { k -> gone.getOrPut(k) { apps.isGone(k) } } } } } }
         scope.launch { store.state.map { s -> needFull(s) to homes(s) }.distinctUntilChanged().collect { loadArt() } }
         scope.launch { Alerts.live.collect { quick.value = withContext(Dispatchers.IO) { phone.quick() } } }
         scope.launch { combine(store.state, moment, hand, focus) { s, _, _, _ -> s }.collect { settle(it) } }
