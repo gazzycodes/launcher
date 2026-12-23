@@ -69,7 +69,7 @@ The same look is always the same code (`core/`), checked against the mockup's ve
 - Clearing the cache of one app from outside. Even with Shizuku, Android 14 and 15 ignore it, so the launcher opens Android's own page.
 
 ### State of the stages
-Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and Storage X-ray. From stage 4, the edge panel and a battery ring round the camera are written. The replacement shade isn't started.
+Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and Storage X-ray. From stage 4, the edge panel and a battery ring round the camera are written. The replacement shade is written: it opens on home and from the top left corner over other apps, and the top right corner still opens Android's.
 
 ### What a data link needs
 Tracker Map and Storage X-ray would each offer a small read-only provider that only apps signed with the same key can open:

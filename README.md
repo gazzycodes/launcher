@@ -29,7 +29,7 @@ Everything is optional and can be left off.
 | Access | What it is for |
 |---|---|
 | Usage access | Most used apps, screen time, how big apps are |
-| Notifications | Badges on icons, and what is playing |
+| Notifications | Badges on icons, and what is playing. If you switch on its own shade, it also shows what your notifications say. That stays in memory while they wait and is never saved |
 | Calendar | Your next event |
 | Physical activity | Steps today |
 | Accessibility service | The edge panel, the camera ring and the lock gesture. It asks for no screen content, so it can't read your screen |
