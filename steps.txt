@@ -1,0 +1,368 @@
+--------- beginning of system
+12-23 07:07:51.439 W/ActivityTaskManager(  524): Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-23 07:07:51.439 W/ActivityTaskManager(  524): Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-23 07:07:53.110 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+--------- beginning of main
+12-23 07:07:55.340 D/TouchInteractionService( 1002): Touch service destroyed: user=0
+12-23 07:07:55.816 D/TouchInteractionService( 1002): Touch service connected: user=0
+12-23 07:07:56.726 I/ActivityTaskManager(  524): START u0 {act=com.google.android.apps.tips.action.COVERSHEET flg=0x14000000 pkg=com.google.android.apps.tips} from uid 10134
+12-23 07:07:57.416 D/TouchInteractionService( 1002): Touch service connected: user=0
+12-23 07:07:58.147 I/ActivityTaskManager(  524): Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity: +4s495ms
+12-23 07:07:58.953 W/ActivityTaskManager(  524): Launch timeout has expired, giving up wake lock!
+12-23 07:08:05.513 I/TestRunner( 2653): run started: 1 tests
+12-23 07:08:05.515 I/TestRunner( 2653): started: zzz(com.uruj.launcher.TourTest)
+12-23 07:08:06.323 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:08:06.702 I/Tour    ( 2653): RESUME panel None
+12-23 07:08:08.161 I/ActivityTaskManager(  524): Displayed com.uruj.launcher.debug/com.uruj.launcher.MainActivity: +1s828ms
+12-23 07:08:08.641 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:08:09.118 I/ActivityTaskManager(  524): START u0 {flg=0x10000000 cmp=com.android.settings/.sim.SimDialogActivity (has extras)} from uid 1000
+12-23 07:08:09.126 W/ActivityTaskManager(  524): Can't find TaskDisplayArea to determine support for multi window. Task id=13 attached=false
+12-23 07:08:09.806 W/ActivityTaskManager(  524): Activity top resumed state loss timeout for ActivityRecord{26f5300 u0 com.uruj.launcher.debug/com.uruj.launcher.MainActivity t12}
+12-23 07:08:09.806 W/ActivityTaskManager(  524): Activity pause timeout for ActivityRecord{26f5300 u0 com.uruj.launcher.debug/com.uruj.launcher.MainActivity t12}
+12-23 07:08:09.806 W/ActivityTaskManager(  524): Tried to set launchTime (0) < mLastActivityLaunchTime (26178)
+12-23 07:08:10.090 I/Tour    ( 2653): LEAVEHINT panel None
+12-23 07:08:10.091 I/Tour    ( 2653): PAUSE panel None
+12-23 07:08:10.116 I/Tour    ( 2653): RESUME panel None
+12-23 07:08:11.681 I/ActivityTaskManager(  524): Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.27 fontWeightAdjustment=0}
+12-23 07:08:11.701 W/ActivityTaskManager(  524): Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.27 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-23 07:08:12.104 W/ActivityTaskManager(  524): Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.27 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-23 07:08:12.167 I/Tour    ( 2653): PAUSE panel None
+12-23 07:08:12.499 I/Tour    ( 2653): RESUME panel None
+12-23 07:08:14.319 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:08:18.677 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:08:18.681 I/Tour    ( 2653): PAUSE panel None
+12-23 07:08:18.681 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:08:18.682 I/Tour    ( 2653): GOHOME panel None
+12-23 07:08:18.682 I/Tour    ( 2653): RESUME panel None
+12-23 07:08:20.444 I/Tour    ( 2653): === open false 0
+12-23 07:08:20.552 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:08:20.596 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:08:22.304 I/Tour    ( 2653): === swipe 14
+12-23 07:08:22.327 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:08:22.357 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.DEFAULT] flg=0x10010000 cmp=com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity (has extras)} from uid 10133
+12-23 07:08:22.357 I/Tour    ( 2653): touch 3 540 2302 edge 84 panel All
+12-23 07:08:22.358 I/Tour    ( 2653): GOHOME panel All
+12-23 07:08:22.360 W/ActivityTaskManager(  524): Can't find TaskDisplayArea to determine support for multi window. Task id=14 attached=false
+12-23 07:08:22.515 W/ActivityTaskManager(  524): Tried to set launchTime (0) < mLastActivityLaunchTime (36687)
+12-23 07:08:22.931 I/ActivityTaskManager(  524): Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h874dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2358) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.70 fontWeightAdjustment=0}
+12-23 07:08:22.933 W/ActivityTaskManager(  524): Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.70 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-23 07:08:24.037 I/ActivityTaskManager(  524): Displayed com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity: +1s681ms
+12-23 07:08:24.699 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:08:37.587 I/Tour    ( 2653): === result true front null
+12-23 07:08:37.587 I/Tour    ( 2653): === home
+12-23 07:08:42.702 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:08:42.765 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:08:42.905 I/Tour    ( 2653): PAUSE panel None
+12-23 07:08:42.905 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:08:42.905 I/Tour    ( 2653): GOHOME panel None
+12-23 07:08:42.905 I/Tour    ( 2653): RESUME panel None
+12-23 07:08:45.537 I/Tour    ( 2653): === open false 1
+12-23 07:08:45.566 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:08:45.576 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:08:46.916 I/Tour    ( 2653): === swipe 14
+12-23 07:08:46.933 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:08:46.964 I/Tour    ( 2653): touch 3 540 2302 edge 84 panel All
+12-23 07:08:46.964 I/Tour    ( 2653): GOHOME panel All
+12-23 07:08:47.129 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:08:47.596 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:08:47.957 I/Tour    ( 2653): PAUSE panel None
+12-23 07:08:47.958 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel None
+12-23 07:08:47.958 I/Tour    ( 2653): GOHOME panel None
+12-23 07:08:47.958 I/Tour    ( 2653): RESUME panel None
+12-23 07:08:48.544 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:08:49.120 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:08:49.120 I/Tour    ( 2653): === home
+12-23 07:08:49.159 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:08:49.167 I/Tour    ( 2653): PAUSE panel None
+12-23 07:08:49.168 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:08:49.168 I/Tour    ( 2653): GOHOME panel None
+12-23 07:08:49.168 I/Tour    ( 2653): RESUME panel None
+12-23 07:08:52.001 I/Tour    ( 2653): === open false 2
+12-23 07:08:52.061 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:08:52.088 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:08:53.376 I/Tour    ( 2653): === swipe 14
+12-23 07:08:53.407 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:08:53.433 I/Tour    ( 2653): touch 3 540 2302 edge 84 panel All
+12-23 07:08:53.434 I/Tour    ( 2653): GOHOME panel All
+12-23 07:08:53.951 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:08:59.295 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:08:59.295 I/Tour    ( 2653): === home
+12-23 07:09:04.342 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:09:04.344 I/Tour    ( 2653): PAUSE panel None
+12-23 07:09:04.344 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:09:04.344 I/Tour    ( 2653): GOHOME panel None
+12-23 07:09:04.345 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:04.404 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:09:06.569 I/Tour    ( 2653): === open false 3
+12-23 07:09:06.595 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:09:06.611 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:09:08.322 I/Tour    ( 2653): === swipe 40
+12-23 07:09:08.327 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:09:08.366 I/Tour    ( 2653): touch 3 540 2364 edge 84 panel All
+12-23 07:09:08.638 I/Tour    ( 2653): FOCUS false panel All
+12-23 07:09:22.716 I/Tour    ( 2653): === result true front null
+12-23 07:09:22.716 I/Tour    ( 2653): === home
+12-23 07:09:27.754 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:09:27.779 I/Tour    ( 2653): PAUSE panel All
+12-23 07:09:27.779 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel All
+12-23 07:09:27.780 I/Tour    ( 2653): GOHOME panel All
+12-23 07:09:27.780 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:27.936 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:09:31.433 I/Tour    ( 2653): === open false 4
+12-23 07:09:31.449 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:09:31.465 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:09:32.802 I/Tour    ( 2653): === swipe 40
+12-23 07:09:32.819 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:09:32.844 I/Tour    ( 2653): touch 3 540 2364 edge 84 panel All
+12-23 07:09:32.908 I/Tour    ( 2653): FOCUS false panel All
+12-23 07:09:33.494 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:09:33.507 I/Tour    ( 2653): PAUSE panel All
+12-23 07:09:33.508 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel All
+12-23 07:09:33.513 I/Tour    ( 2653): GOHOME panel All
+12-23 07:09:33.513 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:34.502 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:09:35.033 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:09:35.033 I/Tour    ( 2653): === home
+12-23 07:09:35.051 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:09:35.053 I/Tour    ( 2653): PAUSE panel None
+12-23 07:09:35.053 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:09:35.053 I/Tour    ( 2653): GOHOME panel None
+12-23 07:09:35.053 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:38.024 I/Tour    ( 2653): === open false 5
+12-23 07:09:38.047 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:09:38.087 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:09:39.839 I/Tour    ( 2653): === swipe 40
+12-23 07:09:39.850 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:09:39.869 I/Tour    ( 2653): touch 3 540 2364 edge 84 panel All
+12-23 07:09:39.961 I/Tour    ( 2653): FOCUS false panel All
+12-23 07:09:40.964 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:09:40.974 I/Tour    ( 2653): PAUSE panel All
+12-23 07:09:40.975 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel All
+12-23 07:09:40.975 I/Tour    ( 2653): GOHOME panel All
+12-23 07:09:40.983 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:41.965 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:09:42.609 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:09:42.609 I/Tour    ( 2653): === home
+12-23 07:09:42.644 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:09:42.677 I/Tour    ( 2653): PAUSE panel None
+12-23 07:09:42.677 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:09:42.678 I/Tour    ( 2653): GOHOME panel None
+12-23 07:09:42.678 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:45.582 I/Tour    ( 2653): === open false 6
+12-23 07:09:45.601 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:09:45.611 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:09:46.826 I/Tour    ( 2653): === swipe 8
+12-23 07:09:46.852 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:09:46.866 I/Tour    ( 2653): touch 3 540 2232 edge 84 panel All
+12-23 07:09:46.873 I/Tour    ( 2653): GOHOME panel All
+12-23 07:09:47.023 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:09:47.164 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:09:47.446 I/Tour    ( 2653): PAUSE panel None
+12-23 07:09:47.447 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel None
+12-23 07:09:47.447 I/Tour    ( 2653): GOHOME panel None
+12-23 07:09:47.449 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:48.090 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:09:48.656 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:09:48.656 I/Tour    ( 2653): === home
+12-23 07:09:48.682 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:09:48.695 I/Tour    ( 2653): PAUSE panel None
+12-23 07:09:48.695 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:09:48.695 I/Tour    ( 2653): GOHOME panel None
+12-23 07:09:48.695 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:51.610 I/Tour    ( 2653): === open false 7
+12-23 07:09:51.634 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:09:51.682 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:09:53.375 I/Tour    ( 2653): === swipe 8
+12-23 07:09:53.389 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:09:53.405 I/Tour    ( 2653): touch 3 540 2232 edge 84 panel All
+12-23 07:09:53.406 I/Tour    ( 2653): GOHOME panel All
+12-23 07:09:53.663 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:09:53.727 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:09:53.770 I/Tour    ( 2653): PAUSE panel None
+12-23 07:09:53.771 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel None
+12-23 07:09:53.808 I/Tour    ( 2653): GOHOME panel None
+12-23 07:09:53.808 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:54.764 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:09:55.295 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:09:55.295 I/Tour    ( 2653): === home
+12-23 07:09:55.316 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:09:55.318 I/Tour    ( 2653): PAUSE panel None
+12-23 07:09:55.318 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:09:55.318 I/Tour    ( 2653): GOHOME panel None
+12-23 07:09:55.318 I/Tour    ( 2653): RESUME panel None
+12-23 07:09:58.250 I/Tour    ( 2653): === open true 0
+12-23 07:09:58.270 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:09:58.282 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:09:59.594 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:09:59.612 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:10:00.849 I/Tour    ( 2653): === swipe 14
+12-23 07:10:00.927 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:10:00.952 I/Tour    ( 2653): touch 3 540 2302 edge 84 panel All
+12-23 07:10:00.952 I/Tour    ( 2653): GOHOME panel All
+12-23 07:10:01.408 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:10:01.518 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:10:01.629 I/Tour    ( 2653): PAUSE panel None
+12-23 07:10:01.629 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel None
+12-23 07:10:01.629 I/Tour    ( 2653): GOHOME panel None
+12-23 07:10:01.629 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:02.658 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:10:04.589 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:10:04.589 I/Tour    ( 2653): === home
+12-23 07:10:04.610 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:10:04.617 I/Tour    ( 2653): PAUSE panel None
+12-23 07:10:04.617 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:10:04.617 I/Tour    ( 2653): GOHOME panel None
+12-23 07:10:04.617 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:07.532 I/Tour    ( 2653): === open true 1
+12-23 07:10:07.551 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:10:07.577 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:10:08.917 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:10:08.928 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:10:10.197 I/Tour    ( 2653): === swipe 14
+12-23 07:10:10.227 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:10:10.245 I/Tour    ( 2653): touch 3 540 2302 edge 84 panel All
+12-23 07:10:10.245 I/Tour    ( 2653): GOHOME panel All
+12-23 07:10:10.979 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:10:23.862 I/Tour    ( 2653): === result true front null
+12-23 07:10:23.862 I/Tour    ( 2653): === home
+12-23 07:10:28.889 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:10:28.892 I/Tour    ( 2653): PAUSE panel None
+12-23 07:10:28.892 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:10:28.893 I/Tour    ( 2653): GOHOME panel None
+12-23 07:10:28.893 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:28.947 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:10:31.934 I/Tour    ( 2653): === open true 2
+12-23 07:10:31.956 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:10:31.970 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:10:33.629 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:10:33.643 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:10:34.887 I/Tour    ( 2653): === swipe 14
+12-23 07:10:34.972 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:10:35.029 I/Tour    ( 2653): touch 3 540 2302 edge 84 panel All
+12-23 07:10:35.039 I/Tour    ( 2653): GOHOME panel All
+12-23 07:10:35.493 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:10:35.693 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:10:35.923 I/Tour    ( 2653): PAUSE panel None
+12-23 07:10:35.923 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel None
+12-23 07:10:35.923 I/Tour    ( 2653): GOHOME panel None
+12-23 07:10:35.923 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:36.927 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:10:38.222 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:10:38.227 I/Tour    ( 2653): === home
+12-23 07:10:38.252 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:10:38.275 I/Tour    ( 2653): PAUSE panel None
+12-23 07:10:38.277 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:10:38.277 I/Tour    ( 2653): GOHOME panel None
+12-23 07:10:38.277 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:41.208 I/Tour    ( 2653): === open true 3
+12-23 07:10:41.233 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:10:41.247 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:10:42.499 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:10:42.519 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:10:43.745 I/Tour    ( 2653): === swipe 40
+12-23 07:10:43.921 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:10:43.940 I/Tour    ( 2653): touch 3 540 2364 edge 84 panel All
+12-23 07:10:43.996 I/Tour    ( 2653): FOCUS false panel All
+12-23 07:10:44.496 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:10:44.499 I/Tour    ( 2653): PAUSE panel All
+12-23 07:10:44.499 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel All
+12-23 07:10:44.499 I/Tour    ( 2653): GOHOME panel All
+12-23 07:10:44.499 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:45.622 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:10:46.499 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:10:46.499 I/Tour    ( 2653): === home
+12-23 07:10:46.548 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:10:46.553 I/Tour    ( 2653): PAUSE panel None
+12-23 07:10:46.554 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:10:46.554 I/Tour    ( 2653): GOHOME panel None
+12-23 07:10:46.554 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:49.519 I/Tour    ( 2653): === open true 4
+12-23 07:10:49.549 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:10:49.578 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:10:50.817 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:10:50.837 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:10:52.075 I/Tour    ( 2653): === swipe 40
+12-23 07:10:52.175 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:10:52.251 I/Tour    ( 2653): touch 3 540 2364 edge 84 panel All
+12-23 07:10:52.283 I/Tour    ( 2653): FOCUS false panel All
+12-23 07:10:52.965 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:10:52.967 I/Tour    ( 2653): PAUSE panel All
+12-23 07:10:52.968 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel All
+12-23 07:10:52.968 I/Tour    ( 2653): GOHOME panel All
+12-23 07:10:52.972 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:54.216 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:10:55.442 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:10:55.442 I/Tour    ( 2653): === home
+12-23 07:10:55.514 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:10:55.523 I/Tour    ( 2653): PAUSE panel None
+12-23 07:10:55.523 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:10:55.523 I/Tour    ( 2653): GOHOME panel None
+12-23 07:10:55.523 I/Tour    ( 2653): RESUME panel None
+12-23 07:10:58.460 I/Tour    ( 2653): === open true 5
+12-23 07:10:58.479 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:10:58.487 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:10:59.764 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:10:59.781 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:11:01.027 I/Tour    ( 2653): === swipe 40
+12-23 07:11:01.083 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:11:01.104 I/Tour    ( 2653): touch 3 540 2364 edge 84 panel All
+12-23 07:11:01.403 I/Tour    ( 2653): FOCUS false panel All
+12-23 07:11:01.743 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:11:01.791 I/Tour    ( 2653): PAUSE panel All
+12-23 07:11:01.792 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel All
+12-23 07:11:01.792 I/Tour    ( 2653): GOHOME panel All
+12-23 07:11:01.792 I/Tour    ( 2653): RESUME panel None
+12-23 07:11:02.985 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:11:03.875 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:11:03.875 I/Tour    ( 2653): === home
+12-23 07:11:03.887 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:11:03.895 I/Tour    ( 2653): PAUSE panel None
+12-23 07:11:03.895 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:11:03.896 I/Tour    ( 2653): GOHOME panel None
+12-23 07:11:03.896 I/Tour    ( 2653): RESUME panel None
+12-23 07:11:06.839 I/Tour    ( 2653): === open true 6
+12-23 07:11:06.866 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:11:06.881 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:11:08.047 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:11:08.065 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:11:09.295 I/Tour    ( 2653): === swipe 8
+12-23 07:11:09.321 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:11:09.349 I/Tour    ( 2653): touch 3 540 2232 edge 84 panel All
+12-23 07:11:09.350 I/Tour    ( 2653): GOHOME panel All
+12-23 07:11:09.671 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity} from uid 10133
+12-23 07:11:10.096 I/Tour    ( 2653): PAUSE panel None
+12-23 07:11:10.107 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800000 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity } panel None
+12-23 07:11:10.110 I/Tour    ( 2653): GOHOME panel None
+12-23 07:11:10.110 I/Tour    ( 2653): RESUME panel None
+12-23 07:11:10.112 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:11:10.533 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:11:11.340 I/Tour    ( 2653): === result true front com.uruj.launcher.debug
+12-23 07:11:11.343 I/Tour    ( 2653): === home
+12-23 07:11:11.371 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:11:11.378 I/Tour    ( 2653): PAUSE panel None
+12-23 07:11:11.380 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:11:11.380 I/Tour    ( 2653): GOHOME panel None
+12-23 07:11:11.380 I/Tour    ( 2653): RESUME panel None
+12-23 07:11:14.321 I/Tour    ( 2653): === open true 7
+12-23 07:11:14.351 I/Tour    ( 2653): touch 0 396 2274 edge 84 panel None
+12-23 07:11:14.367 I/Tour    ( 2653): touch 1 396 2274 edge 84 panel None
+12-23 07:11:16.100 I/Tour    ( 2653): touch 0 466 2266 edge 84 panel All
+12-23 07:11:16.107 I/Tour    ( 2653): touch 1 466 2266 edge 84 panel All
+12-23 07:11:17.385 I/Tour    ( 2653): === swipe 8
+12-23 07:11:17.410 I/Tour    ( 2653): touch 0 540 2396 edge 84 panel All
+12-23 07:11:17.488 I/Tour    ( 2653): touch 3 540 2232 edge 84 panel All
+12-23 07:11:17.489 I/Tour    ( 2653): GOHOME panel All
+12-23 07:11:18.054 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:11:30.560 I/Tour    ( 2653): === result true front null
+12-23 07:11:30.560 I/Tour    ( 2653): === home
+12-23 07:11:35.595 I/ActivityTaskManager(  524): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras)} from uid 0
+12-23 07:11:35.596 I/Tour    ( 2653): PAUSE panel None
+12-23 07:11:35.596 I/Tour    ( 2653): NEWINTENT Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.uruj.launcher.debug/com.uruj.launcher.MainActivity (has extras) } panel None
+12-23 07:11:35.596 I/Tour    ( 2653): GOHOME panel None
+12-23 07:11:35.596 I/Tour    ( 2653): RESUME panel None
+12-23 07:11:35.616 I/Tour    ( 2653): FOCUS true panel None
+12-23 07:11:38.696 I/TestRunner( 2653): finished: zzz(com.uruj.launcher.TourTest)
+12-23 07:11:38.701 I/Tour    ( 2653): PAUSE panel None
+12-23 07:11:38.720 I/Tour    ( 2653): FOCUS false panel None
+12-23 07:11:39.510 I/TestRunner( 2653): run finished: 1 tests, 0 failed, 0 ignored
+12-23 07:11:39.556 W/ActivityTaskManager(  524): Force removing ActivityRecord{26f5300 u0 com.uruj.launcher.debug/com.uruj.launcher.MainActivity t12 f}}: app died, no saved state
