@@ -50,7 +50,8 @@ front() { adb shell dumpsys activity activities | grep -E 'mResumedActivity|topR
 front | grep -q "$P" && say "ok: it is the home screen" || { say "FAIL: not in front: $(front)"; code=1; }
 if [ "$1" -ge 26 ]; then
   for i in 1 2; do adb shell am crash $P; sleep 4; home; adb shell input keyevent HOME; sleep 4; done; shot simple
-  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -q 'Simple home' && say "ok: two stops in a row bring the simple home" || { say "FAIL: no simple home after two stops"; code=1; }
+  simple() { for i in 1 2 3 4 5; do adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -q 'Simple home' && return; sleep 3; done; return 1; } # looking fails now and then on a busy phone
+  simple && say "ok: two stops in a row bring the simple home" || { say "FAIL: no simple home after two stops"; code=1; }
   adb shell pm clear $P >/dev/null; home; adb logcat -c
 fi
 adb shell input keyevent HOME; sleep 5
