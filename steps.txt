@@ -1,0 +1,204 @@
+--------- beginning of main
+12-23 12:42:41.269 I/TestRunner( 2544): run started: 1 tests
+12-23 12:42:41.270 I/TestRunner( 2544): started: g_backThenTap(com.uruj.launcher.RushTest)
+12-23 12:42:42.346 I/Tour    ( 2544):   . start
+12-23 12:42:44.872 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:42:45.429 I/Tour    ( 2544):   . focus true
+12-23 12:42:46.923 I/Tour    ( 2544):   . pause
+12-23 12:42:46.923 I/Tour    ( 2544):   . goHome p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:42:46.923 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by goHome:93 < onNewIntent:88 < performNewIntent:8067 < callActivityOnNewIntent:1429 < callActivityOnNewIntent:1442 < deliverNewIntents:3832 < handleNewIntent:3839
+12-23 12:42:50.957 I/Tour    ( 2544):   . pause
+12-23 12:42:51.001 I/Tour    ( 2544):   . leave p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:42:51.154 I/Tour    ( 2544):   . start
+12-23 12:42:51.743 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:42:52.812 I/Tour    ( 2544):   . focus true
+12-23 12:42:56.190 I/Tour    ( 2544):   . pause
+12-23 12:42:56.190 I/Tour    ( 2544):   . goHome p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:42:56.190 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by goHome:93 < onNewIntent:88 < performNewIntent:8067 < callActivityOnNewIntent:1429 < callActivityOnNewIntent:1442 < deliverNewIntents:3832 < handleNewIntent:3839
+12-23 12:42:59.619 I/Tour    ( 2544):   . pause
+12-23 12:42:59.619 I/Tour    ( 2544):   . goHome p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:42:59.619 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by goHome:93 < onNewIntent:88 < performNewIntent:8067 < callActivityOnNewIntent:1429 < callActivityOnNewIntent:1442 < deliverNewIntents:3832 < handleNewIntent:3839
+12-23 12:43:02.584 I/Tour    ( 2544):   . touch 0 late=26 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:02.612 I/Tour    ( 2544):   . touch 1 late=26 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:02.620 I/Tour    ( 2544):   . CLICK
+12-23 12:43:02.624 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$4$lambda$1$lambda$0:328 < $r8$lambda$x8eTxTiwEz-gCFnFUTekSwSenv4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:02.704 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over null at 0.0
+12-23 12:43:02.811 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 0.0
+12-23 12:43:04.255 I/Tour    ( 2544):   . touch 0 late=42 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:04.265 I/Tour    ( 2544):   . touch 1 late=2 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:04.267 I/Tour    ( 2544):   . panel Setting(page=, from=All(query=, keyboard=false), trail=[]) by access$setPanel:63 < invoke$lambda$48$lambda$31$lambda$30:323 < $r8$lambda$rtLQOsjT_EHm1gKyFge_qLmzCx4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:04.454 I/Tour    ( 2544):   . shows Setting(page=, from=All(query=, keyboard=false), trail=[]) over All(query=, keyboard=false) at 1.0
+12-23 12:43:04.990 I/Tour    ( 2544): back
+12-23 12:43:05.042 I/Tour    ( 2544):   . touch 0 late=52 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:05.250 I/Tour    ( 2544):   . touch 3 late=23 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:06.105 I/Tour    ( 2544):   . BACK
+12-23 12:43:06.170 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:06.308 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 1.0
+12-23 12:43:06.611 I/Tour    ( 2544): back
+12-23 12:43:06.653 I/Tour    ( 2544):   . touch 0 late=41 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:07.690 I/Tour    ( 2544):   . touch 1 late=66 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:07.694 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by access$setPanel:63 < invoke$lambda$9$lambda$8:319 < $r8$lambda$EEpEWMo3q3MmGAaXdIzgep8T6jo:0 < invoke:0 < invoke$end:97 < access$invoke$end:96 < invokeSuspend:109
+12-23 12:43:07.828 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over All(query=, keyboard=false) at 0.6337829
+12-23 12:43:08.441 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:43:09.054 I/Tour    ( 2544):   . touch 0 late=19 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:09.064 I/Tour    ( 2544):   . touch 1 late=6 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:09.065 I/Tour    ( 2544):   . CLICK
+12-23 12:43:09.066 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$4$lambda$1$lambda$0:328 < $r8$lambda$x8eTxTiwEz-gCFnFUTekSwSenv4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:09.109 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over null at 0.0
+12-23 12:43:09.283 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 0.0
+12-23 12:43:10.993 I/Tour    ( 2544):   . touch 0 late=4 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:11.018 I/Tour    ( 2544):   . touch 1 late=8 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:11.025 I/Tour    ( 2544):   . panel Setting(page=, from=All(query=, keyboard=false), trail=[]) by access$setPanel:63 < invoke$lambda$48$lambda$31$lambda$30:323 < $r8$lambda$rtLQOsjT_EHm1gKyFge_qLmzCx4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:11.185 I/Tour    ( 2544):   . shows Setting(page=, from=All(query=, keyboard=false), trail=[]) over All(query=, keyboard=false) at 1.0
+12-23 12:43:11.758 I/Tour    ( 2544): back
+12-23 12:43:11.784 I/Tour    ( 2544):   . touch 0 late=25 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:11.895 I/Tour    ( 2544):   . touch 3 late=4 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:12.565 I/Tour    ( 2544):   . BACK
+12-23 12:43:12.565 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:12.658 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 1.0
+12-23 12:43:13.358 I/Tour    ( 2544): back
+12-23 12:43:13.377 I/Tour    ( 2544):   . touch 0 late=19 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:13.402 I/Tour    ( 2544):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:13.576 I/Tour    ( 2544):   . BACK
+12-23 12:43:13.577 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:13.620 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over All(query=, keyboard=false) at 1.0
+12-23 12:43:14.426 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:43:15.199 I/Tour    ( 2544):   . touch 0 late=25 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:15.205 I/Tour    ( 2544):   . touch 1 late=4 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:15.206 I/Tour    ( 2544):   . CLICK
+12-23 12:43:15.207 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$4$lambda$1$lambda$0:328 < $r8$lambda$x8eTxTiwEz-gCFnFUTekSwSenv4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:15.302 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over null at 0.0
+12-23 12:43:15.372 I/Tour    ( 2544):   . BACK
+12-23 12:43:15.372 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:15.374 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 0.0
+12-23 12:43:15.424 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over All(query=, keyboard=false) at 0.49746087
+12-23 12:43:16.176 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:43:20.008 I/Tour    ( 2544): BAD click 2: com.uruj.launcher.Panel$None@f57f103 over null at 0.0 
+12-23 12:43:20.252 I/Tour    ( 2544):   . pause
+12-23 12:43:20.252 I/Tour    ( 2544):   . goHome p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:20.252 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by goHome:93 < onNewIntent:88 < performNewIntent:8067 < callActivityOnNewIntent:1429 < callActivityOnNewIntent:1442 < deliverNewIntents:3832 < handleNewIntent:3839
+12-23 12:43:22.000 I/Tour    ( 2544):   . touch 0 late=20 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:22.018 I/Tour    ( 2544):   . touch 1 late=8 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:22.018 I/Tour    ( 2544):   . CLICK
+12-23 12:43:22.018 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$4$lambda$1$lambda$0:328 < $r8$lambda$x8eTxTiwEz-gCFnFUTekSwSenv4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:22.054 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over null at 0.0
+12-23 12:43:22.191 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 0.0
+12-23 12:43:23.066 I/Tour    ( 2544):   . touch 0 late=20 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:23.092 I/Tour    ( 2544):   . touch 1 late=15 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:23.098 I/Tour    ( 2544):   . panel Setting(page=, from=All(query=, keyboard=false), trail=[]) by access$setPanel:63 < invoke$lambda$48$lambda$31$lambda$30:323 < $r8$lambda$rtLQOsjT_EHm1gKyFge_qLmzCx4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:23.299 I/Tour    ( 2544):   . shows Setting(page=, from=All(query=, keyboard=false), trail=[]) over All(query=, keyboard=false) at 1.0
+12-23 12:43:23.873 I/Tour    ( 2544): back
+12-23 12:43:23.884 I/Tour    ( 2544):   . touch 0 late=11 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:24.149 I/Tour    ( 2544):   . touch 3 late=140 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:24.636 I/Tour    ( 2544):   . BACK
+12-23 12:43:24.637 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:24.704 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 1.0
+12-23 12:43:25.448 I/Tour    ( 2544): back
+12-23 12:43:25.469 I/Tour    ( 2544):   . touch 0 late=21 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:25.757 I/Tour    ( 2544):   . touch 3 late=54 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:26.620 I/Tour    ( 2544):   . BACK
+12-23 12:43:26.620 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:26.699 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over All(query=, keyboard=false) at 1.0
+12-23 12:43:27.436 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:43:28.326 I/Tour    ( 2544):   . touch 0 late=30 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:28.356 I/Tour    ( 2544):   . touch 1 late=22 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:28.356 I/Tour    ( 2544):   . CLICK
+12-23 12:43:28.357 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$4$lambda$1$lambda$0:328 < $r8$lambda$x8eTxTiwEz-gCFnFUTekSwSenv4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:28.377 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over null at 0.0
+12-23 12:43:28.542 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 0.0
+12-23 12:43:29.332 I/Tour    ( 2544):   . touch 0 late=7 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:29.366 I/Tour    ( 2544):   . touch 1 late=19 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:29.368 I/Tour    ( 2544):   . panel Setting(page=, from=All(query=, keyboard=false), trail=[]) by access$setPanel:63 < invoke$lambda$48$lambda$31$lambda$30:323 < $r8$lambda$rtLQOsjT_EHm1gKyFge_qLmzCx4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:29.646 I/Tour    ( 2544):   . shows Setting(page=, from=All(query=, keyboard=false), trail=[]) over All(query=, keyboard=false) at 1.0
+12-23 12:43:30.085 I/Tour    ( 2544): back
+12-23 12:43:30.178 I/Tour    ( 2544):   . touch 0 late=92 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:30.361 I/Tour    ( 2544):   . touch 3 late=44 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:31.082 I/Tour    ( 2544):   . BACK
+12-23 12:43:31.082 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:31.178 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 1.0
+12-23 12:43:31.940 I/Tour    ( 2544): back
+12-23 12:43:31.954 I/Tour    ( 2544):   . touch 0 late=14 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:31.968 I/Tour    ( 2544):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:32.254 I/Tour    ( 2544):   . BACK
+12-23 12:43:32.254 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:32.366 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over All(query=, keyboard=false) at 1.0
+12-23 12:43:33.159 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:43:34.146 I/Tour    ( 2544):   . touch 0 late=104 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:34.182 I/Tour    ( 2544):   . touch 1 late=28 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:34.183 I/Tour    ( 2544):   . CLICK
+12-23 12:43:34.184 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$4$lambda$1$lambda$0:328 < $r8$lambda$x8eTxTiwEz-gCFnFUTekSwSenv4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:34.316 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over null at 0.0
+12-23 12:43:34.480 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 0.0
+12-23 12:43:35.588 I/Tour    ( 2544):   . touch 0 late=26 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:35.620 I/Tour    ( 2544):   . touch 1 late=22 y=142.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:35.624 I/Tour    ( 2544):   . panel Setting(page=, from=All(query=, keyboard=false), trail=[]) by access$setPanel:63 < invoke$lambda$48$lambda$31$lambda$30:323 < $r8$lambda$rtLQOsjT_EHm1gKyFge_qLmzCx4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:35.871 I/Tour    ( 2544):   . shows Setting(page=, from=All(query=, keyboard=false), trail=[]) over All(query=, keyboard=false) at 1.0
+12-23 12:43:36.401 I/Tour    ( 2544): back
+12-23 12:43:36.453 I/Tour    ( 2544):   . touch 0 late=51 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:36.471 I/Tour    ( 2544):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:43:36.723 I/Tour    ( 2544):   . BACK
+12-23 12:43:36.725 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:36.823 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 1.0
+12-23 12:43:37.634 I/Tour    ( 2544): back
+12-23 12:43:37.644 I/Tour    ( 2544):   . touch 0 late=10 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:37.692 I/Tour    ( 2544):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:43:38.243 I/Tour    ( 2544):   . BACK
+12-23 12:43:38.243 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:38.323 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over All(query=, keyboard=false) at 1.0
+12-23 12:43:39.123 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:43:39.767 I/Tour    ( 2544):   . touch 0 late=42 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:39.796 I/Tour    ( 2544):   . touch 1 late=19 y=2274.0 focus=true p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:39.797 I/Tour    ( 2544):   . CLICK
+12-23 12:43:39.804 I/Tour    ( 2544):   . panel All(query=, keyboard=false) by access$setPanel:63 < invoke$lambda$4$lambda$1$lambda$0:328 < $r8$lambda$x8eTxTiwEz-gCFnFUTekSwSenv4:0 < invoke:0 < invoke-k-4lQ0M:639 < invoke:633 < invokeSuspend:255
+12-23 12:43:39.917 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over null at 0.0
+12-23 12:43:40.151 I/Tour    ( 2544):   . shows All(query=, keyboard=false) over All(query=, keyboard=false) at 0.0
+12-23 12:43:40.472 I/Tour    ( 2544):   . BACK
+12-23 12:43:40.473 I/Tour    ( 2544):   . panel com.uruj.launcher.Panel$None@f57f103 by access$setPanel:63 < invoke$lambda$25$lambda$24:362 < $r8$lambda$NBp3kDy5eL1TWA9e7J3bVuVgqgk:0 < invoke:0 < handleOnBackPressed:89 < onBackPressed:279 < onBackPressed:612
+12-23 12:43:40.667 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over All(query=, keyboard=false) at 1.0
+12-23 12:43:41.631 I/Tour    ( 2544):   . shows com.uruj.launcher.Panel$None@f57f103 over null at 0.0
+12-23 12:43:49.217 E/TestRunner( 2544): failed: g_backThenTap(com.uruj.launcher.RushTest)
+12-23 12:43:49.217 E/TestRunner( 2544): ----- begin exception -----
+12-23 12:43:49.217 E/TestRunner( 2544): java.lang.AssertionError: "Settings" isn't on screen
+12-23 12:43:49.217 E/TestRunner( 2544): 	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at com.uruj.launcher.RushTest.g_backThenTap(RushTest.kt:79)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 12:43:49.217 E/TestRunner( 2544): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-23 12:43:49.217 E/TestRunner( 2544): ----- end exception -----
+12-23 12:43:49.220 I/TestRunner( 2544): finished: g_backThenTap(com.uruj.launcher.RushTest)
+12-23 12:43:49.225 I/Tour    ( 2544):   . pause
+12-23 12:43:49.575 I/Tour    ( 2544):   . leave p=com.uruj.launcher.Panel$None@f57f103
+12-23 12:43:49.610 I/TestRunner( 2544): run finished: 1 tests, 1 failed, 0 ignored

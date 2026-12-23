@@ -1,0 +1,21 @@
+
+com.uruj.launcher.RushTest:
+Error in g_backThenTap(com.uruj.launcher.RushTest):
+java.lang.AssertionError: "Settings" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.RushTest.g_backThenTap(RushTest.kt:79)
+
+
+Time: 68.342
+There was 1 failure:
+1) g_backThenTap(com.uruj.launcher.RushTest)
+java.lang.AssertionError: "Settings" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.RushTest.g_backThenTap(RushTest.kt:79)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
