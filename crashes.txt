@@ -1,0 +1,18 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1899): applyOptionsLocked: Unknown animationType=0
