@@ -1,0 +1,23 @@
+--------- beginning of system
+--------- beginning of main
+--------- beginning of crash
+--------- beginning of system
+--------- beginning of main
+--------- beginning of crash
+F/libc    ( 3782): Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x130 in tid 3783 (Binder:3782_1), pid 3782 (cmd)
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2008): applyOptionsLocked: Unknown animationType=0
