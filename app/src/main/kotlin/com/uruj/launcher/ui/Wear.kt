@@ -40,15 +40,16 @@ val WORN = mapOf(Piece.CARD to "The card that opens from the ring", Piece.EDGE t
     Stage(id, p, q, home, face, icons)
     Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
         Part("Ready-made"); Scroller { Piece.READY.forEach { r -> Pick(r.name, p == r.piece, { drag++; set(null) { r.piece } }) { Swatch(q, r.piece, home) } }; s.mine.forEachIndexed { i, m -> Pick("Mine ${i + 1}", p == m, { drag++; set(null) { m } }) { Swatch(q, m, home) } } }
-        if (!p.isPlain && p !in s.mine && Piece.READY.none { it.piece == p }) Row(Modifier.padding(16.dp, 8.dp)) { Pill("Keep this style", { a.change(null) { it.copy(mine = (listOf(p) + it.mine).distinct().take(12)) } }, glyph = Glyphs.HEART) }
-        if (p in s.mine) Row(Modifier.padding(16.dp, 8.dp)) { Pill("Forget this style", { a.change(null) { it.copy(mine = it.mine - p) } }, glyph = Glyphs.TRASH) }
         Shade("Background", p.back, q.bg) { v -> set("back") { it.copy(back = v) } }
         Shade("Colour", p.color, q.accent) { v -> set("color") { it.copy(color = v) } }
         Part("See-through"); Slide("Clear", p.clear ?: 0, 0..100) { v -> set("clear") { it.copy(clear = v) } }; if (canBlur) Slide("Blur behind", p.blur ?: 0, 0..100) { v -> set("blur") { it.copy(blur = v) } } else Note(if (Build.VERSION.SDK_INT < 31) "Blur needs Android 12 or newer." else "This phone has blur switched off, often because of battery saver.")
-        Part("Shape and size"); Slide("Soft to sharp", p.shape ?: (q.s * 127).toInt(), 0..127) { v -> set("shape") { it.copy(shape = v) } }; Slide("Size", p.size ?: 50, 0..100) { v -> set("size") { it.copy(size = v) } }
+        Part("Shape and size"); Slide("Sharpness", p.shape ?: (q.s * 127).toInt(), 0..127) { v -> set("shape") { it.copy(shape = v) } }; Slide("Size", p.size ?: 50, 0..100) { v -> set("size") { it.copy(size = v) } }
         Part("Outline"); Box(Modifier.padding(16.dp, 4.dp)) { OneOf(listOf(null to "Auto", 0 to "None", 1 to "Thin", 2 to "Strong"), p.line) { v -> set(null) { it.copy(line = v) } } }
         if (id != Piece.PAGES) { Part("Movement"); Box(Modifier.padding(16.dp, 4.dp)) { OneOf(listOf(null to "Lively", 1 to "Calm", 2 to "None"), p.move) { v -> set(null) { it.copy(move = v) } } } }
-        Row(Modifier.fillMaxWidth().padding(16.dp, 18.dp, 16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { Pill("Use it everywhere", { a.change(null) { h -> Piece.ALL.fold(h) { x, i -> x.wear(i) { p } } } }, Modifier.weight(1f)); Pill("Match the look", { drag++; set(null) { Piece() } }, Modifier.weight(1f), enabled = !p.isPlain) }
+        // down here, so nothing jumps under a finger that is on a slider
+        if (!p.isPlain && p !in s.mine && Piece.READY.none { it.piece == p }) Row(Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp)) { Pill("Keep this style", { a.change(null) { it.copy(mine = (listOf(p) + it.mine).distinct().take(12)) } }, glyph = Glyphs.HEART) }
+        if (p in s.mine) Row(Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp)) { Pill("Forget this style", { a.change(null) { it.copy(mine = it.mine - p) } }, glyph = Glyphs.TRASH) }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp, 16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { Pill("Use it everywhere", { a.change(null) { h -> Piece.ALL.fold(h) { x, i -> x.wear(i) { p } } } }, Modifier.weight(1f)); Pill("Match the look", { drag++; set(null) { Piece() } }, Modifier.weight(1f), enabled = !p.isPlain) }
         a.real?.let { r -> Row(Modifier.padding(16.dp, 4.dp)) { Pill("Show the real one", r, main = true) } }
         Note("Whatever you leave alone follows your look, so it changes along with it.")
     } }
