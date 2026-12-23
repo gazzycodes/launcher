@@ -34,6 +34,8 @@ class Corner(c: Context) : View(c) {
     var double: () -> Unit = {}; private var tapped = 0L
     /** One tap and a long press, for a spot that stands in for something else. */
     var tap: (() -> Unit)? = null; var hold: (() -> Unit)? = null; private var held = false; private val long = Runnable { hold?.let { held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); it() } }
+    /** Android took the finger away before it moved far enough here to count as a pull. */
+    var taken: () -> Unit = {}
     /** Whether an app has the whole screen. The corner gets out of the way then, so a game or a film has every touch. */
     var full: (Boolean) -> Unit = {}; private var hid = false; private val wm = c.getSystemService(WindowManager::class.java)!!
     init { if (Build.VERSION.SDK_INT < 30) @Suppress("DEPRECATION") setOnSystemUiVisibilityChangeListener { v -> hid = v and SYSTEM_UI_FLAG_FULLSCREEN != 0; full(hid) } }
@@ -44,7 +46,7 @@ class Corner(c: Context) : View(c) {
     override fun onTouchEvent(e: MotionEvent): Boolean { val m = MotionEvent.obtain(e).apply { setLocation(e.rawX, e.rawY) }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(m); m.recycle()
         when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false; held = false; if (hold != null) postDelayed(long, 480); shy = hidden(); if (shy && Build.VERSION.SDK_INT >= 30) { full(true); removeCallbacks(again); postDelayed(again, 3000) } }
             MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (abs(dy) > slop || abs(e.rawX - x0) > slop) removeCallbacks(long); if (!going && !shy && !held && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) else if (abs(e.rawX - x0) > slop) tapped = 0L }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (held) removeCallbacks(long) else if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } else if (e.actionMasked == MotionEvent.ACTION_UP && !shy) { removeCallbacks(long); val one = tap; if (one != null) { if (abs(e.rawX - x0) < slop && abs(e.rawY - y0) < slop) { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); one() } } else if (e.eventTime - tapped < ViewConfiguration.getDoubleTapTimeout()) { tapped = 0; double() } else tapped = e.eventTime } }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { removeCallbacks(long); if (held) Unit else if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } else if (shy) Unit else if (e.actionMasked == MotionEvent.ACTION_CANCEL) taken() else { val one = tap; if (one != null) { if (abs(e.rawX - x0) < slop && abs(e.rawY - y0) < slop) { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); one() } } else if (e.eventTime - tapped < ViewConfiguration.getDoubleTapTimeout()) { tapped = 0; double() } else tapped = e.eventTime } } }
         return true }
 }
 
