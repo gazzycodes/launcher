@@ -64,13 +64,13 @@ abstract class Walk {
 
     // ---- ways to go home ----
     protected val swipes get() = sh("settings get secure navigation_mode") == "2"
-    protected fun nav(gestures: Boolean) { if (sdk < 29 || swipes == gestures) return; sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar." + if (gestures) "gestural" else "threebutton"); Thread.sleep(4500); button() }
+    protected fun nav(gestures: Boolean) { if (sdk < 29 || swipes == gestures) return; sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar." + if (gestures) "gestural" else "threebutton"); Thread.sleep(4500); settle(); remember() }
     protected fun button() { dev.pressHome(); Thread.sleep(500) }
     protected fun swipe() { dev.swipe((w / 2).toInt(), h.toInt() - 4, (w / 2).toInt(), (h * .4f).toInt(), 14); Thread.sleep(1500); if (front != pkg && front?.contains("nexuslauncher") == true) button() }
     protected fun home() { button(); dev.wait(Until.hasObject(By.pkg(pkg)), 5000); Thread.sleep(600) }
     protected fun settle() { home(); if (keys()) { dev.pressBack(); Thread.sleep(600) }; home() }
     protected fun ready(k: Look = ReadyLooks.ALL[3], p: Prefs = Prefs(met = setOf("pay", "ring"))) { com.uruj.launcher.ui.Meet.quiet = true; sh("settings delete secure enabled_accessibility_services"); ui { store.update { it.copy(setupDone = true, prefs = p, board = emptyList()) } }; sh("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); look(k); settle(); remember() }
-    protected fun open(a: String) { sh("am start -W -n $pkg.test/com.uruj.launcher.Typer --es as $a"); dev.wait(Until.hasObject(By.pkg("$pkg.test")), 6000); Thread.sleep(700); if ("chat" in a) keysUp("in the other app") }
+    protected fun open(a: String) { sh("am start -W -f 0x10008000 -n $pkg.test/com.uruj.launcher.Typer --es as $a"); dev.wait(Until.hasObject(By.pkg("$pkg.test")), 6000); Thread.sleep(700); if ("chat" in a) keysUp("in the other app") }
     protected fun list() { tag("Apps").click(); tag("app list"); Thread.sleep(500) }
     protected fun typing() { list(); tag("App or command").click(); keysUp("in the list") }
     protected fun off(ms: Long = 1500) { sh("input keyevent 223"); Thread.sleep(ms) }

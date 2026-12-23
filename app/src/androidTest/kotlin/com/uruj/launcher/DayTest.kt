@@ -18,7 +18,9 @@ private object Tongue { fun speak(c: android.content.Context, tag: String) { c.g
 @RunWith(AndroidJUnit4::class) @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class DayTest : Walk() {
     /** Every way back that this Android has, each from a fresh start of whatever [begin] does. */
-    private fun ways(what: String, back: Boolean = true, begin: () -> Unit) {
+    private fun ways(what: String, back: Boolean = true, film: Boolean = false, begin: () -> Unit) {
+        // in a full-screen film the first swipe only brings Android's bar back
+        fun swipe() { this.swipe(); if (film && front != pkg) this.swipe() }
         nav(false); begin(); button(); clean("$what, home button"); button(); clean("$what, home button again")
         if (back) { begin(); repeat(3) { if (front != pkg || !MainActivity.where.contains("None@") || keys()) { dev.pressBack(); Thread.sleep(800) } }; clean("$what, back") }
         begin(); dev.pressRecentApps(); Thread.sleep(1800); button(); clean("$what, recent apps and then home")
@@ -31,8 +33,16 @@ class DayTest : Walk() {
         go(); button(); clean("opened from search, home button"); go(); dev.pressBack(); Thread.sleep(900); if (front != pkg) button(); clean("opened from search, back"); if (sdk >= 29) { nav(true); go(); swipe(); clean("opened from search, swipe home"); nav(false) }
         typing(); tag("App or command").text = a.name; Thread.sleep(500); dev.pressEnter(); dev.wait(Until.hasObject(By.pkg(a.pkg)), 8000); Thread.sleep(300); button(); clean("opened with the keyboard's own button")
     }
+    /** What was seen on a real phone: an app opened by searching for it, and from then on a keyboard over home after every app. */
+    @Test fun c2_everyAppAfterASearch() {
+        ready(); val a = app.desk.apps.all.value!!.first { "clock" in it.pkg }
+        for (by in if (sdk >= 29) listOf("button", "swipe") else listOf("button")) { nav(by == "swipe"); fun go() { if (by == "swipe") swipe() else button() }
+            typing(); tag("App or command").text = a.name; Thread.sleep(700); tag("app ${a.name}").click(); dev.wait(Until.hasObject(By.pkg(a.pkg)), 8000); Thread.sleep(900); go(); clean("$by: home after a searched app"); go(); clean("$by: home again")
+            open("plain"); go(); clean("$by: home after an app without a keyboard"); open("chat"); go(); clean("$by: home after a chat"); open("chat"); dev.pressBack(); Thread.sleep(600); go(); clean("$by: home after a chat whose keyboard was closed"); off(); on(); clean("$by: screen off and on") }
+        nav(false)
+    }
     @Test fun d_filmSideSplit() {
-        ready(); ways("a film in full screen") { open("film") }
+        ready(); ways("a film in full screen", film = true) { open("film") }
         open("side"); button(); clean("a game on its side, home button"); open("side,chat"); button(); clean("typing on the side, home button"); if (sdk >= 29) { nav(true); open("side,film"); dev.swipe(dev.displayWidth / 2, dev.displayHeight - 3, dev.displayWidth / 2, dev.displayHeight / 3, 12); Thread.sleep(1200); button(); clean("a film on its side, swipe home"); nav(false) }
         dev.setOrientationNatural(); dev.unfreezeRotation()
         // two apps beside each other, where this Android lets a test do that
