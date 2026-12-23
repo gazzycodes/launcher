@@ -1,0 +1,79 @@
+--------- beginning of main
+12-23 10:51:10.323 I/TestRunner( 2988): run started: 3 tests
+12-23 10:51:10.324 I/TestRunner( 2988): started: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 10:51:48.198 I/Tour    ( 2988): good typing in the list, home button
+12-23 10:51:51.629 I/Tour    ( 2988): good typing in the list, home button again
+12-23 10:52:02.187 I/Tour    ( 2988): good typing in the list, back
+12-23 10:52:18.313 I/Tour    ( 2988): good typing in the list, recent apps and then home
+12-23 10:52:40.851 I/Tour    ( 2988): that swipe ended in the recent apps
+12-23 10:52:49.612 I/Tour    ( 2988): good typing in the list, swipe home
+12-23 10:53:00.605 I/Tour    ( 2988): good typing in the list, swipe home twice
+12-23 10:53:10.986 I/TestRunner( 2988): finished: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 10:53:11.653 I/TestRunner( 2988): started: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 10:53:30.853 I/Tour    ( 2988): good button: home after a searched app
+12-23 10:53:33.776 I/Tour    ( 2988): good button: home again
+12-23 10:53:38.890 I/Tour    ( 2988): good button: home after an app without a keyboard
+12-23 10:53:45.574 I/Tour    ( 2988): good button: home after a chat
+12-23 10:53:52.422 I/Tour    ( 2988): good button: home after a chat whose keyboard was closed
+12-23 10:53:57.214 I/Tour    ( 2988): good button: screen off and on
+12-23 10:54:20.208 I/Tour    ( 2988): Android let that swipe pass, so once more
+12-23 10:54:25.682 I/Tour    ( 2988): good swipe: home after a searched app
+12-23 10:54:30.223 I/Tour    ( 2988): good swipe: home again
+12-23 10:54:35.470 I/Tour    ( 2988): Android let that swipe pass, so once more
+12-23 10:54:40.270 I/Tour    ( 2988): good swipe: home after an app without a keyboard
+12-23 10:54:45.475 I/Tour    ( 2988): Android let that swipe pass, so once more
+12-23 10:54:57.304 I/Tour    ( 2988): BAD swipe: home after a chat: com.uruj.launcher.debug.test is in front
+12-23 10:55:03.952 I/Tour    ( 2988): Android let that swipe pass, so once more
+12-23 10:55:08.365 I/Tour    ( 2988): good swipe: home after a chat whose keyboard was closed
+12-23 10:55:13.126 I/Tour    ( 2988): good swipe: screen off and on
+12-23 10:55:24.755 E/TestRunner( 2988): failed: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 10:55:24.757 E/TestRunner( 2988): ----- begin exception -----
+12-23 10:55:24.757 E/TestRunner( 2988): java.lang.AssertionError: 
+12-23 10:55:24.757 E/TestRunner( 2988): swipe: home after a chat: com.uruj.launcher.debug.test is in front
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at com.uruj.launcher.Walk.all(Walk.kt:62)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 10:55:24.757 E/TestRunner( 2988): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 10:55:24.757 E/TestRunner( 2988): ----- end exception -----
+12-23 10:55:24.762 I/TestRunner( 2988): finished: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 10:55:25.379 I/TestRunner( 2988): started: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 10:55:35.360 I/Tour    ( 2988): good dark mode on
+12-23 10:55:38.477 I/Tour    ( 2988): good dark mode off
+12-23 10:55:46.771 I/Tour    ( 2988): good dark mode while typing
+12-23 10:56:09.941 I/Tour    ( 2988): good text size back to normal
+12-23 10:56:24.867 I/Tour    ( 2988): good display size back to normal
+12-23 10:56:58.530 I/Tour    ( 2988): good language back
+12-23 10:56:58.681 I/TestRunner( 2988): finished: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 10:56:59.519 I/TestRunner( 2988): run finished: 3 tests, 1 failed, 0 ignored
