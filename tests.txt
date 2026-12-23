@@ -1,0 +1,8 @@
+
+com.uruj.launcher.TourTest:.......
+
+Time: 421.019
+
+OK (7 tests)
+
+
