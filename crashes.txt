@@ -1,0 +1,60 @@
+E/ActivityManager(  520):    +0% 2825/Thread-4: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2826/Thread-5: 0% user + 0% kernel
+E/ActivityManager(  520):   4.4% 1092/com.google.android.apps.nexuslauncher: 4.4% user + 0% kernel / faults: 26 minor
+E/ActivityManager(  520):    +0% 2832/grpc-default-ex: 0% user + 0% kernel
+E/ActivityManager(  520):   4.4% 1450/com.google.android.gms: 4.4% user + 0% kernel / faults: 132 minor
+E/ActivityManager(  520):     4.4% 2756/Measurement Wor: 4.4% user + 0% kernel
+E/ActivityManager(  520):    +0% 2839/binder:1450_2: 0% user + 0% kernel
+E/ActivityManager(  520):   4.5% 1614/com.google.android.as: 4.5% user + 0% kernel / faults: 5 minor
+E/ActivityManager(  520):     4.5% 1762/aiai-app-predic: 4.5% user + 0% kernel
+E/ActivityManager(  520):    +0% 2841/binder:1614_1: 0% user + 0% kernel
+E/ActivityManager(  520):   4.5% 1628/com.google.android.providers.media.module: 4.5% user + 0% kernel / faults: 47 minor
+E/ActivityManager(  520):     4.5% 2224/AsyncTask #1: 4.5% user + 0% kernel
+E/ActivityManager(  520):   4.5% 1756/com.google.android.youtube: 4.5% user + 0% kernel / faults: 291 minor
+E/ActivityManager(  520):     4.5% 2181/BG Thread #10: 4.5% user + 0% kernel
+E/ActivityManager(  520):   4.6% 2519/com.google.android.gm: 0% user + 4.6% kernel / faults: 216 minor
+E/ActivityManager(  520):    +0% 2822/queued-work-loo: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2823/Lite Thread #0: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2833/ogle.android.gm: 0% user + 0% kernel
+E/ActivityManager(  520):   4.6% 2540/com.google.android.tts: 4.6% user + 0% kernel / faults: 145 minor
+E/ActivityManager(  520):     4.6% 2728/superpacks-cont: 4.6% user + 0% kernel
+E/ActivityManager(  520):    +0% 2840/superpacks-cont: 0% user + 0% kernel
+E/ActivityManager(  520):   4.6% 2685/com.android.chrome: 4.6% user + 0% kernel / faults: 373 minor
+E/ActivityManager(  520):     4.6% 2775/CrAsyncTask #1: 4.6% user + 0% kernel
+E/ActivityManager(  520):    +0% 2824/GmsDynamite: 0% user + 0% kernel
+E/ActivityManager(  520): 100% TOTAL: 70% user + 29% kernel
+--------- beginning of main
+E/ActivityManager(  520): Cannot find package for uid: 1013
+E/ActivityManager(  520): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1052:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  520): java.lang.Throwable
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  520): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  520): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_UNPLUGGING from system 838:com.android.systemui/u0a166 pkg com.android.systemui
+E/ActivityManager(  520): java.lang.Throwable
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  520): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+E/ActivityManager(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  520): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_PLUGGING from system 838:com.android.systemui/u0a166 pkg com.android.systemui
+E/ActivityManager(  520): java.lang.Throwable
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  520): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+E/ActivityManager(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  520): Unable to freeze binder for 4620: -11
+E/ActivityManager(  520): Unable to freeze binder for 2519: -11
+E/ActivityManager(  520): Unable to freeze binder for 3667: -11
