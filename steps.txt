@@ -1,0 +1,60 @@
+--------- beginning of main
+12-23 20:41:20.680 I/TestRunner( 2448): run started: 2 tests
+12-23 20:41:20.681 I/TestRunner( 2448): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 20:41:40.432 I/Tour    ( 2448): c0-charging 193:0/0 710:0/4 941:0/6 1112:0/8 1230:0/10 1481:0/17 1797:0/25 2057:23/35 2293:57/40 2502:71/46 
+12-23 20:41:42.104 I/Tour    ( 2448): sound mode 1
+12-23 20:41:46.704 I/Tour    ( 2448): c1-ringing 303:0/93 449:92/97 596:92/100 719:97/103 836:100/107 987:96/109 1150:65/112 1364:62/118 1510:92/120 1631:87/125 1750:93/127 1849:95/129 2044:96/137 2366:100/146 2467:81/148 2629:81/154 2801:66/163 2967:93/166 3063:92/167 3150:92/168 3358:92/173 3527:98/178 3665:100/181 3751:100/182 4015:100/192 4271:59/202 4599:92/209 
+12-23 20:42:04.122 I/Tour    ( 2448): gone 2528 ms after the screen went off
+12-23 20:42:07.373 I/Tour    ( 2448): good after the screen went off
+12-23 20:42:07.507 I/TestRunner( 2448): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 20:42:08.149 I/TestRunner( 2448): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 20:42:40.298 I/Tour    ( 2448): locked true, secure true
+12-23 20:42:45.950 I/Tour    ( 2448): d0-dark 169:0/776 602:0/776 711:-1/776 954:-1/776 1297:0/776 1521:100/776 1626:100/776 1760:100/776 1861:100/776 1973:100/776 2072:100/776 2174:100/776 2265:100/776 2366:100/776 2488:100/776 2615:100/776 2739:100/776 2842:100/776 2950:100/776 3063:100/776 3194:100/776 3342:100/776 3427:100/776 3575:100/776 3694:100/776 3893:42/776 4171:off 0/776 4336:off 0/776 4533:off -1/776 4771:off -1/776 4994:off -1/776 5060:off -1/776 
+12-23 20:42:50.881 I/Tour    ( 2448): dark again after 4 s: true
+12-23 20:43:06.610 I/Tour    ( 2448): battery saver true
+12-23 20:43:23.670 I/Tour    ( 2448): BAD after lights in the dark: com.android.systemui is in front
+12-23 20:43:24.796 I/Tour    ( 2448): asleep: true
+12-23 20:43:40.638 I/Tour    ( 2448): good touched while they shine
+12-23 20:43:41.276 E/TestRunner( 2448): failed: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 20:43:41.276 E/TestRunner( 2448): ----- begin exception -----
+12-23 20:43:41.276 E/TestRunner( 2448): java.lang.AssertionError: 
+12-23 20:43:41.276 E/TestRunner( 2448): after lights in the dark: com.android.systemui is in front
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 20:43:41.276 E/TestRunner( 2448): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-23 20:43:41.276 E/TestRunner( 2448): ----- end exception -----
+12-23 20:43:41.277 I/TestRunner( 2448): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 20:43:41.545 I/TestRunner( 2448): run finished: 2 tests, 1 failed, 0 ignored
