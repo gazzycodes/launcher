@@ -1,0 +1,23 @@
+--------- beginning of crash
+E/AndroidRuntime( 4057): FATAL EXCEPTION: main
+E/AndroidRuntime( 4057): Process: com.uruj.launcher, PID: 4057
+E/AndroidRuntime( 4057): java.lang.IllegalStateException: LayoutNode should be attached to an owner
+E/AndroidRuntime( 4057): 	at f.a.b0(Unknown Source:2)
+E/AndroidRuntime( 4057): 	at n0.G.a(Unknown Source:7)
+E/AndroidRuntime( 4057): 	at n0.Z.J0(Unknown Source:16)
+E/AndroidRuntime( 4057): 	at n0.Z.H0(Unknown Source:27)
+E/AndroidRuntime( 4057): 	at t0.f.a(Unknown Source:268)
+E/AndroidRuntime( 4057): 	at t0.c.m(Unknown Source:12)
+E/AndroidRuntime( 4057): 	at E1.a.q(Unknown Source:8)
+E/AndroidRuntime( 4057): 	at V1.D.run(Unknown Source:111)
+E/AndroidRuntime( 4057): 	at o0.b0.o(Unknown Source:23)
+E/AndroidRuntime( 4057): 	at o0.a0.run(Unknown Source:2)
+E/AndroidRuntime( 4057): 	at android.os.Handler.handleCallback(Handler.java:938)
+E/AndroidRuntime( 4057): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/AndroidRuntime( 4057): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/AndroidRuntime( 4057): 	at android.os.Looper.loop(Looper.java:288)
+E/AndroidRuntime( 4057): 	at android.app.ActivityThread.main(ActivityThread.java:7839)
+E/AndroidRuntime( 4057): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime( 4057): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/AndroidRuntime( 4057): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+E/AndroidRuntime( 4057): 	Suppressed: a2.e: [D.g@f61c523, t0.h@2c3ca20, l0{Cancelling}@9b2ffd9, b0@6013d9e]
