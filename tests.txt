@@ -1,0 +1,23 @@
+
+com.uruj.launcher.RushTest:.
+Error in aa_longScreenshots(com.uruj.launcher.RushTest):
+java.lang.AssertionError: "Apps" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Walk.list(Walk.kt:82)
+	at com.uruj.launcher.RushTest.aa_longScreenshots(RushTest.kt:40)
+.
+
+Time: 172.117
+There was 1 failure:
+1) aa_longScreenshots(com.uruj.launcher.RushTest)
+java.lang.AssertionError: "Apps" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Walk.list(Walk.kt:82)
+	at com.uruj.launcher.RushTest.aa_longScreenshots(RushTest.kt:40)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
