@@ -151,11 +151,13 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
             }
             MotionEvent.ACTION_UP -> { unhold(); val g = dragging; val h = down; down = null
                 if (moving != null) stopMoving(true) else if (g != null) { val (i, on) = target(g, e.x, e.y); endDrag(); if (on != null) onGroup(g.key, on) else if (i >= 0) onMove(g.key, i) }
-                else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; if (h is Hit.Empty && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; onDouble() } else { lastTap = if (h is Hit.Empty) now else 0; playSoundEffect(SoundEffectConstants.CLICK); onTap(h) } } }
+                else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; val open = !editing && (h is Hit.Empty || h is Hit.ClockHit); if (open && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; removeCallbacks(later); onDouble() } else { lastTap = if (open) now else 0; playSoundEffect(SoundEffectConstants.CLICK); if (open && h is Hit.ClockHit) { clockAt = h; removeCallbacks(later); postDelayed(later, ViewConfiguration.getDoubleTapTimeout().toLong()) } else onTap(h) } } }
             MotionEvent.ACTION_CANCEL -> { unhold(); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopMoving(false); if (dragging != null) endDrag() }
         }
         return true
     }
+    // the clock waits a moment for a second tap, because in some looks it covers nearly all of home
+    private var clockAt: Hit? = null; private val later = Runnable { clockAt?.let { onTap(it) } }
     private fun endDrag() { dragging = null; painter.lift = null; painter.over = null; painter.liftX = 0f; painter.liftY = 0f; invalidate() }
     /** Where a dragged app would land: a place in the order, or the app it would join. */
     private fun target(g: Hit.AppHit, x: Float, y: Float): Pair<Int, String?> {
@@ -185,7 +187,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         private fun event(id: Int, type: Int) { @Suppress("DEPRECATION") val e = AccessibilityEvent.obtain(type); e.packageName = context.packageName; e.setSource(this@HomeView, id); parent?.requestSendAccessibilityEvent(this@HomeView, e) }
     }
     override fun getAccessibilityNodeProvider() = provider
-    override fun onDetachedFromWindow() { super.onDetachedFromWindow(); run?.cancel(); fader?.cancel(); unhold() }
+    override fun onDetachedFromWindow() { super.onDetachedFromWindow(); removeCallbacks(later); run?.cancel(); fader?.cancel(); unhold() }
     companion object { /** How far a page has come when home has faded away behind it. */
         const val GONE = .3f
          private val THREAD = Executors.newSingleThreadExecutor { Thread(it, "wallpaper") } }
