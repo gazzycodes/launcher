@@ -160,10 +160,10 @@ class FilmTest : Walk() {
     private fun mark(t: String) = cam?.mark(t) ?: Unit
     /** Light runs round the screen: a message on home, then the charger, then a message over another app. */
     @Test fun lightsGlow() = lights("Neon noir", com.uruj.launcher.draw.Lights.GLOW)
-    @Test fun lightsComets() = lights("Deep sea", com.uruj.launcher.draw.Lights.COMETS)
-    private fun lights(n: String, kind: Int) { speed(1f); val p = bare.copy(lights = true, lightKind = kind, lightWide = 70); stage({ set(n).wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); speed(34f)
+    @Test fun lightsComets() = lights("Deep sea", com.uruj.launcher.draw.Lights.DASHES)
+    private fun lights(n: String, kind: Int) { speed(1f); val p = bare.copy(lights = true, lightKind = kind, lightWide = 100); stage({ set(n).wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); speed(34f)
         film("lights-" + n.lowercase().replace(' ', '-')) { rest(150); mark("note"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.NOTE) }; rest(3200); clock(10, 9); mark("power"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.POWER) }; rest(2900) } }
-    @Test fun lightsOver() { speed(1f); val p = bare.copy(lights = true, lightKind = com.uruj.launcher.draw.Lights.DASHES, lightWide = 70); stage({ set("Cobalt arcade").wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); journal(); clock(10, 9); speed(34f)
+    @Test fun lightsOver() { speed(1f); val p = bare.copy(lights = true, lightKind = com.uruj.launcher.draw.Lights.GLOW, lightWide = 100); stage({ set("Candy shop").wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); journal(); clock(10, 9); speed(34f)
         film("lights-app") { rest(150); mark("note"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.NOTE) }; rest(3200) } }
     /** Words in the search bar: an app, a timer, a sum, and a wish. */
     @Test fun command() { stage({ set("Carbon").wear(this) }); tag("Apps").click(); tag("app list"); Thread.sleep(900); speed(34f)
