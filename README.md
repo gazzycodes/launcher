@@ -1,4 +1,4 @@
-# Facet (working name)
+# Unplain
 
 A home screen for Android that restyles itself from three dials: minimal to geek, calm to loud, soft to sharp. No root needed.
 

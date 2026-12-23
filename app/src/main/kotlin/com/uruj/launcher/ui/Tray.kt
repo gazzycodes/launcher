@@ -32,7 +32,7 @@ sealed class Page { object Dials : Page(); object Edit : Page(); data class Piec
 /** What the tray can do. The activity fills it in, so this file only draws. */
 class TrayActions(
     val change: (String?, (HomeState) -> HomeState) -> Unit, val undo: () -> Unit, val redo: () -> Unit, val shuffle: () -> Unit, val save: () -> Unit, val go: (Page) -> Unit, val close: () -> Unit,
-    val copy: (String) -> Unit, val send: () -> Unit, val scan: () -> Unit, val photo: () -> Unit, val wallpaper: (Boolean) -> Unit, val choose: (String, String?) -> Unit, val allow: (String) -> Unit, val drop: (Look) -> Unit, val scenes: () -> Unit, val everyday: () -> Unit, val widget: () -> Unit, val page: (String) -> Unit, val setup: (Setup) -> Unit,
+    val copy: (String) -> Unit, val send: () -> Unit, val scan: () -> Unit, val camera: () -> Unit, val photo: () -> Unit, val wallpaper: (Boolean) -> Unit, val choose: (String, String?) -> Unit, val allow: (String) -> Unit, val drop: (Look) -> Unit, val scenes: () -> Unit, val everyday: () -> Unit, val widget: () -> Unit, val page: (String) -> Unit, val setup: (Setup) -> Unit,
 )
 class TrayData(val s: HomeState, val q: Derived, val undo: Int, val redo: Int, val name: (String) -> String, val picks: Map<String, String>, val missing: Set<String>, val mini: @Composable (Look) -> State<ImageBitmap?>, val face: (String, Int) -> FontFamily, val qr: ImageBitmap?, val scene: String?)
 
@@ -61,7 +61,7 @@ private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font"
     Head("Tap or drag any piece", small = true) { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Pill("Done", { a.go(Page.Dials) }, main = true) }
     PIECES.chunked(3).forEach { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { r.forEach { (k, n) -> Pill(if (k in d.s.look.pins) "$n •" else n, { a.go(Page.Piece(k)) }, Modifier.weight(1f), tag = n) } } }
     Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Add a widget to home", a.widget, glyph = Glyphs.PLUS) }
-    Note("Away from home"); Scroller(Modifier.padding(bottom = 8.dp)) { listOf("ring" to "Camera ring", "wear edge" to "Edge panel", "wear shade" to "Shade", "wear pages" to "Pages").forEach { (k, n) -> Pill(n, { a.page(k) }, glyph = Glyphs.NEXT, tag = "edit $n") } }
+    Note("Away from home"); Scroller(Modifier.padding(bottom = 8.dp)) { listOf("ring" to "Camera ring", "lights" to "Edge lights", "wear edge" to "Edge panel", "wear shade" to "Shade", "wear pages" to "Pages").forEach { (k, n) -> Pill(n, { a.page(k) }, glyph = Glyphs.NEXT, tag = "edit $n") } }
     if (shifted) Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Put moved pieces back", { a.change(null) { h -> h.copy(nudges = h.nudges.filterKeys { !it.startsWith(here) }) } }) }
     Note("What you change here stays put when you turn a dial or shuffle. A dot marks what you changed.")
 }
@@ -99,7 +99,7 @@ private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font"
     val code = remember(d.s.look) { ShareCode.encode(d.s.look) }; var text by remember { mutableStateOf("") }; var bad by remember { mutableStateOf(false) }
     Head("This look as a code", { a.go(Page.Dials) })
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) { d.qr?.let { Image(it, "QR code of this look", Modifier.size(112.dp).clip(s.small)) }; Text(code.split('-').chunked(3).joinToString("\n") { it.joinToString("-") }, Modifier.weight(1f).testTag("code"), 20.sp, face = d.face("JetBrains Mono", 500)) }
-    Scroller(Modifier.padding(top = 12.dp)) { Pill("Copy", { a.copy(code) }); Pill("Send as a picture", a.send, glyph = Glyphs.SHARE); Pill("Read one from a picture", a.scan) }
+    Scroller(Modifier.padding(top = 12.dp)) { Pill("Copy", { a.copy(code) }); Pill("Send as a picture", a.send, glyph = Glyphs.SHARE); Pill("Scan with the camera", a.camera); Pill("Read one from a picture", a.scan) }
     Row(Modifier.padding(16.dp, 10.dp, 16.dp, 0.dp)) { Pill("Share the whole setup", { a.page("give") }, glyph = Glyphs.LAYERS) }
     Note("Load someone else's", Modifier.padding(top = 10.dp))
     Field(text, { t -> text = t; val whole = Setup.find(t); val k = ShareCode.find(t); if (whole != null) { text = ""; a.setup(whole) } else if (k != null) { a.change(null) { it.copy(look = k) }; text = ""; bad = false; a.go(Page.Dials) } else bad = t.length > 8 }, "Paste a code", Modifier.padding(horizontal = 16.dp))

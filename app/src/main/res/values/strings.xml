@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Facet</string>
-    <string name="alerts_name">Facet: notification badges</string>
-    <string name="hands_name">Facet: lock, screenshots and ring taps</string>
+    <string name="app_name">Unplain</string>
+    <string name="alerts_name">Unplain: notification badges</string>
+    <string name="hands_name">Unplain: lock, screenshots and ring taps</string>
     <string name="hands_why">Optional extras: lock the phone with a double tap, take screenshots from the edge panel, and tap right on the camera ring. Some payment apps may refuse to work while this is on. It asks for no screen content, so it can\'t read anything you do.</string>
 </resources>

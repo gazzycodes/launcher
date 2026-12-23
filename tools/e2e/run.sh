@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs on the emulator. walk0 to walk4 are parts of the tests with their pictures; day0 to day2 are an ordinary day of leaving and coming home; rush0 to rush2 are someone in a hurry; update puts this build over older ones and restarts the phone; release is the real (shrunk) build with stops and a monkey.
+# Runs on the emulator. walk0 to walk4 are parts of the tests with their pictures; day0 to day2 are an ordinary day of leaving and coming home; edge0 and edge1 are the edge lights, the pages that ask first and codes in pictures; rush0 to rush2 are someone in a hurry; update puts this build over older ones and restarts the phone; release is the real (shrunk) build with stops and a monkey.
 # run.sh <api> <part>
 set -u
 mkdir -p e2e-out; code=0; P=com.uruj.launcher; D=$P.debug
@@ -9,7 +9,7 @@ if [ "$2" = update ]; then
 A=app/build/outputs/apk; T="$D.test/androidx.test.runner.AndroidJUnitRunner"; mkdir -p e2e-out/shots; note() { echo "$*" | tee -a e2e-out/tests.txt; }
 now() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml; }; pic() { adb exec-out screencap -p > "e2e-out/shots/$1.png"; }
 see() { for i in $(seq 25); do X=$(now); grep -q 'resource-id="Apps"' <<<"$X" && grep -q 'Daily' <<<"$X" && ! adb shell dumpsys input_method | grep -q mInputShown=true && { note "ok: $1"; return; }; sleep 2; done; note "FAIL: $1"; code=1; pic "bad-$(tr -dc a-z <<<"$1")"; }
-for n in 3 4; do
+for n in 3 6; do
   adb install -r -g -t $A/old$n/app-debug.apk && adb install -r -t $A/old$n/app-debug-androidTest.apk || code=1
   timeout 200 adb shell am instrument -w -e class com.uruj.launcher.OldSave $T | tee -a e2e-out/tests.txt | grep -q '^OK (' || { note "FAIL: build $n couldn't be set up"; code=1; }; for i in $(seq 8); do adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity 2>&1 | grep -q Success && break; sleep 4; done; adb shell input keyevent HOME; sleep 3; pic "old$n-home"
   adb install -r -t $A/debug/app-debug.apk && adb install -r -t $A/androidTest/debug/app-debug-androidTest.apk || { note "FAIL: it doesn't install over build $n"; code=1; }
@@ -28,7 +28,7 @@ fi
 if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0
-case "$2" in day*) C=DayTest; N=3;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
+case "$2" in day*) C=DayTest; N=3;; edge*) C=EdgeTest; N=2; for q in READ_CALENDAR ACCESS_COARSE_LOCATION; do adb shell pm revoke $D android.permission.$q; done;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
 timeout 840 adb shell am instrument -w -e class com.uruj.launcher.$C -e numShards $N -e shardIndex $(( ${2//[a-z]/} % N )) $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
 adb logcat -d -v brief | grep -i "delete_cache\|silently ignoring" | tail -5 > e2e-out/cache.txt; grep -q '^OK ([1-9]' e2e-out/tests.txt || code=1
 adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true

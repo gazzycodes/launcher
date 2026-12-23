@@ -20,6 +20,7 @@ import com.uruj.launcher.core.Piece
 import com.uruj.launcher.core.Prefs
 import com.uruj.launcher.data.Calls
 import com.uruj.launcher.draw.Reading
+import com.uruj.launcher.draw.Lights
 import com.uruj.launcher.draw.Ring
 import com.uruj.launcher.data.Alerts
 import com.uruj.launcher.ui.Glyphs
@@ -34,21 +35,22 @@ import kotlin.math.*
  */
 class Over(private val s: Context, private val hands: Hands?) {
     private val desk = (s.applicationContext as LauncherApp).desk; private val scope = MainScope(); private val wm = s.service(WindowManager::class.java); private val d = s.resources.displayMetrics.density
-    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var top: View? = null; private var spot: Corner? = null; private var shade: ShadeWindow? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
-    private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; fold(); shut(); shade?.gone(); fit() }; Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> { on = true; fit() } } } }
+    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var top: View? = null; private var spot: Corner? = null; private var shade: ShadeWindow? = null; private var on = true; private var listening = false; private var charge = 1f; private val lights = EdgeLights(s, wm, { w, h, f -> window(w, h, f) }, hands == null) { desk.derived() to desk.store.state.value.prefs }; private val minis by lazy { Minis(desk) }
+    private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; lights.gone(); fold(); shut(); shade?.gone(); fit() }; Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> { on = true; fit() } } } }
     /** Going home or to the recent apps closes what is open here, just as it does for Android's own. */
     private val leaving = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { if (i?.getStringExtra("reason") in setOf("homekey", "recentapps")) tidy() } }
-    private val calls = Calls(s) { ring?.call(it); fit() }
-    private val power = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_BATTERY_CHANGED -> ring?.level(i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1).toFloat()); Intent.ACTION_POWER_CONNECTED -> ring?.sweep() } } }
+    private val calls = Calls(s) { ring?.call(it); fit(); if (it == Calls.RINGS) { val p = desk.store.state.value.prefs; if (p.lights && p.lightCalls && on) lights.ring() } else lights.quiet() }
+    private val power = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_BATTERY_CHANGED -> { charge = i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1).toFloat(); ring?.level(charge) }; Intent.ACTION_POWER_CONNECTED -> { ring?.sweep(); val p = desk.store.state.value.prefs; if (p.lights && p.lightPower && free()) lights.once(Lights.POWER, null, charge) } } } }
 
     fun start() {
         on = s.service(PowerManager::class.java).isInteractive; s.registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT) }); @Suppress("DEPRECATION") IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS).let { if (Build.VERSION.SDK_INT >= 33) s.registerReceiver(leaving, it, Context.RECEIVER_NOT_EXPORTED) else s.registerReceiver(leaving, it) }
-        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.edgeLine, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.ringKind, h.prefs.ringTint, h.prefs.ringBattery, h.prefs.ringRests, h.prefs.ringColor, h.prefs.ringWide, h.prefs.ringMove, h.prefs.ringCalls, h.prefs.spot, h.prefs.shade, h.pieces, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
+        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.edgeLine, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.ringKind, h.prefs.ringTint, h.prefs.ringBattery, h.prefs.ringRests, h.prefs.ringColor, h.prefs.ringWide, h.prefs.ringMove, h.prefs.ringCalls, h.prefs.spot, h.prefs.lights, h.prefs.lightNotes, h.prefs.lightCalls, h.prefs.lightPower, h.prefs.shade, h.pieces, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
+        scope.launch { Alerts.arrived.collect { c -> val p = desk.store.state.value.prefs; if (!p.lights || !p.lightNotes) return@collect; val app = c.takeIf { it != 0 }; if (free()) lights.once(Lights.NOTE, app) else if (!on && p.lightLocked && calls.now == Calls.NONE) DarkLights.show(s, app) } }
         scope.launch { var last = Alerts.live.value; Alerts.live.collect { n -> if (n.any { (p, c) -> c > (last[p] ?: 0) }) ring?.glow(); last = n } }
     }
-    fun stop() { scope.cancel(); calls.watch(false); runCatching { s.unregisterReceiver(screen) }; runCatching { s.unregisterReceiver(leaving) }; listen(false); player?.stop(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
+    fun stop() { scope.cancel(); lights.gone(); calls.watch(false); runCatching { s.unregisterReceiver(screen) }; runCatching { s.unregisterReceiver(leaving) }; listen(false); player?.stop(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
     /** The phone was turned. The ring only makes sense upright. */
-    fun turned() { fold(); shut(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; fit() }
+    fun turned() { lights.gone(); if (calls.now == Calls.RINGS && on && desk.store.state.value.prefs.let { it.lights && it.lightCalls }) lights.ring(); fold(); shut(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; fit() }
     private fun drop(v: View?) { v?.let { runCatching { wm.removeViewImmediate(it) } } }
     private fun listen(want: Boolean) { if (want == listening) return; listening = want; if (want) s.registerReceiver(power, IntentFilter().apply { addAction(Intent.ACTION_BATTERY_CHANGED); addAction(Intent.ACTION_POWER_CONNECTED) }) else runCatching { s.unregisterReceiver(power) } }
     private fun window(w: Int, h: Int, flags: Int) = LP(w, h, if (hands != null) LP.TYPE_ACCESSIBILITY_OVERLAY else LP.TYPE_APPLICATION_OVERLAY, flags or LP.FLAG_NOT_FOCUSABLE or LP.FLAG_LAYOUT_IN_SCREEN or LP.FLAG_LAYOUT_NO_LIMITS or LP.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT).apply { if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES; if (Build.VERSION.SDK_INT >= 30) fitInsetsTypes = 0 }
@@ -57,7 +59,7 @@ class Over(private val s: Context, private val hands: Hands?) {
         val p = desk.store.state.value.prefs; val upright = s.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT; val skin = Skin(desk.derived())
         // the top left corner, never over the lock screen: notifications are private
         // nor during a call: Android puts the way back to the call there
-        calls.watch(on && (p.shade || p.ring)); if (!on || !p.shade || hands == null || calls.now == Calls.CALL || s.service(android.app.KeyguardManager::class.java).isKeyguardLocked) { drop(top); top = null } else if (top == null) { val h = bar()
+        Alerts.rings = p.lights && p.lightNotes; if (!p.lights) lights.gone(); calls.watch(on && (p.shade || p.ring || (p.lights && p.lightCalls))); if (!on || !p.shade || hands == null || calls.now == Calls.CALL || s.service(android.app.KeyguardManager::class.java).isKeyguardLocked) { drop(top); top = null } else if (top == null) { val h = bar()
             top = Corner(s).also { v -> v.moved = ::reach; v.taken = { if (hands != null && !s.service(android.app.KeyguardManager::class.java).isKeyguardLocked) (shade ?: unroll())?.let { took(it, hands) } }; v.double = { if ((desk.store.state.value.prefs.gestures["double"] ?: Prefs.DEFAULT_GESTURES["double"]) == "lock") Above.lock(s) }; val lp = window((size().x * .42f).toInt(), h, 0).apply { gravity = Gravity.TOP or Gravity.LEFT; title = "Shade corner" }; v.full = { f -> val want = if (f) lp.flags or LP.FLAG_NOT_TOUCHABLE else lp.flags and LP.FLAG_NOT_TOUCHABLE.inv(); if (want != lp.flags) { lp.flags = want; v.post { runCatching { wm.updateViewLayout(v, lp) } } } }; runCatching { wm.addView(v, lp) } } }
         // the edge
         if (!on || !p.edge) { drop(strip); strip = null; fold() } else {
@@ -68,10 +70,15 @@ class Over(private val s: Context, private val hands: Hands?) {
         // the status bar lies above a plain overlay and takes every touch there, so a small spot right under the camera takes the ring's taps
         val want = on && hands == null && p.spot && (hole != null || p.shade) && !s.service(android.app.KeyguardManager::class.java).isKeyguardLocked; if (!want) { drop(spot); spot = null } else { val at = spotAt(s, hole); val lp = window(at.width(), at.height(), 0).apply { gravity = Gravity.TOP or Gravity.LEFT; x = at.left; y = at.top; title = "Ring spot" }
             val v = spot; if (v == null) spot = Corner(s).also { c -> c.contentDescription = "Under the camera. Tap for what is playing and what is next, pull for notifications."; c.tap = { val h = hole(s); if (h != null && desk.store.state.value.prefs.ring) open(h) else shade() }; c.hold = { MainActivity.edit(s, if (desk.store.state.value.prefs.ring) "ring" else "over") }; c.moved = { e, dy, v2 -> if (desk.store.state.value.prefs.shade) reach(e, dy, v2) else if (e.actionMasked == MotionEvent.ACTION_UP && dy > 24 * d) shade() }; runCatching { wm.addView(c, lp) } } else runCatching { wm.updateViewLayout(v, lp) } }
-        if (hole == null) { drop(ring); ring = null; listen(false) } else {
+        if (hole == null) { drop(ring); ring = null } else {
             val r = hole.width() / 2f + (3 + p.ringSize * .12f) * d; val side = ((r + 14 * d) * 2).toInt(); val lp = window(side, side, if (hands != null) 0 else LP.FLAG_NOT_TOUCHABLE).apply { gravity = Gravity.TOP or Gravity.LEFT; x = (hole.centerX() - side / 2f).toInt(); y = (hole.centerY() + (p.ringDown - 50) * .12f * d - side / 2f).toInt() }
-            val v = ring; if (v == null) ring = RingView(s, { open(hole) }, ::shade, hands != null) { MainActivity.edit(s, "ring") }.also { it.look(desk.derived(), p, r); runCatching { wm.addView(it, lp) } } else { v.look(desk.derived(), p, r); runCatching { wm.updateViewLayout(v, lp) } }; listen(true); ring?.call(calls.now) }
+            val v = ring; if (v == null) ring = RingView(s, { open(hole) }, ::shade, hands != null) { MainActivity.edit(s, "ring") }.also { it.look(desk.derived(), p, r); runCatching { wm.addView(it, lp) } } else { v.look(desk.derived(), p, r); runCatching { wm.updateViewLayout(v, lp) } }; ring?.call(calls.now) }; listen(ring != null || (on && p.lights && p.lightPower))
     }
+    /** Whether lights over the screen would be seen now. Over the lock screen only the accessibility extras can draw, and only when someone asked for lights there. */
+    private fun free() = on && (!s.service(android.app.KeyguardManager::class.java).isKeyguardLocked || (hands != null && desk.store.state.value.prefs.lightLocked))
+    /** Shows on the real screen what each of them looks like. */
+    fun lights(act: Int) { if (act == Lights.RINGS) { lights.ring(); scope.launch { delay(6000); if (calls.now != Calls.RINGS) lights.quiet() } } else { lights.gone(); lights.once(act, null, charge) } }
+    val lit get() = lights.on
     private fun ink(k: Skin) = (if (Engine.lum(desk.derived().accent) > .12) desk.derived().accent else 0xffffff) or (0xff shl 24)
     private fun size() = Point().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(it) }
 

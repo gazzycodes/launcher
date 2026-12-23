@@ -19,6 +19,9 @@ object Above {
     fun turned() { mine?.turned() }
     /** Plays a pretend call on the camera ring. */
     fun demo() { (Hands.over() ?: mine)?.demo() }
+    /** Shows the edge lights on the real screen: [act] is one of Lights' NOTE, RINGS and POWER. */
+    fun lights(act: Int) { (Hands.over() ?: mine)?.lights(act) }
+    val lit get() = (Hands.over() ?: mine)?.lit == true
     /** The launcher's own shade, over whatever is open. */
     fun shade(): Boolean = (Hands.over() ?: mine)?.let { it.drop(); true } ?: false
     /** Closes whatever is open over other apps, because someone went home. */

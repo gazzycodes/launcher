@@ -7,14 +7,14 @@ plugins {
 
 android {
     namespace = "com.uruj.launcher"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.uruj.launcher"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         // Cloud builds number themselves, so the phone sees each one as a newer version.
-        val build = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        val build = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 7
         versionCode = build
         versionName = "0.1.$build"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -44,6 +44,8 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+    // no list of libraries in Google's own encrypted form inside the app: anyone can build the same file from the source
+    dependenciesInfo { includeInApk = false; includeInBundle = false }
     lint { checkReleaseBuilds = false }
 }
 

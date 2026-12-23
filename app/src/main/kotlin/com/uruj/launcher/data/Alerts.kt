@@ -25,7 +25,11 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
 class Alerts : NotificationListenerService() {
     override fun onListenerConnected() { me = this; read() }
     override fun onListenerDisconnected() { me = null; live.value = emptyMap(); notes.value = emptyList() }
-    override fun onNotificationPosted(n: StatusBarNotification?) = read(); override fun onNotificationRemoved(n: StatusBarNotification?) = read(); override fun onNotificationRankingUpdate(r: RankingMap?) { if (words) read() }
+    /** Something new that Android itself would sound or show: not a quiet one, not an update that asked not to alert again, and nothing Do not disturb holds back. */
+    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { read(); if (n == null || !rings || !n.isClearable || n.sums || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
+        val loud = runCatching { val x = Ranking(); (r ?: currentRanking).getRanking(n.key, x) && x.matchesInterruptionFilter() && x.importance >= android.app.NotificationManager.IMPORTANCE_DEFAULT && !(Build.VERSION.SDK_INT >= 28 && x.isSuspended) }.getOrDefault(true); if (loud) arrived.tryEmit(n.notification.color and 0xffffff) }
+    private val seen = HashMap<String, Long>()
+    override fun onNotificationRemoved(n: StatusBarNotification?) { n?.let { seen.remove(it.key) }; read() }; override fun onNotificationRankingUpdate(r: RankingMap?) { if (words) read() }
     private fun read() {
         val all = runCatching { activeNotifications?.filterNotNull() }.getOrNull() ?: emptyList()
         live.value = all.filter { it.isClearable && !it.sums }.groupBy { it.packageName }.mapValues { (_, l) -> l.sumOf { it.notification.number.coerceIn(1, 999) } }
@@ -48,6 +52,9 @@ class Alerts : NotificationListenerService() {
         /** What waits, for the launcher's own shade. Empty while that is off. */
         val notes = MutableStateFlow<List<Note>>(emptyList())
         private var words = false
+        /** The colour an app gave a notification that just arrived, 0 when it gave none. Nothing else about it. Only while [rings] is on. */
+        val arrived = kotlinx.coroutines.flow.MutableSharedFlow<Int>(extraBufferCapacity = 4, onBufferOverflow = kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST)
+        @Volatile var rings = false
         fun words(on: Boolean) { if (words == on) return; words = on; me?.read() ?: run { notes.value = emptyList() } }
         fun dismiss(key: String) { runCatching { me?.cancelNotification(key) } }
         fun clear() { runCatching { me?.cancelAllNotifications() } }

@@ -29,11 +29,11 @@ jobs:
         run: ./gradlew :core:test :app:testReleaseUnitTest :app:assembleRelease
       - name: Check the signature
         run: |
-          mkdir -p out && cp app/build/outputs/apk/release/*.apk "out/Facet-${{ github.run_number }}.apk"
-          bash tools/signing/key.sh apk "out/Facet-${{ github.run_number }}.apk"
+          mkdir -p out && cp app/build/outputs/apk/release/*.apk "out/Unplain-${{ github.run_number }}.apk"
+          bash tools/signing/key.sh apk "out/Unplain-${{ github.run_number }}.apk"
           ls -la out
       - name: Publish as a release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release create "build-${{ github.run_number }}" out/*.apk --title "Build ${{ github.run_number }}" --latest \
+          gh release create "build-${{ github.run_number }}" out/*.apk --title "Unplain, build ${{ github.run_number }}" --latest \
             --notes "Open this page on your phone and tap the .apk file to download and install it. It installs over any earlier build and keeps your setup."

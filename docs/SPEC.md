@@ -1,6 +1,6 @@
 # Product spec
 
-Working name: Facet. App id: `com.uruj.launcher`.
+Name: Unplain (until build 6 it was called Facet). App id: `com.uruj.launcher`.
 
 ## What it is
 A home screen that looks like nobody else's after about a minute, with nothing to design by hand.
@@ -87,7 +87,7 @@ Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and S
 - A piece (ring card, edge panel, shade, pages) keeps only what someone changed. The rest follows the look. Text stays readable on any background, by the same rules as home.
 - Blur works from Android 12, where the phone allows it. Elsewhere the slider isn't shown, and the page says why.
 - A finished set is a look, one style for all pieces and a ring. It never switches anything on.
-- A whole setup is a code that starts with `FACET1.`: compressed JSON with the look, scenes, saved looks, ring, edge panel, shade, gestures and pieces. Apps, folders, hidden apps, places, Wi-Fi names and permissions are left out when it's made, and again when it's read. Short ones also show as a QR picture.
+- A whole setup is a code that starts with `UNPLAIN1.` (older ones start with `FACET1.` and still load): compressed JSON with the look, scenes, saved looks, ring, edge panel, shade, gestures and pieces. Apps, folders, hidden apps, places, Wi-Fi names and permissions are left out when it's made, and again when it's read. Short ones also show as a QR picture.
 
 ### Hints and Explore
 - Each place says one thing the first time someone is there. Leaving counts as having seen it. Explore can bring them all back.
