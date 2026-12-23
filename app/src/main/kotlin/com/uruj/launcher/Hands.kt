@@ -27,7 +27,7 @@ class Hands : AccessibilityService() {
         fun off() { me?.disableSelf() }
         fun allowed(c: Context) = Settings.Secure.getString(c.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)?.split(':')?.any { ComponentName.unflattenFromString(it) == ComponentName(c, Hands::class.java) } == true
         /** Opens Android's notification shade or quick settings. */
-        fun shade(c: Context, quick: Boolean): Boolean {
+        fun shade(c: Context, quick: Boolean): Boolean { Over.asked = android.os.SystemClock.elapsedRealtime()
             if (act(if (quick) GLOBAL_ACTION_QUICK_SETTINGS else GLOBAL_ACTION_NOTIFICATIONS)) return true
             return runCatching { val s = c.getSystemService("statusbar")!!; Class.forName("android.app.StatusBarManager").getMethod(if (quick) "expandSettingsPanel" else "expandNotificationsPanel").invoke(s) }.isSuccess
         }

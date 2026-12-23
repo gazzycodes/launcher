@@ -73,9 +73,12 @@ class Over(private val s: Context, private val hands: Hands?) {
     private fun size() = Point().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(it) }
 
     /** A finger on the top left corner: it pulls the shade down with it. */
-    private fun reach(e: MotionEvent, dy: Float, v: Float) { when (e.actionMasked) { MotionEvent.ACTION_MOVE -> { val w = shade ?: ShadeWindow(s, desk) { shade = null }.also { w -> shade = w; runCatching { wm.addView(w.view, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).apply { flags = flags and LP.FLAG_NOT_FOCUSABLE.inv(); softInputMode = LP.SOFT_INPUT_ADJUST_RESIZE }) }.onFailure { shade = null; return } }; w.follow(dy) }; else -> shade?.let { if (e.actionMasked == MotionEvent.ACTION_UP) it.letGo(v) else if (hands == null) it.letGo(0f) else {
+    private fun reach(e: MotionEvent, dy: Float, v: Float) { when (e.actionMasked) { MotionEvent.ACTION_MOVE -> { val w = shade ?: ShadeWindow(s, desk) { shade = null; if (theirs) { theirs = false; hands?.let(::sendBack) } }.also { w -> shade = w; runCatching { wm.addView(w.view, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).apply { flags = flags and LP.FLAG_NOT_FOCUSABLE.inv(); softInputMode = LP.SOFT_INPUT_ADJUST_RESIZE }) }.onFailure { shade = null; return } }; w.follow(dy) }; else -> shade?.let { if (e.actionMasked == MotionEvent.ACTION_UP) it.letGo(v) else if (hands == null) it.letGo(0f) else {
         // Android hands a quick swipe from the very top to its own shade halfway. Ours lies above that one, so it comes down by itself and the other is sent back
-        it.fall(); scope.launch { for (wait in listOf(250L, 450L, 900L)) { delay(wait); if (shade == null) break; if (Build.VERSION.SDK_INT >= 31) hands.performGlobalAction(AccessibilityService.GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE) else runCatching { val b = s.getSystemService("statusbar")!!; Class.forName("android.app.StatusBarManager").getMethod("collapsePanels").invoke(b) } } } } } } }
+        it.fall(); theirs = true; scope.launch { repeat(10) { delay(450); if (!theirs) return@launch; sendBack(hands) } } } } } }
+    private var theirs = false
+    /** Closes Android's shade behind ours. As long as the finger is still down it would only come back, so this is tried again until ours is gone. */
+    private fun sendBack(h: Hands) { if (android.os.SystemClock.elapsedRealtime() - asked < 2500) return; if (Build.VERSION.SDK_INT >= 31) h.performGlobalAction(AccessibilityService.GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE) else runCatching { val b = s.getSystemService("statusbar")!!; Class.forName("android.app.StatusBarManager").getMethod("collapsePanels").invoke(b) } }
     private fun shade() { if (desk.store.state.value.prefs.shade) drop() else Hands.shade(s, false) }
     private fun bar(): Int { val id = s.resources.getIdentifier("status_bar_height", "dimen", "android"); return if (id > 0) s.resources.getDimensionPixelSize(id) else (28 * d).toInt() }
     /** Lets the launcher's own shade down by itself. */
@@ -101,6 +104,8 @@ class Over(private val s: Context, private val hands: Hands?) {
     private fun fold() { val v = panel ?: return; panel = null; v.leave { drop(v) } }
 
     companion object {
+        /** When someone last asked for Android's own shade, so that it isn't closed on them. */
+        @Volatile var asked = 0L
         /** The spot under the camera that stands in for the ring, in screen pixels. Android takes every quick swipe that starts within 12 dp of the camera for its own shade, so the spot begins right after that. */
         fun spotAt(c: Context, hole: RectF?): Rect { val d = c.resources.displayMetrics.density; val id = c.resources.getIdentifier("status_bar_height", "dimen", "android"); val cut = if (Build.VERSION.SDK_INT >= 29) c.service(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)?.cutout else null; val bar = maxOf(if (id > 0) c.resources.getDimensionPixelSize(id) else (28 * d).toInt(), cut?.safeInsetTop ?: 0, cut?.boundingRectTop?.takeIf { !it.isEmpty }?.let { it.height() + (13 * d).toInt() } ?: 0); val x = (hole?.centerX() ?: (c.resources.displayMetrics.widthPixels / 2f)).toInt(); val w = (38 * d).toInt(); return Rect(x - w, bar, x + w, bar + (20 * d).toInt()) }
         /** Where the front camera sits in the screen, or null when there is no hole, or a wide notch that a ring can't go round. */
