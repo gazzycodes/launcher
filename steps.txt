@@ -1,0 +1,1439 @@
+--------- beginning of main
+12-23 12:23:33.476 I/TestRunner( 2408): run started: 2 tests
+12-23 12:23:33.478 I/TestRunner( 2408): started: f_everyTap(com.uruj.launcher.RushTest)
+12-23 12:23:37.433 I/Tour    ( 2408):   . start
+12-23 12:23:42.965 I/Tour    ( 2408):   . pause
+12-23 12:23:42.966 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:47.095 I/Tour    ( 2408): home 0
+12-23 12:23:47.257 I/Tour    ( 2408):   . pause
+12-23 12:23:47.257 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:48.951 I/Tour    ( 2408): tap 0
+12-23 12:23:49.019 I/Tour    ( 2408):   . touch 0 late=64 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:49.086 I/Tour    ( 2408):   . touch 1 late=130 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:49.094 I/Tour    ( 2408):   . CLICK
+12-23 12:23:50.501 I/Tour    ( 2408):   . pause
+12-23 12:23:50.501 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:23:53.289 I/Tour    ( 2408): home 1
+12-23 12:23:53.326 I/Tour    ( 2408):   . pause
+12-23 12:23:53.326 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:53.813 I/Tour    ( 2408): tap 1
+12-23 12:23:53.852 I/Tour    ( 2408):   . touch 0 late=39 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:54.128 I/Tour    ( 2408):   . touch 1 late=313 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:54.130 I/Tour    ( 2408):   . CLICK
+12-23 12:23:56.680 I/Tour    ( 2408): home 2
+12-23 12:23:56.715 I/Tour    ( 2408):   . pause
+12-23 12:23:56.715 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:57.595 I/Tour    ( 2408): tap 2
+12-23 12:23:57.647 I/Tour    ( 2408):   . touch 0 late=52 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:57.707 I/Tour    ( 2408):   . touch 1 late=109 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:23:57.708 I/Tour    ( 2408):   . CLICK
+12-23 12:24:01.682 I/Tour    ( 2408): home 3
+12-23 12:24:01.737 I/Tour    ( 2408):   . pause
+12-23 12:24:01.737 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:02.385 I/Tour    ( 2408): tap 3
+12-23 12:24:02.437 I/Tour    ( 2408):   . touch 0 late=52 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:02.487 I/Tour    ( 2408):   . touch 1 late=100 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:02.490 I/Tour    ( 2408):   . CLICK
+12-23 12:24:03.143 I/Tour    ( 2408):   . pause
+12-23 12:24:03.144 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:04.869 I/Tour    ( 2408): home 4
+12-23 12:24:04.961 I/Tour    ( 2408):   . pause
+12-23 12:24:04.961 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:06.523 I/Tour    ( 2408): tap 4
+12-23 12:24:06.638 I/Tour    ( 2408):   . touch 0 late=115 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:06.711 I/Tour    ( 2408):   . touch 1 late=186 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:06.714 I/Tour    ( 2408):   . CLICK
+12-23 12:24:07.724 I/Tour    ( 2408):   . pause
+12-23 12:24:07.724 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:10.754 I/Tour    ( 2408): home 5
+12-23 12:24:10.768 I/Tour    ( 2408):   . pause
+12-23 12:24:10.769 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:12.315 I/Tour    ( 2408): tap 5
+12-23 12:24:12.344 I/Tour    ( 2408):   . touch 0 late=30 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:12.466 I/Tour    ( 2408):   . touch 1 late=150 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:12.467 I/Tour    ( 2408):   . CLICK
+12-23 12:24:14.386 I/Tour    ( 2408): home 6
+12-23 12:24:14.406 I/Tour    ( 2408):   . pause
+12-23 12:24:14.406 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:16.198 I/Tour    ( 2408): tap 6
+12-23 12:24:16.232 I/Tour    ( 2408):   . touch 0 late=31 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:16.327 I/Tour    ( 2408):   . touch 1 late=126 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:16.328 I/Tour    ( 2408):   . CLICK
+12-23 12:24:18.640 I/Tour    ( 2408): home 7
+12-23 12:24:18.657 I/Tour    ( 2408):   . pause
+12-23 12:24:18.658 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:20.540 I/Tour    ( 2408): tap 7
+12-23 12:24:20.559 I/Tour    ( 2408):   . touch 0 late=19 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:20.681 I/Tour    ( 2408):   . touch 1 late=139 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:20.684 I/Tour    ( 2408):   . CLICK
+12-23 12:24:21.287 I/Tour    ( 2408):   . pause
+12-23 12:24:21.287 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:22.633 I/Tour    ( 2408): home 8
+12-23 12:24:22.650 I/Tour    ( 2408):   . pause
+12-23 12:24:22.650 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:24.215 I/Tour    ( 2408): tap 8
+12-23 12:24:24.260 I/Tour    ( 2408):   . touch 0 late=45 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:24.420 I/Tour    ( 2408):   . touch 1 late=203 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:24.425 I/Tour    ( 2408):   . CLICK
+12-23 12:24:24.887 I/Tour    ( 2408):   . pause
+12-23 12:24:24.889 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:26.324 I/Tour    ( 2408): home 9
+12-23 12:24:26.348 I/Tour    ( 2408):   . pause
+12-23 12:24:26.348 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:27.531 I/Tour    ( 2408): tap 9
+12-23 12:24:27.580 I/Tour    ( 2408):   . touch 0 late=34 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:27.680 I/Tour    ( 2408):   . touch 1 late=148 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:27.691 I/Tour    ( 2408):   . CLICK
+12-23 12:24:29.953 I/Tour    ( 2408): home 10
+12-23 12:24:29.996 I/Tour    ( 2408):   . pause
+12-23 12:24:29.996 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:31.326 I/Tour    ( 2408): tap 10
+12-23 12:24:31.407 I/Tour    ( 2408):   . touch 0 late=81 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:31.490 I/Tour    ( 2408):   . touch 1 late=161 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:31.493 I/Tour    ( 2408):   . CLICK
+12-23 12:24:32.253 I/Tour    ( 2408):   . pause
+12-23 12:24:32.253 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:33.710 I/Tour    ( 2408): home 11
+12-23 12:24:33.833 I/Tour    ( 2408):   . pause
+12-23 12:24:33.833 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:34.428 I/Tour    ( 2408): tap 11
+12-23 12:24:34.459 I/Tour    ( 2408):   . touch 0 late=31 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:34.564 I/Tour    ( 2408):   . touch 1 late=134 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:34.569 I/Tour    ( 2408):   . CLICK
+12-23 12:24:35.226 I/Tour    ( 2408):   . pause
+12-23 12:24:35.226 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:36.654 I/Tour    ( 2408): home 12
+12-23 12:24:36.683 I/Tour    ( 2408):   . pause
+12-23 12:24:36.683 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:38.320 I/Tour    ( 2408): tap 12
+12-23 12:24:38.347 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:38.387 I/Tour    ( 2408):   . touch 1 late=65 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:38.388 I/Tour    ( 2408):   . CLICK
+12-23 12:24:38.928 I/Tour    ( 2408):   . pause
+12-23 12:24:38.928 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:40.336 I/Tour    ( 2408): home 13
+12-23 12:24:40.359 I/Tour    ( 2408):   . pause
+12-23 12:24:40.360 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:42.062 I/Tour    ( 2408): tap 13
+12-23 12:24:42.068 I/Tour    ( 2408):   . touch 0 late=6 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:42.138 I/Tour    ( 2408):   . touch 1 late=73 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:42.139 I/Tour    ( 2408):   . CLICK
+12-23 12:24:42.879 I/Tour    ( 2408):   . pause
+12-23 12:24:42.896 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:44.367 I/Tour    ( 2408): home 14
+12-23 12:24:44.380 I/Tour    ( 2408):   . pause
+12-23 12:24:44.381 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:46.250 I/Tour    ( 2408): tap 14
+12-23 12:24:46.287 I/Tour    ( 2408):   . touch 0 late=37 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:46.373 I/Tour    ( 2408):   . touch 1 late=121 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:46.377 I/Tour    ( 2408):   . CLICK
+12-23 12:24:47.023 I/Tour    ( 2408):   . pause
+12-23 12:24:47.028 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:48.375 I/Tour    ( 2408): home 15
+12-23 12:24:48.388 I/Tour    ( 2408):   . pause
+12-23 12:24:48.388 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:49.593 I/Tour    ( 2408): tap 15
+12-23 12:24:49.610 I/Tour    ( 2408):   . touch 0 late=17 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:49.681 I/Tour    ( 2408):   . touch 1 late=85 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:49.682 I/Tour    ( 2408):   . CLICK
+12-23 12:24:51.470 I/Tour    ( 2408): home 16
+12-23 12:24:51.477 I/Tour    ( 2408):   . pause
+12-23 12:24:51.478 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:52.468 I/Tour    ( 2408): tap 16
+12-23 12:24:52.489 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:52.536 I/Tour    ( 2408):   . touch 1 late=65 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:52.537 I/Tour    ( 2408):   . CLICK
+12-23 12:24:52.934 I/Tour    ( 2408):   . pause
+12-23 12:24:52.934 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:54.203 I/Tour    ( 2408): home 17
+12-23 12:24:54.210 I/Tour    ( 2408):   . pause
+12-23 12:24:54.211 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:55.065 I/Tour    ( 2408): tap 17
+12-23 12:24:55.091 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:55.127 I/Tour    ( 2408):   . touch 1 late=59 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:55.128 I/Tour    ( 2408):   . CLICK
+12-23 12:24:55.726 I/Tour    ( 2408):   . pause
+12-23 12:24:55.726 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:57.049 I/Tour    ( 2408): home 18
+12-23 12:24:57.057 I/Tour    ( 2408):   . pause
+12-23 12:24:57.057 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:57.453 I/Tour    ( 2408): tap 18
+12-23 12:24:57.477 I/Tour    ( 2408):   . touch 0 late=25 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:57.591 I/Tour    ( 2408):   . touch 1 late=137 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:24:57.592 I/Tour    ( 2408):   . CLICK
+12-23 12:24:58.083 I/Tour    ( 2408):   . pause
+12-23 12:24:58.084 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:24:59.313 I/Tour    ( 2408): home 19
+12-23 12:24:59.321 I/Tour    ( 2408):   . pause
+12-23 12:24:59.321 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:01.204 I/Tour    ( 2408): tap 19
+12-23 12:25:01.228 I/Tour    ( 2408):   . touch 0 late=24 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:01.348 I/Tour    ( 2408):   . touch 1 late=141 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:01.349 I/Tour    ( 2408):   . CLICK
+12-23 12:25:01.827 I/Tour    ( 2408):   . pause
+12-23 12:25:01.827 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:03.116 I/Tour    ( 2408): home 20
+12-23 12:25:03.125 I/Tour    ( 2408):   . pause
+12-23 12:25:03.126 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:04.544 I/Tour    ( 2408): tap 20
+12-23 12:25:04.564 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:04.640 I/Tour    ( 2408):   . touch 1 late=94 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:04.641 I/Tour    ( 2408):   . CLICK
+12-23 12:25:06.414 I/Tour    ( 2408): home 21
+12-23 12:25:06.421 I/Tour    ( 2408):   . pause
+12-23 12:25:06.421 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:06.974 I/Tour    ( 2408): tap 21
+12-23 12:25:06.996 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:07.088 I/Tour    ( 2408):   . touch 1 late=112 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:07.089 I/Tour    ( 2408):   . CLICK
+12-23 12:25:07.625 I/Tour    ( 2408):   . pause
+12-23 12:25:07.626 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:08.846 I/Tour    ( 2408): home 22
+12-23 12:25:08.853 I/Tour    ( 2408):   . pause
+12-23 12:25:08.853 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:09.775 I/Tour    ( 2408): tap 22
+12-23 12:25:09.787 I/Tour    ( 2408):   . touch 0 late=13 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:09.853 I/Tour    ( 2408):   . touch 1 late=76 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:09.854 I/Tour    ( 2408):   . CLICK
+12-23 12:25:11.793 I/Tour    ( 2408): home 23
+12-23 12:25:11.801 I/Tour    ( 2408):   . pause
+12-23 12:25:11.801 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:13.576 I/Tour    ( 2408): tap 23
+12-23 12:25:13.596 I/Tour    ( 2408):   . touch 0 late=19 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:13.682 I/Tour    ( 2408):   . touch 1 late=104 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:13.683 I/Tour    ( 2408):   . CLICK
+12-23 12:25:14.275 I/Tour    ( 2408):   . pause
+12-23 12:25:14.275 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:15.641 I/Tour    ( 2408): home 24
+12-23 12:25:15.650 I/Tour    ( 2408):   . pause
+12-23 12:25:15.650 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:17.333 I/Tour    ( 2408): tap 24
+12-23 12:25:17.366 I/Tour    ( 2408):   . touch 0 late=32 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:17.427 I/Tour    ( 2408):   . touch 1 late=92 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:17.428 I/Tour    ( 2408):   . CLICK
+12-23 12:25:18.069 I/Tour    ( 2408):   . pause
+12-23 12:25:18.069 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:19.268 I/Tour    ( 2408): home 25
+12-23 12:25:19.275 I/Tour    ( 2408):   . pause
+12-23 12:25:19.276 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:20.500 I/Tour    ( 2408): tap 25
+12-23 12:25:20.522 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:20.646 I/Tour    ( 2408):   . touch 1 late=144 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:20.647 I/Tour    ( 2408):   . CLICK
+12-23 12:25:22.565 I/Tour    ( 2408): home 26
+12-23 12:25:22.573 I/Tour    ( 2408):   . pause
+12-23 12:25:22.573 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:23.646 I/Tour    ( 2408): tap 26
+12-23 12:25:23.677 I/Tour    ( 2408):   . touch 0 late=32 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:23.753 I/Tour    ( 2408):   . touch 1 late=106 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:23.755 I/Tour    ( 2408):   . CLICK
+12-23 12:25:24.326 I/Tour    ( 2408):   . pause
+12-23 12:25:24.326 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:25.648 I/Tour    ( 2408): home 27
+12-23 12:25:25.656 I/Tour    ( 2408):   . pause
+12-23 12:25:25.656 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:25.975 I/Tour    ( 2408): tap 27
+12-23 12:25:25.993 I/Tour    ( 2408):   . touch 0 late=17 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:26.046 I/Tour    ( 2408):   . touch 1 late=68 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:26.047 I/Tour    ( 2408):   . CLICK
+12-23 12:25:28.208 I/Tour    ( 2408): home 28
+12-23 12:25:28.218 I/Tour    ( 2408):   . pause
+12-23 12:25:28.218 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:28.925 I/Tour    ( 2408): tap 28
+12-23 12:25:28.974 I/Tour    ( 2408):   . touch 0 late=48 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:29.100 I/Tour    ( 2408):   . touch 1 late=173 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:29.101 I/Tour    ( 2408):   . CLICK
+12-23 12:25:31.050 I/Tour    ( 2408): home 29
+12-23 12:25:31.059 I/Tour    ( 2408):   . pause
+12-23 12:25:31.059 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:32.646 I/Tour    ( 2408): tap 29
+12-23 12:25:32.677 I/Tour    ( 2408):   . touch 0 late=30 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:32.752 I/Tour    ( 2408):   . touch 1 late=104 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:32.753 I/Tour    ( 2408):   . CLICK
+12-23 12:25:33.259 I/Tour    ( 2408):   . pause
+12-23 12:25:33.259 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:34.499 I/Tour    ( 2408): home 30
+12-23 12:25:34.507 I/Tour    ( 2408):   . pause
+12-23 12:25:34.507 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:34.956 I/Tour    ( 2408): tap 30
+12-23 12:25:34.981 I/Tour    ( 2408):   . touch 0 late=25 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:35.033 I/Tour    ( 2408):   . touch 1 late=76 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:35.034 I/Tour    ( 2408):   . CLICK
+12-23 12:25:35.769 I/Tour    ( 2408):   . pause
+12-23 12:25:35.769 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:37.083 I/Tour    ( 2408): home 31
+12-23 12:25:37.091 I/Tour    ( 2408):   . pause
+12-23 12:25:37.091 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:37.826 I/Tour    ( 2408): tap 31
+12-23 12:25:37.854 I/Tour    ( 2408):   . touch 0 late=29 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:37.928 I/Tour    ( 2408):   . touch 1 late=101 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:37.929 I/Tour    ( 2408):   . CLICK
+12-23 12:25:38.356 I/Tour    ( 2408):   . pause
+12-23 12:25:38.356 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:39.659 I/Tour    ( 2408): home 32
+12-23 12:25:39.669 I/Tour    ( 2408):   . pause
+12-23 12:25:39.669 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:40.666 I/Tour    ( 2408): tap 32
+12-23 12:25:40.689 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:40.797 I/Tour    ( 2408):   . touch 1 late=128 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:40.798 I/Tour    ( 2408):   . CLICK
+12-23 12:25:41.291 I/Tour    ( 2408):   . pause
+12-23 12:25:41.291 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:42.696 I/Tour    ( 2408): home 33
+12-23 12:25:42.703 I/Tour    ( 2408):   . pause
+12-23 12:25:42.703 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:44.294 I/Tour    ( 2408): tap 33
+12-23 12:25:44.313 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:44.348 I/Tour    ( 2408):   . touch 1 late=52 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:44.348 I/Tour    ( 2408):   . CLICK
+12-23 12:25:46.240 I/Tour    ( 2408): home 34
+12-23 12:25:46.249 I/Tour    ( 2408):   . pause
+12-23 12:25:46.250 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:46.833 I/Tour    ( 2408): tap 34
+12-23 12:25:46.862 I/Tour    ( 2408):   . touch 0 late=29 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:46.946 I/Tour    ( 2408):   . touch 1 late=111 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:46.948 I/Tour    ( 2408):   . CLICK
+12-23 12:25:47.546 I/Tour    ( 2408):   . pause
+12-23 12:25:47.546 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:48.771 I/Tour    ( 2408): home 35
+12-23 12:25:48.778 I/Tour    ( 2408):   . pause
+12-23 12:25:48.779 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:50.079 I/Tour    ( 2408): tap 35
+12-23 12:25:50.105 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:50.208 I/Tour    ( 2408):   . touch 1 late=127 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:50.209 I/Tour    ( 2408):   . CLICK
+12-23 12:25:50.649 I/Tour    ( 2408):   . pause
+12-23 12:25:50.653 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:51.896 I/Tour    ( 2408): home 36
+12-23 12:25:51.902 I/Tour    ( 2408):   . pause
+12-23 12:25:51.903 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:53.327 I/Tour    ( 2408): tap 36
+12-23 12:25:53.344 I/Tour    ( 2408):   . touch 0 late=16 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:53.449 I/Tour    ( 2408):   . touch 1 late=119 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:53.450 I/Tour    ( 2408):   . CLICK
+12-23 12:25:54.042 I/Tour    ( 2408):   . pause
+12-23 12:25:54.042 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:55.305 I/Tour    ( 2408): home 37
+12-23 12:25:55.311 I/Tour    ( 2408):   . pause
+12-23 12:25:55.312 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:56.484 I/Tour    ( 2408): tap 37
+12-23 12:25:56.506 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:56.616 I/Tour    ( 2408):   . touch 1 late=130 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:56.616 I/Tour    ( 2408):   . CLICK
+12-23 12:25:57.124 I/Tour    ( 2408):   . pause
+12-23 12:25:57.124 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:25:58.552 I/Tour    ( 2408): home 38
+12-23 12:25:58.559 I/Tour    ( 2408):   . pause
+12-23 12:25:58.559 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:59.189 I/Tour    ( 2408): tap 38
+12-23 12:25:59.218 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:59.278 I/Tour    ( 2408):   . touch 1 late=86 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:25:59.279 I/Tour    ( 2408):   . CLICK
+12-23 12:26:01.129 I/Tour    ( 2408): home 39
+12-23 12:26:01.136 I/Tour    ( 2408):   . pause
+12-23 12:26:01.137 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:01.775 I/Tour    ( 2408): tap 39
+12-23 12:26:01.799 I/Tour    ( 2408):   . touch 0 late=23 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:01.914 I/Tour    ( 2408):   . touch 1 late=136 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:01.915 I/Tour    ( 2408):   . CLICK
+12-23 12:26:02.368 I/Tour    ( 2408):   . pause
+12-23 12:26:02.368 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:03.614 I/Tour    ( 2408): home 40
+12-23 12:26:03.622 I/Tour    ( 2408):   . pause
+12-23 12:26:03.622 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:04.377 I/Tour    ( 2408): tap 40
+12-23 12:26:04.393 I/Tour    ( 2408):   . touch 0 late=15 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:04.442 I/Tour    ( 2408):   . touch 1 late=62 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:04.443 I/Tour    ( 2408):   . CLICK
+12-23 12:26:04.847 I/Tour    ( 2408):   . pause
+12-23 12:26:04.856 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:06.110 I/Tour    ( 2408): home 41
+12-23 12:26:06.117 I/Tour    ( 2408):   . pause
+12-23 12:26:06.117 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:06.969 I/Tour    ( 2408): tap 41
+12-23 12:26:07.003 I/Tour    ( 2408):   . touch 0 late=33 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:07.081 I/Tour    ( 2408):   . touch 1 late=109 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:07.082 I/Tour    ( 2408):   . CLICK
+12-23 12:26:07.763 I/Tour    ( 2408):   . pause
+12-23 12:26:07.763 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:09.042 I/Tour    ( 2408): home 42
+12-23 12:26:09.049 I/Tour    ( 2408):   . pause
+12-23 12:26:09.049 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:10.670 I/Tour    ( 2408): tap 42
+12-23 12:26:10.692 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:10.761 I/Tour    ( 2408):   . touch 1 late=89 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:10.762 I/Tour    ( 2408):   . CLICK
+12-23 12:26:12.415 I/Tour    ( 2408): home 43
+12-23 12:26:12.423 I/Tour    ( 2408):   . pause
+12-23 12:26:12.423 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:13.903 I/Tour    ( 2408): tap 43
+12-23 12:26:13.926 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:14.035 I/Tour    ( 2408):   . touch 1 late=129 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:14.036 I/Tour    ( 2408):   . CLICK
+12-23 12:26:15.842 I/Tour    ( 2408): home 44
+12-23 12:26:15.850 I/Tour    ( 2408):   . pause
+12-23 12:26:15.851 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:16.959 I/Tour    ( 2408): tap 44
+12-23 12:26:16.975 I/Tour    ( 2408):   . touch 0 late=17 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:17.005 I/Tour    ( 2408):   . touch 1 late=45 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:17.006 I/Tour    ( 2408):   . CLICK
+12-23 12:26:17.749 I/Tour    ( 2408):   . pause
+12-23 12:26:17.750 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:18.867 I/Tour    ( 2408): home 45
+12-23 12:26:18.880 I/Tour    ( 2408):   . pause
+12-23 12:26:18.880 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:19.655 I/Tour    ( 2408): tap 45
+12-23 12:26:19.681 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:19.797 I/Tour    ( 2408):   . touch 1 late=140 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:19.798 I/Tour    ( 2408):   . CLICK
+12-23 12:26:20.254 I/Tour    ( 2408):   . pause
+12-23 12:26:20.254 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:21.575 I/Tour    ( 2408): home 46
+12-23 12:26:21.584 I/Tour    ( 2408):   . pause
+12-23 12:26:21.584 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:22.287 I/Tour    ( 2408): tap 46
+12-23 12:26:22.308 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:22.413 I/Tour    ( 2408):   . touch 1 late=124 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:22.414 I/Tour    ( 2408):   . CLICK
+12-23 12:26:22.838 I/Tour    ( 2408):   . pause
+12-23 12:26:22.838 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:24.155 I/Tour    ( 2408): home 47
+12-23 12:26:24.162 I/Tour    ( 2408):   . pause
+12-23 12:26:24.162 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:26.044 I/Tour    ( 2408): tap 47
+12-23 12:26:26.064 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:26.153 I/Tour    ( 2408):   . touch 1 late=107 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:26.154 I/Tour    ( 2408):   . CLICK
+12-23 12:26:26.971 I/Tour    ( 2408):   . pause
+12-23 12:26:26.971 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:28.111 I/Tour    ( 2408): home 48
+12-23 12:26:28.118 I/Tour    ( 2408):   . pause
+12-23 12:26:28.118 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:29.062 I/Tour    ( 2408): tap 48
+12-23 12:26:29.073 I/Tour    ( 2408):   . touch 0 late=10 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:29.183 I/Tour    ( 2408):   . touch 1 late=119 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:29.184 I/Tour    ( 2408):   . CLICK
+12-23 12:26:29.836 I/Tour    ( 2408):   . pause
+12-23 12:26:29.836 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:31.147 I/Tour    ( 2408): home 49
+12-23 12:26:31.154 I/Tour    ( 2408):   . pause
+12-23 12:26:31.154 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:31.962 I/Tour    ( 2408): tap 49
+12-23 12:26:31.994 I/Tour    ( 2408):   . touch 0 late=31 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:32.092 I/Tour    ( 2408):   . touch 1 late=127 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:32.093 I/Tour    ( 2408):   . CLICK
+12-23 12:26:33.863 I/Tour    ( 2408): home 50
+12-23 12:26:33.872 I/Tour    ( 2408):   . pause
+12-23 12:26:33.872 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:35.556 I/Tour    ( 2408): tap 50
+12-23 12:26:35.569 I/Tour    ( 2408):   . touch 0 late=13 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:35.663 I/Tour    ( 2408):   . touch 1 late=105 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:35.664 I/Tour    ( 2408):   . CLICK
+12-23 12:26:37.731 I/Tour    ( 2408): home 51
+12-23 12:26:37.747 I/Tour    ( 2408):   . pause
+12-23 12:26:37.747 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:38.487 I/Tour    ( 2408): tap 51
+12-23 12:26:38.572 I/Tour    ( 2408):   . touch 0 late=86 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:38.624 I/Tour    ( 2408):   . touch 1 late=136 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:38.625 I/Tour    ( 2408):   . CLICK
+12-23 12:26:40.482 I/Tour    ( 2408): home 52
+12-23 12:26:40.490 I/Tour    ( 2408):   . pause
+12-23 12:26:40.491 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:41.501 I/Tour    ( 2408): tap 52
+12-23 12:26:41.529 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:41.630 I/Tour    ( 2408):   . touch 1 late=127 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:41.631 I/Tour    ( 2408):   . CLICK
+12-23 12:26:42.167 I/Tour    ( 2408):   . pause
+12-23 12:26:42.167 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:43.376 I/Tour    ( 2408): home 53
+12-23 12:26:43.383 I/Tour    ( 2408):   . pause
+12-23 12:26:43.383 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:44.508 I/Tour    ( 2408): tap 53
+12-23 12:26:44.517 I/Tour    ( 2408):   . touch 0 late=9 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:44.611 I/Tour    ( 2408):   . touch 1 late=100 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:44.612 I/Tour    ( 2408):   . CLICK
+12-23 12:26:46.483 I/Tour    ( 2408): home 54
+12-23 12:26:46.489 I/Tour    ( 2408):   . pause
+12-23 12:26:46.490 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:47.422 I/Tour    ( 2408): tap 54
+12-23 12:26:47.443 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:47.505 I/Tour    ( 2408):   . touch 1 late=81 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:47.507 I/Tour    ( 2408):   . CLICK
+12-23 12:26:49.489 I/Tour    ( 2408): home 55
+12-23 12:26:49.497 I/Tour    ( 2408):   . pause
+12-23 12:26:49.497 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:50.715 I/Tour    ( 2408): tap 55
+12-23 12:26:50.743 I/Tour    ( 2408):   . touch 0 late=27 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:50.838 I/Tour    ( 2408):   . touch 1 late=120 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:50.839 I/Tour    ( 2408):   . CLICK
+12-23 12:26:51.548 I/Tour    ( 2408):   . pause
+12-23 12:26:51.548 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:52.795 I/Tour    ( 2408): home 56
+12-23 12:26:52.806 I/Tour    ( 2408):   . pause
+12-23 12:26:52.806 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:54.619 I/Tour    ( 2408): tap 56
+12-23 12:26:54.641 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:54.690 I/Tour    ( 2408):   . touch 1 late=69 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:54.691 I/Tour    ( 2408):   . CLICK
+12-23 12:26:54.997 I/Tour    ( 2408):   . pause
+12-23 12:26:55.005 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:26:56.133 I/Tour    ( 2408): home 57
+12-23 12:26:56.142 I/Tour    ( 2408):   . pause
+12-23 12:26:56.142 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:57.806 I/Tour    ( 2408): tap 57
+12-23 12:26:57.829 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:57.856 I/Tour    ( 2408):   . touch 1 late=48 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:26:57.857 I/Tour    ( 2408):   . CLICK
+12-23 12:26:59.752 I/Tour    ( 2408): home 58
+12-23 12:26:59.760 I/Tour    ( 2408):   . pause
+12-23 12:26:59.761 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:01.196 I/Tour    ( 2408): tap 58
+12-23 12:27:01.217 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:01.339 I/Tour    ( 2408):   . touch 1 late=141 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:01.340 I/Tour    ( 2408):   . CLICK
+12-23 12:27:01.714 I/Tour    ( 2408):   . pause
+12-23 12:27:01.714 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:02.941 I/Tour    ( 2408): home 59
+12-23 12:27:02.953 I/Tour    ( 2408):   . pause
+12-23 12:27:02.953 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:04.337 I/Tour    ( 2408): tap 59
+12-23 12:27:04.358 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:04.442 I/Tour    ( 2408):   . touch 1 late=103 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:04.442 I/Tour    ( 2408):   . CLICK
+12-23 12:27:04.881 I/Tour    ( 2408):   . pause
+12-23 12:27:04.884 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:06.167 I/Tour    ( 2408): home 60
+12-23 12:27:06.175 I/Tour    ( 2408):   . pause
+12-23 12:27:06.175 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:07.853 I/Tour    ( 2408): tap 60
+12-23 12:27:07.878 I/Tour    ( 2408):   . touch 0 late=25 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:07.997 I/Tour    ( 2408):   . touch 1 late=142 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:07.998 I/Tour    ( 2408):   . CLICK
+12-23 12:27:09.850 I/Tour    ( 2408): home 61
+12-23 12:27:09.858 I/Tour    ( 2408):   . pause
+12-23 12:27:09.858 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:10.898 I/Tour    ( 2408): tap 61
+12-23 12:27:10.928 I/Tour    ( 2408):   . touch 0 late=29 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:11.014 I/Tour    ( 2408):   . touch 1 late=113 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:11.015 I/Tour    ( 2408):   . CLICK
+12-23 12:27:13.053 I/Tour    ( 2408): home 62
+12-23 12:27:13.060 I/Tour    ( 2408):   . pause
+12-23 12:27:13.060 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:13.399 I/Tour    ( 2408): tap 62
+12-23 12:27:13.425 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:13.551 I/Tour    ( 2408):   . touch 1 late=149 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:13.552 I/Tour    ( 2408):   . CLICK
+12-23 12:27:15.322 I/Tour    ( 2408): home 63
+12-23 12:27:15.330 I/Tour    ( 2408):   . pause
+12-23 12:27:15.330 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:15.899 I/Tour    ( 2408): tap 63
+12-23 12:27:15.930 I/Tour    ( 2408):   . touch 0 late=30 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:16.011 I/Tour    ( 2408):   . touch 1 late=110 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:16.013 I/Tour    ( 2408):   . CLICK
+12-23 12:27:17.750 I/Tour    ( 2408): home 64
+12-23 12:27:17.757 I/Tour    ( 2408):   . pause
+12-23 12:27:17.757 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:19.310 I/Tour    ( 2408): tap 64
+12-23 12:27:19.321 I/Tour    ( 2408):   . touch 0 late=10 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:19.355 I/Tour    ( 2408):   . touch 1 late=43 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:19.356 I/Tour    ( 2408):   . CLICK
+12-23 12:27:19.940 I/Tour    ( 2408):   . pause
+12-23 12:27:19.941 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:21.119 I/Tour    ( 2408): home 65
+12-23 12:27:21.128 I/Tour    ( 2408):   . pause
+12-23 12:27:21.128 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:21.885 I/Tour    ( 2408): tap 65
+12-23 12:27:21.915 I/Tour    ( 2408):   . touch 0 late=30 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:22.042 I/Tour    ( 2408):   . touch 1 late=154 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:22.043 I/Tour    ( 2408):   . CLICK
+12-23 12:27:22.450 I/Tour    ( 2408):   . pause
+12-23 12:27:22.451 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:23.681 I/Tour    ( 2408): home 66
+12-23 12:27:23.689 I/Tour    ( 2408):   . pause
+12-23 12:27:23.689 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:25.196 I/Tour    ( 2408): tap 66
+12-23 12:27:25.224 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:25.259 I/Tour    ( 2408):   . touch 1 late=61 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:25.260 I/Tour    ( 2408):   . CLICK
+12-23 12:27:25.793 I/Tour    ( 2408):   . pause
+12-23 12:27:25.793 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:27.185 I/Tour    ( 2408): home 67
+12-23 12:27:27.192 I/Tour    ( 2408):   . pause
+12-23 12:27:27.192 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:27.942 I/Tour    ( 2408): tap 67
+12-23 12:27:27.964 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:28.077 I/Tour    ( 2408):   . touch 1 late=134 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:28.078 I/Tour    ( 2408):   . CLICK
+12-23 12:27:28.485 I/Tour    ( 2408):   . pause
+12-23 12:27:28.485 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:29.616 I/Tour    ( 2408): home 68
+12-23 12:27:29.624 I/Tour    ( 2408):   . pause
+12-23 12:27:29.624 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:29.993 I/Tour    ( 2408): tap 68
+12-23 12:27:30.015 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:30.054 I/Tour    ( 2408):   . touch 1 late=58 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:30.055 I/Tour    ( 2408):   . CLICK
+12-23 12:27:30.545 I/Tour    ( 2408):   . pause
+12-23 12:27:30.546 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:31.837 I/Tour    ( 2408): home 69
+12-23 12:27:31.843 I/Tour    ( 2408):   . pause
+12-23 12:27:31.843 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:32.184 I/Tour    ( 2408): tap 69
+12-23 12:27:32.208 I/Tour    ( 2408):   . touch 0 late=23 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:32.316 I/Tour    ( 2408):   . touch 1 late=129 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:32.317 I/Tour    ( 2408):   . CLICK
+12-23 12:27:33.087 I/Tour    ( 2408):   . pause
+12-23 12:27:33.087 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:34.428 I/Tour    ( 2408): home 70
+12-23 12:27:34.435 I/Tour    ( 2408):   . pause
+12-23 12:27:34.435 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:35.002 I/Tour    ( 2408): tap 70
+12-23 12:27:35.026 I/Tour    ( 2408):   . touch 0 late=23 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:35.154 I/Tour    ( 2408):   . touch 1 late=150 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:35.155 I/Tour    ( 2408):   . CLICK
+12-23 12:27:37.263 I/Tour    ( 2408): home 71
+12-23 12:27:37.271 I/Tour    ( 2408):   . pause
+12-23 12:27:37.271 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:37.716 I/Tour    ( 2408): tap 71
+12-23 12:27:37.741 I/Tour    ( 2408):   . touch 0 late=25 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:37.778 I/Tour    ( 2408):   . touch 1 late=60 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:37.779 I/Tour    ( 2408):   . CLICK
+12-23 12:27:39.548 I/Tour    ( 2408): home 72
+12-23 12:27:39.555 I/Tour    ( 2408):   . pause
+12-23 12:27:39.555 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:40.962 I/Tour    ( 2408): tap 72
+12-23 12:27:40.974 I/Tour    ( 2408):   . touch 0 late=12 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:41.042 I/Tour    ( 2408):   . touch 1 late=79 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:41.043 I/Tour    ( 2408):   . CLICK
+12-23 12:27:41.667 I/Tour    ( 2408):   . pause
+12-23 12:27:41.667 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:42.923 I/Tour    ( 2408): home 73
+12-23 12:27:42.931 I/Tour    ( 2408):   . pause
+12-23 12:27:42.931 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:43.918 I/Tour    ( 2408): tap 73
+12-23 12:27:43.937 I/Tour    ( 2408):   . touch 0 late=18 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:43.980 I/Tour    ( 2408):   . touch 1 late=60 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:43.981 I/Tour    ( 2408):   . CLICK
+12-23 12:27:44.566 I/Tour    ( 2408):   . pause
+12-23 12:27:44.566 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:45.709 I/Tour    ( 2408): home 74
+12-23 12:27:45.715 I/Tour    ( 2408):   . pause
+12-23 12:27:45.716 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:46.230 I/Tour    ( 2408): tap 74
+12-23 12:27:46.258 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:46.370 I/Tour    ( 2408):   . touch 1 late=138 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:46.371 I/Tour    ( 2408):   . CLICK
+12-23 12:27:48.136 I/Tour    ( 2408): home 75
+12-23 12:27:48.144 I/Tour    ( 2408):   . pause
+12-23 12:27:48.144 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:49.246 I/Tour    ( 2408): tap 75
+12-23 12:27:49.277 I/Tour    ( 2408):   . touch 0 late=30 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:49.339 I/Tour    ( 2408):   . touch 1 late=91 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:49.340 I/Tour    ( 2408):   . CLICK
+12-23 12:27:51.438 I/Tour    ( 2408): home 76
+12-23 12:27:51.446 I/Tour    ( 2408):   . pause
+12-23 12:27:51.447 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:52.712 I/Tour    ( 2408): tap 76
+12-23 12:27:52.728 I/Tour    ( 2408):   . touch 0 late=15 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:52.852 I/Tour    ( 2408):   . touch 1 late=138 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:52.853 I/Tour    ( 2408):   . CLICK
+12-23 12:27:53.497 I/Tour    ( 2408):   . pause
+12-23 12:27:53.497 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:27:54.819 I/Tour    ( 2408): home 77
+12-23 12:27:54.826 I/Tour    ( 2408):   . pause
+12-23 12:27:54.826 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:56.128 I/Tour    ( 2408): tap 77
+12-23 12:27:56.152 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:56.216 I/Tour    ( 2408):   . touch 1 late=86 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:56.217 I/Tour    ( 2408):   . CLICK
+12-23 12:27:58.106 I/Tour    ( 2408): home 78
+12-23 12:27:58.114 I/Tour    ( 2408):   . pause
+12-23 12:27:58.114 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:59.456 I/Tour    ( 2408): tap 78
+12-23 12:27:59.478 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:59.526 I/Tour    ( 2408):   . touch 1 late=68 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:27:59.527 I/Tour    ( 2408):   . CLICK
+12-23 12:27:59.947 I/Tour    ( 2408):   . pause
+12-23 12:28:00.007 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:01.185 I/Tour    ( 2408): home 79
+12-23 12:28:01.191 I/Tour    ( 2408):   . pause
+12-23 12:28:01.191 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:01.712 I/Tour    ( 2408): tap 79
+12-23 12:28:01.739 I/Tour    ( 2408):   . touch 0 late=27 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:01.833 I/Tour    ( 2408):   . touch 1 late=118 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:01.833 I/Tour    ( 2408):   . CLICK
+12-23 12:28:03.682 I/Tour    ( 2408): home 80
+12-23 12:28:03.689 I/Tour    ( 2408):   . pause
+12-23 12:28:03.689 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:05.309 I/Tour    ( 2408): tap 80
+12-23 12:28:05.325 I/Tour    ( 2408):   . touch 0 late=15 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:05.450 I/Tour    ( 2408):   . touch 1 late=139 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:05.451 I/Tour    ( 2408):   . CLICK
+12-23 12:28:07.353 I/Tour    ( 2408): home 81
+12-23 12:28:07.359 I/Tour    ( 2408):   . pause
+12-23 12:28:07.359 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:07.727 I/Tour    ( 2408): tap 81
+12-23 12:28:07.733 I/Tour    ( 2408):   . touch 0 late=6 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:07.853 I/Tour    ( 2408):   . touch 1 late=123 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:07.853 I/Tour    ( 2408):   . CLICK
+12-23 12:28:08.415 I/Tour    ( 2408):   . pause
+12-23 12:28:08.416 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:09.776 I/Tour    ( 2408): home 82
+12-23 12:28:09.784 I/Tour    ( 2408):   . pause
+12-23 12:28:09.784 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:10.839 I/Tour    ( 2408): tap 82
+12-23 12:28:10.857 I/Tour    ( 2408):   . touch 0 late=19 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:10.923 I/Tour    ( 2408):   . touch 1 late=83 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:10.924 I/Tour    ( 2408):   . CLICK
+12-23 12:28:11.501 I/Tour    ( 2408):   . pause
+12-23 12:28:11.503 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:12.809 I/Tour    ( 2408): home 83
+12-23 12:28:12.826 I/Tour    ( 2408):   . pause
+12-23 12:28:12.826 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:13.423 I/Tour    ( 2408): tap 83
+12-23 12:28:13.438 I/Tour    ( 2408):   . touch 0 late=14 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:13.507 I/Tour    ( 2408):   . touch 1 late=82 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:13.508 I/Tour    ( 2408):   . CLICK
+12-23 12:28:13.977 I/Tour    ( 2408):   . pause
+12-23 12:28:13.977 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:15.095 I/Tour    ( 2408): home 84
+12-23 12:28:15.104 I/Tour    ( 2408):   . pause
+12-23 12:28:15.104 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:16.915 I/Tour    ( 2408): tap 84
+12-23 12:28:16.941 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:16.991 I/Tour    ( 2408):   . touch 1 late=74 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:16.992 I/Tour    ( 2408):   . CLICK
+12-23 12:28:17.719 I/Tour    ( 2408):   . pause
+12-23 12:28:17.719 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:19.069 I/Tour    ( 2408): home 85
+12-23 12:28:19.077 I/Tour    ( 2408):   . pause
+12-23 12:28:19.077 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:20.844 I/Tour    ( 2408): tap 85
+12-23 12:28:20.861 I/Tour    ( 2408):   . touch 0 late=16 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:20.940 I/Tour    ( 2408):   . touch 1 late=94 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:20.941 I/Tour    ( 2408):   . CLICK
+12-23 12:28:22.717 I/Tour    ( 2408): home 86
+12-23 12:28:22.724 I/Tour    ( 2408):   . pause
+12-23 12:28:22.724 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:24.568 I/Tour    ( 2408): tap 86
+12-23 12:28:24.588 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:24.642 I/Tour    ( 2408):   . touch 1 late=72 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:24.642 I/Tour    ( 2408):   . CLICK
+12-23 12:28:26.637 I/Tour    ( 2408): home 87
+12-23 12:28:26.645 I/Tour    ( 2408):   . pause
+12-23 12:28:26.645 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:27.779 I/Tour    ( 2408): tap 87
+12-23 12:28:27.804 I/Tour    ( 2408):   . touch 0 late=25 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:27.880 I/Tour    ( 2408):   . touch 1 late=100 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:27.881 I/Tour    ( 2408):   . CLICK
+12-23 12:28:28.563 I/Tour    ( 2408):   . pause
+12-23 12:28:28.563 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:29.742 I/Tour    ( 2408): home 88
+12-23 12:28:29.751 I/Tour    ( 2408):   . pause
+12-23 12:28:29.751 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:31.343 I/Tour    ( 2408): tap 88
+12-23 12:28:31.359 I/Tour    ( 2408):   . touch 0 late=16 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:31.436 I/Tour    ( 2408):   . touch 1 late=91 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:31.437 I/Tour    ( 2408):   . CLICK
+12-23 12:28:33.256 I/Tour    ( 2408): home 89
+12-23 12:28:33.264 I/Tour    ( 2408):   . pause
+12-23 12:28:33.264 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:34.516 I/Tour    ( 2408): tap 89
+12-23 12:28:34.542 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:34.583 I/Tour    ( 2408):   . touch 1 late=66 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:34.586 I/Tour    ( 2408):   . CLICK
+12-23 12:28:35.357 I/Tour    ( 2408):   . pause
+12-23 12:28:35.358 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:36.646 I/Tour    ( 2408): home 90
+12-23 12:28:36.653 I/Tour    ( 2408):   . pause
+12-23 12:28:36.653 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:37.709 I/Tour    ( 2408): tap 90
+12-23 12:28:37.724 I/Tour    ( 2408):   . touch 0 late=15 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:37.836 I/Tour    ( 2408):   . touch 1 late=124 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:37.837 I/Tour    ( 2408):   . CLICK
+12-23 12:28:39.817 I/Tour    ( 2408): home 91
+12-23 12:28:39.824 I/Tour    ( 2408):   . pause
+12-23 12:28:39.824 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:41.198 I/Tour    ( 2408): tap 91
+12-23 12:28:41.220 I/Tour    ( 2408):   . touch 0 late=23 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:41.309 I/Tour    ( 2408):   . touch 1 late=109 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:41.310 I/Tour    ( 2408):   . CLICK
+12-23 12:28:43.155 I/Tour    ( 2408): home 92
+12-23 12:28:43.161 I/Tour    ( 2408):   . pause
+12-23 12:28:43.161 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:44.598 I/Tour    ( 2408): tap 92
+12-23 12:28:44.627 I/Tour    ( 2408):   . touch 0 late=29 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:44.718 I/Tour    ( 2408):   . touch 1 late=119 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:44.719 I/Tour    ( 2408):   . CLICK
+12-23 12:28:46.404 I/Tour    ( 2408): home 93
+12-23 12:28:46.412 I/Tour    ( 2408):   . pause
+12-23 12:28:46.412 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:47.835 I/Tour    ( 2408): tap 93
+12-23 12:28:47.857 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:47.902 I/Tour    ( 2408):   . touch 1 late=65 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:47.903 I/Tour    ( 2408):   . CLICK
+12-23 12:28:49.743 I/Tour    ( 2408): home 94
+12-23 12:28:49.750 I/Tour    ( 2408):   . pause
+12-23 12:28:49.750 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:50.857 I/Tour    ( 2408): tap 94
+12-23 12:28:50.884 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:50.948 I/Tour    ( 2408):   . touch 1 late=89 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:50.949 I/Tour    ( 2408):   . CLICK
+12-23 12:28:52.737 I/Tour    ( 2408): home 95
+12-23 12:28:52.745 I/Tour    ( 2408):   . pause
+12-23 12:28:52.745 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:53.660 I/Tour    ( 2408): tap 95
+12-23 12:28:53.674 I/Tour    ( 2408):   . touch 0 late=13 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:53.747 I/Tour    ( 2408):   . touch 1 late=85 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:53.749 I/Tour    ( 2408):   . CLICK
+12-23 12:28:54.378 I/Tour    ( 2408):   . pause
+12-23 12:28:54.379 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:55.640 I/Tour    ( 2408): home 96
+12-23 12:28:55.646 I/Tour    ( 2408):   . pause
+12-23 12:28:55.646 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:56.704 I/Tour    ( 2408): tap 96
+12-23 12:28:56.730 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:56.841 I/Tour    ( 2408):   . touch 1 late=135 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:28:56.842 I/Tour    ( 2408):   . CLICK
+12-23 12:28:57.410 I/Tour    ( 2408):   . pause
+12-23 12:28:57.410 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:28:58.693 I/Tour    ( 2408): home 97
+12-23 12:28:58.699 I/Tour    ( 2408):   . pause
+12-23 12:28:58.699 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:00.328 I/Tour    ( 2408): tap 97
+12-23 12:29:00.343 I/Tour    ( 2408):   . touch 0 late=14 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:00.393 I/Tour    ( 2408):   . touch 1 late=63 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:00.394 I/Tour    ( 2408):   . CLICK
+12-23 12:29:02.152 I/Tour    ( 2408): home 98
+12-23 12:29:02.158 I/Tour    ( 2408):   . pause
+12-23 12:29:02.159 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:03.893 I/Tour    ( 2408): tap 98
+12-23 12:29:03.906 I/Tour    ( 2408):   . touch 0 late=13 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:04.014 I/Tour    ( 2408):   . touch 1 late=120 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:04.015 I/Tour    ( 2408):   . CLICK
+12-23 12:29:05.744 I/Tour    ( 2408): home 99
+12-23 12:29:05.749 I/Tour    ( 2408):   . pause
+12-23 12:29:05.750 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:07.263 I/Tour    ( 2408): tap 99
+12-23 12:29:07.294 I/Tour    ( 2408):   . touch 0 late=30 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:07.413 I/Tour    ( 2408):   . touch 1 late=148 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:07.414 I/Tour    ( 2408):   . CLICK
+12-23 12:29:07.978 I/Tour    ( 2408):   . pause
+12-23 12:29:07.978 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:09.360 I/Tour    ( 2408): home 100
+12-23 12:29:09.366 I/Tour    ( 2408):   . pause
+12-23 12:29:09.367 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:10.390 I/Tour    ( 2408): tap 100
+12-23 12:29:10.401 I/Tour    ( 2408):   . touch 0 late=12 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:10.475 I/Tour    ( 2408):   . touch 1 late=84 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:10.476 I/Tour    ( 2408):   . CLICK
+12-23 12:29:10.905 I/Tour    ( 2408):   . pause
+12-23 12:29:10.905 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:12.151 I/Tour    ( 2408): home 101
+12-23 12:29:12.159 I/Tour    ( 2408):   . pause
+12-23 12:29:12.159 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:12.817 I/Tour    ( 2408): tap 101
+12-23 12:29:12.839 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:12.962 I/Tour    ( 2408):   . touch 1 late=143 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:12.963 I/Tour    ( 2408):   . CLICK
+12-23 12:29:13.628 I/Tour    ( 2408):   . pause
+12-23 12:29:13.628 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:15.009 I/Tour    ( 2408): home 102
+12-23 12:29:15.015 I/Tour    ( 2408):   . pause
+12-23 12:29:15.015 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:15.518 I/Tour    ( 2408): tap 102
+12-23 12:29:15.537 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:15.620 I/Tour    ( 2408):   . touch 1 late=101 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:15.621 I/Tour    ( 2408):   . CLICK
+12-23 12:29:16.084 I/Tour    ( 2408):   . pause
+12-23 12:29:16.085 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:17.349 I/Tour    ( 2408): home 103
+12-23 12:29:17.356 I/Tour    ( 2408):   . pause
+12-23 12:29:17.356 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:17.659 I/Tour    ( 2408): tap 103
+12-23 12:29:17.671 I/Tour    ( 2408):   . touch 0 late=12 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:17.727 I/Tour    ( 2408):   . touch 1 late=66 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:17.727 I/Tour    ( 2408):   . CLICK
+12-23 12:29:19.664 I/Tour    ( 2408): home 104
+12-23 12:29:19.671 I/Tour    ( 2408):   . pause
+12-23 12:29:19.671 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:20.917 I/Tour    ( 2408): tap 104
+12-23 12:29:20.939 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:20.977 I/Tour    ( 2408):   . touch 1 late=58 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:20.979 I/Tour    ( 2408):   . CLICK
+12-23 12:29:21.507 I/Tour    ( 2408):   . pause
+12-23 12:29:21.507 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:22.924 I/Tour    ( 2408): home 105
+12-23 12:29:22.932 I/Tour    ( 2408):   . pause
+12-23 12:29:22.932 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:23.229 I/Tour    ( 2408): tap 105
+12-23 12:29:23.258 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:23.373 I/Tour    ( 2408):   . touch 1 late=142 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:23.374 I/Tour    ( 2408):   . CLICK
+12-23 12:29:23.848 I/Tour    ( 2408):   . pause
+12-23 12:29:23.848 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:25.071 I/Tour    ( 2408): home 106
+12-23 12:29:25.078 I/Tour    ( 2408):   . pause
+12-23 12:29:25.078 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:26.594 I/Tour    ( 2408): tap 106
+12-23 12:29:26.610 I/Tour    ( 2408):   . touch 0 late=16 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:26.722 I/Tour    ( 2408):   . touch 1 late=126 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:26.723 I/Tour    ( 2408):   . CLICK
+12-23 12:29:27.225 I/Tour    ( 2408):   . pause
+12-23 12:29:27.226 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:28.588 I/Tour    ( 2408): home 107
+12-23 12:29:28.596 I/Tour    ( 2408):   . pause
+12-23 12:29:28.596 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:29.163 I/Tour    ( 2408): tap 107
+12-23 12:29:29.190 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:29.294 I/Tour    ( 2408):   . touch 1 late=128 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:29.294 I/Tour    ( 2408):   . CLICK
+12-23 12:29:29.668 I/Tour    ( 2408):   . pause
+12-23 12:29:29.668 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:31.010 I/Tour    ( 2408): home 108
+12-23 12:29:31.018 I/Tour    ( 2408):   . pause
+12-23 12:29:31.018 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:32.900 I/Tour    ( 2408): tap 108
+12-23 12:29:32.924 I/Tour    ( 2408):   . touch 0 late=25 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:33.001 I/Tour    ( 2408):   . touch 1 late=100 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:33.002 I/Tour    ( 2408):   . CLICK
+12-23 12:29:33.744 I/Tour    ( 2408):   . pause
+12-23 12:29:33.744 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:34.920 I/Tour    ( 2408): home 109
+12-23 12:29:34.927 I/Tour    ( 2408):   . pause
+12-23 12:29:34.927 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:35.723 I/Tour    ( 2408): tap 109
+12-23 12:29:35.744 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:35.823 I/Tour    ( 2408):   . touch 1 late=98 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:35.824 I/Tour    ( 2408):   . CLICK
+12-23 12:29:36.593 I/Tour    ( 2408):   . pause
+12-23 12:29:36.593 I/Tour    ( 2408):   . goHome p=All(query=, keyboard=false)
+12-23 12:29:37.141 I/Tour    ( 2408): 0 of 110 taps were lost
+12-23 12:29:37.876 I/Tour    ( 2408):   . pause
+12-23 12:29:37.919 I/Tour    ( 2408):   . leave p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:38.038 I/Tour    ( 2408):   . start
+12-23 12:29:42.270 I/Tour    ( 2408):   . pause
+12-23 12:29:42.270 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:44.654 I/Tour    ( 2408):   . pause
+12-23 12:29:44.655 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:48.211 I/TestRunner( 2408): finished: f_everyTap(com.uruj.launcher.RushTest)
+12-23 12:29:48.253 I/Tour    ( 2408):   . pause
+12-23 12:29:49.588 I/Tour    ( 2408):   . leave p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:49.604 I/TestRunner( 2408): started: g_backThenTap(com.uruj.launcher.RushTest)
+12-23 12:29:51.788 I/Tour    ( 2408):   . start
+12-23 12:29:54.252 I/Tour    ( 2408):   . pause
+12-23 12:29:54.252 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:57.773 I/Tour    ( 2408):   . pause
+12-23 12:29:57.790 I/Tour    ( 2408):   . leave p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:29:57.852 I/Tour    ( 2408):   . start
+12-23 12:30:02.461 I/Tour    ( 2408):   . pause
+12-23 12:30:02.461 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:04.821 I/Tour    ( 2408):   . pause
+12-23 12:30:04.821 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:08.228 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:08.238 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:08.239 I/Tour    ( 2408):   . CLICK
+12-23 12:30:09.725 I/Tour    ( 2408):   . touch 0 late=12 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:09.742 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:10.508 I/Tour    ( 2408): back
+12-23 12:30:10.525 I/Tour    ( 2408):   . touch 0 late=16 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:10.706 I/Tour    ( 2408):   . touch 3 late=23 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:11.801 I/Tour    ( 2408): back
+12-23 12:30:11.825 I/Tour    ( 2408):   . touch 0 late=24 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:11.857 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:13.838 I/Tour    ( 2408):   . touch 0 late=18 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:13.856 I/Tour    ( 2408):   . touch 1 late=8 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:13.860 I/Tour    ( 2408):   . CLICK
+12-23 12:30:14.979 I/Tour    ( 2408):   . touch 0 late=31 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:14.987 I/Tour    ( 2408):   . touch 1 late=5 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:15.712 I/Tour    ( 2408): back
+12-23 12:30:15.735 I/Tour    ( 2408):   . touch 0 late=22 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:15.773 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:16.934 I/Tour    ( 2408): back
+12-23 12:30:16.964 I/Tour    ( 2408):   . touch 0 late=29 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:16.987 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:18.376 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:18.385 I/Tour    ( 2408):   . touch 1 late=3 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:18.386 I/Tour    ( 2408):   . CLICK
+12-23 12:30:19.400 I/Tour    ( 2408):   . touch 0 late=28 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:19.410 I/Tour    ( 2408):   . touch 1 late=3 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:20.124 I/Tour    ( 2408): back
+12-23 12:30:20.140 I/Tour    ( 2408):   . touch 0 late=15 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:20.171 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:21.255 I/Tour    ( 2408): back
+12-23 12:30:21.276 I/Tour    ( 2408):   . touch 0 late=21 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:21.302 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:22.875 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:22.886 I/Tour    ( 2408):   . touch 1 late=5 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:22.887 I/Tour    ( 2408):   . CLICK
+12-23 12:30:23.964 I/Tour    ( 2408):   . touch 0 late=29 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:23.969 I/Tour    ( 2408):   . touch 1 late=3 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:24.700 I/Tour    ( 2408): back
+12-23 12:30:24.728 I/Tour    ( 2408):   . touch 0 late=28 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:24.757 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:25.911 I/Tour    ( 2408): back
+12-23 12:30:25.931 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:25.970 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:27.513 I/Tour    ( 2408):   . touch 0 late=18 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:27.526 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:27.527 I/Tour    ( 2408):   . CLICK
+12-23 12:30:29.028 I/Tour    ( 2408):   . touch 0 late=29 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:29.035 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:29.762 I/Tour    ( 2408): back
+12-23 12:30:29.792 I/Tour    ( 2408):   . touch 0 late=29 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:29.820 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:30.939 I/Tour    ( 2408): back
+12-23 12:30:30.960 I/Tour    ( 2408):   . touch 0 late=20 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:31.005 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:32.523 I/Tour    ( 2408):   . touch 0 late=17 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:32.536 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:32.540 I/Tour    ( 2408):   . CLICK
+12-23 12:30:33.580 I/Tour    ( 2408):   . touch 0 late=32 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:33.591 I/Tour    ( 2408):   . touch 1 late=3 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:34.312 I/Tour    ( 2408): back
+12-23 12:30:34.340 I/Tour    ( 2408):   . touch 0 late=28 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:34.379 I/Tour    ( 2408):   . touch 3 late=3 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:35.490 I/Tour    ( 2408): back
+12-23 12:30:35.515 I/Tour    ( 2408):   . touch 0 late=25 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:35.537 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:37.136 I/Tour    ( 2408):   . touch 0 late=20 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:37.155 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:37.155 I/Tour    ( 2408):   . CLICK
+12-23 12:30:38.757 I/Tour    ( 2408):   . touch 0 late=41 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:38.767 I/Tour    ( 2408):   . touch 1 late=2 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:39.524 I/Tour    ( 2408): back
+12-23 12:30:39.543 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:39.570 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:40.689 I/Tour    ( 2408): back
+12-23 12:30:40.711 I/Tour    ( 2408):   . touch 0 late=22 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:40.753 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:42.344 I/Tour    ( 2408):   . touch 0 late=18 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:42.352 I/Tour    ( 2408):   . touch 1 late=2 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:42.353 I/Tour    ( 2408):   . CLICK
+12-23 12:30:43.894 I/Tour    ( 2408):   . touch 0 late=19 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:43.920 I/Tour    ( 2408):   . touch 1 late=8 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:44.673 I/Tour    ( 2408): back
+12-23 12:30:44.691 I/Tour    ( 2408):   . touch 0 late=18 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:44.721 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:45.896 I/Tour    ( 2408): back
+12-23 12:30:45.925 I/Tour    ( 2408):   . touch 0 late=29 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:45.954 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:47.596 I/Tour    ( 2408):   . touch 0 late=30 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:47.609 I/Tour    ( 2408):   . touch 1 late=5 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:47.610 I/Tour    ( 2408):   . CLICK
+12-23 12:30:49.131 I/Tour    ( 2408):   . touch 0 late=34 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:49.144 I/Tour    ( 2408):   . touch 1 late=0 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:49.864 I/Tour    ( 2408): back
+12-23 12:30:49.892 I/Tour    ( 2408):   . touch 0 late=29 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:49.921 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:51.063 I/Tour    ( 2408): back
+12-23 12:30:51.090 I/Tour    ( 2408):   . touch 0 late=28 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:51.123 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:52.686 I/Tour    ( 2408):   . touch 0 late=15 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:52.696 I/Tour    ( 2408):   . touch 1 late=0 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:52.697 I/Tour    ( 2408):   . CLICK
+12-23 12:30:53.676 I/Tour    ( 2408):   . touch 0 late=29 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:53.700 I/Tour    ( 2408):   . touch 1 late=7 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:54.469 I/Tour    ( 2408): back
+12-23 12:30:54.492 I/Tour    ( 2408):   . touch 0 late=22 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:54.521 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:55.653 I/Tour    ( 2408): back
+12-23 12:30:55.677 I/Tour    ( 2408):   . touch 0 late=24 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:55.703 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:57.378 I/Tour    ( 2408):   . touch 0 late=18 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:57.384 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:30:57.385 I/Tour    ( 2408):   . CLICK
+12-23 12:30:58.909 I/Tour    ( 2408):   . touch 0 late=26 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:58.920 I/Tour    ( 2408):   . touch 1 late=0 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:30:59.689 I/Tour    ( 2408): back
+12-23 12:30:59.720 I/Tour    ( 2408):   . touch 0 late=31 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:30:59.755 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:00.862 I/Tour    ( 2408): back
+12-23 12:31:00.893 I/Tour    ( 2408):   . touch 0 late=31 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:00.922 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:02.653 I/Tour    ( 2408):   . touch 0 late=16 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:02.663 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:02.663 I/Tour    ( 2408):   . CLICK
+12-23 12:31:04.158 I/Tour    ( 2408):   . touch 0 late=22 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:04.171 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:04.924 I/Tour    ( 2408): back
+12-23 12:31:04.941 I/Tour    ( 2408):   . touch 0 late=17 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:04.971 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:06.055 I/Tour    ( 2408): back
+12-23 12:31:06.076 I/Tour    ( 2408):   . touch 0 late=20 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:06.104 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:07.632 I/Tour    ( 2408):   . touch 0 late=27 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:07.642 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:07.643 I/Tour    ( 2408):   . CLICK
+12-23 12:31:09.152 I/Tour    ( 2408):   . touch 0 late=30 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:09.167 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:09.920 I/Tour    ( 2408): back
+12-23 12:31:09.939 I/Tour    ( 2408):   . touch 0 late=18 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:09.974 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:11.120 I/Tour    ( 2408): back
+12-23 12:31:11.140 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:11.172 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:12.886 I/Tour    ( 2408):   . touch 0 late=11 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:12.906 I/Tour    ( 2408):   . touch 1 late=0 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:12.907 I/Tour    ( 2408):   . CLICK
+12-23 12:31:14.462 I/Tour    ( 2408):   . touch 0 late=28 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:14.473 I/Tour    ( 2408):   . touch 1 late=2 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:15.236 I/Tour    ( 2408): back
+12-23 12:31:15.254 I/Tour    ( 2408):   . touch 0 late=17 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:15.289 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:16.350 I/Tour    ( 2408): back
+12-23 12:31:16.375 I/Tour    ( 2408):   . touch 0 late=24 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:16.404 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:18.111 I/Tour    ( 2408):   . touch 0 late=32 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:18.126 I/Tour    ( 2408):   . touch 1 late=8 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:18.127 I/Tour    ( 2408):   . CLICK
+12-23 12:31:19.609 I/Tour    ( 2408):   . touch 0 late=18 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:19.616 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:20.384 I/Tour    ( 2408): back
+12-23 12:31:20.404 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:20.437 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:21.503 I/Tour    ( 2408): back
+12-23 12:31:21.519 I/Tour    ( 2408):   . touch 0 late=15 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:21.554 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:23.268 I/Tour    ( 2408):   . touch 0 late=31 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:23.278 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:23.279 I/Tour    ( 2408):   . CLICK
+12-23 12:31:24.783 I/Tour    ( 2408):   . touch 0 late=34 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:24.792 I/Tour    ( 2408):   . touch 1 late=4 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:25.513 I/Tour    ( 2408): back
+12-23 12:31:25.544 I/Tour    ( 2408):   . touch 0 late=30 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:25.574 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:26.683 I/Tour    ( 2408): back
+12-23 12:31:26.714 I/Tour    ( 2408):   . touch 0 late=32 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:26.757 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:28.413 I/Tour    ( 2408):   . touch 0 late=23 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:28.429 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:28.429 I/Tour    ( 2408):   . CLICK
+12-23 12:31:29.931 I/Tour    ( 2408):   . touch 0 late=21 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:29.942 I/Tour    ( 2408):   . touch 1 late=3 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:30.666 I/Tour    ( 2408): back
+12-23 12:31:30.690 I/Tour    ( 2408):   . touch 0 late=23 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:30.723 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:31.804 I/Tour    ( 2408): back
+12-23 12:31:31.825 I/Tour    ( 2408):   . touch 0 late=20 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:31.854 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:33.659 I/Tour    ( 2408):   . touch 0 late=29 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:33.669 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:33.669 I/Tour    ( 2408):   . CLICK
+12-23 12:31:35.278 I/Tour    ( 2408):   . touch 0 late=21 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:35.292 I/Tour    ( 2408):   . touch 1 late=2 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:36.046 I/Tour    ( 2408): back
+12-23 12:31:36.072 I/Tour    ( 2408):   . touch 0 late=26 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:36.104 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:37.192 I/Tour    ( 2408): back
+12-23 12:31:37.206 I/Tour    ( 2408):   . touch 0 late=13 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:37.238 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:39.236 I/Tour    ( 2408):   . touch 0 late=35 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:39.247 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:39.248 I/Tour    ( 2408):   . CLICK
+12-23 12:31:40.727 I/Tour    ( 2408):   . touch 0 late=27 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:40.754 I/Tour    ( 2408):   . touch 1 late=11 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:41.505 I/Tour    ( 2408): back
+12-23 12:31:41.526 I/Tour    ( 2408):   . touch 0 late=20 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:41.554 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:42.780 I/Tour    ( 2408): back
+12-23 12:31:42.806 I/Tour    ( 2408):   . touch 0 late=26 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:42.838 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:44.675 I/Tour    ( 2408):   . touch 0 late=15 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:44.693 I/Tour    ( 2408):   . touch 1 late=12 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:44.694 I/Tour    ( 2408):   . CLICK
+12-23 12:31:46.241 I/Tour    ( 2408):   . touch 0 late=27 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:46.258 I/Tour    ( 2408):   . touch 1 late=3 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:47.012 I/Tour    ( 2408): back
+12-23 12:31:47.044 I/Tour    ( 2408):   . touch 0 late=32 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:47.075 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:48.305 I/Tour    ( 2408): back
+12-23 12:31:48.323 I/Tour    ( 2408):   . touch 0 late=18 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:48.353 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:50.227 I/Tour    ( 2408):   . touch 0 late=18 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:50.237 I/Tour    ( 2408):   . touch 1 late=3 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:50.237 I/Tour    ( 2408):   . CLICK
+12-23 12:31:51.754 I/Tour    ( 2408):   . touch 0 late=10 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:51.769 I/Tour    ( 2408):   . touch 1 late=2 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:52.541 I/Tour    ( 2408): back
+12-23 12:31:52.561 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:52.588 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:53.670 I/Tour    ( 2408): back
+12-23 12:31:53.693 I/Tour    ( 2408):   . touch 0 late=22 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:53.722 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:55.789 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:55.807 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:31:55.808 I/Tour    ( 2408):   . CLICK
+12-23 12:31:56.948 I/Tour    ( 2408):   . touch 0 late=26 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:56.962 I/Tour    ( 2408):   . touch 1 late=3 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:57.681 I/Tour    ( 2408): back
+12-23 12:31:57.711 I/Tour    ( 2408):   . touch 0 late=30 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:57.741 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:31:58.863 I/Tour    ( 2408): back
+12-23 12:31:58.896 I/Tour    ( 2408):   . touch 0 late=33 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:31:58.920 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:01.003 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:01.012 I/Tour    ( 2408):   . touch 1 late=0 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:01.016 I/Tour    ( 2408):   . CLICK
+12-23 12:32:02.523 I/Tour    ( 2408):   . touch 0 late=14 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:02.535 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:03.309 I/Tour    ( 2408): back
+12-23 12:32:03.321 I/Tour    ( 2408):   . touch 0 late=12 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:03.357 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:04.487 I/Tour    ( 2408): back
+12-23 12:32:04.506 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:04.538 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:06.539 I/Tour    ( 2408):   . touch 0 late=24 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:06.559 I/Tour    ( 2408):   . touch 1 late=10 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:06.559 I/Tour    ( 2408):   . CLICK
+12-23 12:32:07.660 I/Tour    ( 2408):   . touch 0 late=28 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:07.670 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:08.422 I/Tour    ( 2408): back
+12-23 12:32:08.440 I/Tour    ( 2408):   . touch 0 late=18 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:08.472 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:09.584 I/Tour    ( 2408): back
+12-23 12:32:09.609 I/Tour    ( 2408):   . touch 0 late=24 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:09.638 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:11.800 I/Tour    ( 2408):   . touch 0 late=24 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:11.808 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:11.809 I/Tour    ( 2408):   . CLICK
+12-23 12:32:13.379 I/Tour    ( 2408):   . touch 0 late=27 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:13.394 I/Tour    ( 2408):   . touch 1 late=7 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:14.111 I/Tour    ( 2408): back
+12-23 12:32:14.119 I/Tour    ( 2408):   . touch 0 late=8 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:14.155 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:15.407 I/Tour    ( 2408): back
+12-23 12:32:15.425 I/Tour    ( 2408):   . touch 0 late=18 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:15.454 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:17.490 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:17.509 I/Tour    ( 2408):   . touch 1 late=0 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:17.509 I/Tour    ( 2408):   . CLICK
+12-23 12:32:19.077 I/Tour    ( 2408):   . touch 0 late=18 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:19.101 I/Tour    ( 2408):   . touch 1 late=4 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:19.846 I/Tour    ( 2408): back
+12-23 12:32:19.876 I/Tour    ( 2408):   . touch 0 late=30 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:19.905 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:20.994 I/Tour    ( 2408): back
+12-23 12:32:21.011 I/Tour    ( 2408):   . touch 0 late=16 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:21.037 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:23.231 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:23.245 I/Tour    ( 2408):   . touch 1 late=7 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:23.246 I/Tour    ( 2408):   . CLICK
+12-23 12:32:24.725 I/Tour    ( 2408):   . touch 0 late=28 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:24.739 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:25.497 I/Tour    ( 2408): back
+12-23 12:32:25.525 I/Tour    ( 2408):   . touch 0 late=28 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:25.554 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:26.663 I/Tour    ( 2408): back
+12-23 12:32:26.693 I/Tour    ( 2408):   . touch 0 late=29 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:26.721 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:28.872 I/Tour    ( 2408):   . touch 0 late=16 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:28.883 I/Tour    ( 2408):   . touch 1 late=3 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:28.884 I/Tour    ( 2408):   . CLICK
+12-23 12:32:30.433 I/Tour    ( 2408):   . touch 0 late=24 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:30.447 I/Tour    ( 2408):   . touch 1 late=6 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:31.205 I/Tour    ( 2408): back
+12-23 12:32:31.224 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:31.255 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:32.337 I/Tour    ( 2408): back
+12-23 12:32:32.352 I/Tour    ( 2408):   . touch 0 late=16 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:32.387 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:34.696 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:34.712 I/Tour    ( 2408):   . touch 1 late=6 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:34.713 I/Tour    ( 2408):   . CLICK
+12-23 12:32:36.212 I/Tour    ( 2408):   . touch 0 late=32 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:36.226 I/Tour    ( 2408):   . touch 1 late=2 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:36.944 I/Tour    ( 2408): back
+12-23 12:32:36.957 I/Tour    ( 2408):   . touch 0 late=13 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:36.987 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:38.100 I/Tour    ( 2408): back
+12-23 12:32:38.122 I/Tour    ( 2408):   . touch 0 late=21 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:38.154 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:40.424 I/Tour    ( 2408):   . touch 0 late=14 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:40.439 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:40.440 I/Tour    ( 2408):   . CLICK
+12-23 12:32:41.953 I/Tour    ( 2408):   . touch 0 late=31 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:41.957 I/Tour    ( 2408):   . touch 1 late=10 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:42.678 I/Tour    ( 2408): back
+12-23 12:32:42.696 I/Tour    ( 2408):   . touch 0 late=18 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:42.736 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:43.872 I/Tour    ( 2408): back
+12-23 12:32:43.894 I/Tour    ( 2408):   . touch 0 late=21 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:43.936 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:46.294 I/Tour    ( 2408):   . touch 0 late=28 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:46.303 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:46.305 I/Tour    ( 2408):   . CLICK
+12-23 12:32:47.855 I/Tour    ( 2408):   . touch 0 late=24 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:47.872 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:48.637 I/Tour    ( 2408): back
+12-23 12:32:48.661 I/Tour    ( 2408):   . touch 0 late=24 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:48.688 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:49.807 I/Tour    ( 2408): back
+12-23 12:32:49.827 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:49.855 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:52.188 I/Tour    ( 2408):   . touch 0 late=23 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:52.200 I/Tour    ( 2408):   . touch 1 late=3 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:52.205 I/Tour    ( 2408):   . CLICK
+12-23 12:32:53.713 I/Tour    ( 2408):   . touch 0 late=21 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:53.726 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:54.498 I/Tour    ( 2408): back
+12-23 12:32:54.522 I/Tour    ( 2408):   . touch 0 late=24 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:54.556 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:32:55.592 I/Tour    ( 2408): back
+12-23 12:32:55.609 I/Tour    ( 2408):   . touch 0 late=17 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:55.637 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:58.092 I/Tour    ( 2408):   . touch 0 late=21 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:58.106 I/Tour    ( 2408):   . touch 1 late=2 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:32:58.107 I/Tour    ( 2408):   . CLICK
+12-23 12:32:59.663 I/Tour    ( 2408):   . touch 0 late=33 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:32:59.670 I/Tour    ( 2408):   . touch 1 late=4 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:00.395 I/Tour    ( 2408): back
+12-23 12:33:00.406 I/Tour    ( 2408):   . touch 0 late=12 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:00.442 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:01.529 I/Tour    ( 2408): back
+12-23 12:33:01.555 I/Tour    ( 2408):   . touch 0 late=25 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:01.590 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:04.150 I/Tour    ( 2408):   . touch 0 late=33 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:04.156 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:04.157 I/Tour    ( 2408):   . CLICK
+12-23 12:33:05.682 I/Tour    ( 2408):   . touch 0 late=30 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:05.691 I/Tour    ( 2408):   . touch 1 late=2 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:06.415 I/Tour    ( 2408): back
+12-23 12:33:06.443 I/Tour    ( 2408):   . touch 0 late=27 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:06.486 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:07.588 I/Tour    ( 2408): back
+12-23 12:33:07.614 I/Tour    ( 2408):   . touch 0 late=25 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:07.654 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:10.073 I/Tour    ( 2408):   . touch 0 late=24 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:10.085 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:10.086 I/Tour    ( 2408):   . CLICK
+12-23 12:33:11.648 I/Tour    ( 2408):   . touch 0 late=35 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:11.660 I/Tour    ( 2408):   . touch 1 late=6 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:12.374 I/Tour    ( 2408): back
+12-23 12:33:12.395 I/Tour    ( 2408):   . touch 0 late=20 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:12.444 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:13.671 I/Tour    ( 2408): back
+12-23 12:33:13.693 I/Tour    ( 2408):   . touch 0 late=22 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:13.737 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:16.335 I/Tour    ( 2408):   . touch 0 late=25 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:16.344 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:16.344 I/Tour    ( 2408):   . CLICK
+12-23 12:33:17.357 I/Tour    ( 2408):   . touch 0 late=22 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:17.372 I/Tour    ( 2408):   . touch 1 late=5 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:18.124 I/Tour    ( 2408): back
+12-23 12:33:18.143 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:18.171 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:19.264 I/Tour    ( 2408): back
+12-23 12:33:19.290 I/Tour    ( 2408):   . touch 0 late=26 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:19.320 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:21.866 I/Tour    ( 2408):   . touch 0 late=24 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:21.872 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:21.872 I/Tour    ( 2408):   . CLICK
+12-23 12:33:23.040 I/Tour    ( 2408):   . touch 0 late=21 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:23.095 I/Tour    ( 2408):   . touch 1 late=2 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:23.824 I/Tour    ( 2408): back
+12-23 12:33:23.846 I/Tour    ( 2408):   . touch 0 late=22 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:23.888 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:24.996 I/Tour    ( 2408): back
+12-23 12:33:25.027 I/Tour    ( 2408):   . touch 0 late=30 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:25.055 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:27.724 I/Tour    ( 2408):   . touch 0 late=14 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:27.737 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:27.738 I/Tour    ( 2408):   . CLICK
+12-23 12:33:29.244 I/Tour    ( 2408):   . touch 0 late=26 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:29.256 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:30.046 I/Tour    ( 2408): back
+12-23 12:33:30.077 I/Tour    ( 2408):   . touch 0 late=31 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:30.105 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:31.185 I/Tour    ( 2408): back
+12-23 12:33:31.204 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:31.237 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:33.801 I/Tour    ( 2408):   . touch 0 late=24 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:33.816 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:33.817 I/Tour    ( 2408):   . CLICK
+12-23 12:33:34.841 I/Tour    ( 2408):   . touch 0 late=26 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:34.852 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:35.611 I/Tour    ( 2408): back
+12-23 12:33:35.630 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:35.655 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:36.747 I/Tour    ( 2408): back
+12-23 12:33:36.780 I/Tour    ( 2408):   . touch 0 late=32 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:36.806 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:39.556 I/Tour    ( 2408):   . touch 0 late=12 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:39.573 I/Tour    ( 2408):   . touch 1 late=9 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:39.574 I/Tour    ( 2408):   . CLICK
+12-23 12:33:40.728 I/Tour    ( 2408):   . touch 0 late=26 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:40.750 I/Tour    ( 2408):   . touch 1 late=12 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:41.486 I/Tour    ( 2408): back
+12-23 12:33:41.507 I/Tour    ( 2408):   . touch 0 late=20 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:41.540 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:42.734 I/Tour    ( 2408): back
+12-23 12:33:42.768 I/Tour    ( 2408):   . touch 0 late=33 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:42.803 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:45.474 I/Tour    ( 2408):   . touch 0 late=17 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:45.482 I/Tour    ( 2408):   . touch 1 late=3 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:45.483 I/Tour    ( 2408):   . CLICK
+12-23 12:33:46.926 I/Tour    ( 2408):   . touch 0 late=26 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:46.936 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:47.720 I/Tour    ( 2408): back
+12-23 12:33:47.743 I/Tour    ( 2408):   . touch 0 late=23 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:47.772 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:48.891 I/Tour    ( 2408): back
+12-23 12:33:48.912 I/Tour    ( 2408):   . touch 0 late=21 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:48.954 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:51.706 I/Tour    ( 2408):   . touch 0 late=26 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:51.721 I/Tour    ( 2408):   . touch 1 late=1 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:51.722 I/Tour    ( 2408):   . CLICK
+12-23 12:33:53.205 I/Tour    ( 2408):   . touch 0 late=30 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:53.211 I/Tour    ( 2408):   . touch 1 late=0 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:53.924 I/Tour    ( 2408): back
+12-23 12:33:53.941 I/Tour    ( 2408):   . touch 0 late=16 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:53.972 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:55.023 I/Tour    ( 2408): back
+12-23 12:33:55.047 I/Tour    ( 2408):   . touch 0 late=25 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:55.070 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:57.857 I/Tour    ( 2408):   . touch 0 late=17 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:57.869 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:33:57.870 I/Tour    ( 2408):   . CLICK
+12-23 12:33:58.920 I/Tour    ( 2408):   . touch 0 late=22 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:58.933 I/Tour    ( 2408):   . touch 1 late=5 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:33:59.700 I/Tour    ( 2408): back
+12-23 12:33:59.720 I/Tour    ( 2408):   . touch 0 late=19 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:33:59.753 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:34:00.798 I/Tour    ( 2408): back
+12-23 12:34:00.821 I/Tour    ( 2408):   . touch 0 late=22 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:00.856 I/Tour    ( 2408):   . touch 3 late=1 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:03.697 I/Tour    ( 2408):   . touch 0 late=22 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:03.708 I/Tour    ( 2408):   . touch 1 late=4 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:03.709 I/Tour    ( 2408):   . CLICK
+12-23 12:34:05.189 I/Tour    ( 2408):   . touch 0 late=16 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:05.198 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:05.926 I/Tour    ( 2408): back
+12-23 12:34:05.943 I/Tour    ( 2408):   . touch 0 late=18 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:34:05.970 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:34:07.056 I/Tour    ( 2408): back
+12-23 12:34:07.073 I/Tour    ( 2408):   . touch 0 late=17 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:07.104 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:09.988 I/Tour    ( 2408):   . touch 0 late=18 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:10.010 I/Tour    ( 2408):   . touch 1 late=5 y=2253.0 focus=true p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:10.010 I/Tour    ( 2408):   . CLICK
+12-23 12:34:11.041 I/Tour    ( 2408):   . touch 0 late=17 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:11.054 I/Tour    ( 2408):   . touch 1 late=1 y=207.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:11.813 I/Tour    ( 2408): back
+12-23 12:34:11.841 I/Tour    ( 2408):   . touch 0 late=27 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:34:11.870 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=Setting(page=, from=All(query=, keyboard=false), trail=[])
+12-23 12:34:12.975 I/Tour    ( 2408): back
+12-23 12:34:12.988 I/Tour    ( 2408):   . touch 0 late=14 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:13.026 I/Tour    ( 2408):   . touch 3 late=0 y=1200.0 focus=true p=All(query=, keyboard=false)
+12-23 12:34:15.959 I/Tour    ( 2408): 0 of 45 clicks were lost
+12-23 12:34:16.117 I/Tour    ( 2408):   . pause
+12-23 12:34:16.151 I/Tour    ( 2408):   . leave p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:16.256 I/Tour    ( 2408):   . start
+12-23 12:34:20.551 I/Tour    ( 2408):   . pause
+12-23 12:34:20.551 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:23.291 I/Tour    ( 2408):   . pause
+12-23 12:34:23.291 I/Tour    ( 2408):   . goHome p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:26.831 I/TestRunner( 2408): finished: g_backThenTap(com.uruj.launcher.RushTest)
+12-23 12:34:26.845 I/Tour    ( 2408):   . pause
+12-23 12:34:27.505 I/Tour    ( 2408):   . leave p=com.uruj.launcher.Panel$None@5ebd25b
+12-23 12:34:27.510 I/TestRunner( 2408): run finished: 2 tests, 0 failed, 0 ignored
