@@ -102,4 +102,13 @@ import kotlin.random.Random
         // where someone would do it
         tag("Style").click(); tag("Share").click(); Thread.sleep(900); shot("g2-share"); assertTrue(has("Scan with the camera")); down("Share the whole setup").click(); tag("Copy the code"); Thread.sleep(700); shot("g3-give"); down("Scan with the camera"); shot("g4-ways"); tag("Scan with the camera").click(); Thread.sleep(3500); shot("g5-camera"); say("camera: $front"); if (front != pkg) { dev.pressBack(); Thread.sleep(1200); if (front != pkg) dev.pressBack(); Thread.sleep(900) } else wrong += "no camera opened"; if (!has("Scan with the camera")) { say("after the camera: ${MainActivity.where} $front") }; assertFalse("no picture is left behind", File(ctx.cacheDir, "share/scan.jpg").exists()); home(); clean("after scanning")
     }
+    /** The app's own icon as phones cut it, large and small, then in one colour as themed icons are, and where Android shows it. */
+    @Test fun i_icon() {
+        ready(); val i = ctx.packageManager.getApplicationIcon(pkg) as android.graphics.drawable.AdaptiveIconDrawable; val b = Bitmap.createBitmap(1080, 900, Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(0xffdedacd.toInt())
+        fun put(x: Float, y: Float, d: Float, round: Boolean, tint: Int?, back: Int) { val path = Path().apply { if (round) addOval(x, y, x + d, y + d, Path.Direction.CW) else addRoundRect(x, y, x + d, y + d, d * .28f, d * .28f, Path.Direction.CW) }; c.save(); c.clipPath(path); val g = d / 4; val r = Rect((x - g).toInt(), (y - g).toInt(), (x + d + g).toInt(), (y + d + g).toInt())
+            if (tint == null) for (l in listOf(i.background, i.foreground)) { l.bounds = r; l.draw(c) } else if (sdk >= 33) { c.drawColor(back); val m = i.monochrome!!.mutate(); m.setTint(tint); m.bounds = r; m.draw(c) }; c.restore() }
+        put(60f, 60f, 440f, true, null, 0); put(560f, 60f, 440f, false, null, 0); put(60f, 580f, 150f, true, null, 0); put(250f, 580f, 90f, false, null, 0); put(380f, 580f, 48f, true, null, 0); put(500f, 580f, 200f, true, 0xff33415f.toInt(), 0xffdbe2f5.toInt()); put(760f, 580f, 200f, false, 0xffc9d6f8.toInt(), 0xff2b3046.toInt())
+        File(dir, "i0-icon.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }; assertEquals("the flower is violet", 0xff7c6bff.toInt(), b.getPixel(400, 280)); assertEquals("the other half is plain", 0xfff3f0e8.toInt(), b.getPixel(190, 280))
+        ctx.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); Thread.sleep(4000); shot("i1-app-info"); sh("am start -a android.settings.HOME_SETTINGS"); Thread.sleep(3000); shot("i2-home-app"); dev.pressHome()
+    }
 }
