@@ -28,7 +28,7 @@ fi
 if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0
-case "$2" in day*) C=DayTest; N=3;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
+case "$2" in day*) C=DayTest; N=3;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#f_everyTap,com.uruj.launcher.RushTest#g_backThenTap"; N=1;; *) C=TourTest; N=5;; esac
 timeout 840 adb shell am instrument -w -e class com.uruj.launcher.$C -e numShards $N -e shardIndex $(( ${2//[a-z]/} % N )) $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
 adb logcat -d -v brief | grep -i "delete_cache\|silently ignoring" | tail -5 > e2e-out/cache.txt; grep -q '^OK ([1-9]' e2e-out/tests.txt || code=1
 adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true

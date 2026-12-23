@@ -68,10 +68,16 @@ class RushTest : Walk() {
     /** One tap is enough, at whatever moment it comes. Around a second after home is back the list is laid out unseen, so most taps come then. */
     @Test fun f_everyTap() {
         ready(p = every); val r = Random(5 + sdk); var lost = 0; if (sdk >= 29) nav(true)
-        repeat(70) { n -> val b = tag("Apps").visibleCenter; act(AccessibilityService.GLOBAL_ACTION_HOME); val ms = r.nextLong(300, 1900); Thread.sleep(ms); val f = Finger(b.x.toFloat(), b.y.toFloat()); Thread.sleep(r.nextLong(20, 120)); f.lift()
+        repeat(110) { n -> val b = tag("Apps").visibleCenter; say("home $n"); act(AccessibilityService.GLOBAL_ACTION_HOME); val ms = r.nextLong(300, 1900); Thread.sleep(ms); say("tap $n"); val f = Finger(b.x.toFloat(), b.y.toFloat()); Thread.sleep(r.nextLong(20, 120)); f.lift()
             val end = System.currentTimeMillis() + 3000; while (MainActivity.where.let { !it.startsWith("All") } && System.currentTimeMillis() < end) Thread.sleep(50)
             if (!MainActivity.where.startsWith("All")) { lost++; shot("bad-tap-$n"); say("BAD tap $n after $ms ms: ${MainActivity.where} ${MainActivity.astray()}") } else { Thread.sleep(r.nextLong(100, 700)); if (r.nextBoolean()) act(AccessibilityService.GLOBAL_ACTION_BACK) else act(AccessibilityService.GLOBAL_ACTION_HOME); val e2 = System.currentTimeMillis() + 3000; while (!atHome() && System.currentTimeMillis() < e2) Thread.sleep(50); Thread.sleep(500) } }
-        say("$lost of 70 taps were lost"); nav(false); if (lost > 0) wrong += "$lost of 70 taps on Apps were lost"
+        say("$lost of 110 taps were lost"); nav(false); if (lost > 0) wrong += "$lost of 110 taps on Apps were lost"
+    }
+    @Test fun g_backThenTap() {
+        ready(p = every); var lost = 0; if (sdk >= 29) nav(true)
+        repeat(45) { n -> tag("Apps").click(); if (look(By.res("app list"), 4000) == null) { lost++; shot("bad-back-$n"); say("BAD click $n: ${MainActivity.where} ${MainActivity.astray()}"); button(); return@repeat }
+            Thread.sleep(500); tag("Settings").click(); Thread.sleep(700); var k = 0; while (!atHome() && k++ < 6) { say("back"); if (sdk >= 29) dev.swipe(3, (h * .5f).toInt(), (w * .6f).toInt(), (h * .5f).toInt(), 14) else dev.pressBack(); Thread.sleep(900) }; Thread.sleep(n * 40L) }
+        say("$lost of 45 clicks were lost"); nav(false); if (lost > 0) wrong += "$lost of 45 clicks after a back swipe were lost"
     }
     /** The same hurry with what lies over other apps. */
     @Test fun e_overAnApp() {

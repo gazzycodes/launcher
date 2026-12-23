@@ -89,7 +89,8 @@ class MainActivity : ComponentActivity() {
     /** Android doesn't always stop the home screen when the screen goes off for a moment, so that counts by itself. */
     private val dark = object : android.content.BroadcastReceiver() { override fun onReceive(c: android.content.Context?, i: Intent?) { if (started) { val held = pull.touched; touch(false); pull.deaf = held; leave(); if (panel is Panel.None) quietly() } } }
     override fun onDestroy() { runCatching { unregisterReceiver(dark) }; super.onDestroy() }
-    private fun goHome() { home.swipes?.forget(); pull.deaf = pull.touched; panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false); alone(); quietly() }
+    private fun lg(t: String) { android.util.Log.i("Tour", "  . $t") }
+    private fun goHome() { lg("goHome p=$panel"); home.swipes?.forget(); pull.deaf = pull.touched; panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false); alone(); quietly() }
     /** Nothing that was open over other apps comes along to home. */
     private fun alone() = Above.tidy()
 
@@ -108,7 +109,7 @@ class MainActivity : ComponentActivity() {
     private fun touch(on: Boolean) { pull.touched = on; com.uruj.launcher.ui.Touch.down = on }
     /** Whether [p] is one of the pages that lie over home, or stands on one. */
     private fun keeps(p: Panel) = (p is Panel.Hold && !p.home) || ground(p).let { it is Panel.All || it is Panel.Board || it is Panel.Shade } || (p is Panel.Picker && pull.page is Panel.Board)
-    override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { if (started) { if (e.actionMasked == android.view.MotionEvent.ACTION_DOWN) pull.deaf = false; if (e.actionMasked != android.view.MotionEvent.ACTION_CANCEL) touch(true) }; val took = super.dispatchTouchEvent(e); if (!started) return took
+    override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { if (e.actionMasked != android.view.MotionEvent.ACTION_MOVE) lg("touch ${e.actionMasked} late=${android.os.SystemClock.uptimeMillis()-e.eventTime} y=${e.y} focus=${hasWindowFocus()} p=$panel"); if (started) { if (e.actionMasked == android.view.MotionEvent.ACTION_DOWN) pull.deaf = false; if (e.actionMasked != android.view.MotionEvent.ACTION_CANCEL) touch(true) }; val took = super.dispatchTouchEvent(e); if (!started) return took
         if (e.actionMasked == android.view.MotionEvent.ACTION_UP || e.actionMasked == android.view.MotionEvent.ACTION_CANCEL) { touch(false); frame.postDelayed({ if (!pull.touched) swipes.rest() }, 60) }
         when (e.actionMasked) { android.view.MotionEvent.ACTION_DOWN -> { low = if (e.y > frame.height - gestureEdge()) e.y else -1f; high = e.y }; android.view.MotionEvent.ACTION_MOVE -> high = minOf(high, e.y)
             android.view.MotionEvent.ACTION_CANCEL -> { val p = panel; if (low >= 0 && low - minOf(high, e.y) > 8 * resources.displayMetrics.density && p !is Panel.None && p !is Panel.Deck && p !is Panel.Setup && p !is Panel.Permit) { if (p is Panel.All || p is Panel.Board || p is Panel.Shade || p is Panel.Hold || p is Panel.InFolder) goHome() else window.decorView.postDelayed({ if (panel == p && hasWindowFocus()) goHome() }, 1200) }; low = -1f } }
@@ -121,12 +122,12 @@ class MainActivity : ComponentActivity() {
     /** Android's own settings are open for the page that asked, so coming back by Home still lands on that page. */
     private var away = false
     private var shown = false; private var shownAt = 0L
-    override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check(); alone(); if (panel is Panel.None) quietly() }
+    override fun onStart() { super.onStart(); lg("start"); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check(); alone(); if (panel is Panel.None) quietly() }
     // while this window is still in front, a keyboard of ours can be put away for certain. An app that opens next then starts without it
-    override fun onPause() { super.onPause(); if (started && panel is Panel.All && keysShown()) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }
+    override fun onPause() { super.onPause(); lg("pause"); if (started && panel is Panel.All && keysShown()) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }
     override fun onStop() { super.onStop(); if (!started) return; val held = pull.touched; touch(false); pull.deaf = held; shown = false; desk.visible.value = false; widgets.listen(false); leave() }
     /** Nobody is looking any more. What was open for a moment is gone when they come back. */
-    private fun leave() { arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() }; if (panel is Panel.None) { home.swipes?.forget(); if (pull.page != null) pull.drop(); currentFocus?.clearFocus() }; manners() }
+    private fun leave() { lg("leave p=$panel"); arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() }; if (panel is Panel.None) { home.swipes?.forget(); if (pull.page != null) pull.drop(); currentFocus?.clearFocus() }; manners() }
     // Over the keyboard the finger is never ours, so all that shows of a swipe home there is Android looking away from the list and straight back
     private var typing = false; private var typedAt = 0L; private var lostAt = 0L
     /** Whether the phone uses Android's swipes in place of its three buttons. */
@@ -324,7 +325,7 @@ class MainActivity : ComponentActivity() {
                     is Panel.Shade -> ShadePage(desk, { desk.apps.start(it) }, { panel = Panel.Setting("wear shade", page) }) { panel = Panel.None }
                     else -> Unit } } } } }
             val onHome = p is Panel.None && pull.page == null
-            AnimatedVisibility(onHome && s.prefs.navButtons && arranging == null, Modifier.align(Alignment.BottomCenter), fadeIn(tween(200)), fadeOut(tween(120))) { Row(Modifier.navigationBarsPadding().padding(bottom = 8.dp), Arrangement.spacedBy(10.dp)) { Pill("Apps", { panel = Panel.All("", false) }, glyph = Glyphs.UP); Pill("Style", { style(Page.Dials) }, glyph = Glyphs.STYLE, on = true) } }
+            AnimatedVisibility(onHome && s.prefs.navButtons && arranging == null, Modifier.align(Alignment.BottomCenter), fadeIn(tween(200)), fadeOut(tween(120))) { Row(Modifier.navigationBarsPadding().padding(bottom = 8.dp), Arrangement.spacedBy(10.dp)) { Pill("Apps", { lg("CLICK"); panel = Panel.All("", false) }, glyph = Glyphs.UP); Pill("Style", { style(Page.Dials) }, glyph = Glyphs.STYLE, on = true) } }
             AnimatedVisibility(onHome && arranging != null, Modifier.align(Alignment.BottomCenter), fadeIn(tween(200)), fadeOut(tween(120))) { val w = s.board.find { it.id == arranging }; Column(Modifier.fillMaxWidth().background(skin.tray, skin.sheetTop).navigationBarsPadding().padding(top = 10.dp, bottom = 10.dp), Arrangement.spacedBy(6.dp)) { Note("Drag its right or lower edge to resize it."); Scroller { Pill("Done", { arranging = null }, main = true); if (w != null) { Pill(if (w.at == BoardItem.TOP) "To the bottom" else "To the top", { move(w.id, if (w.at == BoardItem.TOP) BoardItem.BOTTOM else BoardItem.TOP) }); Pill("Widgets page", { move(w.id, BoardItem.PAGE) }); Round(Glyphs.TRASH, "Remove", { drop(w.id); arranging = null }) } } } }
             Slide(p as? Panel.Style, Modifier.align(Alignment.BottomCenter)) { st -> val qr by produceState<ImageBitmap?>(null, s.look, st.page is Page.Share) { if (st.page is Page.Share) value = minis.qr(s.look, 360)?.asImageBitmap() }
                 Box(Modifier.onSizeChanged { trayHeight = it.height }) { Tray(st.page, TrayData(s, q, steps.first, steps.second, { k -> s.folders[k]?.name ?: s.own[k]?.label ?: desk.app(k)?.name ?: "This app" }, picks, picksMissing(), { k -> produceState<ImageBitmap?>(null, k, art, s.home) { value = minis.look(k, art)?.asImageBitmap() } }, { n, w -> faceOf(desk.type.face(n, w)) }, qr, all.scenes.find { it.id == worn }?.name),
