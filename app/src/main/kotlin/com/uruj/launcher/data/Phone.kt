@@ -141,6 +141,9 @@ class Phone(private val ctx: Context) {
             Usage(day, last, week, hours, unlocks, day.filterKeys { it != ctx.packageName }.values.sum(), since)
         }.getOrNull()
     }
+    /** Packages usually opened around this time, likeliest first. For a background thread. */
+    fun soon(): List<String> { if (!canUsage()) return emptyList(); return runCatching { val now = System.currentTimeMillis(); val e = us.queryEvents(now - 12 * DateUtils.DAY_IN_MILLIS, now); val x = UsageEvents.Event(); val l = ArrayList<Pair<String, Long>>(); while (e.hasNextEvent()) { e.getNextEvent(x); if (x.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) l += (x.packageName ?: continue) to x.timeStamp }; val c = Calendar.getInstance()
+        com.uruj.launcher.core.Soon.rank(l.filter { it.first != ctx.packageName }, now, { c.timeInMillis = it; c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE) }, { c.timeInMillis = it; (c.get(Calendar.DAY_OF_WEEK) + 5) % 7 + 1 }) }.getOrDefault(emptyList()) }
     fun usageReadings(u: Usage?): Map<String, Reading> = if (u == null) mapOf("screen" to Reading("Screen time", "", missing = true), "unlocks" to Reading("Unlocks", "", missing = true)) else mapOf("screen" to Reading("Screen time", span(u.total), sub = "today"), "unlocks" to Reading("Unlocks", u.unlocks.toString(), sub = "today"))
 
     // ---- how much apps grew: compared with sizes this launcher noted on earlier days ----

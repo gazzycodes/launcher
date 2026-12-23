@@ -24,6 +24,8 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -60,13 +62,14 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
 }
 
 /** Every app, in the look's own layout, with one bar at the thumb that finds apps and runs commands. While [asleep] it is laid out but not shown. */
-@Composable fun Drawer(asleep: Boolean, apps: List<DrawerApp>?, items: Map<String, Item>, start: String, keyboard: Boolean, icon: @Composable (String) -> State<ImageBitmap?>, a: DrawerActions) {
-    val s = LocalSkin.current; var q by remember { mutableStateOf(start) }; val focus = remember { FocusRequester() }; val list = rememberLazyListState(); var typing by remember { mutableStateOf(false) }
-    LaunchedEffect(asleep) { if (asleep) { q = start; list.scrollToItem(0) } }
+@OptIn(ExperimentalFoundationApi::class)
+@Composable fun Drawer(asleep: Boolean, apps: List<DrawerApp>?, items: Map<String, Item>, start: String, keyboard: Boolean, soon: List<String>, icon: @Composable (String) -> State<ImageBitmap?>, a: DrawerActions) {
+    val s = LocalSkin.current; var q by remember { mutableStateOf(start) }; val focus = remember { FocusRequester() }; val list = rememberLazyListState(); var typing by remember { mutableStateOf(false) }; var letter by remember { mutableStateOf<Char?>(null) }; var sliding by remember { mutableStateOf(false) }; val all = remember(apps) { letters(apps?.filter { !it.hidden }?.map { it.name } ?: emptyList()) }; val view = androidx.compose.ui.platform.LocalView.current
+    LaunchedEffect(asleep) { if (asleep) { q = start; letter = null; list.scrollToItem(0) } }
     LaunchedEffect(keyboard) { if (keyboard) runCatching { focus.requestFocus() } }
-    val cmd = remember(q) { Commands.parse(q) }; val special = remember(cmd, apps) { cmd?.let { a.listFor(it) } }; val offers = remember(cmd, q, apps) { if (cmd == null) emptyList() else a.offers(cmd, q) }; val finding = q.isNotBlank()
-    val shown = remember(q, apps, cmd) { when { apps == null -> emptyList(); special != null -> special.second; q.isBlank() -> apps.filter { !it.hidden }; else -> Search.rank(apps, q, { it.name }, { it.use }).filter { !it.hidden || it.name.equals(q.trim(), true) } } }
-    LaunchedEffect(q) { list.scrollToItem(0) }
+    val cmd = remember(q) { Commands.parse(q) }; val special = remember(cmd, apps) { cmd?.let { a.listFor(it) } }; val offers = remember(cmd, q, apps) { if (cmd == null) emptyList() else a.offers(cmd, q) }; val finding = q.isNotBlank() || letter != null
+    val shown = remember(q, apps, cmd, letter) { when { apps == null -> emptyList(); special != null -> special.second; letter != null && q.isBlank() -> apps.filter { !it.hidden && initial(it.name) == letter }; q.isBlank() -> apps.filter { !it.hidden }; else -> Search.rank(apps, q, { it.name }, { it.use }).filter { !it.hidden || it.name.equals(q.trim(), true) } } }
+    LaunchedEffect(q, letter) { list.scrollToItem(0) }; androidx.activity.compose.BackHandler(letter != null && !asleep) { letter = null }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
         Head(if (s.q.layout == 10) "~/apps" else "Apps") { if (apps != null && cmd == null) Text("${shown.size}", size = 15.sp, color = s.dim); Round(Glyphs.STYLE, "Style", a.style); Round(Glyphs.GEAR, "Settings", a.settings) }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) { val w = maxWidth.value.toDouble(); val rows = remember(shown, w, s.q, items) { if (special != null) emptyList() else Lists.rows(s.q, w, shown.map { it.name }, shown.map { it.use }, finding) }; val cells = remember(shown, items) { shown.map { e -> items[e.key] ?: Item(e.key, e.name, null, null) } }
@@ -81,8 +84,11 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
                 else appRows(rows, cells, a.open, a.hold)
                 if (apps != null && shown.isEmpty() && offers.isEmpty() && special == null) item(key = "none") { Column { Note("No app called \"${q.trim()}\"."); Row(Modifier.padding(16.dp, 8.dp)) { Pill("Search the web", { a.web(q) }, glyph = Glyphs.SEARCH, main = true) } } }
             } }
-        AnimatedVisibility(typing || finding) { Scroller(Modifier.padding(top = 6.dp)) { if (q.isNotEmpty()) Pill("Clear", { q = "" }, glyph = Glyphs.CLOSE); Commands.EXAMPLES.forEach { e -> Pill(e, { q = e }, on = q == e) } } }
-        Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Field(q, { q = it }, "App or command", Modifier.weight(1f).onFocusChanged { typing = it.isFocused }, focus, onGo = { if (offers.isNotEmpty()) offers.first().run() else if (shown.isNotEmpty()) a.open(shown.first().key) else if (q.isNotBlank()) a.web(q) }); Round(Glyphs.DOWN, "Close", a.close, m = Modifier.height(54.dp)) }
+        if (sliding || letter != null) Letters(all, letter, sliding) { letter = null }
+        // what is usually opened around now, where the thumb already is
+        val near = remember(soon, apps) { soon.mapNotNull { k -> apps?.firstOrNull { it.key == k && !it.hidden } }.take(5) }; AnimatedVisibility(near.size >= 3 && !finding && !typing && !sliding) { Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp, 16.dp, 0.dp).clip(s.card).background(s.soft).let { if (s.lined) it.border(s.stroke.dp, s.soft2, s.card) else it }.semantics { contentDescription = "Usually around now" }.testTag("soon").padding(6.dp, 6.dp), Arrangement.SpaceAround) { near.forEach { e -> val b by icon(e.key); Column(Modifier.weight(1f).clip(s.small).combinedClickable(onClick = { a.open(e.key) }, onLongClick = { a.hold(e.key) }).semantics(mergeDescendants = true) { role = Role.Button }.testTag("soon ${e.name}").padding(4.dp, 6.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) { Box(Modifier.size(42.dp)) { b?.let { Image(it, null, Modifier.fillMaxSize()) } }; Text(e.name, size = 12.sp, color = s.dim, lines = 1) } } } }
+        AnimatedVisibility(typing || q.isNotBlank()) { Scroller(Modifier.padding(top = 6.dp)) { if (q.isNotEmpty()) Pill("Clear", { q = "" }, glyph = Glyphs.CLOSE); Commands.EXAMPLES.forEach { e -> Pill(e, { q = e }, on = q == e) } } }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Field(q, { q = it; letter = null }, "App or command", Modifier.weight(1f).pointerInput(all) { if (all.size > 1) { var x = 0f; fun at() { val c = all[((x / size.width) * all.size).toInt().coerceIn(0, all.size - 1)]; if (c != letter) { letter = c; view.tick() } }; detectHorizontalDragGestures(onDragStart = { x = it.x; q = ""; sliding = true; at() }, onDragEnd = { sliding = false }, onDragCancel = { sliding = false }) { ch, _ -> ch.consume(); x = ch.position.x; at() } } }.onFocusChanged { typing = it.isFocused }, focus, onGo = { if (offers.isNotEmpty()) offers.first().run() else if (shown.isNotEmpty()) a.open(shown.first().key) else if (q.isNotBlank()) a.web(q) }); Round(Glyphs.DOWN, "Close", a.close, m = Modifier.height(54.dp)) }
     }
 }
 @OptIn(ExperimentalFoundationApi::class)
@@ -112,3 +118,8 @@ class MenuItem(val label: String, val end: String = "", val glyph: String? = nul
     if (edit) { Field(name, { rename(it.take(30)) }, "Folder name", Modifier.fillMaxWidth().padding(horizontal = 16.dp)); Note("Press an app to take it out of the folder.") }
     BoxWithConstraints(Modifier.fillMaxWidth()) { val w = maxWidth.value.toDouble(); val rows = remember(apps, w, s.q) { Lists.rows(s.q, w, apps.map { it.name }, apps.map { 0.0 }, true) }; LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp), contentPadding = PaddingValues(top = 8.dp)) { appRows(rows, apps, { if (edit) takeOut(it) else open(it) }, takeOut) } }
 }
+
+/** The letters above the search bar while a thumb slides along it. The one under the thumb stands up. */
+@Composable private fun Letters(all: List<Char>, now: Char?, live: Boolean, clear: () -> Unit) { val s = LocalSkin.current; val at = all.indexOf(now)
+    if (!live) return Row(Modifier.padding(16.dp, 6.dp, 16.dp, 0.dp), Arrangement.spacedBy(8.dp)) { Pill("$now", clear, glyph = Glyphs.CLOSE, on = true, tag = "clear letter") }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(74.dp).testTag("letters"), verticalAlignment = Alignment.Bottom) { all.forEachIndexed { i, c -> val far = kotlin.math.abs(i - at); val z by animateFloatAsState(when { at < 0 -> 1f; far == 0 -> 2.6f; far == 1 -> 1.7f; far == 2 -> 1.25f; else -> 1f }, spring(.7f, 900f), label = "letter"); Box(Modifier.weight(1f).height(26.dp).graphicsLayer { scaleX = z; scaleY = z; translationY = -(z - 1) * 13.dp.toPx(); transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, 1f) }, Alignment.BottomCenter) { Text("$c", size = (if (all.size > 22) 11 else 13).sp, color = if (far == 0) s.say else s.dim, face = s.display) } } } }

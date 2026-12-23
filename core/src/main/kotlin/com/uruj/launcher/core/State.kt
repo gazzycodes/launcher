@@ -99,6 +99,8 @@ data class Prefs(
     val haptics: Boolean = true,
     val showStatusBar: Boolean = true,
     val navButtons: Boolean = true,
+    /** A row above the search bar with what is usually opened around this time. */
+    val soon: Boolean = true,
     val lockHome: Boolean = false,
     val drawerIcons: Boolean = true,
     val wallDim: Int = 0,
