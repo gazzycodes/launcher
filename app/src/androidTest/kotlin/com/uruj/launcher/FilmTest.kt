@@ -30,7 +30,7 @@ import kotlin.math.*
 @RunWith(AndroidJUnit4::class)
 class FilmTest : Walk() {
     private var slow = 16f; private val ua get() = inst.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES); private val desk get() = app.desk; private val scope = CoroutineScope(Dispatchers.Default)
-    private fun speed(v: Float) { slow = v; sh("settings put global animator_duration_scale $v"); Thread.sleep(700) }
+    private fun speed(v: Float) { slow = v; sh("settings put global animator_duration_scale $v"); Thread.sleep(900); runCatching { android.animation.ValueAnimator::class.java.getMethod("setDurationScale", Float::class.java).invoke(null, v) }.onFailure { note("speed: $it") } }
     private fun note(t: String) = android.util.Log.i("Film", t)
 
     // ---- the camera ----
@@ -39,9 +39,10 @@ class FilmTest : Walk() {
         // pictures go to the disk just as they are, because squeezing them would take the time that the launcher needs to draw
         private val free = ArrayBlockingQueue<java.nio.ByteBuffer>(6).apply { repeat(6) { add(java.nio.ByteBuffer.allocateDirect(dev.displayWidth * dev.displayHeight * 4)) } }; private val pen = Executors.newFixedThreadPool(2)
         private val eye = Thread { var last: Bitmap? = null
-            while (on) { val a = SystemClock.uptimeMillis(); val b = ua.takeScreenshot() ?: continue; val z = SystemClock.uptimeMillis()
+            // sixty and a few pictures for each second of the finished film, and the rest of the time is the launcher's
+            while (on) { val a = SystemClock.uptimeMillis(); val b = ua.takeScreenshot() ?: continue; val z = SystemClock.uptimeMillis(); val spare = (slow * 13f).toLong() - (z - a)
                 if (last != null && last.sameAs(b)) b.recycle() else { last?.recycle(); last = b; val i = n++; val m = free.take(); m.clear(); b.copyPixelsToBuffer(m); m.flip(); pen.execute { java.io.FileOutputStream(File(dir, "%05d.raw".format(i))).channel.use { it.write(m) }; free.put(m) } }
-                log.append("F ${n - 1} $a $z\n") } }.apply { priority = Thread.MAX_PRIORITY; start() }
+                log.append("F ${n - 1} $a $z\n"); if (spare > 0) Thread.sleep(spare) } }.apply { priority = Thread.MAX_PRIORITY; start() }
         fun mark(what: String, x: Float = -1f, y: Float = -1f) { log.append("M ${SystemClock.uptimeMillis()} $what $x $y\n") }
         fun cut() { on = false; eye.join(); pen.shutdown(); pen.awaitTermination(120, TimeUnit.SECONDS); File(dir, "log.txt").writeText(log.toString()); note("take done: $n pictures") }
     }
@@ -82,13 +83,16 @@ class FilmTest : Walk() {
         val s = mapOf("screen" to Reading("Screen time", "3h 23m", sub = "today"), "unlocks" to Reading("Unlocks", "41", sub = "today"))
         if (quick.value != q) quick.value = q; if (late.value != s) late.value = s; if (desk.usage.value?.total != u.total || desk.usage.value?.hours?.contentEquals(u.hours) != true) desk.usage.value = u; if (Alerts.live.value != badges) Alerts.live.value = badges; if (Alerts.notes.value != notes) Alerts.notes.value = notes
     }
-    private var keeper: Job? = null
+    private var keeper: Job? = null; private var hold: Pair<Int, Int>? = null
+    /** From here on the minute doesn't change by itself: a take lasts longer than a minute, and in the film it is seconds. */
+    private fun freeze(h: Int = 10, m: Int = 9) { runCatching { ctx.unregisterReceiver(Desk::class.java.getDeclaredField("changed").apply { isAccessible = true }.get(desk) as android.content.BroadcastReceiver) }.onFailure { note("freeze: $it") }; hold = h to m; clock(h, m) }
     private fun stage(k: HomeState.() -> HomeState = { this }, p: Prefs = Prefs(), h: Int = 10, m: Int = 9) {
         com.uruj.launcher.ui.Meet.quiet = true; sh("settings put secure immersive_mode_confirmations confirmed"); sh("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); dev.pressHome(); val end = SystemClock.uptimeMillis() + 60_000; while ((desk.apps.all.value?.count { it.pkg.startsWith("app.demo.") } ?: 0) < 28 && SystemClock.uptimeMillis() < end) Thread.sleep(300)
-        demo("enter"); demo("notifications", "-e visible false"); demo("network", "-e wifi show -e level 4 -e fully true"); demo("network", "-e mobile show -e datatype not -e level 4 -e fully true"); demo("battery", "-e level 82 -e plugged false -e powersave false"); demo("status", "-e alarm hide -e bluetooth hide -e location hide -e volume hide -e mute hide -e sync hide -e eri hide -e tty hide -e speakerphone hide")
+        if (!store.state.value.setupDone || has("Skip to the dials", 900)) { tag("Skip to the dials", 15000).click(); tag("Done", 9000).click(); tag("Shuffle", 9000); dev.pressBack(); home() }
+        for (n in 1..2) { demo("enter"); Thread.sleep(700); demo("notifications", "-e visible false"); demo("network", "-e wifi show -e level 4 -e fully true"); demo("network", "-e mobile show -e datatype not -e level 4 -e fully true"); demo("battery", "-e level 82 -e plugged false -e powersave false"); demo("status", "-e alarm hide -e bluetooth hide -e location hide -e volume hide -e mute hide -e sync hide -e eri hide -e tty hide -e speakerphone hide"); Thread.sleep(500) }
         clock(h, m); desk.choose("net", "unlocks"); val apps = desk.apps.all.value!!; ui { store.update { it.copy(setupDone = true, home = names.map(::key), hidden = apps.filter { !it.pkg.startsWith("app.demo.") }.map { it.key }.toSet(), board = emptyList(), pieces = emptyMap(), scenes = emptyList(), saved = emptyList(), own = emptyMap(), folders = emptyMap(), nudges = emptyMap(), clockColor = null, prefs = p.copy(met = setOf("pay", "ring", "hint"))).k() } }
-        keeper?.cancel(); keeper = scope.launch { while (isActive) { runCatching { day() }; delay(40) } }
-        ui { com.uruj.launcher.Above.check(ctx) }; home(); if (keys()) dev.pressBack(); home(); if ("Deck" in MainActivity.where || has("Skip to the dials", 600)) { tag("Skip to the dials").click(); tag("Shuffle"); dev.pressBack(); home() }; Thread.sleep(2500)
+        keeper?.cancel(); hold = null; keeper = scope.launch { launch { while (isActive) { delay(15_000); hold?.let { (h, m) -> runCatching { sh("date 1220%02d%02d2026.01".format(h, m)) } } } }; while (isActive) { runCatching { day() }; delay(40) } }
+        ui { com.uruj.launcher.Above.check(ctx) }; home(); if (keys()) dev.pressBack(); home(); Thread.sleep(2500); freeze(h, m)
     }
     @After fun strike() { keeper?.cancel(); speedBack() }
     private fun speedBack() { sh("settings put global animator_duration_scale 1") }
@@ -103,48 +107,48 @@ class FilmTest : Walk() {
 
     // ---- the takes ----
     /** Every finished set, one flying into the next. */
-    @Test fun morph() { stage({ set("Quiet slate").wear(this) }, bare); speed(16f)
-        film("morph") { rest(150); for (n in listOf("Neon noir", "Candy shop", "Rice paper", "Carbon", "Acid rave", "Deep sea", "Poppy print", "Arctic", "Terracotta", "Cobalt arcade", "Forest walk", "Monolith", "Mint soda", "Oxblood", "Drafting table", "Gold leaf", "Quiet slate", "Neon noir")) { clock(10, 9); Thread.sleep(500); mark("set:" + n.replace(' ', '_')); wear(n); rest(950) } } }
+    @Test fun morph() { stage({ set("Quiet slate").wear(this) }, bare); speed(34f)
+        film("morph") { rest(150); for (n in listOf("Neon noir", "Candy shop", "Rice paper", "Carbon", "Acid rave", "Deep sea", "Cobalt arcade")) { clock(10, 9); Thread.sleep(500); mark("set:" + n.replace(' ', '_')); wear(n); rest(950) } } }
     /** One hand on the three dials. */
-    @Test fun dials() { stage({ copy(look = Look(4, 12, 34, 3)) }); tag("Style").click(); tag("Shuffle"); Thread.sleep(1200); val b = listOf("Minimal", "Calm", "Soft").map { tag("dial $it").visibleBounds }; speed(16f)
+    @Test fun dials() { stage({ copy(look = Look(4, 12, 34, 3)) }); tag("Style").click(); tag("Shuffle"); Thread.sleep(1200); val b = listOf("Minimal", "Calm", "Soft").map { tag("dial $it").visibleBounds }; speed(34f)
         film("dials") { rest(120); for ((i, far) in listOf(.94f, .80f, .84f).withIndex()) { clock(10, 9); Thread.sleep(600); val r = b[i]; mark("dial$i"); val x0 = r.right - 24f; Hand(x0, r.exactCenterY()).nudge(-34f, 0f).to(x0 - r.width() * far, r.exactCenterY(), if (i == 0) 2600 else 1700).stay(80).lift(); rest(650) } } }
-    @Test fun shuffle() { stage({ copy(look = Look(60, 70, 40, 77)) }); tag("Style").click(); val b = tag("Shuffle").visibleBounds; Thread.sleep(1200); speed(16f)
-        film("shuffle") { rest(100); repeat(14) { clock(10, 9); Thread.sleep(400); press(b.exactCenterX(), b.exactCenterY()); mark("look:" + ShareCode.encode(store.state.value.look)); rest(850) } } }
+    @Test fun shuffle() { stage({ copy(look = Look(60, 70, 40, 77)) }); tag("Style").click(); val b = tag("Shuffle").visibleBounds; Thread.sleep(1200); speed(34f)
+        film("shuffle") { rest(100); repeat(10) { clock(10, 9); Thread.sleep(400); press(b.exactCenterX(), b.exactCenterY()); mark("look:" + ShareCode.encode(store.state.value.look)); rest(850) } } }
     /** Tap a piece, change only that; then drag one. */
-    @Test fun edit() { stage({ set("Neon noir").wear(this) }); tag("Style").click(); tag("Edit"); Thread.sleep(900); speed(12f)
+    @Test fun edit() { stage({ set("Neon noir").wear(this) }); tag("Style").click(); tag("Edit"); Thread.sleep(900); speed(34f)
         film("edit") { rest(100); press("Edit"); rest(700); val c = look(By.desc(java.util.regex.Pattern.compile("[0-9]{1,2}:[0-9]{2}.*")).pkg(pkg), 3000)?.visibleBounds; if (c != null) press(c.exactCenterX(), c.exactCenterY()) else press("Clock"); rest(600); clock(10, 9)
             for (t in listOf("Stacked", "Ring", "Words", "Line")) { press(t); rest(700) }; press("colour 2"); rest(500); clock(10, 9); press("Back"); rest(500)
             val p = look(By.desc(java.util.regex.Pattern.compile("Music.*")).pkg(pkg), 3000)!!.visibleBounds; Hand(p.exactCenterX(), p.exactCenterY()).nudge(0f, 40f).to(p.exactCenterX() + p.width() * 1.1f, p.exactCenterY() + p.height() * .9f, 900).stay(80).lift(); rest(500); press("Undo"); rest(600) } }
     /** The list of all apps comes with the finger, scrolls, jumps to a letter and leaves. */
-    @Test fun apps() { stage({ set("Candy shop").wear(this) }, bare); speed(14f); sh("settings put secure long_press_timeout 30000")
+    @Test fun apps() { stage({ set("Candy shop").wear(this) }, bare); speed(34f); sh("settings put secure long_press_timeout 30000")
         film("apps") { rest(100); Hand(w * .55f, h * .8f).nudge(0f, -50f).to(w * .55f, h * .24f, 900).lift(); rest(700); clock(10, 9); Hand(w * .6f, h * .72f).nudge(0f, -45f).to(w * .6f, h * .3f, 900).lift(); rest(250); clock(10, 9)
             val b = tag("App or command").visibleBounds; val f = Hand(b.left + 60f, b.exactCenterY()).nudge(45f, 0f).to(b.left + b.width() * .455f, b.exactCenterY(), 1100).stay(250); f.lift(); rest(700); clock(10, 9); dev.pressBack(); rest(350); Hand(w * .5f, h * .3f).nudge(0f, 45f).to(w * .5f, h * .85f, 800).lift(); rest(500) }
         sh("settings put secure long_press_timeout 400") }
-    @Test fun lists() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Cobalt arcade", "Poppy print", "Monolith", "Neon noir", "Deep sea", "Rice paper")) { speed(1f); stage({ set(n).wear(this) }, bare); speed(14f); film("list-" + n.lowercase().replace(' ', '-')) { rest(60); Hand(w * .55f, h * .8f).nudge(0f, -50f).to(w * .55f, h * .24f, 750).lift(); rest(600) } }; sh("settings put secure long_press_timeout 400") }
+    @Test fun lists() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Cobalt arcade", "Poppy print", "Neon noir")) { speed(1f); stage({ set(n).wear(this) }, bare); speed(34f); film("list-" + n.lowercase().replace(' ', '-')) { rest(60); Hand(w * .55f, h * .8f).nudge(0f, -50f).to(w * .55f, h * .24f, 750).lift(); rest(600) } }; sh("settings put secure long_press_timeout 400") }
     /** The ring: a notification, a call, and the card it opens. */
     @Test fun ring() { val sound = ctx.getSystemService(AudioManager::class.java)!!
         stage({ set("Deep sea").wear(this).let { it.copy(prefs = it.prefs.copy(ringKind = 6)) } }, bare.copy(ring = true)); val u = com.uruj.launcher.Over.spotAt(app, com.uruj.launcher.Over.hole(app)); note("hole ${com.uruj.launcher.Over.hole(app)} spot $u")
-        speed(12f); film("ring") { rest(100); mark("note"); badges = badges + ("app.demo.messages" to 4); rest(1300); clock(10, 9); mark("rings"); runCatching { sound.mode = AudioManager.MODE_RINGTONE }; rest(3300); clock(10, 9); mark("call"); sound.mode = AudioManager.MODE_IN_COMMUNICATION; rest(2300); mark("over"); sound.mode = AudioManager.MODE_NORMAL; rest(500) }
+        speed(34f); film("ring") { rest(100); mark("note"); badges = badges + ("app.demo.messages" to 4); rest(1300); clock(10, 9); mark("rings"); runCatching { sound.mode = AudioManager.MODE_RINGTONE }; rest(3300); clock(10, 9); mark("call"); sound.mode = AudioManager.MODE_IN_COMMUNICATION; rest(2300); mark("over"); sound.mode = AudioManager.MODE_NORMAL; rest(500) }
         speed(1f); val songs = listOf("Paper Lanterns" to "Low Tide Club", "Northbound" to "The Night Ferries", "Slow Morning" to "Ines & Otto"); var i = 0; val player = android.media.session.MediaSession(ctx, "film")
         fun song() { val (t, by) = songs[i % songs.size]; player.setMetadata(android.media.MediaMetadata.Builder().putString(android.media.MediaMetadata.METADATA_KEY_TITLE, t).putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, by).build()); player.setPlaybackState(android.media.session.PlaybackState.Builder().setActions(android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT or android.media.session.PlaybackState.ACTION_PLAY_PAUSE).setState(android.media.session.PlaybackState.STATE_PLAYING, 0, 1f).build()) }
         ui { player.setCallback(object : android.media.session.MediaSession.Callback() { override fun onSkipToNext() { i++; song() } }); song(); player.isActive = true }; Thread.sleep(1500); clock(10, 9); val d = ctx.resources.displayMetrics.density
         speed(9f); film("card") { rest(80); press(u.exactCenterX(), u.exactCenterY()); Thread.sleep(3900); val hole = com.uruj.launcher.Over.hole(app)!!; val y = max(hole.bottom + 8 * d, 40 * d) + 25 * d; val x = w - 12 * d - 16 * d - 44 * d * .5f; press(x, y); Thread.sleep(4600); press(x, y); Thread.sleep(4600); press(w / 2, h * .7f); rest(500) }; ui { player.isActive = false; player.release() } }
     /** The edge panel over another app. */
-    @Test fun edge() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Gold leaf", "Cobalt arcade", "Candy shop")) { speed(1f); stage({ set(n).wear(this) }, bare.copy(edge = true)); journal(); clock(10, 9); val y = h * .43f; val d = ctx.resources.displayMetrics.density; speed(14f)
+    @Test fun edge() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Gold leaf", "Cobalt arcade")) { speed(1f); stage({ set(n).wear(this) }, bare.copy(edge = true)); journal(); clock(10, 9); val y = h * .43f; val d = ctx.resources.displayMetrics.density; speed(34f)
         film("edge-" + n.lowercase().replace(' ', '-')) { rest(100); val f = Hand(w - 8, y).nudge(-20 * d, 0f).to(w - 92 * d, y, 450).stay(250); f.to(w - 74 * d, y + 150 * d, 900).to(w - 74 * d, y - 60 * d, 700).stay(120); f.to(w - 6 * d, y - 60 * d, 260).lift(); rest(80); press(w * .2f, h * .8f); rest(350) } }; sh("settings put secure long_press_timeout 400") }
     /** The launcher's own shade, over another app. */
-    @Test fun shade() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Candy shop", "Neon noir", "Cobalt arcade")) { speed(1f); notes = some(); stage({ set(n).wear(this) }, bare.copy(shade = true, ring = true)); notes = some(); journal(); clock(10, 9); val u = com.uruj.launcher.Over.spotAt(app, com.uruj.launcher.Over.hole(app)); speed(14f)
+    @Test fun shade() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Candy shop", "Neon noir")) { speed(1f); notes = some(); stage({ set(n).wear(this) }, bare.copy(shade = true, ring = true)); notes = some(); journal(); clock(10, 9); val u = com.uruj.launcher.Over.spotAt(app, com.uruj.launcher.Over.hole(app)); speed(34f)
         film("shade-" + n.lowercase().replace(' ', '-')) { rest(100); Hand(u.exactCenterX(), u.exactCenterY()).nudge(0f, 46f).to(u.exactCenterX(), h * .72f, 1100).lift(); rest(800); clock(10, 9); mark("open"); Hand(w * .5f, h * .8f).nudge(0f, -46f).to(w * .5f, h * .2f, 750).lift(); rest(500) }; notes = emptyList(); home() }; sh("settings put secure long_press_timeout 400") }
-    /** Ten in the evening comes, and the night scene with it. */
-    @Test fun scene() { for (n in listOf("Candy shop", "Mint soda", "Arctic")) { speed(1f); stage({ set(n).wear(this).let { s -> s.copy(scenes = listOf(SceneIdeas.ALL[0].make(s.look).copy(id = "s1", home = s.home.take(6)))) } }, bare, 21, 59); clock(21, 59, 48); speed(16f)
-        film("scene-" + n.lowercase().replace(' ', '-')) { val end = SystemClock.uptimeMillis() + 30_000; while (desk.worn.value == null && SystemClock.uptimeMillis() < end) Thread.sleep(20); mark("ten"); demo("clock", "-e hhmm 2200"); rest(1500) } } }
-    @Test fun share() { stage({ set("Candy shop").wear(this) }); tag("Style").click(); tag("Share"); Thread.sleep(900); speed(14f)
-        film("share") { rest(100); press("Share"); rest(900); clock(10, 9); mark("page"); press("Share the whole setup"); rest(1100) }; speed(1f); shot("give"); dev.pressBack(); tag("Paste a code"); val o = ShareCode.encode(set("Acid rave").look); speed(14f); clock(10, 9)
+    /** Ten in the evening, and the night scene. */
+    @Test fun scene() { for (n in listOf("Mint soda", "Candy shop")) { speed(1f); stage({ set(n).wear(this).let { s -> s.copy(scenes = listOf(SceneIdeas.ALL[0].make(s.look).copy(id = "s1", home = s.home.take(6)))) } }, bare, 21, 59); speed(34f)
+        film("scene-" + n.lowercase().replace(' ', '-')) { rest(120); hold = 22 to 0; clock(22, 0); mark("ten"); ui { desk.wear("s1") }; rest(1300) } } }
+    @Test fun share() { stage({ set("Candy shop").wear(this) }); tag("Style").click(); tag("Share"); Thread.sleep(900); speed(34f)
+        film("share") { rest(100); press("Share"); rest(900); clock(10, 9); mark("page"); press("Share the whole setup"); rest(1100) }; speed(1f); shot("give"); dev.pressBack(); tag("Paste a code"); val o = ShareCode.encode(set("Acid rave").look); speed(34f); clock(10, 9)
         film("load") { rest(150); mark("load"); tag("Paste a code").text = o; rest(1500) } }
-    @Test fun sets() { stage({ set("Deep sea").wear(this) }); tag("Style").click(); tag("Finished sets").click(); tag("gallery"); Thread.sleep(6000); speed(12f)
+    @Test fun sets() { stage({ set("Deep sea").wear(this) }); tag("Style").click(); tag("Finished sets").click(); tag("gallery"); Thread.sleep(6000); speed(34f)
         film("sets") { rest(150); Hand(w * .5f, h * .82f).nudge(0f, -40f).to(w * .5f, h * .18f, 1300).lift(); clock(10, 9); rest(120); Hand(w * .5f, h * .82f).nudge(0f, -40f).to(w * .5f, h * .22f, 1300).lift(); rest(300) } }
     private val shelf get() = listOf(BoardItem(-1, 182, cols = 4, kind = "clock::"), BoardItem(-2, 182, cols = 2, kind = "weather:screen:"), BoardItem(-3, 182, cols = 2, kind = "radar::"), BoardItem(-4, 86, cols = 4, kind = "event:event:"), BoardItem(-5, 86, cols = 1, kind = "steps:steps:ring"), BoardItem(-6, 86, cols = 2, kind = "battery:battery:bar"), BoardItem(-7, 86, cols = 1, kind = "alerts:alerts:ring"), BoardItem(-8, 182, cols = 4, kind = "graph::"))
-    @Test fun widgets() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Mint soda", "Neon noir", "Arctic")) { speed(1f); stage({ set(n).wear(this).copy(board = shelf) }, bare); speed(14f); film("widgets-" + n.lowercase().replace(' ', '-')) { rest(100); Hand(w * .88f, h * .5f).nudge(-50f, 0f).to(w * .1f, h * .5f, 850).lift(); rest(700) }; speed(1f); full("widgets-$n") }; sh("settings put secure long_press_timeout 400") }
+    @Test fun widgets() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Mint soda", "Neon noir", "Arctic")) { speed(1f); stage({ set(n).wear(this).copy(board = shelf) }, bare); speed(34f); film("widgets-" + n.lowercase().replace(' ', '-')) { rest(100); Hand(w * .88f, h * .5f).nudge(-50f, 0f).to(w * .1f, h * .5f, 850).lift(); rest(700) }; speed(1f); full("widgets-$n") }; sh("settings put secure long_press_timeout 400") }
     /** Still pictures at full size. */
     @Test fun stills() { stage({ this }, bare); speed(1f); Theme.ALL.forEach { t -> clock(10, 9); wear(t.name); Thread.sleep(1500); full("set-${t.name}") }; ReadyLooks.ALL.forEachIndexed { i, k -> clock(10, 9); look(k); Thread.sleep(1500); full("look-%02d".format(i)) } }
     @Test fun pages() { stage({ set("Deep sea").wear(this) }); speed(1f); fun lookAt(n: String) = n.lowercase().replace(' ', '-')

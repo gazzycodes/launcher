@@ -17,8 +17,8 @@ adb shell settings put global window_animation_scale 1; adb shell settings put g
 adb shell dumpsys battery unplug; adb shell dumpsys battery set level 82; adb shell dumpsys battery set temp 290
 adb shell settings put secure show_ime_with_hard_keyboard 0; adb shell svc bluetooth enable; adb shell settings put system accelerometer_rotation 0
 adb shell am force-stop com.google.android.gms 2>/dev/null
-for t in "$@"; do
-  timeout 1500 adb shell am instrument -w -e class com.uruj.launcher.FilmTest#$t $P.test/androidx.test.runner.AndroidJUnitRunner | tee $O/$t.txt; grep -q '^OK (' $O/$t.txt || code=1
+for t in "$@"; do df -h . | tail -1 | tee -a $O/disk.txt
+  timeout 2400 adb shell am instrument -w --no-hidden-api-checks -e class com.uruj.launcher.FilmTest#$t $P.test/androidx.test.runner.AndroidJUnitRunner | tee $O/$t.txt; grep -q '^OK (' $O/$t.txt || code=1
   adb exec-out screencap -p > $O/$t-end.png
   adb pull /sdcard/Android/data/$P/files/film $O/ >/dev/null 2>&1; adb pull /sdcard/Android/data/$P/files/shots $O/ >/dev/null 2>&1; adb shell rm -rf /sdcard/Android/data/$P/files/film; python3 tools/promo/pack.py $O; rm -rf $O/film
 done

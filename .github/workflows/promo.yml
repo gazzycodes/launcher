@@ -24,7 +24,7 @@ jobs:
   film:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix: { take: "${{ fromJSON(needs.build.outputs.takes) }}" }
@@ -45,7 +45,7 @@ jobs:
           profile: pixel_6_pro
           cores: 4
           ram-size: 5120M
-          disk-size: 14336M
+          disk-size: 16384M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: false
           script: BIG=${{ matrix.take.big }} bash tools/promo/film.sh ${{ matrix.take.do }}
