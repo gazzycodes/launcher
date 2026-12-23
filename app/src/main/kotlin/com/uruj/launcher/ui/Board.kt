@@ -125,10 +125,10 @@ private fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: 
 /** The widgets page, one swipe from home. What can be done with a widget shows at the top, however long the page gets. */
 @Composable fun BoardPage(all: List<BoardItem>, sel: Int?, host: Host, live: Live?, a: BoardActions, add: () -> Unit, home: (Int) -> Unit, remove: (Int) -> Unit, style: () -> Unit, close: () -> Unit) { val s = LocalSkin.current; val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        if (sel == null) { Head(if (s.q.layout == 10) "~/widgets" else "Widgets") { Round(Glyphs.STYLE, "Style", style); Round(Glyphs.CLOSE, "Close", close) }; Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { if (all.isNotEmpty()) Pill("Arrange", { a.select(all.first().id) }); Pill("Add", add, glyph = Glyphs.PLUS, main = true) } }
+        if (sel == null) { Head(if (s.q.layout == 10) "~/widgets" else "Widgets") { Round(Glyphs.STYLE, "Style", style); Round(Glyphs.CLOSE, "Close", close) }; if (all.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { Pill("Arrange", { a.select(all.first().id) }); Pill("Add", add, glyph = Glyphs.PLUS, main = true) } }
         else Head("Edit") { Pill("To home", { home(sel) }, glyph = Glyphs.HOME, tag = "Put on home"); Round(Glyphs.TRASH, "Remove", { remove(sel) }); Pill("Done", { a.select(null) }, main = true) }
         if (sel != null) Note("Drag a widget to move it. Drag its right or lower edge to resize it.")
-        if (all.isEmpty()) Column(Modifier.fillMaxWidth().padding(16.dp, 24.dp), Arrangement.spacedBy(14.dp)) { Text("Nothing here yet", size = 21.sp, face = s.display); Text("Add widgets from your other apps, or the ones that wear your look. Any of them can also sit on home.", size = 16.sp, color = s.dim); Row { Pill("Add a widget", add, glyph = Glyphs.PLUS, main = true) } }
+        if (all.isEmpty()) Column(Modifier.fillMaxWidth().padding(16.dp, 24.dp), Arrangement.spacedBy(14.dp)) { Text("Nothing here yet", size = 21.sp, face = s.display); Text("Add widgets from your other apps, or the ones that wear your look. Any of them can also sit on home.", size = 16.sp, color = s.dim); Row { Pill("Add a widget", add, glyph = Glyphs.PLUS, main = true, tag = "Add") } }
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp, 8.dp, 16.dp, 20.dp).navigationBarsPadding()) { Board(all, sel, host, live, 100_000, a, scroll = scroll) }
     }
 }
