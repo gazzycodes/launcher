@@ -1,0 +1,90 @@
+--------- beginning of main
+12-23 20:53:56.324 I/TestRunner( 2427): run started: 4 tests
+12-23 20:53:56.326 I/TestRunner( 2427): started: a_typingInAnotherApp(com.uruj.launcher.DayTest)
+12-23 20:54:31.859 I/Tour    ( 2427): good typing in a chat, home button
+12-23 20:54:35.026 I/Tour    ( 2427): good typing in a chat, home button again
+12-23 20:54:46.895 I/Tour    ( 2427): good typing in a chat, back
+12-23 20:55:05.786 I/Tour    ( 2427): good typing in a chat, recent apps and then home
+12-23 20:55:22.336 I/Tour    ( 2427): Android let that swipe pass, so once more
+12-23 20:55:25.613 I/Tour    ( 2427): Android let that swipe pass, so once more
+12-23 20:55:28.498 I/Tour    ( 2427): Android let that swipe pass, so once more
+12-23 20:55:41.299 I/Tour    ( 2427): BAD typing in a chat, swipe home: com.uruj.launcher.debug.test is in front
+12-23 20:55:50.935 I/Tour    ( 2427): good typing in a chat, swipe home twice
+12-23 20:56:02.850 E/TestRunner( 2427): failed: a_typingInAnotherApp(com.uruj.launcher.DayTest)
+12-23 20:56:02.850 E/TestRunner( 2427): ----- begin exception -----
+12-23 20:56:02.850 E/TestRunner( 2427): java.lang.AssertionError: 
+12-23 20:56:02.850 E/TestRunner( 2427): typing in a chat, swipe home: com.uruj.launcher.debug.test is in front
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 20:56:02.850 E/TestRunner( 2427): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-23 20:56:02.851 E/TestRunner( 2427): ----- end exception -----
+12-23 20:56:02.854 I/TestRunner( 2427): finished: a_typingInAnotherApp(com.uruj.launcher.DayTest)
+12-23 20:56:03.985 I/TestRunner( 2427): started: d_filmSideSplit(com.uruj.launcher.DayTest)
+12-23 20:56:16.600 I/Tour    ( 2427): good a film in full screen, home button
+12-23 20:56:19.723 I/Tour    ( 2427): good a film in full screen, home button again
+12-23 20:56:25.807 I/Tour    ( 2427): good a film in full screen, back
+12-23 20:56:36.867 I/Tour    ( 2427): good a film in full screen, recent apps and then home
+12-23 20:56:50.988 I/Tour    ( 2427): Android let that swipe pass, so once more
+12-23 20:56:56.381 I/Tour    ( 2427): good a film in full screen, swipe home
+12-23 20:57:00.662 I/Tour    ( 2427): Android let that swipe pass, so once more
+12-23 20:57:03.273 I/Tour    ( 2427): Android let that swipe pass, so once more
+12-23 20:57:05.124 I/Tour    ( 2427): Android let that swipe pass, so once more
+12-23 20:57:11.288 I/Tour    ( 2427): good a film in full screen, swipe home twice
+12-23 20:57:29.063 I/Tour    ( 2427): good a game on its side, home button
+12-23 20:57:39.103 I/Tour    ( 2427): good typing on the side, home button
+12-23 20:57:57.499 I/Tour    ( 2427): good a film on its side, swipe home
+12-23 20:58:07.892 I/TestRunner( 2427): finished: d_filmSideSplit(com.uruj.launcher.DayTest)
+12-23 20:58:08.941 I/TestRunner( 2427): started: e_lock(com.uruj.launcher.DayTest)
+12-23 20:58:22.278 I/Tour    ( 2427): good locked while on home
+12-23 20:58:33.144 I/Tour    ( 2427): good locked while typing in the list
+12-23 20:58:40.106 I/Tour    ( 2427): good locked while the list is open
+12-23 20:58:51.065 I/Tour    ( 2427): good home after unlocking into the chat
+12-23 20:58:58.312 I/Tour    ( 2427): good locked with half a swipe up
+12-23 20:59:05.399 I/Tour    ( 2427): good locked with half a swipe left
+12-23 20:59:13.760 I/Tour    ( 2427): good locked while pushing the list away
+12-23 20:59:20.307 I/Tour    ( 2427): good locked while an app is held
+12-23 20:59:27.771 I/Tour    ( 2427): good home from a settings page
+12-23 20:59:36.348 I/Tour    ( 2427): good after a call on the lock screen
+12-23 20:59:41.012 I/Tour    ( 2427): good home during a call
+12-23 20:59:41.247 I/TestRunner( 2427): finished: e_lock(com.uruj.launcher.DayTest)
+12-23 20:59:42.119 I/TestRunner( 2427): started: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-23 20:59:55.960 I/Tour    ( 2427): good home from search, time 1
+12-23 21:00:02.784 I/Tour    ( 2427): good home from search, time 2
+12-23 21:00:09.399 I/Tour    ( 2427): good home from search, time 3
+12-23 21:00:16.562 I/Tour    ( 2427): good from a chat
+12-23 21:00:23.614 I/Tour    ( 2427): good home at the end
+12-23 21:00:31.585 I/TestRunner( 2427): finished: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-23 21:00:32.542 I/TestRunner( 2427): run finished: 4 tests, 1 failed, 0 ignored

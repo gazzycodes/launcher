@@ -1,0 +1,21 @@
+
+com.uruj.launcher.DayTest:
+Error in a_typingInAnotherApp(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+typing in a chat, swipe home: com.uruj.launcher.debug.test is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+...
+
+Time: 396.218
+There was 1 failure:
+1) a_typingInAnotherApp(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+typing in a chat, swipe home: com.uruj.launcher.debug.test is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
