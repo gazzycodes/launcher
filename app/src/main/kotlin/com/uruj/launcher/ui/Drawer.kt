@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -61,7 +62,7 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
     val q = LocalSkin.current.q; val p = LocalPainter.current; Box(Modifier.fillMaxWidth().height(r.h.dp).drawBehind { if (r.letter != null || r.deco.isNotEmpty() || r.wave.isNotEmpty()) onPhone { p.behind(it, density, q, r) } }) { r.apps.forEach { (i, s) -> all.getOrNull(i)?.let { a -> key(a.key) { Cell(a, i, s, { open(a.key) }, { hold(a.key) }) } } } }
 }
 
-/** Every app, in the look's own layout, with one bar at the thumb that finds apps and runs commands. While [asleep] it is laid out but not shown. */
+/** Every app, in the look's own layout, with one bar at the thumb that finds apps and runs commands. While [asleep] it is laid out but not shown, and its bar can't be given the focus: Android hands that out whenever this window is back in front, and the keyboard would follow. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable fun Drawer(asleep: Boolean, apps: List<DrawerApp>?, items: Map<String, Item>, start: String, keyboard: Boolean, soon: List<String>, icon: @Composable (String) -> State<ImageBitmap?>, a: DrawerActions) {
     val s = LocalSkin.current; var q by remember { mutableStateOf(start) }; val focus = remember { FocusRequester() }; val list = rememberLazyListState(); var typing by remember { mutableStateOf(false) }; var letter by remember { mutableStateOf<Char?>(null) }; var sliding by remember { mutableStateOf(false) }; val all = remember(apps) { letters(apps?.filter { !it.hidden }?.map { it.name } ?: emptyList()) }; val view = androidx.compose.ui.platform.LocalView.current
@@ -88,7 +89,7 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
         // what is usually opened around now, where the thumb already is
         val near = remember(soon, apps) { soon.mapNotNull { k -> apps?.firstOrNull { it.key == k && !it.hidden } }.take(5) }; AnimatedVisibility(near.size >= 3 && !finding && !typing && !sliding) { Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp, 16.dp, 0.dp).clip(s.card).background(s.soft).let { if (s.lined) it.border(s.stroke.dp, s.soft2, s.card) else it }.semantics { contentDescription = "Usually around now" }.testTag("soon").padding(6.dp, 6.dp), Arrangement.SpaceAround) { near.forEach { e -> val b by icon(e.key); Column(Modifier.weight(1f).clip(s.small).combinedClickable(onClick = { a.open(e.key) }, onLongClick = { a.hold(e.key) }).semantics(mergeDescendants = true) { role = Role.Button }.testTag("soon ${e.name}").padding(4.dp, 6.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) { Box(Modifier.size(42.dp)) { b?.let { Image(it, null, Modifier.fillMaxSize()) } }; Text(e.name, size = 12.sp, color = s.dim, lines = 1) } } } }
         AnimatedVisibility(typing || q.isNotBlank()) { Scroller(Modifier.padding(top = 6.dp)) { if (q.isNotEmpty()) Pill("Clear", { q = "" }, glyph = Glyphs.CLOSE); Commands.EXAMPLES.forEach { e -> Pill(e, { q = e }, on = q == e) } } }
-        Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Field(q, { q = it; letter = null }, "App or command", Modifier.weight(1f).pointerInput(all) { if (all.size > 1) { var x = 0f; fun at() { val c = all[((x / size.width) * all.size).toInt().coerceIn(0, all.size - 1)]; if (c != letter) { letter = c; view.tick() } }; detectHorizontalDragGestures(onDragStart = { x = it.x; q = ""; sliding = true; at() }, onDragEnd = { sliding = false }, onDragCancel = { sliding = false }) { ch, _ -> ch.consume(); x = ch.position.x; at() } } }.onFocusChanged { typing = it.isFocused }, focus, onGo = { if (offers.isNotEmpty()) offers.first().run() else if (shown.isNotEmpty()) a.open(shown.first().key) else if (q.isNotBlank()) a.web(q) }); Round(Glyphs.DOWN, "Close", a.close, m = Modifier.height(54.dp)) }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Field(q, { q = it; letter = null }, "App or command", Modifier.weight(1f).focusProperties { canFocus = !asleep }.pointerInput(all) { if (all.size > 1) { var x = 0f; fun at() { val c = all[((x / size.width) * all.size).toInt().coerceIn(0, all.size - 1)]; if (c != letter) { letter = c; view.tick() } }; detectHorizontalDragGestures(onDragStart = { x = it.x; q = ""; sliding = true; at() }, onDragEnd = { sliding = false }, onDragCancel = { sliding = false }) { ch, _ -> ch.consume(); x = ch.position.x; at() } } }.onFocusChanged { typing = it.isFocused }, focus, onGo = { if (offers.isNotEmpty()) offers.first().run() else if (shown.isNotEmpty()) a.open(shown.first().key) else if (q.isNotBlank()) a.web(q) }); Round(Glyphs.DOWN, "Close", a.close, m = Modifier.height(54.dp)) }
     }
 }
 @OptIn(ExperimentalFoundationApi::class)

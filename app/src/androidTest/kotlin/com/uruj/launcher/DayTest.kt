@@ -28,6 +28,8 @@ class DayTest : Walk() {
     }
     @Test fun a_typingInAnotherApp() { ready(); ways("typing in a chat") { open("chat") } }
     @Test fun b_typingInTheList() { ready(); ways("typing in the list") { typing() } }
+    /** The list lies ready under home, unseen, and so does its search bar. Android gives the focus to whatever takes it, so that bar mustn't. */
+    @Test fun b2_nothingHiddenTakesTheKeys() { ready(); typing(); button(); clean("typed, then home"); repeat(3) { sh("input keyevent 61"); Thread.sleep(500) }; clean("the Tab key on home"); sh("input text k"); Thread.sleep(900); clean("a letter from a real keyboard on home"); open("plain"); sh("input keyevent 61"); button(); clean("home from an app that was used with keys"); typing() }
     @Test fun c_openedFromSearch() {
         ready(); val a = app.desk.apps.all.value!!.first { "clock" in it.pkg }; fun go() { typing(); tag("App or command").text = a.name; Thread.sleep(700); tag("app ${a.name}").click(); dev.wait(Until.hasObject(By.pkg(a.pkg)), 8000); Thread.sleep(900) }
         go(); button(); clean("opened from search, home button"); go(); dev.pressBack(); Thread.sleep(900); if (front != pkg) button(); clean("opened from search, back"); if (sdk >= 29) { nav(true); go(); swipe(); clean("opened from search, swipe home"); nav(false) }
