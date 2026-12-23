@@ -1,0 +1,75 @@
+--------- beginning of main
+12-23 20:26:10.835 I/TestRunner( 2804): run started: 3 tests
+12-23 20:26:10.836 I/TestRunner( 2804): started: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:26:42.915 I/Tour    ( 2804): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=false layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=DRAW_PENDING       mLastHidden=true isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=false layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=DRAW_PENDING       mLastHidden=true isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=false layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=DRAW_PENDING       mLastHidden=true isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=false layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=DRAW_PENDING       mLastHidden=true isVisible=true
+12-23 20:26:43.281 I/Tour    ( 2804): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:26:43.663 I/Tour    ( 2804): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:26:43.838 I/Tour    ( 2804): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:26:44.179 I/Tour    ( 2804): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true
+12-23 20:26:45.253 I/Tour    ( 2804): b0-over-app 179:0/1 595:0/3 940:0/3 1527:0/4 1941:0/4 2087:0/4 2355:0/6 2714:0/8 2863:0/8 3035:0/13 3350:7/18 3556:0/21 
+12-23 20:26:46.911 E/TestRunner( 2804): failed: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:26:46.912 E/TestRunner( 2804): ----- begin exception -----
+12-23 20:26:46.912 E/TestRunner( 2804): java.lang.AssertionError: they can be seen: 7%
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:49)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 20:26:46.912 E/TestRunner( 2804): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-23 20:26:46.912 E/TestRunner( 2804): ----- end exception -----
+12-23 20:26:46.913 I/TestRunner( 2804): finished: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:26:46.915 I/TestRunner( 2804): started: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-23 20:26:53.935 I/Tour    ( 2804): apps 17 here, 17 there
+12-23 20:26:53.948 I/Tour    ( 2804): widgets 12 here, 12 there
+12-23 20:26:53.948 I/Tour    ( 2804): android.intent.action.MAIN 3
+12-23 20:26:53.949 I/Tour    ( 2804): android.intent.action.VIEW 1
+12-23 20:26:53.949 I/Tour    ( 2804): android.media.action.IMAGE_CAPTURE 1
+12-23 20:26:54.163 I/TestRunner( 2804): finished: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-23 20:26:54.689 I/TestRunner( 2804): started: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-23 20:27:02.340 I/Tour    ( 2804): setup code 265 letters, picture 900
+12-23 20:27:03.186 I/Tour    ( 2804): setup straight: true in 120 ms
+12-23 20:27:03.876 I/Tour    ( 2804): setup tilted: true in 126 ms
+12-23 20:27:04.674 I/Tour    ( 2804): setup soft: true in 63 ms
+12-23 20:27:05.178 I/Tour    ( 2804): setup dark: true in 74 ms
+12-23 20:27:05.609 I/Tour    ( 2804): setup upside down: true in 52 ms
+12-23 20:27:05.981 I/Tour    ( 2804): look straight: true in 28 ms
+12-23 20:27:06.543 I/Tour    ( 2804): look tilted: true in 40 ms
+12-23 20:27:06.935 I/Tour    ( 2804): look soft: true in 54 ms
+12-23 20:27:07.535 I/Tour    ( 2804): look dark: true in 192 ms
+12-23 20:27:08.203 I/Tour    ( 2804): look upside down: true in 48 ms
+12-23 20:27:32.707 I/Tour    ( 2804): camera: com.android.camera2
+12-23 20:27:39.111 I/Tour    ( 2804): good after scanning
+12-23 20:27:39.183 I/TestRunner( 2804): finished: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-23 20:27:39.579 I/TestRunner( 2804): run finished: 3 tests, 1 failed, 0 ignored
