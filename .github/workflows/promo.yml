@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
+      max-parallel: 3  # the tests of the app itself come first
       matrix: { take: "${{ fromJSON(needs.build.outputs.takes) }}" }
     steps:
       - uses: actions/checkout@v4

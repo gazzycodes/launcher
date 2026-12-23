@@ -80,11 +80,12 @@ class FilmTest : Walk() {
     private fun day() {
         val mins = mapOf("music" to 47, "messages" to 38, "browser" to 31, "podcasts" to 26, "maps" to 18, "photos" to 12, "mail" to 11, "notes" to 9, "camera" to 7, "calendar" to 4); val used = mins.map { (k, v) -> "app.demo.$k" to v * 60_000L }.toMap(); val now = System.currentTimeMillis()
         val hours = floatArrayOf(0f, 0f, 0f, 0f, 0f, 0f, 6f, 17f, 24f, 12f, 8f, 5f, 21f, 14f, 6f, 9f, 11f, 19f, 27f, 23f, 0f, 0f, 0f, 0f).let { a -> val h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY); val m = a.max(); FloatArray(24) { if (it <= h) max(a[it] / m, .08f) else 0f } }
-        val u = Usage(used, desk.apps.all.value!!.associate { it.pkg to now - 3_600_000L }, used, hours, 41, used.values.sum(), now - 9_000_000_000L)
+        val u = Usage(used, desk.apps.all.value!!.associate { it.pkg to if (it.pkg.removePrefix("app.demo.") in tired) now - 40 * 86_400_000L else now - 3_600_000L }, used, hours, 41, used.values.sum(), now - 9_000_000_000L)
         val q = mapOf("battery" to Reading("Battery", "82", "%", .82f), "storage" to Reading("Storage", "46", "%", .46f, "138 GB free"), "memory" to Reading("Memory", "53", "%", .53f, "3.8 GB free"), "temp" to Reading("Battery", "29", "°C"), "event" to Reading("Next event", "Dinner with Mira", sub = "Today 19:30"), "steps" to Reading("Steps", "6,482", share = .65f, sub = "of 10,000"), "alarm" to Reading("Next alarm", "06:45", sub = "Tomorrow"), "alerts" to Reading("Notifications", "4"))
         val s = mapOf("screen" to Reading("Screen time", "3h 23m", sub = "today"), "unlocks" to Reading("Unlocks", "41", sub = "today"))
-        if (quick.value != q) quick.value = q; if (late.value != s) late.value = s; if (desk.usage.value?.total != u.total || desk.usage.value?.hours?.contentEquals(u.hours) != true) desk.usage.value = u; if (Alerts.live.value != badges) Alerts.live.value = badges; if (Alerts.notes.value != notes) Alerts.notes.value = notes
+        if (quick.value != q) quick.value = q; if (late.value != s) late.value = s; if (desk.usage.value?.total != u.total || slept != tired || desk.usage.value?.hours?.contentEquals(u.hours) != true) { desk.usage.value = u; slept = tired }; if (Alerts.live.value != badges) Alerts.live.value = badges; if (Alerts.notes.value != notes) Alerts.notes.value = notes
     }
+    private var slept = emptySet<String>()
     private var keeper: Job? = null; private var hold: Pair<Int, Int>? = null
     /** From here on the minute doesn't change by itself: a take lasts longer than a minute, and in the film it is seconds. */
     private fun freeze(h: Int = 10, m: Int = 9) { runCatching { ctx.unregisterReceiver(Desk::class.java.getDeclaredField("changed").apply { isAccessible = true }.get(desk) as android.content.BroadcastReceiver) }.onFailure { note("freeze: $it") }; hold = h to m; clock(h, m) }
@@ -104,7 +105,7 @@ class FilmTest : Walk() {
     private fun full(n: String) { dev.waitForIdle(1500); Thread.sleep(900); dev.takeScreenshot(File(dir, "$n.png"), 1f, 100) }
     private val bare = Prefs(navButtons = false)
     private fun journal() { sh("am start -W -n app.demo.journal/android.app.Activity"); dev.wait(Until.hasObject(By.pkg("app.demo.journal")), 8000); Thread.sleep(2500) }
-    private fun act(l: String) = Note.Act(l, android.app.PendingIntent.getActivity(ctx, l.hashCode(), Intent(ctx, MainActivity::class.java), android.app.PendingIntent.FLAG_IMMUTABLE), null)
+    private fun act(l: String) = Note.Act(l, if (l == "Reply") android.app.PendingIntent.getBroadcast(ctx, 9, Intent("film.reply").setPackage(ctx.packageName), android.app.PendingIntent.FLAG_MUTABLE) else android.app.PendingIntent.getActivity(ctx, l.hashCode(), Intent(ctx, MainActivity::class.java), android.app.PendingIntent.FLAG_IMMUTABLE), if (l == "Reply") android.app.RemoteInput.Builder("t").setLabel("Reply").build() else null)
     private fun some(): List<Note> { val t = System.currentTimeMillis(); fun n(i: Int, a: String, h: String, w: String, min: Int, l: List<Note.Act> = emptyList(), stays: Boolean = false, f: Float? = null) = Note("n$i", "app.demo.$a", h, w, t - min * 60_000L, stays, null, l, f)
         return listOf(n(1, "messages", "Sunday hike", "Mira: The weather looks perfect\nTheo: I'll bring the coffee", 1, listOf(act("Reply"), act("Mark as read"))), n(2, "calendar", "Band practice in 30 minutes", "Studio B, bring the pedal board", 6, listOf(act("Snooze"))), n(3, "podcasts", "New episode", "How a city learned to listen to its river", 24), n(4, "files", "Moving pictures", "61 of 90 files", 2, stays = true, f = .68f)) }
 
@@ -154,6 +155,37 @@ class FilmTest : Walk() {
         film("sets") { rest(150); Hand(w * .5f, h * .82f).nudge(0f, -40f).to(w * .5f, h * .18f, 1300).lift(); clock(10, 9); rest(120); Hand(w * .5f, h * .82f).nudge(0f, -40f).to(w * .5f, h * .22f, 1300).lift(); rest(300) } }
     private val shelf get() = listOf(BoardItem(-1, 182, cols = 4, kind = "clock::"), BoardItem(-2, 182, cols = 2, kind = "weather:screen:"), BoardItem(-3, 182, cols = 2, kind = "radar::"), BoardItem(-4, 86, cols = 4, kind = "event:event:"), BoardItem(-5, 86, cols = 1, kind = "steps:steps:ring"), BoardItem(-6, 86, cols = 2, kind = "battery:battery:bar"), BoardItem(-7, 86, cols = 1, kind = "alerts:alerts:ring"), BoardItem(-8, 182, cols = 4, kind = "graph::"))
     @Test fun widgets() { sh("settings put secure long_press_timeout 30000"); for (n in listOf("Mint soda", "Neon noir", "Arctic")) { speed(1f); stage({ set(n).wear(this).copy(board = shelf) }, bare); speed(34f); film("widgets-" + n.lowercase().replace(' ', '-')) { rest(100); Hand(w * .88f, h * .5f).nudge(-50f, 0f).to(w * .1f, h * .5f, 850).lift(); rest(700) }; speed(1f); full("widgets-$n") }; sh("settings put secure long_press_timeout 400") }
+    // ---- takes for the short clips, one feature each ----
+    private fun words(field: String, t: String, ms: Int = 95) { val f = tag(field); for (i in 1..t.length) { f.text = t.take(i); mark("key"); rest(ms) } }
+    private fun mark(t: String) = cam?.mark(t) ?: Unit
+    /** Light runs round the screen: a message on home, then the charger, then a message over another app. */
+    @Test fun lights() { for ((n, kind) in listOf("Neon noir" to com.uruj.launcher.draw.Lights.GLOW, "Deep sea" to com.uruj.launcher.draw.Lights.COMETS)) { speed(1f); val p = bare.copy(lights = true, lightKind = kind, lightWide = 70); stage({ set(n).wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); speed(34f)
+        film("lights-" + n.lowercase().replace(' ', '-')) { rest(150); mark("note"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.NOTE) }; rest(3200); clock(10, 9); mark("power"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.POWER) }; rest(2900) } }
+        speed(1f); val p = bare.copy(lights = true, lightKind = com.uruj.launcher.draw.Lights.DASHES, lightWide = 70); stage({ set("Cobalt arcade").wear(this).copy(prefs = p.copy(met = setOf("pay", "ring", "hint"))) }, p); journal(); clock(10, 9); speed(34f)
+        film("lights-app") { rest(150); mark("note"); ui { com.uruj.launcher.Above.lights(com.uruj.launcher.draw.Lights.NOTE) }; rest(3200) } }
+    /** Words in the search bar: an app, a timer, a sum, and a wish. */
+    @Test fun command() { stage({ set("Carbon").wear(this) }); tag("Apps").click(); tag("app list"); Thread.sleep(900); speed(34f)
+        film("command") { rest(150); for (t in listOf("mus", "timer 5", "48*12")) { mark("say:" + t.replace(' ', '_')); words("App or command", t); rest(900); clock(10, 9); tag("App or command").text = ""; rest(160) }
+            mark("say:more_geek"); words("App or command", "more geek"); rest(500); press("offer More geek"); rest(1500) } }
+    /** What the icons say: time spent, what waits, and what was left alone. */
+    private var tired = emptySet<String>()
+    @Test fun living() { val all = badges; badges = emptyMap(); for (n in listOf("Neon noir", "Mint soda")) { speed(1f); badges = emptyMap(); tired = emptySet(); stage({ set(n).wear(this) }, bare); speed(34f)
+        film("living-" + n.lowercase().replace(' ', '-')) { rest(200); for (i in 1..3) { mark("badge"); badges = badges + ("app.demo.messages" to i); rest(300) }; mark("badge"); badges = badges + ("app.demo.mail" to 12); rest(350); mark("badge"); badges = badges + ("app.demo.tasks" to 1); rest(700); clock(10, 9); mark("tired"); tired = setOf("books", "translate", "recipes", "fitness", "wallet"); rest(1300) } }; badges = all; tired = emptySet() }
+    /** Hold an app, read what waits, answer it. */
+    @Test fun peek() { notes = some(); stage({ set("Mint soda").wear(this) }, bare.copy(peek = true)); notes = some(); val b = look(By.desc(java.util.regex.Pattern.compile("Messages.*")).pkg(pkg), 4000)!!.visibleBounds; speed(34f)
+        film("peek") { rest(150); mark("tap", b.exactCenterX(), b.exactCenterY()); val f = Hand(b.exactCenterX(), b.exactCenterY()); Thread.sleep(900); rest(120); f.lift(); mark("open"); rest(1100); clock(10, 9); press("Reply"); rest(500); words("Reply", "See you there!", 60); rest(250); val q = tag("Send").visibleBounds; press(q.exactCenterX(), q.exactCenterY()); mark("sent"); rest(200); notes = some().drop(1); badges = badges - "app.demo.messages"; rest(900); dev.pressBack(); rest(700) }; notes = emptyList(); badges = mapOf("app.demo.messages" to 3, "app.demo.mail" to 12, "app.demo.tasks" to 1) }
+    /** One piece, many styles. */
+    @Test fun wearing() { for (id in listOf(Piece.EDGE, Piece.CARD)) { speed(1f); stage({ set("Candy shop").wear(this) }); ui { MainActivity.edit(ctx, "wear $id") }; tag("wear stage"); Thread.sleep(1500); speed(34f)
+        film("wear-$id") { rest(200); for (n in listOf("Glass", "Black", "Night line", "Paper")) { if (!has(n, 300)) break; press(n); mark("style:" + n.replace(' ', '_')); rest(750); clock(10, 9) } }; speed(1f); shot("wear-$id"); home() } }
+    /** The ring's own page: every style, called and noticed. */
+    @Test fun rings() { stage({ set("Gold leaf").wear(this) }, Prefs(ring = true)); ui { MainActivity.edit(ctx, "ring") }; tag("ring stage"); Thread.sleep(1500); speed(34f)
+        film("rings") { rest(150); press("Ringing"); rest(500); for (n in listOf("Double", "Segments", "Dots")) { press(n); mark("style:$n"); rest(300); press("Ringing"); rest(950); clock(10, 9) } }; speed(1f); shot("rings") }
+    /** Two taps on an empty spot. It needs the accessibility extras, which the clip says. */
+    @Test fun lock() { speed(1f); sh("settings put secure enabled_accessibility_services $pkg/com.uruj.launcher.Hands"); sh("settings put secure accessibility_enabled 1"); val end = SystemClock.uptimeMillis() + 15_000; while (!com.uruj.launcher.Hands.on && SystemClock.uptimeMillis() < end) Thread.sleep(200)
+        stage({ set("Rice paper").wear(this) }, bare); speed(34f); film("lock") { rest(400); press(w * .5f, h * .5f); Thread.sleep(110); press(w * .5f, h * .5f); mark("locked"); rest(500) }; dev.wakeUp(); sh("wm dismiss-keyguard"); speed(1f); sh("settings delete secure enabled_accessibility_services") }
+    /** The page that says what it can't do. */
+    @Test fun privacy() { stage({ set("Gold leaf").wear(this) }); tag("Apps").click(); tag("Settings").click(); repeat(8) { if (!has("Privacy", 600)) { Finger(w * .5f, h * .8f).to(w * .5f, h * .45f, 400).hold(80).up() } }; tag("Privacy").click(); tag("privacy"); Thread.sleep(1200); speed(34f)
+        film("privacy") { rest(500); Hand(w * .5f, h * .8f).nudge(0f, -46f).to(w * .5f, h * .45f, 1400).lift(); rest(700) }; speed(1f); shot("privacy") }
     /** Still pictures at full size. */
     @Test fun stills() { stage({ this }, bare); speed(1f); Theme.ALL.forEach { t -> clock(10, 9); wear(t.name); Thread.sleep(1500); full("set-${t.name}") }; ReadyLooks.ALL.forEachIndexed { i, k -> clock(10, 9); look(k); Thread.sleep(1500); full("look-%02d".format(i)) } }
     @Test fun pages() { stage({ set("Deep sea").wear(this) }); speed(1f); fun lookAt(n: String) = n.lowercase().replace(' ', '-')
