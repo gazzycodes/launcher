@@ -32,6 +32,12 @@ class RushTest : Walk() {
         // from home: half a pull, and then everything at once
         for (end in listOf("taken", "lifted")) { val f = Finger(w * .5f, h * .75f).to(w * .5f, h * .5f, 160); act(AccessibilityService.GLOBAL_ACTION_HOME); Thread.sleep(90); f.to(w * .5f, h * .42f, 90); if (end == "taken") f.gone() else f.lift(); rested("half a pull, home, then $end"); button(); clean("home after half a pull, $end") }
     }
+    /** Android 12 and later can photograph a page while it scrolls, and a page that closed meanwhile stopped the whole launcher. */
+    @Test fun aa_longScreenshots() { if (sdk < 31) return; ready(p = every)
+        fun offered(): Int { val all = ArrayList<android.view.ScrollCaptureTarget>(); ui { for (v in android.view.inspector.WindowInspector.getGlobalWindowViews().filter { it.width > w / 2 && it.height > h / 2 }) v.dispatchScrollCaptureSearch(Rect(0, 0, v.width, v.height), android.graphics.Point(0, 0), java.util.function.Consumer { t: android.view.ScrollCaptureTarget -> all += t }) }; Thread.sleep(300); return all.size }
+        list(); assertEquals("a page that may close can't be photographed while it scrolls", 0, offered()); tag("Settings").click(); tag("Gestures"); assertEquals(0, offered())
+        // as someone would: a screenshot on the way home
+        for (i in 0..5) { list(); sh("input keyevent 120"); Thread.sleep(150L * i); button() }; Thread.sleep(3000); clean("home after screenshots on the way") }
     /** Sheets and pages that follow a finger come back when it is taken away. */
     @Test fun b_sheets() {
         ready(p = every); fun hold(what: String, tag: String, open: () -> Unit, x: Float, y: Float, dx: Float, dy: Float) { open(); val was = tag(tag).visibleBounds; Thread.sleep(500); val at = tag(tag).visibleBounds; for (n in 1..2) { val f = Finger(x, y).to(x + dx, y + dy, 200); f.gone(); Thread.sleep(1300); val now = look(By.res(tag), 1500)?.visibleBounds; if (now == null || kotlin.math.abs(now.top - at.top) > 6 || kotlin.math.abs(now.left - at.left) > 6) { shot("bad-sheet-$n-" + what.filter { it.isLetter() }); wrong += "$what hangs at $now, was $at ($was)" } }; button(); clean("home after $what") }
