@@ -1,0 +1,5 @@
+--------- beginning of system
+E/ActivityManager(  552): Unable to freeze binder for 3048: -11
+E/ActivityManager(  552): Unable to freeze binder for 3141: java.lang.RuntimeException: Unable to freeze/unfreeze binder
+E/ActivityManager(  552): Unable to freeze binder for 3142: -11
+E/ActivityManager(  552): Unable to freeze binder for 4144: -11
