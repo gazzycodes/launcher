@@ -1,0 +1,61 @@
+--------- beginning of main
+12-23 20:15:39.161 I/TestRunner( 2465): run started: 2 tests
+12-23 20:15:39.162 I/TestRunner( 2465): started: a_editor(com.uruj.launcher.EdgeTest)
+12-23 20:16:55.066 I/Tour    ( 2465): a6-real 438:off 0 701:0 863:0 1163:0 1471:0 1931:26 2175:80 2369:100 2739:100 2969:100 3141:100 
+12-23 20:17:03.424 I/Tour    ( 2465): a7-look-00 268:0 543:0 1044:0 1365:0 1620:0 1904:60 
+12-23 20:17:09.675 I/Tour    ( 2465): a7-look-01 332:0 595:0 1012:0 1336:0 1618:0 1881:21 
+12-23 20:17:16.207 I/Tour    ( 2465): a7-look-02 432:0 1008:0 1215:0 1624:100 1808:100 
+12-23 20:17:22.364 I/Tour    ( 2465): a7-look-03 571:0 972:0 1358:0 1710:0 
+12-23 20:17:28.515 I/Tour    ( 2465): a7-look-04 683:0 1262:0 1510:100 1768:100 
+12-23 20:17:33.577 I/Tour    ( 2465): a7-look-05 347:0 677:0 814:0 1101:0 1372:0 1651:0 1862:55 
+12-23 20:17:39.719 I/Tour    ( 2465): a7-look-06 233:0 563:0 793:0 1195:0 1350:0 1491:40 1695:100 1824:100 
+12-23 20:17:45.898 I/Tour    ( 2465): a7-look-07 187:0 484:0 693:0 1149:0 1567:0 1856:0 
+12-23 20:17:52.680 I/Tour    ( 2465): a7-look-08 275:0 760:0 1053:0 1328:0 1544:67 1792:67 
+12-23 20:17:58.618 I/Tour    ( 2465): a7-look-09 448:0 833:0 1060:0 1293:0 1552:12 1775:55 
+12-23 20:18:04.612 I/Tour    ( 2465): a7-look-10 522:0 840:0 1130:0 1380:45 1779:67 
+12-23 20:18:08.542 E/TestRunner( 2465): failed: a_editor(com.uruj.launcher.EdgeTest)
+12-23 20:18:08.542 E/TestRunner( 2465): ----- begin exception -----
+12-23 20:18:08.542 E/TestRunner( 2465): java.lang.AssertionError: 
+12-23 20:18:08.542 E/TestRunner( 2465): look 3 lights only 0% of the edges
+12-23 20:18:08.542 E/TestRunner( 2465): look 7 lights only 0% of the edges
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 20:18:08.542 E/TestRunner( 2465): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-23 20:18:08.542 E/TestRunner( 2465): ----- end exception -----
+12-23 20:18:08.544 I/TestRunner( 2465): finished: a_editor(com.uruj.launcher.EdgeTest)
+12-23 20:18:08.938 I/TestRunner( 2465): started: f_asksFirst(com.uruj.launcher.EdgeTest)
+12-23 20:19:43.984 I/TestRunner( 2465): finished: f_asksFirst(com.uruj.launcher.EdgeTest)
+12-23 20:19:44.580 I/TestRunner( 2465): run finished: 2 tests, 1 failed, 0 ignored
