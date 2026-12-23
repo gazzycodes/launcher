@@ -1,0 +1,34 @@
+
+com.uruj.launcher.EdgeTest:
+Error in a_editor(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: it says what it needs first
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.EdgeTest.a_editor(EdgeTest.kt:39)
+
+Error in b_notice(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: a swipe that begins on the lights moves home's pages
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:49)
+...
+
+Time: 279.755
+There were 2 failures:
+1) a_editor(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: it says what it needs first
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.EdgeTest.a_editor(EdgeTest.kt:39)
+2) b_notice(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: a swipe that begins on the lights moves home's pages
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:49)
+
+FAILURES!!!
+Tests run: 5,  Failures: 2
+
+
