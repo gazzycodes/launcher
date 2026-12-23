@@ -1,0 +1,19 @@
+--------- beginning of main
+12-23 21:48:34.945 I/TestRunner( 6070): run started: 2 tests
+12-23 21:48:34.946 I/TestRunner( 6070): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 21:48:49.581 I/Tour    ( 6070): c0-charging 389:0/2 670:0/4 843:0/5 1012:0/6 1193:0/6 1452:0/16 1783:0/20 1940:0/25 2230:17/33 2420:54/37 
+12-23 21:48:51.251 I/Tour    ( 6070): sound mode 1
+12-23 21:48:55.827 I/Tour    ( 6070): c1-ringing 178:0/83 360:0/89 572:63/93 721:97/95 828:97/103 953:85/104 1111:85/109 1421:61/117 1580:71/121 1819:92/129 2120:96/137 2329:100/143 2507:100/147 2717:91/152 2928:59/161 3093:88/165 3325:91/173 3534:98/179 3702:99/183 3912:100/188 4053:100/194 4240:58/199 4439:63/202 4576:90/205 
+12-23 21:49:00.782 I/Tour    ( 6070): asleep after 309 ms, gone 2869 ms later
+12-23 21:49:04.020 I/Tour    ( 6070): good after the screen went off
+12-23 21:49:04.161 I/TestRunner( 6070): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 21:49:04.426 I/TestRunner( 6070): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 21:49:36.365 I/Tour    ( 6070): locked true, secure true
+12-23 21:49:42.031 I/Tour    ( 6070): d0-dark 312:0/276 584:0/276 823:0/276 1020:-1/276 1384:0/276 1552:100/276 1673:100/276 1764:100/276 1878:100/276 2003:100/276 2083:100/276 2217:100/276 2350:100/276 2485:100/276 2689:100/276 2802:100/276 2877:100/276 3034:100/276 3160:100/276 3323:100/276 3437:100/276 3588:100/276 3716:100/276 3817:100/276 4114:18/276 4405:off 0/276 4533:off 0/276 4615:off 0/276 4746:off -1/276 4903:off -1/276 5045:off -1/276 
+12-23 21:49:46.966 I/Tour    ( 6070): dark again after 4 s: true
+12-23 21:50:02.693 I/Tour    ( 6070): battery saver true
+12-23 21:50:21.180 I/Tour    ( 6070): good after lights in the dark
+12-23 21:50:22.264 I/Tour    ( 6070): asleep: false
+12-23 21:50:46.360 I/Tour    ( 6070): good touched while they shine
+12-23 21:50:46.365 I/TestRunner( 6070): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 21:50:46.879 I/TestRunner( 6070): run finished: 2 tests, 0 failed, 0 ignored
