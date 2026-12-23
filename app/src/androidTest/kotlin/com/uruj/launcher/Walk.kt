@@ -67,7 +67,7 @@ abstract class Walk {
     protected val swipes get() = sh("settings get secure navigation_mode") == "2"
     protected fun nav(gestures: Boolean) { if (sdk < 29 || swipes == gestures) return; sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar." + if (gestures) "gestural" else "threebutton"); Thread.sleep(4500); settle(); remember() }
     protected fun button() { dev.pressHome(); Thread.sleep(500) }
-    protected fun swipe() { dev.swipe((w / 2).toInt(), h.toInt() - 4, (w / 2).toInt(), (h * .4f).toInt(), 14); Thread.sleep(1500); if (front != pkg && front?.contains("nexuslauncher") == true) button() }
+    protected fun swipe() { fun go() { dev.swipe((w / 2).toInt(), h.toInt() - 4, (w / 2).toInt(), (h * .4f).toInt(), 14); Thread.sleep(1500) }; val was = front; go(); if (was != pkg && front == was) { say("Android let that swipe pass, so once more"); go() }; if (front != pkg && front?.contains("nexuslauncher") == true) button() }
     protected fun home() { button(); dev.wait(Until.hasObject(By.pkg(pkg)), 5000); Thread.sleep(600) }
     protected fun settle() { home(); if (keys()) { dev.pressBack(); Thread.sleep(600) }; home() }
     protected fun ready(k: Look = ReadyLooks.ALL[3], p: Prefs = Prefs(met = setOf("pay", "ring"))) { com.uruj.launcher.ui.Meet.quiet = true; sh("settings delete secure enabled_accessibility_services"); ui { store.update { it.copy(setupDone = true, prefs = p, board = emptyList()) } }; sh("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); look(k); settle(); remember() }
