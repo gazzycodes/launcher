@@ -60,4 +60,10 @@ adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/release-crashes.txt; if 
 adb shell cmd statusbar collapse; adb shell am force-stop $P; adb shell input keyevent HOME; sleep 5; shot after
 adb shell dumpsys gfxinfo $P reset >/dev/null; sleep 15; F=$(adb shell dumpsys gfxinfo $P | grep -m1 'Total frames rendered' | tr -dc 0-9); say "frames drawn in 15 idle seconds: ${F:-?}"
 adb shell dumpsys meminfo $P | grep -E 'TOTAL PSS|TOTAL:' | head -1 | tee -a e2e-out/release.txt
+# Google Play's version, put over the open one: the same home, and nothing locked while nothing is sold
+adb logcat -c; adb install -r app/build/outputs/apk/play/release/app-play-release.apk || { say "FAIL: Google Play's version doesn't install over it"; code=1; }
+home; adb shell input keyevent HOME; sleep 8; shot play; front | grep -q "$P" && say "ok: Google Play's version is the home screen" || { say "FAIL: Google Play's version isn't in front: $(front)"; code=1; }
+timeout 120 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 2 --throttle 60 -s 11 --ignore-security-exceptions 800 2>&1 | tail -1
+adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/play-crashes.txt; if grep -q "Process: $P" e2e-out/play-crashes.txt; then say "FAIL: Google Play's version stopped"; code=1; else say "ok: Google Play's version kept running"; fi
+adb shell am force-stop $P; adb shell input keyevent HOME; sleep 5; shot play-after
 exit $code
