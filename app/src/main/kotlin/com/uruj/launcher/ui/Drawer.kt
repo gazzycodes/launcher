@@ -43,7 +43,7 @@ class DrawerApp(val key: String, val name: String, val hidden: Boolean, val froz
 /** A command that was understood, with the words to show and what it does. */
 class Offer(val title: String, val sub: String, val run: () -> Unit)
 
-class DrawerActions(val open: (String) -> Unit, val hold: (String) -> Unit, val close: () -> Unit, val offers: (Command, String) -> List<Offer>, val listFor: (Command) -> Pair<String, List<DrawerApp>>?, val web: (String) -> Unit, val settings: () -> Unit)
+class DrawerActions(val open: (String) -> Unit, val hold: (String) -> Unit, val close: () -> Unit, val offers: (Command, String) -> List<Offer>, val listFor: (Command) -> Pair<String, List<DrawerApp>>?, val web: (String) -> Unit, val style: () -> Unit, val settings: () -> Unit)
 
 /** One app, drawn by the look's own rules in the place its list gives it. It gives a little when pressed. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -68,8 +68,11 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
     val shown = remember(q, apps, cmd) { when { apps == null -> emptyList(); special != null -> special.second; q.isBlank() -> apps.filter { !it.hidden }; else -> Search.rank(apps, q, { it.name }, { it.use }).filter { !it.hidden || it.name.equals(q.trim(), true) } } }
     LaunchedEffect(q) { list.scrollToItem(0) }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
-        Head(if (s.q.layout == 10) "~/apps" else "Apps") { if (apps != null && cmd == null) Text("${shown.size}", size = 15.sp, color = s.dim); Round(Glyphs.GEAR, "Settings", a.settings) }
+        Head(if (s.q.layout == 10) "~/apps" else "Apps") { if (apps != null && cmd == null) Text("${shown.size}", size = 15.sp, color = s.dim); Round(Glyphs.STYLE, "Style", a.style); Round(Glyphs.GEAR, "Settings", a.settings) }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) { val w = maxWidth.value.toDouble(); val rows = remember(shown, w, s.q, items) { if (special != null) emptyList() else Lists.rows(s.q, w, shown.map { it.name }, shown.map { it.use }, finding) }; val cells = remember(shown, items) { shown.map { e -> items[e.key] ?: Item(e.key, e.name, null, null) } }
+            // when the look changes, the rows do too. The app that was on top stays on top
+            val was = remember { arrayOf<Any?>(null, null, null) }; val same = was[1] === shown && was[0] !== rows && was[2] != s.q.layout; val top = if (same) androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation { @Suppress("UNCHECKED_CAST") (was[0] as List<ListRow>).getOrNull(list.firstVisibleItemIndex)?.apps?.firstOrNull()?.first ?: 0 } else -1; was[0] = rows; was[1] = shown; was[2] = s.q.layout
+            LaunchedEffect(rows) { if (top > 0) rows.indexOfFirst { r -> r.apps.any { it.first >= top } }.takeIf { it >= 0 }?.let { list.scrollToItem(it) } }
             if (apps == null) Note("Reading your apps…")
             // while searching, the best answer sits right above the bar and the keyboard
             LazyColumn(Modifier.fillMaxSize().testTag("app list"), list, contentPadding = PaddingValues(top = 6.dp, bottom = 14.dp), reverseLayout = finding && special == null) {

@@ -75,9 +75,9 @@ fun Modifier.homeSwipes(s: Swipes, blank: () -> Unit = {}) = pointerInput(s) { a
 
 /**
  * Lets a finger send a pulled page away, whichever way it goes: down, up, left or right. The page leaves the way the finger moves.
- * From a list it works once the list has no further to go. Upwards that takes a new swipe, so running to the end of the apps doesn't close them.
+ * From a list it works once the list has no further to go. Upwards, unless it isn't [firm], that takes a new and longer swipe, so running to the end of the apps doesn't close them.
  */
-fun <P : Any> Modifier.pushBack(p: Pull<P>, close: () -> Unit) = composed {
+fun <P : Any> Modifier.pushBack(p: Pull<P>, never: String = "", firm: Boolean = true, close: () -> Unit) = composed {
     fun end(v: Float) { val open = p.opens(v, true); if (open) p.settle(true, v) else { p.settle(false, v); close() } }
     val link = remember(p) { object : NestedScrollConnection {
         private var moved = false; private var ran = 0f
@@ -86,11 +86,11 @@ fun <P : Any> Modifier.pushBack(p: Pull<P>, close: () -> Unit) = composed {
         // while it is partly away, moving back brings it in before the list scrolls again
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset { val g = part(available) * p.sign; if (source != NestedScrollSource.UserInput || p.at >= 1f || g <= 0) return Offset.Zero; p.push(g); return give(part(available)) }
         override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset { if (source != NestedScrollSource.UserInput) return Offset.Zero; ran += abs(consumed.y) + abs(consumed.x)
-            if (p.at >= 1f) { if (abs(available.y) < .5f || (available.y < 0 && ran > 6 * p.density)) return Offset.Zero; p.turn(if (available.y > 0) 'd' else 'u') }
+            if (p.at >= 1f) { if (abs(available.y) < .5f || (firm && available.y < 0 && ran > 6 * p.density) || (if (available.y > 0) 'd' else 'u') in never) return Offset.Zero; p.turn(if (available.y > 0) 'd' else 'u') }
             val g = part(available) * p.sign; if (g >= 0) return Offset.Zero; moved = true; p.push(g); return give(part(available)) }
-        override suspend fun onPreFling(available: Velocity): Velocity { ran = 0f; if (p.at >= 1f || !moved) { moved = false; return Velocity.Zero }; moved = false; end((if (p.sideways) available.x else available.y) * p.sign); return available }
+        override suspend fun onPreFling(available: Velocity): Velocity { ran = 0f; if (p.at >= 1f || !moved) { moved = false; return Velocity.Zero }; moved = false; end(if (firm && p.from == 'd' && p.at > .86f) 0f else (if (p.sideways) available.x else available.y) * p.sign); return available }
     } }
-    @Composable fun Modifier.along(side: Boolean) = draggable(rememberDraggableState { if (p.at >= 1f && it != 0f) p.turn(if (side) (if (it > 0) 'r' else 'l') else if (it > 0) 'd' else 'u'); if (p.sideways == side) p.push(it * p.sign) }, if (side) Orientation.Horizontal else Orientation.Vertical, onDragStopped = { if (p.sideways == side) end(it * p.sign) else end(0f) })
+    @Composable fun Modifier.along(side: Boolean) = draggable(rememberDraggableState { val way = if (side) (if (it > 0) 'r' else 'l') else if (it > 0) 'd' else 'u'; val stuck = p.at >= 1f && way in never; if (p.at >= 1f && it != 0f && !stuck) p.turn(way); if (!stuck && p.sideways == side) p.push(it * p.sign) }, if (side) Orientation.Horizontal else Orientation.Vertical, onDragStopped = { if (p.sideways == side) end(it * p.sign) else end(0f) })
     nestedScroll(link).along(false).along(true)
 }
 

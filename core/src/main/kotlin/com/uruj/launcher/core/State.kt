@@ -111,6 +111,8 @@ data class Prefs(
     val ringKind: Int = 0, val ringTint: Int = 0, val ringBattery: Boolean = false, val ringRests: Boolean = false,
     /** A colour of its own for the ring, how thick it is, how much it moves (0 lively, 1 calm, 2 hardly), and what it reacts to. */
     val ringColor: Int? = null, val ringWide: Int = 50, val ringMove: Int = 0, val ringCalls: Boolean = true, val ringNotes: Boolean = true, val ringPower: Boolean = true,
+    /** A spot right under the camera that takes taps for the ring, where the status bar keeps them from the ring itself. */
+    val spot: Boolean = true,
     /** Features that have introduced themselves already. */
     val met: Set<String> = emptySet(),
     /** Waiting notifications on icons: 0 nothing, 1 a dot, 2 how many. */
@@ -121,8 +123,9 @@ data class Prefs(
     val shade: Boolean = false,
 ) {
     /** These settings, with how things look and what they hold taken from [o]. For undo. */
-    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim)
-    fun edge(home: List<String>) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) }.take(6) + listOf("tool:shot", "tool:quick", "tool:lock"))
+    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim)
+    /** What is in the edge panel. With [extras], the tools that need the accessibility service are there from the start. */
+    fun edge(home: List<String>, extras: Boolean = false) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) }.take(6) + if (extras) listOf("tool:shot", "tool:quick", "tool:lock") else listOf("tool:quick", "tool:torch", "tool:sound"))
     companion object { const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
 }
 

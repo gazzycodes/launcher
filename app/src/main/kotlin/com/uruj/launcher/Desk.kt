@@ -28,6 +28,8 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     val usage = MutableStateFlow<Usage?>(null); val usageKnown = MutableStateFlow(false); val growth = MutableStateFlow<Pair<Int, Map<String, Long>>?>(null)
     /** The switches in the launcher's own shade. */
     val quickly = Quick(ctx) { if (shizuku.value == ShizukuShell.State.READY) power.shell else null }
+    /** Presses the power button through Shizuku, when that is running. The fingerprint keeps working for the next unlock. */
+    fun sleep(): Boolean { if (shizuku.value != ShizukuShell.State.READY) return false; scope.launch(Dispatchers.IO) { power.shell.run("input keyevent 223") }; return true }
     private val quick = MutableStateFlow<Map<String, Reading>>(emptyMap()); private val slow = MutableStateFlow<Map<String, Reading>>(emptyMap()); private val net = MutableStateFlow<Reading?>(null)
     private val art = MutableStateFlow(0); private val minute = MutableStateFlow(0L); val photo = MutableStateFlow<Bitmap?>(null)
     /** Which part of home is on screen, so nothing runs for a home nobody sees. */

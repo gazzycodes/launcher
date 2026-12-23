@@ -129,28 +129,30 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
 
     // ---- fingers ----
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop; private var x0 = 0f; private var y0 = 0f; private var down: Hit? = null; private var moved = false; private var held = false; private var dragging: Hit.AppHit? = null; private var lastTap = 0L; private var swiped = false; private var track: VelocityTracker = VelocityTracker.obtain()
-    private val hold = Runnable { val h = down ?: return@Runnable; if (moved || editing) return@Runnable; held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); onHold(h) }
+    // when the phone was busy, touches may still be waiting behind this. They get a moment to arrive, so a quick swipe never turns into a long press
+    private val hold = Runnable { postDelayed(sure, 32) }; private fun unhold() { removeCallbacks(hold); removeCallbacks(sure) }
+    private val sure = Runnable { val h = down ?: return@Runnable; if (moved || editing) return@Runnable; held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); onHold(h) }
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
         if (!live) return false; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(e)
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> { x0 = e.x; y0 = e.y; moved = false; held = false; swiped = false; down = find(e.x, e.y); postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong()) }
-            MotionEvent.ACTION_POINTER_DOWN -> { removeCallbacks(hold); moved = true }
+            MotionEvent.ACTION_POINTER_DOWN -> { unhold(); moved = true }
             MotionEvent.ACTION_MOVE -> {
                 val dx = e.x - x0; val dy = e.y - y0; val g = dragging
                 if (moving != null) { moveTo(dx, dy); return true }
                 if (g != null) { painter.liftX = dx / d; painter.liftY = dy / d; painter.over = target(g, e.x, e.y).second; invalidate(); return true }
                 if (swiped) { swipes?.move(dx, dy); return true }
                 if (hypot(dx, dy) > slop) {
-                    val first = !moved; moved = true; removeCallbacks(hold); val h = down; if (editing && first && e.pointerCount == 1 && startMoving(h)) return true
+                    val first = !moved; moved = true; unhold(); val h = down; if (editing && first && e.pointerCount == 1 && startMoving(h)) return true
                     if (held && h is Hit.AppHit && snap?.lock != true) { dragging = h; painter.lift = h.key; onDragStart(); parent?.requestDisallowInterceptTouchEvent(true); invalidate() }
                     else if (!held && !swiped && !editing && e.pointerCount == 1) { swiped = true; swipes?.start(way(dx, dy)) }
                 }
             }
-            MotionEvent.ACTION_UP -> { removeCallbacks(hold); val g = dragging; val h = down; down = null
+            MotionEvent.ACTION_UP -> { unhold(); val g = dragging; val h = down; down = null
                 if (moving != null) stopMoving(true) else if (g != null) { val (i, on) = target(g, e.x, e.y); endDrag(); if (on != null) onGroup(g.key, on) else if (i >= 0) onMove(g.key, i) }
                 else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; if (h is Hit.Empty && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; onDouble() } else { lastTap = if (h is Hit.Empty) now else 0; playSoundEffect(SoundEffectConstants.CLICK); onTap(h) } } }
-            MotionEvent.ACTION_CANCEL -> { removeCallbacks(hold); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopMoving(false); if (dragging != null) endDrag() }
+            MotionEvent.ACTION_CANCEL -> { unhold(); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopMoving(false); if (dragging != null) endDrag() }
         }
         return true
     }
@@ -183,7 +185,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         private fun event(id: Int, type: Int) { @Suppress("DEPRECATION") val e = AccessibilityEvent.obtain(type); e.packageName = context.packageName; e.setSource(this@HomeView, id); parent?.requestSendAccessibilityEvent(this@HomeView, e) }
     }
     override fun getAccessibilityNodeProvider() = provider
-    override fun onDetachedFromWindow() { super.onDetachedFromWindow(); run?.cancel(); fader?.cancel(); removeCallbacks(hold) }
+    override fun onDetachedFromWindow() { super.onDetachedFromWindow(); run?.cancel(); fader?.cancel(); unhold() }
     companion object { /** How far a page has come when home has faded away behind it. */
         const val GONE = .3f
          private val THREAD = Executors.newSingleThreadExecutor { Thread(it, "wallpaper") } }

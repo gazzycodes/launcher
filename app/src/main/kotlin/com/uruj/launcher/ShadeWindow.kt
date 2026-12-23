@@ -32,22 +32,24 @@ class Corner(c: Context) : View(c) {
     var moved: (MotionEvent, Float, Float) -> Unit = { _, _, _ -> }; private var y0 = 0f; private var x0 = 0f; private var going = false; private var shy = false; private val slop = ViewConfiguration.get(c).scaledTouchSlop; private val track = VelocityTracker.obtain()
     /** Two taps on the corner do what two taps on an empty spot of home do, when that is locking. */
     var double: () -> Unit = {}; private var tapped = 0L
+    /** One tap and a long press, for a spot that stands in for something else. */
+    var tap: (() -> Unit)? = null; var hold: (() -> Unit)? = null; private var held = false; private val long = Runnable { hold?.let { held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); it() } }
     /** Whether an app has the whole screen. The corner gets out of the way then, so a game or a film has every touch. */
     var full: (Boolean) -> Unit = {}; private var hid = false; private val wm = c.getSystemService(WindowManager::class.java)!!
     init { if (Build.VERSION.SDK_INT < 30) @Suppress("DEPRECATION") setOnSystemUiVisibilityChangeListener { v -> hid = v and SYSTEM_UI_FLAG_FULLSCREEN != 0; full(hid) } }
     /** A window above the status bar isn't told about it, so it is asked when it matters: at a touch, and every few seconds while the corner is out of the way. */
     private fun hidden(): Boolean = if (Build.VERSION.SDK_INT < 30) hid else runCatching { !wm.currentWindowMetrics.windowInsets.isVisible(WindowInsets.Type.statusBars()) }.getOrDefault(false)
     private val again = object : Runnable { override fun run() { if (hidden()) postDelayed(this, 3000) else full(false) } }
-    override fun onDetachedFromWindow() { removeCallbacks(again); super.onDetachedFromWindow() }
+    override fun onDetachedFromWindow() { removeCallbacks(again); removeCallbacks(long); super.onDetachedFromWindow() }
     override fun onTouchEvent(e: MotionEvent): Boolean { val m = MotionEvent.obtain(e).apply { setLocation(e.rawX, e.rawY) }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(m); m.recycle()
-        when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false; shy = hidden(); if (shy && Build.VERSION.SDK_INT >= 30) { full(true); removeCallbacks(again); postDelayed(again, 3000) } }
-            MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (!going && !shy && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) else if (abs(e.rawX - x0) > slop) tapped = 0L }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } else if (e.actionMasked == MotionEvent.ACTION_UP && !shy) { if (e.eventTime - tapped < ViewConfiguration.getDoubleTapTimeout()) { tapped = 0; double() } else tapped = e.eventTime } }
+        when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false; held = false; if (hold != null) postDelayed(long, 480); shy = hidden(); if (shy && Build.VERSION.SDK_INT >= 30) { full(true); removeCallbacks(again); postDelayed(again, 3000) } }
+            MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (abs(dy) > slop || abs(e.rawX - x0) > slop) removeCallbacks(long); if (!going && !shy && !held && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) else if (abs(e.rawX - x0) > slop) tapped = 0L }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (held) removeCallbacks(long) else if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } else if (e.actionMasked == MotionEvent.ACTION_UP && !shy) { removeCallbacks(long); val one = tap; if (one != null) { if (abs(e.rawX - x0) < slop && abs(e.rawY - y0) < slop) { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); one() } } else if (e.eventTime - tapped < ViewConfiguration.getDoubleTapTimeout()) { tapped = 0; double() } else tapped = e.eventTime } }
         return true }
 }
 
 /** The launcher's own shade in a window of its own, for use over other apps. */
-class ShadeWindow(private val s: Hands, private val desk: Desk, private val closed: () -> Unit) {
+class ShadeWindow(private val s: Context, private val desk: Desk, private val closed: () -> Unit) {
     /** Compose needs something that says when it may run. This runs for as long as the window is there. */
     private class Life : LifecycleOwner, SavedStateRegistryOwner { private val r = LifecycleRegistry(this); private val c = SavedStateRegistryController.create(this); override val lifecycle: Lifecycle get() = r; override val savedStateRegistry get() = c.savedStateRegistry
         fun go() { c.performRestore(null); r.currentState = Lifecycle.State.RESUMED }
@@ -56,6 +58,8 @@ class ShadeWindow(private val s: Hands, private val desk: Desk, private val clos
     val view: View = object : FrameLayout(s) { override fun dispatchKeyEvent(e: KeyEvent): Boolean { if (e.keyCode == KeyEvent.KEYCODE_BACK) { if (e.action == KeyEvent.ACTION_UP) shut(); return true }; return super.dispatchKeyEvent(e) }
         override fun onAttachedToWindow() { super.onAttachedToWindow(); if (Build.VERSION.SDK_INT >= 33) findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { shut() } } }.also { f -> f.setViewTreeLifecycleOwner(life); f.setViewTreeSavedStateRegistryOwner(life); f.addView(ComposeView(s).apply { setContent { Page() } }) }
     init { val m = s.resources.displayMetrics; pull.density = m.density; pull.tall = m.heightPixels.toFloat(); pull.wide = m.widthPixels.toFloat(); pull.grab("shade", 'd') }
+    /** Comes down without a finger. */
+    fun fall() { if (ready) pull.settle(true) else late = true }
     fun follow(dy: Float) { last = dy; pull.put(dy) }
     fun letGo(v: Float) { val open = pull.opens(v, false); if (ready) pull.settle(open, v) else if (!open) gone() else late = true }
     private var late = false
@@ -66,7 +70,7 @@ class ShadeWindow(private val s: Hands, private val desk: Desk, private val clos
         pull.scope = rememberCoroutineScope(); LaunchedEffect(Unit) { ready = true; if (late) pull.settle(true); snapshotFlow { pull.page }.collect { if (it == null) gone() } }
         val q = remember { desk.derived() }; val f = Engine.FONTS[q.font]; val skin = remember { Skin(q, faceOf(desk.type.face(f.name, f.weight)), faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))), true) }; val painter = remember { HomePainter(Pen(desk.type)) }
         CompositionLocalProvider(LocalSkin provides skin, LocalBare provides skin, LocalFace provides skin.words, LocalPainter provides painter, LocalIndication provides Press(skin.ink)) {
-            Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull) {}) {
+            Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull, "d", false) {}) {
                 ShadePage(desk, { i -> desk.apps.start(i) }) { shut() } } } }
     }
 }

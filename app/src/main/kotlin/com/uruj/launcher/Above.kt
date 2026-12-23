@@ -1,0 +1,29 @@
+package com.uruj.launcher
+
+import android.accessibilityservice.AccessibilityService
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+
+/**
+ * Keeps what is drawn over other apps in place. The usual way is Android's plain permission to display over other apps. Only when someone turned on the
+ * accessibility extras does the service draw instead, because then taps reach the ring itself and the status bar's corner. When that is turned off again, the plain way takes over.
+ */
+object Above {
+    private var mine: Over? = null
+    fun can(c: Context) = Settings.canDrawOverlays(c)
+    /** Whether anything can be drawn over other apps right now, either way. */
+    fun ready(c: Context) = Hands.on || can(c)
+    fun check(c: Context) { val app = c.applicationContext; val want = !Hands.on && can(app); if (want && mine == null) mine = Over(app, null).also { it.start() } else if (!want) { mine?.stop(); mine = null } }
+    fun turned() { mine?.turned() }
+    /** Plays a pretend call on the camera ring. */
+    fun demo() { (Hands.over() ?: mine)?.demo() }
+    /** The launcher's own shade, over whatever is open. */
+    fun shade(): Boolean = (Hands.over() ?: mine)?.let { it.drop(); true } ?: false
+    /** Things only the accessibility service can do. */
+    fun act(what: Int): Boolean = Hands.act(what)
+    /** Locks the phone. With Shizuku it is the same as the power button. Without it, it takes the accessibility extras. */
+    fun lock(c: Context): Boolean = (c.applicationContext as LauncherApp).desk.sleep() || (Build.VERSION.SDK_INT >= 28 && act(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN))
+    fun home(c: Context) = runCatching { c.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+}

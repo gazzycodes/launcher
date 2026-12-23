@@ -31,47 +31,53 @@ import kotlin.math.*
  * What the launcher draws over other apps: a panel at the edge and a ring around the front camera.
  * Both are still pictures that change only when something happens, and everything stops while the screen is off.
  */
-class Over(private val s: Hands) {
-    private val desk = (s.application as LauncherApp).desk; private val scope = MainScope(); private val wm = s.service(WindowManager::class.java); private val d = s.resources.displayMetrics.density
-    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var top: View? = null; private var shade: ShadeWindow? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
+class Over(private val s: Context, private val hands: Hands?) {
+    private val desk = (s.applicationContext as LauncherApp).desk; private val scope = MainScope(); private val wm = s.service(WindowManager::class.java); private val d = s.resources.displayMetrics.density
+    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var top: View? = null; private var spot: Corner? = null; private var shade: ShadeWindow? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
     private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; fold(); shut(); shade?.gone(); fit() }; Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> { on = true; fit() } } } }
     private val calls = Calls(s) { ring?.call(it); fit() }
     private val power = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_BATTERY_CHANGED -> ring?.level(i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1).toFloat()); Intent.ACTION_POWER_CONNECTED -> ring?.sweep() } } }
 
     fun start() {
         on = s.service(PowerManager::class.java).isInteractive; s.registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT) })
-        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.edgeLine, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.ringKind, h.prefs.ringTint, h.prefs.ringBattery, h.prefs.ringRests, h.prefs.ringColor, h.prefs.ringWide, h.prefs.ringMove, h.prefs.ringCalls, h.prefs.shade, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
+        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.edgeLine, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.ringKind, h.prefs.ringTint, h.prefs.ringBattery, h.prefs.ringRests, h.prefs.ringColor, h.prefs.ringWide, h.prefs.ringMove, h.prefs.ringCalls, h.prefs.spot, h.prefs.shade, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
         scope.launch { var last = Alerts.live.value; Alerts.live.collect { n -> if (n.any { (p, c) -> c > (last[p] ?: 0) }) ring?.glow(); last = n } }
     }
-    fun stop() { scope.cancel(); calls.watch(false); runCatching { s.unregisterReceiver(screen) }; listen(false); player?.stop(); shade?.gone(); drop(top); top = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
+    fun stop() { scope.cancel(); calls.watch(false); runCatching { s.unregisterReceiver(screen) }; listen(false); player?.stop(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
     /** The phone was turned. The ring only makes sense upright. */
-    fun turned() { fold(); shut(); shade?.gone(); drop(top); top = null; fit() }
+    fun turned() { fold(); shut(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; fit() }
     private fun drop(v: View?) { v?.let { runCatching { wm.removeViewImmediate(it) } } }
     private fun listen(want: Boolean) { if (want == listening) return; listening = want; if (want) s.registerReceiver(power, IntentFilter().apply { addAction(Intent.ACTION_BATTERY_CHANGED); addAction(Intent.ACTION_POWER_CONNECTED) }) else runCatching { s.unregisterReceiver(power) } }
-    private fun window(w: Int, h: Int, flags: Int) = LP(w, h, LP.TYPE_ACCESSIBILITY_OVERLAY, flags or LP.FLAG_NOT_FOCUSABLE or LP.FLAG_LAYOUT_IN_SCREEN or LP.FLAG_LAYOUT_NO_LIMITS or LP.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT).apply { if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES; if (Build.VERSION.SDK_INT >= 30) fitInsetsTypes = 0 }
+    private fun window(w: Int, h: Int, flags: Int) = LP(w, h, if (hands != null) LP.TYPE_ACCESSIBILITY_OVERLAY else LP.TYPE_APPLICATION_OVERLAY, flags or LP.FLAG_NOT_FOCUSABLE or LP.FLAG_LAYOUT_IN_SCREEN or LP.FLAG_LAYOUT_NO_LIMITS or LP.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT).apply { if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else LP.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES; if (Build.VERSION.SDK_INT >= 30) fitInsetsTypes = 0 }
 
     private fun fit() {
         val p = desk.store.state.value.prefs; val upright = s.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT; val skin = Skin(desk.derived())
         // the top left corner, never over the lock screen: notifications are private
         // nor during a call: Android puts the way back to the call there
-        calls.watch(on && (p.shade || p.ring)); if (!on || !p.shade || calls.now == Calls.CALL || s.service(android.app.KeyguardManager::class.java).isKeyguardLocked) { drop(top); top = null } else if (top == null) { val id = s.resources.getIdentifier("status_bar_height", "dimen", "android"); val h = if (id > 0) s.resources.getDimensionPixelSize(id) else (28 * d).toInt()
-            top = Corner(s).also { v -> v.moved = ::reach; v.double = { if ((desk.store.state.value.prefs.gestures["double"] ?: Prefs.DEFAULT_GESTURES["double"]) == "lock") Hands.lock() }; val lp = window((size().x * .42f).toInt(), h, 0).apply { gravity = Gravity.TOP or Gravity.LEFT; title = "Shade corner" }; v.full = { f -> val want = if (f) lp.flags or LP.FLAG_NOT_TOUCHABLE else lp.flags and LP.FLAG_NOT_TOUCHABLE.inv(); if (want != lp.flags) { lp.flags = want; v.post { runCatching { wm.updateViewLayout(v, lp) } } } }; runCatching { wm.addView(v, lp) } } }
+        calls.watch(on && (p.shade || p.ring)); if (!on || !p.shade || hands == null || calls.now == Calls.CALL || s.service(android.app.KeyguardManager::class.java).isKeyguardLocked) { drop(top); top = null } else if (top == null) { val h = bar()
+            top = Corner(s).also { v -> v.moved = ::reach; v.double = { if ((desk.store.state.value.prefs.gestures["double"] ?: Prefs.DEFAULT_GESTURES["double"]) == "lock") Above.lock(s) }; val lp = window((size().x * .42f).toInt(), h, 0).apply { gravity = Gravity.TOP or Gravity.LEFT; title = "Shade corner" }; v.full = { f -> val want = if (f) lp.flags or LP.FLAG_NOT_TOUCHABLE else lp.flags and LP.FLAG_NOT_TOUCHABLE.inv(); if (want != lp.flags) { lp.flags = want; v.post { runCatching { wm.updateViewLayout(v, lp) } } } }; runCatching { wm.addView(v, lp) } } }
         // the edge
         if (!on || !p.edge) { drop(strip); strip = null; fold() } else {
             val h = (150 * d).toInt(); val full = size().y; val lp = window((16 * d).toInt(), h, 0).apply { gravity = Gravity.TOP or (if (p.edgeLeft) Gravity.LEFT else Gravity.RIGHT); y = ((full - h) * p.edgeAt.coerceIn(0, 100) / 100) }
             val v = strip as? EdgeStrip; if (v == null) strip = EdgeStrip(s, ::pull).also { it.look(p.edgeLeft, ink(skin), p.edgeLine, skin.q.roundCaps); runCatching { wm.addView(it, lp) } } else { v.look(p.edgeLeft, ink(skin), p.edgeLine, skin.q.roundCaps); runCatching { wm.updateViewLayout(v, lp) } } }
         // the ring
         val hole = if (on && p.ring && upright) hole(s) else null
+        // the status bar lies above a plain overlay and takes every touch there, so a small spot right under the camera takes the ring's taps
+        val want = on && hands == null && p.spot && (hole != null || p.shade) && !s.service(android.app.KeyguardManager::class.java).isKeyguardLocked; if (!want) { drop(spot); spot = null } else { val at = spotAt(s, hole); val lp = window(at.width(), at.height(), 0).apply { gravity = Gravity.TOP or Gravity.LEFT; x = at.left; y = at.top; title = "Ring spot" }
+            val v = spot; if (v == null) spot = Corner(s).also { c -> c.contentDescription = "Under the camera. Tap for what is playing and what is next, pull for notifications."; c.tap = { val h = hole(s); if (h != null && desk.store.state.value.prefs.ring) open(h) else shade() }; c.hold = { MainActivity.edit(s, if (desk.store.state.value.prefs.ring) "ring" else "over") }; c.moved = { e, dy, v2 -> if (desk.store.state.value.prefs.shade) reach(e, dy, v2) else if (e.actionMasked == MotionEvent.ACTION_UP && dy > 24 * d) shade() }; runCatching { wm.addView(c, lp) } } else runCatching { wm.updateViewLayout(v, lp) } }
         if (hole == null) { drop(ring); ring = null; listen(false) } else {
-            val r = hole.width() / 2f + (3 + p.ringSize * .12f) * d; val side = ((r + 14 * d) * 2).toInt(); val lp = window(side, side, 0).apply { gravity = Gravity.TOP or Gravity.LEFT; x = (hole.centerX() - side / 2f).toInt(); y = (hole.centerY() + (p.ringDown - 50) * .12f * d - side / 2f).toInt() }
-            val v = ring; if (v == null) ring = RingView(s, { open(hole) }, ::shade) { MainActivity.edit(s, "ring") }.also { it.look(desk.derived(), p, r); runCatching { wm.addView(it, lp) } } else { v.look(desk.derived(), p, r); runCatching { wm.updateViewLayout(v, lp) } }; listen(true); ring?.call(calls.now) }
+            val r = hole.width() / 2f + (3 + p.ringSize * .12f) * d; val side = ((r + 14 * d) * 2).toInt(); val lp = window(side, side, if (hands != null) 0 else LP.FLAG_NOT_TOUCHABLE).apply { gravity = Gravity.TOP or Gravity.LEFT; x = (hole.centerX() - side / 2f).toInt(); y = (hole.centerY() + (p.ringDown - 50) * .12f * d - side / 2f).toInt() }
+            val v = ring; if (v == null) ring = RingView(s, { open(hole) }, ::shade, hands != null) { MainActivity.edit(s, "ring") }.also { it.look(desk.derived(), p, r); runCatching { wm.addView(it, lp) } } else { v.look(desk.derived(), p, r); runCatching { wm.updateViewLayout(v, lp) } }; listen(true); ring?.call(calls.now) }
     }
     private fun ink(k: Skin) = (if (Engine.lum(desk.derived().accent) > .12) desk.derived().accent else 0xffffff) or (0xff shl 24)
     private fun size() = Point().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(it) }
 
     /** A finger on the top left corner: it pulls the shade down with it. */
     private fun reach(e: MotionEvent, dy: Float, v: Float) { when (e.actionMasked) { MotionEvent.ACTION_MOVE -> { val w = shade ?: ShadeWindow(s, desk) { shade = null }.also { w -> shade = w; runCatching { wm.addView(w.view, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).apply { flags = flags and LP.FLAG_NOT_FOCUSABLE.inv(); softInputMode = LP.SOFT_INPUT_ADJUST_RESIZE }) }.onFailure { shade = null; return } }; w.follow(dy) }; else -> shade?.let { it.letGo(if (e.actionMasked == MotionEvent.ACTION_UP) v else 0f) } } }
-    private fun shade() { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS) }
+    private fun shade() { if (desk.store.state.value.prefs.shade) drop() else Hands.shade(s, false) }
+    private fun bar(): Int { val id = s.resources.getIdentifier("status_bar_height", "dimen", "android"); return if (id > 0) s.resources.getDimensionPixelSize(id) else (28 * d).toInt() }
+    /** Lets the launcher's own shade down by itself. */
+    fun drop() { val e = MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, 0f, 0f, 0); reach(e, 1f, 0f); e.recycle(); shade?.fall() }
     private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, Skin(desk.derived()), hole, face(), ::shut, ::shade); island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0)) }.onFailure { island = null; return }
         val live = Player(s) { if (island === v) v.update(it) }; player = live; suspend fun facts(): List<Reading> { val f = withContext(Dispatchers.IO) { Island.pick(desk.phone.quick()) }; return listOfNotNull(if (calls.now == Calls.CALL) Reading("In a call", ((android.os.SystemClock.elapsedRealtime() - calls.since) / 60_000).let { if (it < 1) "Just started" else "$it min" }) else null) + f.take(if (calls.now == Calls.CALL) 2 else 3) }
         scope.launch { v.show(Playing.now(s), facts()); live.start(); while (island === v) { delay(2500); if (island === v) v.facts(facts()) } } }
@@ -84,15 +90,17 @@ class Over(private val s: Hands) {
     // ---- the edge panel: pull it out, slide to an app and let go, or let go early and tap ----
     private fun pull(e: MotionEvent) { val p = panel; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> unfold(e.rawY); MotionEvent.ACTION_MOVE -> p?.drag(e.rawX, e.rawY); MotionEvent.ACTION_UP -> p?.let { it.drag(e.rawX, e.rawY); if (!it.letGo()) fold() }; MotionEvent.ACTION_CANCEL -> fold() } }
     private fun unfold(at: Float) { fold(); val p = desk.store.state.value.prefs; val q = desk.derived(); val v = EdgePanel(s, Skin(q), p.edgeLeft, at, face()) { fold() }; panel = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0)) }.onFailure { panel = null; return }
-        val st = desk.seen; val all = p.edge(st.home).mapNotNull { k -> if (k.startsWith(EdgeTools.TOOL)) EdgeTools.ALL.firstOrNull { it.key == k && Build.VERSION.SDK_INT >= it.from }?.let { t -> null to EdgeItem(t.name, t.glyph) { tool(t.key) } } else desk.app(k)?.takeIf { !it.frozen }?.let { a -> a to EdgeItem(st.own[k]?.label ?: a.name, null) { desk.apps.open(a, null) } } }
+        val st = desk.seen; val all = p.edge(st.home, hands != null).mapNotNull { k -> if (k.startsWith(EdgeTools.TOOL)) EdgeTools.ALL.firstOrNull { it.key == k && Build.VERSION.SDK_INT >= it.from }?.let { t -> null to EdgeItem(t.name, t.glyph) { tool(t.key) } } else desk.app(k)?.takeIf { !it.frozen }?.let { a -> a to EdgeItem(st.own[k]?.label ?: a.name, null) { desk.apps.open(a, null) } } }
         v.items(all.map { it.second }); scope.launch { all.forEachIndexed { i, (a, _) -> if (a != null) v.icon(i, minis.icon(a, q, st.own[a.key], desk.apps.all.value?.indexOf(a) ?: 0)) } }
     }
-    private fun tool(key: String) { fun go(a: Int) { s.performGlobalAction(a) }
-        when (key.removePrefix(EdgeTools.TOOL)) { "shot" -> scope.launch { delay(350); if (Build.VERSION.SDK_INT >= 28) go(AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT) }; "quick" -> go(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS); "lock" -> if (Build.VERSION.SDK_INT >= 28) go(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN); "notes" -> go(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS); "recents" -> go(AccessibilityService.GLOBAL_ACTION_RECENTS); "power" -> go(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG); "home" -> go(AccessibilityService.GLOBAL_ACTION_HOME); "split" -> go(AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN)
+    private fun tool(key: String) { fun go(a: Int) { if (!Above.act(a)) MainActivity.edit(s, "extras") }
+        when (key.removePrefix(EdgeTools.TOOL)) { "shot" -> scope.launch { delay(350); if (Build.VERSION.SDK_INT >= 28) go(AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT) }; "quick" -> Hands.shade(s, true); "lock" -> if (!Above.lock(s)) MainActivity.edit(s, "extras"); "notes" -> Hands.shade(s, false); "shade" -> scope.launch { delay(260); drop() }; "recents" -> go(AccessibilityService.GLOBAL_ACTION_RECENTS); "power" -> go(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG); "home" -> Above.home(s); "split" -> go(AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN); "pay" -> { Hands.off(); android.widget.Toast.makeText(s.applicationContext, "The accessibility extras are off.", android.widget.Toast.LENGTH_SHORT).show() }
             "torch" -> desk.quickly.flip(); "sound" -> s.service(android.media.AudioManager::class.java).adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_SAME, android.media.AudioManager.FLAG_SHOW_UI) } }
     private fun fold() { val v = panel ?: return; panel = null; v.leave { drop(v) } }
 
     companion object {
+        /** The spot under the camera that stands in for the ring, in screen pixels. */
+        fun spotAt(c: Context, hole: RectF?): Rect { val d = c.resources.displayMetrics.density; val id = c.resources.getIdentifier("status_bar_height", "dimen", "android"); val bar = if (id > 0) c.resources.getDimensionPixelSize(id) else (28 * d).toInt(); val x = (hole?.centerX() ?: (c.resources.displayMetrics.widthPixels / 2f)).toInt(); val w = (38 * d).toInt(); return Rect(x - w, bar, x + w, bar + (18 * d).toInt()) }
         /** Where the front camera sits in the screen, or null when there is no hole, or a wide notch that a ring can't go round. */
         fun hole(c: Context): RectF? { if (Build.VERSION.SDK_INT < 29) return null; val cut = c.service(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)?.cutout ?: return null; val m = c.resources.displayMetrics
             if (Build.VERSION.SDK_INT >= 31) cut.cutoutPath?.let { p -> val r = RectF().also { @Suppress("DEPRECATION") p.computeBounds(it, true) }; if (r.width() > 0 && r.top < 200 * m.density && abs(r.width() - r.height()) < r.width() * .35f && r.width() < 60 * m.density) return r }
@@ -102,7 +110,9 @@ class Over(private val s: Hands) {
 
 /** What the edge panel can hold besides apps. */
 object EdgeTools { const val TOOL = "tool:"; class Tool(val key: String, val name: String, val glyph: String, val from: Int = 26)
-    val ALL = listOf(Tool("tool:shot", "Screenshot", Glyphs.SHOT, 28), Tool("tool:quick", "Quick settings", Glyphs.STYLE), Tool("tool:lock", "Lock", Glyphs.LOCK, 28), Tool("tool:notes", "Notifications", Glyphs.BELL), Tool("tool:torch", "Torch", Glyphs.TORCH), Tool("tool:sound", "Volume", Glyphs.SOUND), Tool("tool:recents", "Recent apps", Glyphs.LAYERS), Tool("tool:home", "Home", Glyphs.HOME), Tool("tool:split", "Split the screen", Glyphs.BAR), Tool("tool:power", "Power menu", Glyphs.POWER)).filter { Build.VERSION.SDK_INT >= it.from } }
+    /** These work only with the accessibility extras. */
+    val NEEDS = setOf("tool:shot", "tool:recents", "tool:split", "tool:power")
+    val ALL = listOf(Tool("tool:shot", "Screenshot", Glyphs.SHOT, 28), Tool("tool:quick", "Quick settings", Glyphs.STYLE), Tool("tool:lock", "Lock", Glyphs.LOCK, 28), Tool("tool:notes", "Notifications", Glyphs.BELL), Tool("tool:torch", "Torch", Glyphs.TORCH), Tool("tool:sound", "Volume", Glyphs.SOUND), Tool("tool:recents", "Recent apps", Glyphs.LAYERS), Tool("tool:home", "Home", Glyphs.HOME), Tool("tool:split", "Split the screen", Glyphs.BAR), Tool("tool:power", "Power menu", Glyphs.POWER), Tool("tool:shade", "Your own shade", Glyphs.DOWN), Tool("tool:pay", "Extras off, to pay", Glyphs.CHECK)).filter { Build.VERSION.SDK_INT >= it.from } }
 
 /** A thin line at the edge, to be pulled inwards. */
 private class EdgeStrip(c: Context, val pull: (MotionEvent) -> Unit) : View(c) {
@@ -145,7 +155,7 @@ private class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit
  * The ring around the front camera. It rests as one full, still ring. It lights up for a notification, runs round once when the charger goes in,
  * sends rings outwards while the phone rings, and has a light going round it now and then during a call. Between those it draws nothing new.
  */
-@Suppress("ViewConstructor") private class RingView(c: Context, val tap: () -> Unit, val pull: () -> Unit, val hold: () -> Unit) : View(c) {
+@Suppress("ViewConstructor") private class RingView(c: Context, val tap: () -> Unit, val pull: () -> Unit, val touch: Boolean, val hold: () -> Unit) : View(c) {
     private var y0 = 0f; init { contentDescription = "Camera ring. Opens what is playing and what is next. Hold to change it." }
     @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { y0 = e.y; held = false; postDelayed(long, 480) }; MotionEvent.ACTION_MOVE -> if (abs(e.y - y0) > 12 * resources.displayMetrics.density) removeCallbacks(long); MotionEvent.ACTION_CANCEL -> removeCallbacks(long); MotionEvent.ACTION_UP -> { removeCallbacks(long); if (held) return true; performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); if (e.y - y0 > 24 * resources.displayMetrics.density) pull() else tap() } }; return true }
     private var held = false; private val long = Runnable { held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); hold() }
