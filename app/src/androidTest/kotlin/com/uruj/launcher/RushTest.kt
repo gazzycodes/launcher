@@ -37,7 +37,7 @@ class RushTest : Walk() {
         fun offered(): Int { var n = 0; ui { n = LongShots.offered(w.toInt(), h.toInt()) }; Thread.sleep(300); return n }
         list(); assertEquals("a page that may close can't be photographed while it scrolls", 0, offered()); tag("Settings").click(); tag("Gestures"); assertEquals(0, offered()); home()
         // as someone would: a screenshot on the way home
-        for (i in 0..5) { list(); sh("input keyevent 120"); Thread.sleep(150L * i); button() }; Thread.sleep(3000); clean("home after screenshots on the way") }
+        for (i in 0..5) { Finger(w * .8f, h * .7f).to(w * .8f, h * .25f, 220).up() /* the little preview of the last one may lie over the Apps button */; assertTrue("the list is there", has("app list")); sh("input keyevent 120"); Thread.sleep(150L * i); button(); Thread.sleep(700) }; Thread.sleep(8000); clean("home after screenshots on the way") }
     /** Sheets and pages that follow a finger come back when it is taken away. */
     @Test fun b_sheets() {
         ready(p = every); fun hold(what: String, tag: String, open: () -> Unit, x: Float, y: Float, dx: Float, dy: Float) { open(); val was = tag(tag).visibleBounds; Thread.sleep(500); val at = tag(tag).visibleBounds; for (n in 1..2) { val f = Finger(x, y).to(x + dx, y + dy, 200); f.gone(); Thread.sleep(1300); val now = look(By.res(tag), 1500)?.visibleBounds; if (now == null || kotlin.math.abs(now.top - at.top) > 6 || kotlin.math.abs(now.left - at.left) > 6) { shot("bad-sheet-$n-" + what.filter { it.isLetter() }); wrong += "$what hangs at $now, was $at ($was)" } }; button(); clean("home after $what") }
