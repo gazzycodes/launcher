@@ -15,6 +15,8 @@ object Pro {
     fun free(t: Theme) = Theme.ALL.indexOf(t) in 0 until FREE_SETS
     /** What a page of settings belongs to, or null when it is free. */
     fun of(page: String): Part? = when { page == "ring" -> Part.RING; page == "lights" -> Part.LIGHTS; page.startsWith("wear ") -> Part.PIECES; else -> null }
+    /** Making scenes is Pro. Scenes that are there already, like the ones that came with a setup from someone else, can always be opened, changed, switched off and removed. */
+    fun newScene(page: String, there: Int) = page == "new" || there == 0
     /** Whether someone has to buy it first. */
     fun shut(p: Part?) = p != null && !has()
 }

@@ -11,7 +11,7 @@ Draft from 24 December 2026, written from what the code does. Nothing has been s
 
 - `core/.../Pro.kt` is the only place that decides what is Pro. `Shop.kt` exists once per version and is the only place that talks to a store.
 - Selling is off in both. In `app/src/play/.../Shop.kt`, `ON` switches it on, after a one-time product named `pro` exists in the Play Console and a licence tester has bought it there. The price is set in the Console.
-- Pro stands in front of the editors for the ring, the lights and the pieces, scenes, and all but the first four finished sets. It never takes away what is already set up, and someone else's setup always loads whole.
+- Pro stands in front of the editors for the ring, the lights and the pieces, scenes, and all but the first four finished sets. It never takes away what is already set up, and someone else's setup always loads whole. Scenes that came with such a setup can always be opened, changed, switched off and removed. Locked sets carry a small "Pro", and while something is sold, settings has a page that says what it adds.
 - The payment library isn't free software. The owner of the code may still offer that version, because the GPL binds everyone else, not the owner. Someone else's contribution would need their agreement to that first.
 - Both versions have the same app id, so one replaces the other only when both are signed with the same key.
 
