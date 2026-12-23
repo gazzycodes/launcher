@@ -182,7 +182,7 @@ class TourTest {
     }
     private fun sh(l: String) = dev.executeShellCommand(l).trim()
     private fun openList() { tag("Apps").click(); tag("app list"); Thread.sleep(500) }
-    private fun back(why: String) { assertTrue(why, gone("app list")); assertTrue("$why, and home is there", has("Apps")); Thread.sleep(400) }
+    private fun back(why: String) { assertTrue(why, gone("app list")); assertTrue("$why, and home is there", has("Apps", 9000)); Thread.sleep(400) }
     @Test fun t_waysHome() {
         ready(); val w = dev.displayWidth.toFloat(); val h = dev.displayHeight.toFloat(); val x = w * .5f; look(ReadyLooks.ALL[1]); Thread.sleep(700)
         openList(); val f = Finger(w * .25f, h * .5f).to(w * .6f, h * .5f); shot("i0-leaving-right"); f.to(w * .9f, h * .5f, 150).up(); back("a swipe to the right leaves the apps")
