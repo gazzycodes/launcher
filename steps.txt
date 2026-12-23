@@ -1,0 +1,20 @@
+--------- beginning of main
+--------- beginning of system
+12-23 21:49:51.594 I/TestRunner( 5405): run started: 2 tests
+12-23 21:49:51.594 I/TestRunner( 5405): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 21:50:06.123 I/Tour    ( 5405): c0-charging 210:0/0 438:0/0 567:0/4 788:0/9 997:0/15 1164:0/20 1354:0/28 1573:0/34 1764:7/41 1873:34/43 2010:41/48 2167:52/53 2408:65/64 
+12-23 21:50:08.214 I/Tour    ( 5405): sound mode 1
+12-23 21:50:12.820 I/Tour    ( 5405): c1-ringing 148:100/139 257:100/144 450:100/150 645:82/158 796:62/164 1021:77/173 1157:93/178 1251:94/181 1428:95/190 1591:100/193 1690:100/197 1817:100/201 1912:100/204 2107:81/215 2274:58/221 2472:90/227 2617:90/232 2745:92/235 2895:94/241 3100:98/250 3221:100/255 3407:100/266 3627:63/273 3782:60/280 3969:78/287 4097:94/293 4253:94/300 4426:97/305 4606:99/312 
+12-23 21:50:16.179 I/Tour    ( 5405): asleep after 380 ms, gone 1373 ms later
+12-23 21:50:19.353 I/Tour    ( 5405): good after the screen went off
+12-23 21:50:19.358 I/TestRunner( 5405): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-23 21:50:21.387 I/TestRunner( 5405): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 21:50:53.163 I/Tour    ( 5405): locked true, secure true
+12-23 21:50:58.385 I/Tour    ( 5405): d0-dark 368:0/408 509:0/408 799:0/408 1092:100/408 1246:100/408 1431:100/408 1657:100/408 1787:100/408 1963:100/408 2073:100/408 2182:100/408 2311:100/408 2462:100/408 2641:100/408 2829:100/408 3037:100/408 3292:100/408 3523:0/408 3710:off 0/408 3903:off -1/408 4211:off -1/408 4326:off -1/408 4653:off -1/408 4828:off -1/408 5028:off -1/408 
+12-23 21:51:03.342 I/Tour    ( 5405): dark again after 4 s: true
+12-23 21:51:19.070 I/Tour    ( 5405): battery saver true
+12-23 21:51:37.231 I/Tour    ( 5405): good after lights in the dark
+12-23 21:51:37.478 I/Tour    ( 5405): asleep: false
+12-23 21:51:57.674 I/Tour    ( 5405): good touched while they shine
+12-23 21:51:57.692 I/TestRunner( 5405): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-23 21:51:59.706 I/TestRunner( 5405): run finished: 2 tests, 0 failed, 0 ignored
