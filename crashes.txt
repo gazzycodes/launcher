@@ -1,0 +1,69 @@
+--------- beginning of crash
+E/AndroidRuntime( 1266): FATAL EXCEPTION: launcher-loader
+E/AndroidRuntime( 1266): Process: com.google.android.apps.nexuslauncher, PID: 1266
+E/AndroidRuntime( 1266): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1510): FATAL EXCEPTION: main
+E/AndroidRuntime( 1510): Process: com.google.android.inputmethod.latin, PID: 1510
+E/AndroidRuntime( 1510): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2592): FATAL EXCEPTION: main
+E/AndroidRuntime( 2592): Process: com.google.android.tts, PID: 2592
+E/AndroidRuntime( 2592): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2167): FATAL EXCEPTION: main
+E/AndroidRuntime( 2167): Process: com.google.android.partnersetup, PID: 2167
+E/AndroidRuntime( 2167): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1767): FATAL EXCEPTION: main
+E/AndroidRuntime( 1767): Process: com.google.android.googlequicksearchbox:search, PID: 1767
+E/AndroidRuntime( 1767): DeadSystemException: The system died; earlier logs will point to the root cause
+--------- beginning of main
+E/ActivityManager(  654): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager(  654): java.lang.Throwable
+E/ActivityManager(  654): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager(  654): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  654): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  654): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  654): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  654): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  654): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  654): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  654): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  654): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  654): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  654): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  654): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  654): ANR in com.google.android.gms.persistent
+E/ActivityManager(  654): PID: 1327
+E/ActivityManager(  654): Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  654): ErrorId: 592f4ee2-8eaa-4e46-b93d-60631d3031ce
+E/ActivityManager(  654): Frozen: false
+E/ActivityManager(  654): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  654): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  654): some avg10=1.16 avg60=1.72 avg300=0.52 total=1933282
+E/ActivityManager(  654): full avg10=0.08 avg60=0.04 avg300=0.00 total=192801
+E/ActivityManager(  654): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  654): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  654): some avg10=89.32 avg60=51.02 avg300=14.47 total=47613983
+E/ActivityManager(  654): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  654): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  654): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  654): some avg10=29.68 avg60=17.94 avg300=5.27 total=17785986
+E/ActivityManager(  654): full avg10=0.04 avg60=1.35 avg300=0.63 total=2460725
+E/ActivityManager(  654): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  654): 
+E/ActivityManager(  654): CPU usage from 41347ms to -8ms ago (2026-12-23 21:13:13.966 to 2026-12-23 21:13:55.320):
+E/ActivityManager(  654):   51% 527/surfaceflinger: 1.3% user + 49% kernel / faults: 2838 minor
+E/ActivityManager(  654):   23% 654/system_server: 17% user + 5.7% kernel / faults: 83663 minor 516 major
+E/ActivityManager(  654):   4.4% 490/android.hardware.graphics.composer3-service.ranchu: 0.4% user + 4% kernel / faults: 24 minor
+E/ActivityManager(  654):   3.3% 591/logcat: 0.1% user + 3.2% kernel / faults: 7 minor
+E/ActivityManager(  654):   1.7% 469/android.hardware.graphics.allocator-service.ranchu: 0% user + 1.6% kernel
+E/ActivityManager(  654):   0.9% 73/kworker/1:3H-kverityd: 0% user + 0.9% kernel
+E/ActivityManager(  654):   0.9% 214/logd: 0.3% user + 0.5% kernel / faults: 1595 minor
+E/ActivityManager(  654):   0.8% 216/servicemanager: 0.1% user + 0.6% kernel / faults: 14 minor
+E/ActivityManager(  654):   0.7% 43/kswapd0: 0% user + 0.7% kernel
+E/ActivityManager(  654):   0.6% 1/init: 0% user + 0.6% kernel / faults: 948 minor
+E/ActivityManager(  654): 99% TOTAL: 30% user + 68% kernel + 0% iowait + 1.2% softirq
+E/ActivityManager(  654): CPU usage from 74927ms to 74927ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  654): 0% TOTAL: 0% user + 0% kernel
+--------- beginning of crash
+F/libc    (  242): Unwind request: crash_dump helper failed to exec, or was killed
+F/libc    (  242): Unwind request: crash_dump helper failed to exec, or was killed
