@@ -1,0 +1,25 @@
+--------- beginning of system
+--------- beginning of main
+12-23 10:51:40.911 I/TestRunner( 3421): run started: 3 tests
+12-23 10:51:40.914 I/TestRunner( 3421): started: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 10:52:02.283 I/Tour    ( 3421): good typing in the list, home button
+12-23 10:52:04.808 I/Tour    ( 3421): good typing in the list, home button again
+12-23 10:52:16.418 I/Tour    ( 3421): good typing in the list, back
+12-23 10:52:24.851 I/Tour    ( 3421): good typing in the list, recent apps and then home
+12-23 10:52:25.021 I/TestRunner( 3421): finished: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 10:52:26.014 I/TestRunner( 3421): started: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 10:52:46.884 I/Tour    ( 3421): good button: home after a searched app
+12-23 10:52:49.868 I/Tour    ( 3421): good button: home again
+12-23 10:52:54.614 I/Tour    ( 3421): good button: home after an app without a keyboard
+12-23 10:53:00.747 I/Tour    ( 3421): good button: home after a chat
+12-23 10:53:07.111 I/Tour    ( 3421): good button: home after a chat whose keyboard was closed
+12-23 10:53:12.156 I/Tour    ( 3421): good button: screen off and on
+12-23 10:53:12.317 I/TestRunner( 3421): finished: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 10:53:13.090 I/TestRunner( 3421): started: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 10:53:24.011 I/Tour    ( 3421): good dark mode on
+12-23 10:53:26.791 I/Tour    ( 3421): good dark mode off
+12-23 10:53:33.651 I/Tour    ( 3421): good dark mode while typing
+12-23 10:53:56.085 I/Tour    ( 3421): good text size back to normal
+12-23 10:54:11.046 I/Tour    ( 3421): good display size back to normal
+12-23 10:54:11.157 I/TestRunner( 3421): finished: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 10:54:11.875 I/TestRunner( 3421): run finished: 3 tests, 0 failed, 0 ignored
