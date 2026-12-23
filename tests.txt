@@ -1,0 +1,23 @@
+
+com.uruj.launcher.RushTest:
+Error in a_fingerOutlivesHome(com.uruj.launcher.RushTest):
+java.lang.AssertionError: 
+list, home with a finger down that is taken: All lies over home
+list, back with a finger down that is taken: All lies over home
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+.
+
+Time: 357.459
+There was 1 failure:
+1) a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+java.lang.AssertionError: 
+list, home with a finger down that is taken: All lies over home
+list, back with a finger down that is taken: All lies over home
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
