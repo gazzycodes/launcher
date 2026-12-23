@@ -1,0 +1,7 @@
+--------- beginning of system
+E/ActivityManager(  565): Unable to freeze binder for 3120: -11
+E/ActivityManager(  565): Unable to freeze binder for 2666: -11
+--------- beginning of main
+E/ActivityManager(  565): Cannot find package for uid: 1013
+E/ActivityManager(  565): Unable to freeze binder for 3234: -11
+E/ActivityManager(  565): Unable to freeze binder for 2709: -11

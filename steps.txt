@@ -1,0 +1,75 @@
+--------- beginning of main
+12-23 20:26:01.912 I/TestRunner( 2709): run started: 3 tests
+12-23 20:26:01.913 I/TestRunner( 2709): started: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:26:35.606 I/Tour    ( 2709): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][1080,2400] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSu
+12-23 20:26:35.993 I/Tour    ( 2709): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][1080,2400] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSu
+12-23 20:26:37.422 I/Tour    ( 2709): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][1080,2400] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSu
+12-23 20:26:38.073 I/Tour    ( 2709): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][1080,2400] insetsChanged=false Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSu
+12-23 20:26:38.320 I/Tour    ( 2709): b0-over-app 203:0/0 497:0/3 855:0/4 1212:0/5 2575:0/9 3100:0/15 3678:63/24 
+12-23 20:26:55.726 E/TestRunner( 2709): failed: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:26:55.729 E/TestRunner( 2709): ----- begin exception -----
+12-23 20:26:55.729 E/TestRunner( 2709): java.lang.AssertionError: the same one again at once doesn't
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.Assert.assertFalse(Assert.java:65)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:52)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 20:26:55.729 E/TestRunner( 2709): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-23 20:26:55.731 E/TestRunner( 2709): ----- end exception -----
+12-23 20:26:55.736 I/TestRunner( 2709): finished: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:26:57.899 I/TestRunner( 2709): started: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-23 20:27:06.851 I/Tour    ( 2709): apps 18 here, 18 there
+12-23 20:27:06.921 I/Tour    ( 2709): widgets 33 here, 33 there
+12-23 20:27:06.928 I/Tour    ( 2709): android.intent.action.MAIN 3
+12-23 20:27:06.937 I/Tour    ( 2709): android.intent.action.VIEW 1
+12-23 20:27:06.938 I/Tour    ( 2709): android.media.action.IMAGE_CAPTURE 1
+12-23 20:27:07.128 I/TestRunner( 2709): finished: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-23 20:27:08.217 I/TestRunner( 2709): started: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-23 20:27:18.977 I/Tour    ( 2709): setup code 265 letters, picture 900
+12-23 20:27:23.370 I/Tour    ( 2709): setup straight: true in 241 ms
+12-23 20:27:26.947 I/Tour    ( 2709): setup tilted: true in 72 ms
+12-23 20:27:30.294 I/Tour    ( 2709): setup soft: true in 79 ms
+12-23 20:27:33.544 I/Tour    ( 2709): setup dark: true in 83 ms
+12-23 20:27:36.841 I/Tour    ( 2709): setup upside down: true in 49 ms
+12-23 20:27:40.130 I/Tour    ( 2709): look straight: true in 36 ms
+12-23 20:27:43.447 I/Tour    ( 2709): look tilted: true in 57 ms
+12-23 20:27:46.764 I/Tour    ( 2709): look soft: true in 72 ms
+12-23 20:27:50.031 I/Tour    ( 2709): look dark: true in 106 ms
+12-23 20:27:53.325 I/Tour    ( 2709): look upside down: true in 40 ms
+12-23 20:28:18.899 I/Tour    ( 2709): camera: com.android.camera2
+12-23 20:28:25.008 I/Tour    ( 2709): good after scanning
+12-23 20:28:25.013 I/TestRunner( 2709): finished: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-23 20:28:25.791 I/TestRunner( 2709): run finished: 3 tests, 1 failed, 0 ignored

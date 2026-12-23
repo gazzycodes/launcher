@@ -1,0 +1,23 @@
+
+com.uruj.launcher.EdgeTest:
+Error in b_notice(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: the same one again at once doesn't
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:52)
+..
+
+Time: 143.879
+There was 1 failure:
+1) b_notice(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: the same one again at once doesn't
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:52)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
