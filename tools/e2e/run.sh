@@ -19,7 +19,7 @@ for n in 3 4; do
 done
 adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity; adb shell input keyevent HOME; sleep 2
 adb shell am start -W -n $D.test/com.uruj.launcher.Typer --es as chat >/dev/null; sleep 3; adb shell am kill $D; sleep 1; adb shell "ps -A | grep -c '$D\$'" | grep -q '^0' && note "it was stopped while away" || note "it was still running while away"; adb shell input keyevent HOME; see "home after Android stopped the launcher, from a chat"; pic after-stop
-adb shell am start -W -n $D.test/com.uruj.launcher.Typer --es as chat >/dev/null; sleep 2; adb shell am crash $D; sleep 1; adb shell input keyevent HOME; see "home after it crashed once"
+adb shell am start -W -n $D.test/com.uruj.launcher.Typer --es as chat >/dev/null; sleep 2; adb shell am crash $D; sleep 2; adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity; adb shell input keyevent HOME; see "home after it crashed once" # after a crash Android itself asks again which home to use
 adb reboot; adb wait-for-device; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 12; adb shell wm dismiss-keyguard; see "home after the phone restarted"; pic after-restart; adb shell input keyevent HOME; sleep 1; see "and home again"
 adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; exit $code
 fi

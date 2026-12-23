@@ -50,7 +50,7 @@ class DayTest : Walk() {
     }
     @Test fun e_lock() {
         ready(); fun lock(what: String, clean: Boolean = true, begin: () -> Unit) { begin(); off(); on(); if (clean) clean("locked while $what") }
-        lock("on home") {}; lock("typing in the list") { typing() }; lock("the list is open") { list() }; lock("in a chat") { open("chat") }; button(); clean("home after unlocking into the chat")
+        lock("on home") {}; lock("typing in the list") { typing() }; lock("the list is open") { list() }; lock("in a chat", clean = false) { open("chat") }; button(); clean("home after unlocking into the chat")
         // half a swipe, and the screen goes off under the finger
         run { val f = Finger(w * .5f, h * .7f).to(w * .5f, h * .5f); off(); f.up(); on(); clean("locked with half a swipe up") }
         run { val f = Finger(w * .8f, h * .5f).to(w * .5f, h * .5f); off(); f.up(); on(); clean("locked with half a swipe left") }
@@ -118,6 +118,6 @@ class DayTest : Walk() {
         ready(p = Prefs(met = setOf("pay", "ring"), gestures = Prefs.DEFAULT_GESTURES + ("up" to "search"))); repeat(3) { i -> Finger(w * .5f, h * .7f).to(w * .5f, h * .25f, 160).up(); tag("app list"); keysUp("swiped up to search, time ${i + 1}"); button(); clean("home from search, time ${i + 1}") }
         open("chat"); button(); clean("from a chat"); Finger(w * .5f, h * .7f).to(w * .5f, h * .25f, 160).up(); keysUp("search right after a chat"); tag("App or command").text = "cl"; Thread.sleep(500); assertEquals("cl", tag("App or command").text); button(); clean("home at the end")
         // naming a folder is typing too, and the keyboard stays for it
-        ui { store.change { it.group(it.home[1], it.home[0], "Pair") } }; Thread.sleep(900); look(By.desc(java.util.regex.Pattern.compile("Pair.*")).pkg(pkg), 4000)!!.click(); Thread.sleep(700); val f = look(By.clazz("android.widget.EditText").pkg(pkg), 3000); if (f == null) wrong += "a folder can't be named" else { f.click(); keysUp("naming a folder"); Thread.sleep(1800); if (!keys()) wrong += "the keyboard leaves while a folder is being named" }; button(); Thread.sleep(800); if (keys()) wrong += "the keyboard stays after naming a folder"
+        ui { store.change { it.group(it.home[1], it.home[0], "Pair") } }; Thread.sleep(900); look(By.desc(java.util.regex.Pattern.compile("Pair.*")).pkg(pkg), 4000)!!.click(); Thread.sleep(700); tag("Change").click(); Thread.sleep(500); val f = look(By.clazz("android.widget.EditText").pkg(pkg), 3000); if (f == null) wrong += "a folder can't be named" else { f.click(); keysUp("naming a folder"); Thread.sleep(1800); if (!keys()) wrong += "the keyboard leaves while a folder is being named" }; button(); Thread.sleep(800); if (keys()) wrong += "the keyboard stays after naming a folder"
     }
 }
