@@ -1,0 +1,58 @@
+# Films the launcher for its product video and store pictures, on an emulator with invented apps. Only on the branch "promo".
+# What comes out goes to the branch promo-out-<n>, locked, because nobody has looked at it yet.
+name: Film
+on:
+  push: { branches: [promo], paths: ["tools/promo/takes.json", ".github/workflows/promo.yml"] }
+permissions: { contents: write }
+concurrency: { group: film, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: { takes: "${{ steps.p.outputs.takes }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "takes=$(cat tools/promo/takes.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+      - run: python3 tools/promo/apps.py demo-apps
+      - uses: actions/upload-artifact@v4
+        with: { name: film-apks, path: "app/build/outputs/apk/**/*.apk\ndemo-apps/*.apk", retention-days: 1, compression-level: 0 }
+  film:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { take: "${{ fromJSON(needs.build.outputs.takes) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: film-apks }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq webp ffmpeg
+      - name: Let the emulator use hardware speed
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6_pro
+          cores: 4
+          ram-size: 5120M
+          disk-size: 14336M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: false
+          script: BIG=${{ matrix.take.big }} bash tools/promo/film.sh ${{ matrix.take.do }}
+      - name: Pack, lock and hand over
+        if: always()
+        run: |
+          python3 tools/promo/pack.py film-out || true; rm -rf film-out/film; mkdir out
+          tar c film-out | openssl cms -encrypt -binary -stream -aes256 -outform DER -out all.cms tools/promo/film.crt; split -b 45M all.cms out/p.; ls -la out
+          cd out && git init -q -b o && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "take ${{ matrix.take.n }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:promo-out-${{ matrix.take.n }}
