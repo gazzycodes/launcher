@@ -1,0 +1,16 @@
+--------- beginning of main
+12-23 21:15:59.722 I/Tour    ( 2246): good locked with half a swipe left
+12-23 21:16:07.490 I/Tour    ( 2246): good locked while pushing the list away
+12-23 21:16:13.977 I/Tour    ( 2246): good locked while an app is held
+12-23 21:16:21.232 I/Tour    ( 2246): good home from a settings page
+12-23 21:16:30.005 I/Tour    ( 2246): good after a call on the lock screen
+12-23 21:16:34.018 I/Tour    ( 2246): good home during a call
+12-23 21:16:34.270 I/TestRunner( 2246): finished: e_lock(com.uruj.launcher.DayTest)
+12-23 21:16:35.015 I/TestRunner( 2246): started: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-23 21:16:48.807 I/Tour    ( 2246): good home from search, time 1
+12-23 21:16:55.573 I/Tour    ( 2246): good home from search, time 2
+12-23 21:17:03.020 I/Tour    ( 2246): good home from search, time 3
+12-23 21:17:11.091 I/Tour    ( 2246): good from a chat
+12-23 21:17:18.429 I/Tour    ( 2246): good home at the end
+12-23 21:17:26.074 I/TestRunner( 2246): finished: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-23 21:17:26.908 I/TestRunner( 2246): run finished: 4 tests, 0 failed, 0 ignored

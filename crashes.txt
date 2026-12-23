@@ -1,0 +1,2 @@
+--------- beginning of system
+E/ActivityManager(  651): Unable to freeze binder for 2246: -11
