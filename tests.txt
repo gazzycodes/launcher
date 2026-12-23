@@ -1,0 +1,8 @@
+
+com.uruj.launcher.EdgeTest:.....
+
+Time: 257.907
+
+OK (5 tests)
+
+
