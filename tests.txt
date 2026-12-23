@@ -1,0 +1,82 @@
+
+com.uruj.launcher.DayTest:
+Error in a_typingInAnotherApp(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+typing in a chat, home button: home looks different: 37%
+typing in a chat, home button again: home looks different: 38%
+typing in a chat, back: home looks different: 38%
+typing in a chat, recent apps and then home: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+Error in d_filmSideSplit(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+a film in full screen, swipe home: com.uruj.launcher.debug.test is in front
+a film in full screen, swipe home twice: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+Error in e_lock(com.uruj.launcher.DayTest):
+java.lang.AssertionError: in the other app: the keyboard should be up
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.keysUp(Walk.kt:46)
+	at com.uruj.launcher.Walk.open(Walk.kt:73)
+	at com.uruj.launcher.DayTest.e_lock$lambda$8(DayTest.kt:40)
+	at com.uruj.launcher.DayTest.$r8$lambda$Jj4GeJgIfniusB3NLas72ckv1Tk(Unknown Source:0)
+	at com.uruj.launcher.DayTest$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at com.uruj.launcher.DayTest.e_lock$lock(DayTest.kt:39)
+	at com.uruj.launcher.DayTest.e_lock$lock$default(DayTest.kt:39)
+	at com.uruj.launcher.DayTest.e_lock(DayTest.kt:40)
+
+Error in j_searchStillTypes(com.uruj.launcher.DayTest):
+java.lang.AssertionError: in the other app: the keyboard should be up
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.keysUp(Walk.kt:46)
+	at com.uruj.launcher.Walk.open(Walk.kt:73)
+	at com.uruj.launcher.DayTest.j_searchStillTypes(DayTest.kt:104)
+
+
+Time: 272.087
+There were 5 failures:
+1) a_typingInAnotherApp(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+typing in a chat, home button: home looks different: 37%
+typing in a chat, home button again: home looks different: 38%
+typing in a chat, back: home looks different: 38%
+typing in a chat, recent apps and then home: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+2) d_filmSideSplit(com.uruj.launcher.DayTest)
+java.lang.AssertionError: in the other app: the keyboard should be up
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.keysUp(Walk.kt:46)
+	at com.uruj.launcher.Walk.open(Walk.kt:73)
+	at com.uruj.launcher.DayTest.d_filmSideSplit(DayTest.kt:33)
+3) d_filmSideSplit(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+a film in full screen, swipe home: com.uruj.launcher.debug.test is in front
+a film in full screen, swipe home twice: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+4) e_lock(com.uruj.launcher.DayTest)
+java.lang.AssertionError: in the other app: the keyboard should be up
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.keysUp(Walk.kt:46)
+	at com.uruj.launcher.Walk.open(Walk.kt:73)
+	at com.uruj.launcher.DayTest.e_lock$lambda$8(DayTest.kt:40)
+	at com.uruj.launcher.DayTest.$r8$lambda$Jj4GeJgIfniusB3NLas72ckv1Tk(Unknown Source:0)
+	at com.uruj.launcher.DayTest$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at com.uruj.launcher.DayTest.e_lock$lock(DayTest.kt:39)
+	at com.uruj.launcher.DayTest.e_lock$lock$default(DayTest.kt:39)
+	at com.uruj.launcher.DayTest.e_lock(DayTest.kt:40)
+5) j_searchStillTypes(com.uruj.launcher.DayTest)
+java.lang.AssertionError: in the other app: the keyboard should be up
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.keysUp(Walk.kt:46)
+	at com.uruj.launcher.Walk.open(Walk.kt:73)
+	at com.uruj.launcher.DayTest.j_searchStillTypes(DayTest.kt:104)
+
+FAILURES!!!
+Tests run: 4,  Failures: 5
+
+
