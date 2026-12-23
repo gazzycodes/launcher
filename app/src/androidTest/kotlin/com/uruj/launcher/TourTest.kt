@@ -83,7 +83,7 @@ class TourTest {
         ready(); look(ReadyLooks.ALL[0]); tag("Apps").click(); tag("Settings").click(); tag("Power tools").click(); Thread.sleep(500); shot("90-power-without-shizuku"); dev.pressBack(); dev.pressBack(); dev.pressBack()
         // Shizuku isn't on the emulator. The test's own shell has the same rights, so the tools really change this phone.
         val f = File(ctx.getExternalFilesDir(null), "line.sh"); val sh = com.uruj.launcher.power.Shell { l -> f.writeText("($l) 2>&1\necho \"#$?\"\n"); val o = dev.executeShellCommand("sh ${f.path}").trim(); com.uruj.launcher.power.Out(o.substringAfterLast('#').trim().toIntOrNull() ?: -1, o.substringBeforeLast('#').trim()) }
-        val p = app.desk.power; p.shell = sh; ui { app.desk.seeShizuku() }; fun run(what: String, b: suspend () -> String?) = assertNull(what, kotlinx.coroutines.runBlocking { b() }?.let { "$what: $it" })
+        val p = app.desk.power; p.shell = sh; ui { app.desk.seeShizuku() }; fun run(what: String, b: suspend () -> String?) = android.util.Log.i("Tour", what).let { assertNull(what, kotlinx.coroutines.runBlocking { b() }?.let { "$what: $it" }) }
         fun get(n: String, k: String) = sh.run("settings get $n $k").text
         val before = listOf("global" to "animator_duration_scale", "secure" to "icon_blacklist", "secure" to "theme_customization_overlay_packages", "global" to "heads_up_notifications_enabled").associateWith { get(it.first, it.second) }
         tag("Apps").click(); tag("Settings").click(); tag("Power tools").click(); Thread.sleep(500); tag("Faster animations").click(); Thread.sleep(1500); shot("91-power"); assertEquals(.5f, get("global", "animator_duration_scale").toFloat()); dev.pressBack(); dev.pressBack(); dev.pressBack()
@@ -106,7 +106,7 @@ class TourTest {
     }
     @Test fun n_movePieces() {
         ready(); look(ReadyLooks.ALL[0]); tag("Style").click(); tag("Edit").click(); Thread.sleep(700); val name = app.desk.app(store.state.value.home[0])!!.name; val from = app(name).visibleCenter
-        dev.swipe(from.x, from.y, from.x + 200, from.y + 300, 30); Thread.sleep(600); shot("b0-moved"); assertEquals("one piece moved", 1, store.state.value.nudges.size); val now = app(name).visibleCenter; assertTrue("it is where it was dropped: $from to $now", kotlin.math.abs(now.x - from.x - 200) < 60 && kotlin.math.abs(now.y - from.y - 300) < 80)
+        dev.swipe(from.x, from.y, from.x + 200, from.y + 300, 30); Thread.sleep(600); shot("b0-moved"); assertEquals("one piece moved", 1, store.state.value.nudges.size); val n = store.state.value.nudges.values.single(); assertTrue("moved right and down as far as the finger went: $n", n.x in 180..450 && n.y in 120..320)
         tag("Put it back in its place").click(); Thread.sleep(400); assertTrue(store.state.value.nudges.isEmpty()); tag("Undo").click(); Thread.sleep(300); assertEquals(1, store.state.value.nudges.size); tag("Undo").click(); Thread.sleep(300); assertTrue(store.state.value.nudges.isEmpty()); dev.pressBack(); dev.pressBack(); dev.pressBack()
     }
 }

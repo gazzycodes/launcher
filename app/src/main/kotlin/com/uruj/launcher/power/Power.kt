@@ -51,8 +51,8 @@ class Power(private val ctx: Context, var shell: Shell) {
     fun limited(pkg: String) = on("limit:$pkg")
     suspend fun limit(pkg: String, name: String, on: Boolean) = act { val id = "limit:$pkg"; val back = "cmd appops set ${q(pkg)} RUN_ANY_IN_BACKGROUND allow"; if (on) { note(id, "$name can't run in the background", back); go("cmd appops set ${q(pkg)} RUN_ANY_IN_BACKGROUND ignore")?.also { forget(id) } } else go(back).also { if (it == null) forget(id) } }
     val oneCache get() = Build.VERSION.SDK_INT >= 34
-    suspend fun clearCache(pkg: String) = act { if (!oneCache) "Android 14 or newer is needed to clear one app." else go("pm clear --cache-only --user $me ${q(pkg)}") }
-    suspend fun clearCaches() = act { go("pm trim-caches 999999999999999") }
+    suspend fun clearCache(pkg: String) = act { if (!oneCache) "Android 14 or newer is needed to clear one app." else shell.run("timeout 25 pm clear --cache-only --user $me ${q(pkg)}").let { if (it.code == 124) "This phone doesn't clear one app at a time. Clear every app's cache, in Power tools, still works." else if (it.ok) null else it.why } }
+    suspend fun clearCaches() = act { shell.run("timeout 80 pm trim-caches 999999999999999").let { if (it.code == 124) "It's taking long, and goes on by itself." else if (it.ok) null else it.why } }
 
     // ---- settings ----
     private fun get(at: String) = at.split('/').let { (n, k) -> shell.run("settings get $n $k").let { if (!it.ok) null else it.text.trim() } }
