@@ -1,0 +1,62 @@
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 1935):   32% 5781/dex2oat: 26% user + 6.4% kernel / faults: 1563 minor
+E/ActivityManager( 1935):   21% 2151/com.android.systemui: 2.2% user + 19% kernel / faults: 80 minor
+E/ActivityManager( 1935):   18% 3299/com.google.android.dialer: 13% user + 4.6% kernel / faults: 1300 minor
+E/ActivityManager( 1935):   9% 1935/system_server: 5.1% user + 3.9% kernel / faults: 2492 minor
+E/ActivityManager( 1935):   7% 1587/android.hardware.audio@2.0-service: 1.5% user + 5.5% kernel
+E/ActivityManager( 1935):   5.4% 1608/audioserver: 1.7% user + 3.6% kernel / faults: 18 minor
+E/ActivityManager( 1935):   4.4% 2134/com.google.android.gms.persistent: 3.2% user + 1.1% kernel / faults: 1991 minor
+E/ActivityManager( 1935):   1.7% 1544/vold: 1.5% user + 0.1% kernel / faults: 16384 minor
+E/ActivityManager( 1935):   2.2% 1834/android.hardware.graphics.composer@2.1-service: 0% user + 2.2% kernel / faults: 4 minor
+E/ActivityManager( 1935):   1.1% 1603/android.hardware.sensors@1.0-service: 0.1% user + 1% kernel
+E/ActivityManager( 1935):   1% 2455/com.google.android.gms: 0.7% user + 0.2% kernel / faults: 127 minor
+E/ActivityManager( 1935):   0.9% 1783/mediaserver: 0.6% user + 0.2% kernel / faults: 154 minor
+E/ActivityManager( 1935):   0.7% 7/rcu_preempt: 0% user + 0.7% kernel
+E/ActivityManager( 1935):   0.6% 3464/com.uruj.launcher.debug: 0.3% user + 0.3% kernel / faults: 667 minor
+E/ActivityManager( 1935):   0.4% 1595/android.hardware.gatekeeper@1.0-service: 0.2% user + 0.1% kernel / faults: 8192 minor
+E/ActivityManager( 1935):   0.5% 5396/kworker/1:3: 0% user + 0.5% kernel
+E/ActivityManager( 1935):   0.4% 1788/media.codec: 0.3% user + 0% kernel / faults: 81 minor
+E/ActivityManager( 1935):   0.4% 2738/com.google.android.googlequicksearchbox:search: 0.2% user + 0.1% kernel / faults: 319 minor
+E/ActivityManager( 1935):   0.2% 3/ksoftirqd/0: 0% user + 0.2% kernel
+E/ActivityManager( 1935):   0.3% 2872/com.google.android.inputmethod.latin: 0.1% user + 0.1% kernel / faults: 693 minor
+E/ActivityManager( 1935):   0.2% 1532/logd: 0% user + 0.1% kernel / faults: 15 minor
+E/ActivityManager( 1935):   0.1% 1769/kworker/u5:2: 0% user + 0.1% kernel
+E/ActivityManager( 1935):   0.1% 1785/statsd: 0.1% user + 0% kernel
+E/ActivityManager( 1935):   0.1% 2296/com.android.phone: 0.1% user + 0% kernel / faults: 55 minor
+E/ActivityManager( 1935):   0% 16/kworker/u4:1: 0% user + 0% kernel
+E/ActivityManager( 1935):   0% 1526/kworker/0:1H: 0% user + 0% kernel
+E/ActivityManager( 1935):   0% 1533/servicemanager: 0% user + 0% kernel
+E/ActivityManager( 1935):   0% 1751/kworker/u5:0: 0% user + 0% kernel
+E/ActivityManager( 1935):   0% 1765/jbd2/dm-1-8: 0% user + 0% kernel
+E/ActivityManager( 1935):   0% 2247/wpa_supplicant: 0% user + 0% kernel
+E/ActivityManager( 1935):   0% 2599/com.google.process.gservices: 0% user + 0% kernel / faults: 177 minor
+E/ActivityManager( 1935):   0% 2733/com.google.process.gapps: 0% user + 0% kernel / faults: 126 minor
+E/ActivityManager( 1935):   0% 4037/android.process.media: 0% user + 0% kernel / faults: 25 minor
+E/ActivityManager( 1935):   0% 5525/com.google.android.youtube: 0% user + 0% kernel / faults: 63 minor
+E/ActivityManager( 1935):  +0% 6233/com.android.keychain: 0% user + 0% kernel
+E/ActivityManager( 1935): 95% TOTAL: 33% user + 60% kernel + 0.3% iowait + 0.8% softirq
+E/ActivityManager( 1935): CPU usage from 276ms to 761ms later (2026-12-23 20:45:30.717 to 2026-12-23 20:45:31.202):
+E/ActivityManager( 1935):   82% 1772/surfaceflinger: 7.8% user + 74% kernel / faults: 2 minor
+E/ActivityManager( 1935):     68% 1772/surfaceflinger: 5.8% user + 62% kernel
+E/ActivityManager( 1935):     5.8% 1849/sfEventThread: 3.9% user + 1.9% kernel
+E/ActivityManager( 1935):     3.9% 2009/Binder:1772_3: 0% user + 3.9% kernel
+E/ActivityManager( 1935):     1.9% 1847/DispSync: 0% user + 1.9% kernel
+E/ActivityManager( 1935):     1.9% 1848/appEventThread: 0% user + 1.9% kernel
+E/ActivityManager( 1935):     1.9% 2404/Binder:1772_5: 1.9% user + 0% kernel
+E/ActivityManager( 1935):   63% 1935/system_server: 17% user + 46% kernel / faults: 395 minor
+E/ActivityManager( 1935):     27% 1960/PowerManagerSer: 4.2% user + 23% kernel
+E/ActivityManager( 1935):     25% 1950/ActivityManager: 12% user + 12% kernel
+E/ActivityManager( 1935):     6.3% 2820/Binder:1935_E: 2.1% user + 4.2% kernel
+E/ActivityManager( 1935):     4.2% 1949/android.bg: 4.2% user + 0% kernel
+E/ActivityManager( 1935):     2.1% 1995/SensorService: 0% user + 2.1% kernel
+E/ActivityManager( 1935):   27% 5781/dex2oat: 23% user + 3.3% kernel / faults: 17 minor
+E/ActivityManager( 1935):     13% 6184/Compiler driver: 10% user + 3.3% kernel
+E/ActivityManager( 1935):     10% 5781/dex2oat: 10% user + 0% kernel
+E/ActivityManager( 1935):   13% 2151/com.android.systemui: 0% user + 13% kernel
+E/ActivityManager( 1935):     13% 2397/RenderThread: 0% user + 13% kernel
+E/ActivityManager( 1935):   12% 3299/com.google.android.dialer: 10% user + 2.5% kernel / faults: 8 minor
+E/ActivityManager( 1935):     12% 3438/DialerExecutors: 12% user + 0% kernel
+E/ActivityManager( 1935):   4.2% 1834/android.hardware.graphics.composer@2.1-service: 4.2% user + 0% kernel / faults: 1 minor
+E/ActivityManager( 1935):     4.2% 1874/HwBinder:1834_2: 2.1% user + 2.1% kernel
+E/ActivityManager( 1935):   1.9% 1597/android.hardwar
