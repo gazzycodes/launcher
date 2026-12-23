@@ -69,7 +69,7 @@ class FilmTest : Walk() {
     private fun key(n: String) = desk.apps.all.value!!.first { it.name == n }.key
     private fun demo(c: String, a: String = "") = sh("am broadcast -a com.android.systemui.demo -e command $c $a")
     /** The phone's clock, held at a good moment. */
-    private fun clock(h: Int, m: Int, s: Int = 1) { sh("date -s \"2026-12-20 %02d:%02d:%02d\"".format(h, m, s)); demo("clock", "-e hhmm %02d%02d".format(h, m)) }
+    private fun clock(h: Int, m: Int, s: Int = 1) { sh("date 1220%02d%02d2026.%02d".format(h, m, s)); demo("clock", "-e hhmm %02d%02d".format(h, m)) }
     @Suppress("UNCHECKED_CAST") private fun <T> inside(n: String) = Desk::class.java.getDeclaredField(n).apply { isAccessible = true }.get(desk) as MutableStateFlow<T>
     private val quick get() = inside<Map<String, Reading>>("quick"); private val late get() = inside<Map<String, Reading>>("slow")
     private var badges = mapOf("app.demo.messages" to 3, "app.demo.mail" to 12, "app.demo.tasks" to 1); private var notes = emptyList<Note>()
