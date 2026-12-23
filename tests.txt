@@ -1,0 +1,78 @@
+
+com.uruj.launcher.DayTest:
+Error in c_openedFromSearch(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+opened with the keyboard's own button: home looks different: 47%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+Error in f_everyWayToOpen(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+home with the edge panel open: left over: [edge panel]
+swipe home with the edge panel open: home looks different: 37%
+home with the ring's card open: home looks different: 38%
+home pressed on home with the card open: home looks different: 38%
+home with the shade open: home's buttons aren't there
+swipe home with the shade open: home's buttons aren't there
+home while answering in the shade: the keyboard is up
+opened from a notification: home looks different: 38%
+home on home with the shade open: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+Error in g_appsComeAndGo(com.uruj.launcher.DayTest):
+java.lang.AssertionError: an update puts nothing out of place on home expected:<[com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.google.android.apps.maps/com.google.android.maps.MapsActivity#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.calendar/com.android.calendar.AllInOneActivity#0, com.android.settings/com.android.settings.Settings#0, com.google.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.google.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.LauncherActivity#0, com.android.stk/com.android.stk.StkMain#0, com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity#0]> but was:<[com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.calendar/com.android.calendar.AllInOneActivity#0, com.android.settings/com.android.settings.Settings#0, com.google.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.google.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.LauncherActivity#0, com.android.stk/com.android.stk.StkMain#0, com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity#0]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.DayTest.g_appsComeAndGo(DayTest.kt:79)
+
+Error in i_backEverywhere(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+back button from Scenes: still open: Style(page=com.uruj.launcher.ui.Page$Dials@12a8383, from=com.uruj.launcher.Panel$None@15ac21f, entry=com.uruj.launcher.ui.Page$Dials@12a8383) over null at 0.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+
+Time: 388.373
+There were 5 failures:
+1) c_openedFromSearch(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+opened with the keyboard's own button: home looks different: 47%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+2) f_everyWayToOpen(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+home with the edge panel open: left over: [edge panel]
+swipe home with the edge panel open: home looks different: 37%
+home with the ring's card open: home looks different: 38%
+home pressed on home with the card open: home looks different: 38%
+home with the shade open: home's buttons aren't there
+swipe home with the shade open: home's buttons aren't there
+home while answering in the shade: the keyboard is up
+opened from a notification: home looks different: 38%
+home on home with the shade open: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+3) g_appsComeAndGo(com.uruj.launcher.DayTest)
+java.lang.AssertionError: an update puts nothing out of place on home expected:<[com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.google.android.apps.maps/com.google.android.maps.MapsActivity#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.calendar/com.android.calendar.AllInOneActivity#0, com.android.settings/com.android.settings.Settings#0, com.google.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.google.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.LauncherActivity#0, com.android.stk/com.android.stk.StkMain#0, com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity#0]> but was:<[com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.calendar/com.android.calendar.AllInOneActivity#0, com.android.settings/com.android.settings.Settings#0, com.google.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.google.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.LauncherActivity#0, com.android.stk/com.android.stk.StkMain#0, com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity#0]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.DayTest.g_appsComeAndGo(DayTest.kt:79)
+4) i_backEverywhere(com.uruj.launcher.DayTest)
+java.lang.AssertionError: "Apps" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Walk.list(Walk.kt:74)
+	at com.uruj.launcher.DayTest.i_backEverywhere(DayTest.kt:96)
+5) i_backEverywhere(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+back button from Scenes: still open: Style(page=com.uruj.launcher.ui.Page$Dials@12a8383, from=com.uruj.launcher.Panel$None@15ac21f, entry=com.uruj.launcher.ui.Page$Dials@12a8383) over null at 0.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+FAILURES!!!
+Tests run: 4,  Failures: 5
+
+
