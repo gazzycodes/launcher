@@ -1,0 +1,31 @@
+
+com.uruj.launcher.OldKeys:
+Error in walk(com.uruj.launcher.OldKeys):
+java.lang.AssertionError: 
+34 swipe, typing in the list: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, searched app 2: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, plain app after that: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, chat after that: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, chat, keyboard closed: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, chat, screen off and on: KEYBOARD UP front=com.uruj.launcher.debug
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.OldKeys.walk(OldKeys.kt:29)
+
+
+Time: 324.526
+There was 1 failure:
+1) walk(com.uruj.launcher.OldKeys)
+java.lang.AssertionError: 
+34 swipe, typing in the list: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, searched app 2: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, plain app after that: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, chat after that: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, chat, keyboard closed: KEYBOARD UP front=com.uruj.launcher.debug
+34 swipe, chat, screen off and on: KEYBOARD UP front=com.uruj.launcher.debug
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.OldKeys.walk(OldKeys.kt:29)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
