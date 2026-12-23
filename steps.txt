@@ -1,0 +1,3 @@
+--------- beginning of main
+12-23 20:07:50.382 I/TestRunner( 2261): run started: 2 tests
+12-23 20:07:50.385 I/TestRunner( 2261): started: c_rushOne(com.uruj.launcher.RushTest)

@@ -1,0 +1,93 @@
+--------- beginning of crash
+E/AndroidRuntime( 1520): FATAL EXCEPTION: FinalizerWatchdogDaemon
+E/AndroidRuntime( 1520): Process: com.google.android.apps.wellbeing, PID: 1520
+E/AndroidRuntime( 1520): java.util.concurrent.TimeoutException: android.app.job.JobParameters$JobCleanupCallback timed out after 10 seconds
+E/AndroidRuntime( 1520): 	at android.os.BinderProxy.transactNative(Native Method)
+E/AndroidRuntime( 1520): 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+E/AndroidRuntime( 1520): 	at android.app.job.IJobCallback$Stub$Proxy.handleAbandonedJob(IJobCallback.java:563)
+E/AndroidRuntime( 1520): 	at android.app.job.JobParameters$JobCleanupCallback.run(JobParameters.java:833)
+E/AndroidRuntime( 1520): 	at jdk.internal.ref.CleanerImpl$PhantomCleanableRef.performCleanup(CleanerImpl.java:212)
+E/AndroidRuntime( 1520): 	at jdk.internal.ref.PhantomCleanable.clean(PhantomCleanable.java:133)
+E/AndroidRuntime( 1520): 	at java.lang.Daemons$FinalizerDaemon.doClean(Daemons.java:405)
+E/AndroidRuntime( 1520): 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:375)
+E/AndroidRuntime( 1520): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:352)
+E/AndroidRuntime( 1520): 	at java.lang.Daemons$Daemon.run(Daemons.java:132)
+E/AndroidRuntime( 1520): 	at java.lang.Thread.run(Thread.java:1119)
+E/AndroidRuntime( 2698): FATAL EXCEPTION: FinalizerWatchdogDaemon
+E/AndroidRuntime( 2698): Process: com.android.providers.calendar, PID: 2698
+E/AndroidRuntime( 2698): java.util.concurrent.TimeoutException: android.app.job.JobParameters$JobCleanupCallback timed out after 10 seconds
+E/AndroidRuntime( 2698): 	at android.os.BinderProxy.transactNative(Native Method)
+E/AndroidRuntime( 2698): 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+E/AndroidRuntime( 2698): 	at android.app.job.IJobCallback$Stub$Proxy.handleAbandonedJob(IJobCallback.java:563)
+E/AndroidRuntime( 2698): 	at android.app.job.JobParameters$JobCleanupCallback.run(JobParameters.java:833)
+E/AndroidRuntime( 2698): 	at jdk.internal.ref.CleanerImpl$PhantomCleanableRef.performCleanup(CleanerImpl.java:212)
+E/AndroidRuntime( 2698): 	at jdk.internal.ref.PhantomCleanable.clean(PhantomCleanable.java:133)
+E/AndroidRuntime( 2698): 	at java.lang.Daemons$FinalizerDaemon.doClean(Daemons.java:405)
+E/AndroidRuntime( 2698): 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:375)
+E/AndroidRuntime( 2698): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:352)
+E/AndroidRuntime( 2698): 	at java.lang.Daemons$Daemon.run(Daemons.java:132)
+E/AndroidRuntime( 2698): 	at java.lang.Thread.run(Thread.java:1119)
+E/AndroidRuntime( 2646): FATAL EXCEPTION: main
+E/AndroidRuntime( 2646): Process: com.google.android.apps.wallpaper, PID: 2646
+E/AndroidRuntime( 2646): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 3165): FATAL EXCEPTION: lowpool[8]
+E/AndroidRuntime( 3165): Process: com.google.android.gms.persistent, PID: 3165
+E/AndroidRuntime( 3165): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 3165): FATAL EXCEPTION: main
+E/AndroidRuntime( 3165): Process: com.google.android.gms.persistent, PID: 3165
+E/AndroidRuntime( 3165): DeadSystemException: The system died; earlier logs will point to the root cause
+--------- beginning of main
+E/ActivityManager(  624): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager(  624): java.lang.Throwable
+E/ActivityManager(  624): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager(  624): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  624): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  624): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  624): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  624): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  624): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  624): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  624): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  624): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  624): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  624): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  624): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  624): Unable to freeze binder for 2596: -11
+E/ActivityManager(  624): ANR in com.google.android.gms.persistent
+E/ActivityManager(  624): PID: 1357
+E/ActivityManager(  624): Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  624): ErrorId: 9c1b07f8-7db5-4194-8489-73c941d8780d
+E/ActivityManager(  624): Frozen: false
+E/ActivityManager(  624): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  624): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  624): some avg10=2.00 avg60=1.65 avg300=0.48 total=1731171
+E/ActivityManager(  624): full avg10=0.39 avg60=0.12 avg300=0.02 total=268499
+E/ActivityManager(  624): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  624): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  624): some avg10=89.91 avg60=49.43 avg300=13.81 total=46038825
+E/ActivityManager(  624): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  624): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  624): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  624): some avg10=19.31 avg60=14.88 avg300=4.51 total=15312420
+E/ActivityManager(  624): full avg10=0.06 avg60=1.42 avg300=0.64 total=2459260
+E/ActivityManager(  624): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  624): 
+E/ActivityManager(  624): CPU usage from 40780ms to -1ms ago (2026-12-23 20:07:16.526 to 2026-12-23 20:07:57.307):
+E/ActivityManager(  624):   36% 527/surfaceflinger: 1% user + 35% kernel / faults: 2660 minor
+E/ActivityManager(  624):   24% 624/system_server: 18% user + 5.4% kernel / faults: 104900 minor 541 major
+E/ActivityManager(  624):   10% 499/android.hardware.graphics.composer3-service.ranchu: 0.3% user + 9.7% kernel / faults: 24 minor
+E/ActivityManager(  624):   4.1% 595/logcat: 0.1% user + 3.9% kernel / faults: 5 minor
+E/ActivityManager(  624):   1.2% 468/android.hardware.graphics.allocator-service.ranchu: 0% user + 1.1% kernel / faults: 6 minor
+E/ActivityManager(  624):   1% 209/logd: 0.2% user + 0.7% kernel / faults: 2006 minor
+E/ActivityManager(  624):   0.9% 43/kswapd0: 0% user + 0.9% kernel
+E/ActivityManager(  624):   0.8% 212/servicemanager: 0.1% user + 0.6% kernel / faults: 15 minor
+E/ActivityManager(  624):   0.7% 81/kworker/1:8H-kverityd: 0% user + 0.7% kernel
+E/ActivityManager(  624):   0.6% 82/kworker/1:9H-kverityd: 0% user + 0.6% kernel
+E/ActivityManager(  624): 99% TOTAL: 39% user + 59% kernel + 0.1% iowait + 1.4% softirq
+E/ActivityManager(  624): CPU usage from 73856ms to 73856ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  624): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  624): Unable to freeze binder for 3488: -11
+--------- beginning of crash
+F/libc    (  240): Unwind request: crash_dump helper failed to exec, or was killed
+F/libc    (  240): Unwind request: crash_dump helper failed to exec, or was killed
