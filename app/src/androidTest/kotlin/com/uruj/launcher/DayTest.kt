@@ -11,6 +11,9 @@ import org.junit.Assert.*
 import org.junit.runner.RunWith
 import org.junit.runners.MethodSorters
 
+/** Kept apart, because older Androids don't have it and look at every type a test names. */
+private object Tongue { fun speak(c: android.content.Context, tag: String) { c.getSystemService(android.app.LocaleManager::class.java)!!.applicationLocales = android.os.LocaleList.forLanguageTags(tag) } }
+
 /** An ordinary day on the phone: leave home in every usual way, come back in every usual way, and find a clean home each time. */
 @RunWith(AndroidJUnit4::class) @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class DayTest : Walk() {
@@ -86,7 +89,7 @@ class DayTest : Walk() {
             typing(); sh("cmd uimode night yes"); Thread.sleep(1200); button(); clean("dark mode while typing"); sh("cmd uimode night no"); Thread.sleep(800)
             sh("settings put system font_scale 1.3"); Thread.sleep(2000); pages("text-130"); sh("settings put system font_scale 2.0"); Thread.sleep(2000); pages("text-200"); sh("settings put system font_scale 1.0"); Thread.sleep(2000); clean("text size back to normal")
             val dpi = sh("wm density").filter { it.isDigit() || it == ' ' }.trim().substringBefore(' ').toInt(); sh("wm density ${dpi * 6 / 5}"); Thread.sleep(3000); pages("bigger"); sh("wm density reset"); Thread.sleep(3000); clean("display size back to normal")
-            if (sdk >= 33) { val m = ctx.getSystemService(android.app.LocaleManager::class.java)!!; for (l in listOf("ur", "hi", "de")) { ui { m.applicationLocales = android.os.LocaleList.forLanguageTags(l) }; Thread.sleep(2500); pages("language-$l") }; ui { m.applicationLocales = android.os.LocaleList.getEmptyLocaleList() }; Thread.sleep(2500); button(); clean("language back") }
+            if (sdk >= 33) { for (l in listOf("ur", "hi", "de")) { ui { Tongue.speak(ctx, l) }; Thread.sleep(2500); pages("language-$l") }; ui { Tongue.speak(ctx, "") }; Thread.sleep(2500); button(); clean("language back") }
         } finally { sh("cmd uimode night no"); sh("settings put system font_scale 1.0"); sh("wm density reset") }
     }
     /** The phone's own back, on every page there is, one step at a time until home. */
