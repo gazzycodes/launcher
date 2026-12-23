@@ -89,7 +89,7 @@ class MainActivity : ComponentActivity() {
     private var low = -1f; private var high = 0f
     override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { val took = super.dispatchTouchEvent(e); if (!started) return took
         when (e.actionMasked) { android.view.MotionEvent.ACTION_DOWN -> { low = if (e.y > frame.height - gestureEdge()) e.y else -1f; high = e.y }; android.view.MotionEvent.ACTION_MOVE -> high = minOf(high, e.y)
-            android.view.MotionEvent.ACTION_CANCEL -> { val p = panel; if (low >= 0 && low - minOf(high, e.y) > 16 * resources.displayMetrics.density && p !is Panel.None && p !is Panel.Deck && p !is Panel.Setup && p !is Panel.Permit) { if (p is Panel.All || p is Panel.Board || p is Panel.Shade || p is Panel.Hold || p is Panel.InFolder) goHome() else window.decorView.postDelayed({ if (panel == p && hasWindowFocus()) goHome() }, 1200) }; low = -1f } }
+            android.view.MotionEvent.ACTION_CANCEL -> { val p = panel; if (low >= 0 && low - minOf(high, e.y) > 8 * resources.displayMetrics.density && p !is Panel.None && p !is Panel.Deck && p !is Panel.Setup && p !is Panel.Permit) { if (p is Panel.All || p is Panel.Board || p is Panel.Shade || p is Panel.Hold || p is Panel.InFolder) goHome() else window.decorView.postDelayed({ if (panel == p && hasWindowFocus()) goHome() }, 1200) }; low = -1f } }
         return took }
     /** How high the strip at the bottom is that belongs to Android's own swipes. */
     @Suppress("DEPRECATION") private fun gestureEdge() = if (Build.VERSION.SDK_INT >= 30) frame.rootWindowInsets?.getInsets(WindowInsets.Type.mandatorySystemGestures())?.bottom ?: 0 else if (Build.VERSION.SDK_INT >= 29) frame.rootWindowInsets?.mandatorySystemGestureInsets?.bottom ?: 0 else 0
