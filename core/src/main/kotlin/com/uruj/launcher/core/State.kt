@@ -120,6 +120,8 @@ data class Prefs(
     /** The launcher's own notification shade, on home and over other apps. */
     val shade: Boolean = false,
 ) {
+    /** These settings, with how things look and what they hold taken from [o]. For undo. */
+    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim)
     fun edge(home: List<String>) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) }.take(6) + listOf("tool:shot", "tool:quick", "tool:lock"))
     companion object { const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
 }
@@ -141,11 +143,13 @@ data class HomeState(
     /** Moved pieces, by layout and piece: "9/clock". A layout keeps its own, so changing layouts and back loses nothing. */
     val nudges: Map<String, Nudge> = emptyMap(),
     val prefs: Prefs = Prefs(),
+    /** How pieces outside home look, where someone changed them. */
+    val pieces: Map<String, Piece> = emptyMap(),
     val setupDone: Boolean = false,
 ) {
     /** What one step of undo brings back. */
-    val style get() = Style(look, own, clockColor, home, folders, scenes, nudges)
-    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes, nudges = s.nudges)
+    val style get() = Style(look, own, clockColor, home, folders, scenes, nudges, pieces, prefs)
+    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes, nudges = s.nudges, pieces = s.pieces, prefs = s.prefs?.let { prefs.dressed(it) } ?: prefs)
     /** Home as it is while the scene [id] is on. */
     fun seen(id: String?): HomeState { val c = scenes.find { it.id == id } ?: return this; return copy(look = c.look, home = c.home ?: home) }
     /** A change made while the scene [id] is on. Its look, and its own apps if it has any, change in the scene; the everyday home stays as it was. */
@@ -183,10 +187,9 @@ data class HomeState(
         fun read(text: String): HomeState? = runCatching { json.decodeFromString<HomeState>(text).safe().let { s -> if (s.version >= SAVED) s.copy(version = 1) else s.copy(prefs = s.prefs.copy(gestures = s.prefs.gestures.let { g -> if (g["double"] == "none") g + ("double" to "lock") else g })) } }.getOrNull()
         fun write(s: HomeState): String = json.encodeToString(s.copy(version = SAVED))
     }
-    private fun Look.safe() = Look(d.coerceIn(0, 127), e.coerceIn(0, 127), s.coerceIn(0, 127), seed and 65535, pins.filter { (k, v) -> k in ShareCode.PINS && v in 0..63 })
-    private fun safe() = copy(look = look.safe(), saved = saved.map { it.safe() }, scenes = scenes.map { it.copy(look = it.look.safe()) })
+    private fun safe() = copy(look = look.safe(), pieces = pieces.mapValues { it.value.safe() }, saved = saved.map { it.safe() }, scenes = scenes.map { it.copy(look = it.look.safe()) })
 }
-@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>, val scenes: List<Scene> = emptyList(), val nudges: Map<String, Nudge> = emptyMap())
+@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>, val scenes: List<Scene> = emptyList(), val nudges: Map<String, Nudge> = emptyMap(), val pieces: Map<String, Piece> = emptyMap(), val prefs: Prefs? = null)
 
 /** The looks to start from, chosen to sit far apart. */
 object ReadyLooks {
@@ -201,3 +204,5 @@ object ReadyLooks {
     )
     val DECK = ALL.take(8)
 }
+
+internal fun Look.safe() = Look(d.coerceIn(0, 127), e.coerceIn(0, 127), s.coerceIn(0, 127), seed and 65535, pins.filter { (k, v) -> k in ShareCode.PINS && v in 0..63 })

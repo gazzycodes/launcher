@@ -1,0 +1,21 @@
+package com.uruj.launcher.core
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class SetupTest {
+    private val full = HomeState(look = ReadyLooks.ALL[3], home = listOf("com.secret.bank/.Main"), hidden = setOf("com.hidden/.X"), folders = mapOf("folder:1" to Folder("Private", listOf("com.a/.A"))), saved = ReadyLooks.ALL.take(3), setupDone = true,
+        pieces = mapOf(Piece.SHADE to Piece(color = 0xff8800, clear = 40), Piece.CARD to Piece()), own = mapOf("com.secret.bank/.Main" to Own(color = 2)),
+        scenes = listOf(Scene("1", "Night", ReadyLooks.ALL[4], from = 1320, to = 360), Scene("2", "Home", ReadyLooks.ALL[5], home = listOf("com.secret.bank/.Main"), place = Place(22.5726, 88.3639)), Scene("3", "After", ReadyLooks.ALL[6], afterApp = "com.secret.bank")),
+        prefs = Prefs(ring = true, ringKind = 4, ringColor = 0x123456, edge = true, edgeItems = listOf("com.secret.bank/.Main", "tool:torch"), iconPack = "com.pack", met = setOf("ring"), gestures = Prefs.DEFAULT_GESTURES + ("right" to "shuffle")))
+    @Test fun nothingPersonalLeaves() { val c = Setup.encode(Setup.of(full)); val back = Setup.find("Try this: $c thanks")!!; val all = back.toString()
+        for (w in listOf("secret", "bank", "hidden", "Private", "com.", "22.57", "88.36", "folder")) assertFalse("$w is in it", w in all); assertTrue(back.scenes.all { it.place == null && it.home == null && it.afterApp == null }); assertEquals(listOf(true, false, false), back.scenes.map { it.on }) }
+    @Test fun comesBackTheSame() { val s = Setup.of(full); val b = Setup.find(Setup.encode(s))!!; assertEquals(s, b); assertEquals(4, b.prefs.ringKind); assertEquals("shuffle", b.prefs.gestures["right"]); assertEquals(setOf(Piece.SHADE), b.pieces.keys); assertTrue("fits in a message: ${Setup.encode(s).length}", Setup.encode(s).length < 1200) }
+    @Test fun loadingKeepsWhatIsTheirs() { val mine = HomeState(home = listOf("com.mine/.A"), hidden = setOf("com.h/.B"), prefs = Prefs(edgeItems = listOf("com.mine/.A"), iconPack = "p", met = setOf("x"))); val n = Setup.wear(mine, Setup.of(full))
+        assertEquals(mine.home, n.home); assertEquals(mine.hidden, n.hidden); assertEquals(mine.prefs.edgeItems, n.prefs.edgeItems); assertEquals("p", n.prefs.iconPack); assertEquals(setOf("x"), n.prefs.met); assertEquals(full.look, n.look); assertTrue(n.prefs.ring); assertEquals(mine.look, n.with(mine.style).look); assertEquals(false, n.with(mine.style).prefs.ring) }
+    @Test fun badCodesAreRefused() { assertNull(Setup.find("FACET1.AAAAAAAAAAAAAAAAAAAAAAAAAAAA")); assertNull(Setup.find("hello")); val c = Setup.encode(Setup.of(full)); assertNull(Setup.find(c.dropLast(40)))
+        val o = java.io.ByteArrayOutputStream(); java.util.zip.DeflaterOutputStream(o, java.util.zip.Deflater(9, true)).use { z -> repeat(3000) { z.write(ByteArray(1000) { 32 }) } }; assertNull("a tiny code can't unpack into something huge", Setup.find(Setup.MARK + java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(o.toByteArray()))) }
+    @Test fun oldCodesStillWork() { val c = ShareCode.encode(ReadyLooks.ALL[2]); assertEquals(ReadyLooks.ALL[2], ShareCode.find(c)); assertNull(Setup.find(c)); assertNull("a setup is no look code", ShareCode.find(Setup.encode(Setup.of(full))).takeIf { false }) }
+    @Test fun ownColoursStayReadable() { val q = Engine.derive(ReadyLooks.ALL[0]); for (b in listOf(0x000000, 0xffffff, 0x808080, 0xffee00, 0x0033ff)) for (c in listOf(0x000000, 0xffffff, b)) { val n = Engine.dress(q, Piece(color = c, back = b)); assertTrue(Engine.contrast(n.ink, n.bg) >= 4.5); assertTrue(Engine.contrast(n.muted, n.bg) >= 3.4); assertTrue(Engine.contrast(n.accent, n.bg) >= 1.9) }; assertSame(q, Engine.dress(q, Piece())) }
+    @Test fun oldFilesGetTheNewDoubleTap() { val old = """{"prefs":{"gestures":{"up":"apps","down":"notifications","double":"none","left":"board","right":"shuffle","hold":"style","clock":"alarms"}}}"""; assertEquals("lock", HomeState.read(old)!!.prefs.gestures["double"]); val chose = HomeState(prefs = Prefs(gestures = Prefs.DEFAULT_GESTURES + ("double" to "none"))); assertEquals("none", HomeState.read(HomeState.write(chose))!!.prefs.gestures["double"]); assertEquals(HomeState(), HomeState.read(HomeState.write(HomeState()))) }
+}

@@ -185,6 +185,13 @@ object Engine {
     private val LAYOUT_CLOCK = intArrayOf(0, 0, 1, 1, 1, 3, 0, 1, 0, 4, 5)
     private val OTHER_CLOCK = intArrayOf(2, 3, 1, 6, 0, 3, 2, 0, 6, 5, 4)
 
+    /** The look as one piece wears it: the same rules for readable text, with that piece's own colours and corners. What [p] leaves out follows the look. */
+    fun dress(q: Derived, p: Piece?): Derived { if (p == null || p.isPlain) return q
+        val bg = p.back ?: q.bg; var ink = if (p.back == null) q.ink else if (contrast(q.ink, bg) >= 5.5) q.ink else on(bg, 0xffffff, 0x0b0b0b); if (contrast(ink, bg) < 5.5) ink = on(bg, 0xffffff, 0x0b0b0b)
+        var accent = p.color ?: q.accent; for (i in 0 until 10) { if (contrast(accent, bg) >= 2.0) break; accent = mix(accent, ink, .18) }; var second = q.second; for (i in 0 until 10) { if (contrast(second, bg) >= 1.8) break; second = mix(second, ink, .15) }
+        var muted = mix(ink, bg, .38); for (i in 0 until 8) { if (contrast(muted, bg) >= 4.5) break; muted = mix(muted, ink, .25) }
+        val s = p.shape?.let { it.coerceIn(0, 127) / 127.0 }; return Derived(q.d, q.e, q.s, q.seed, q.layout, q.palette, q.font, q.wall, q.icon, q.clock, bg, ink, accent, second, muted, safeMix(bg, ink, .1, ink, 5.0), safeMix(bg, accent, .15, ink, 4.5), q.spectrum, lum(bg) < .2, on(accent, bg, ink), if (s == null) q.shape else shape(s), q.stroke, if (s == null) q.roundCaps else s < .62, q.clockSize, q.iconSize, q.textSize, q.labels, q.living, q.ms, q.bounce) }
+
     fun derive(k: Look): Derived {
         val d = k.d / 127.0; val e = k.e / 127.0; val s = k.s / 127.0; val seed = k.seed; val p = k.pins
         fun has(key: String, n: Int) = p[key]?.takeIf { it in 0 until n }
