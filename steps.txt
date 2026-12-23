@@ -1,0 +1,250 @@
+--------- beginning of main
+12-23 09:15:03.443 I/TestRunner( 3424): run started: 4 tests
+12-23 09:15:03.444 I/TestRunner( 3424): started: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-23 09:15:34.454 I/Tour    ( 3424): good opened from search, home button
+12-23 09:15:48.220 I/Tour    ( 3424): good opened from search, back
+12-23 09:16:02.176 I/Tour    ( 3424): good opened from search, swipe home
+12-23 09:16:28.272 I/Tour    ( 3424): BAD opened with the keyboard's own button: home looks different: 47%
+12-23 09:16:29.489 E/TestRunner( 3424): failed: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-23 09:16:29.490 E/TestRunner( 3424): ----- begin exception -----
+12-23 09:16:29.490 E/TestRunner( 3424): java.lang.AssertionError: 
+12-23 09:16:29.490 E/TestRunner( 3424): opened with the keyboard's own button: home looks different: 47%
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at com.uruj.launcher.Walk.all(Walk.kt:61)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 09:16:29.490 E/TestRunner( 3424): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 09:16:29.490 E/TestRunner( 3424): ----- end exception -----
+12-23 09:16:29.492 I/TestRunner( 3424): finished: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-23 09:16:30.560 I/TestRunner( 3424): started: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-23 09:16:42.100 I/Tour    ( 3424): good opened from the list
+12-23 09:16:49.452 I/Tour    ( 3424): good opened from home
+12-23 09:16:58.151 I/Tour    ( 3424): good opened from a folder
+12-23 09:17:20.247 I/Tour    ( 3424): BAD home with the edge panel open: left over: [edge panel]
+12-23 09:17:51.060 I/Tour    ( 3424): BAD swipe home with the edge panel open: home looks different: 37%
+12-23 09:18:04.415 I/Tour    ( 3424): BAD home with the ring's card open: home looks different: 38%
+12-23 09:18:16.420 I/Tour    ( 3424): BAD home pressed on home with the card open: home looks different: 38%
+12-23 09:18:31.385 I/Tour    ( 3424): BAD home with the shade open: home's buttons aren't there
+12-23 09:18:51.971 I/Tour    ( 3424): BAD swipe home with the shade open: home's buttons aren't there
+12-23 09:19:14.671 I/Tour    ( 3424): BAD home while answering in the shade: the keyboard is up
+12-23 09:19:37.988 I/Tour    ( 3424): BAD opened from a notification: home looks different: 38%
+12-23 09:19:49.427 I/Tour    ( 3424): BAD home on home with the shade open: home looks different: 38%
+12-23 09:19:59.600 I/Tour    ( 3424): good a widget on home
+12-23 09:20:01.260 E/TestRunner( 3424): failed: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-23 09:20:01.261 E/TestRunner( 3424): ----- begin exception -----
+12-23 09:20:01.261 E/TestRunner( 3424): java.lang.AssertionError: 
+12-23 09:20:01.261 E/TestRunner( 3424): home with the edge panel open: left over: [edge panel]
+12-23 09:20:01.261 E/TestRunner( 3424): swipe home with the edge panel open: home looks different: 37%
+12-23 09:20:01.261 E/TestRunner( 3424): home with the ring's card open: home looks different: 38%
+12-23 09:20:01.261 E/TestRunner( 3424): home pressed on home with the card open: home looks different: 38%
+12-23 09:20:01.261 E/TestRunner( 3424): home with the shade open: home's buttons aren't there
+12-23 09:20:01.261 E/TestRunner( 3424): swipe home with the shade open: home's buttons aren't there
+12-23 09:20:01.261 E/TestRunner( 3424): home while answering in the shade: the keyboard is up
+12-23 09:20:01.261 E/TestRunner( 3424): opened from a notification: home looks different: 38%
+12-23 09:20:01.261 E/TestRunner( 3424): home on home with the shade open: home looks different: 38%
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at com.uruj.launcher.Walk.all(Walk.kt:61)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 09:20:01.261 E/TestRunner( 3424): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 09:20:01.261 E/TestRunner( 3424): ----- end exception -----
+12-23 09:20:01.264 I/TestRunner( 3424): finished: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-23 09:20:02.067 I/TestRunner( 3424): started: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 09:20:20.811 E/TestRunner( 3424): failed: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 09:20:20.813 E/TestRunner( 3424): ----- begin exception -----
+12-23 09:20:20.813 E/TestRunner( 3424): java.lang.AssertionError: an update puts nothing out of place on home expected:<[com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.google.android.apps.maps/com.google.android.maps.MapsActivity#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.calendar/com.android.calendar.AllInOneActivity#0, com.android.settings/com.android.settings.Settings#0, com.google.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.google.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.android.stk/com.android.stk.StkMain#0, com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity#0]> but was:<[com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.calendar/com.android.calendar.AllInOneActivity#0, com.android.settings/com.android.settings.Settings#0, com.google.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.google.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.android.stk/com.android.stk.StkMain#0, com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity#0]>
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.Assert.failNotEquals(Assert.java:835)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.Assert.assertEquals(Assert.java:120)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at com.uruj.launcher.DayTest.g_appsComeAndGo(DayTest.kt:79)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 09:20:20.813 E/TestRunner( 3424): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 09:20:20.813 E/TestRunner( 3424): ----- end exception -----
+12-23 09:20:20.815 I/TestRunner( 3424): finished: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 09:20:21.494 I/TestRunner( 3424): started: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 09:20:44.473 I/Tour    ( 3424): good back button from Explore
+12-23 09:20:53.389 I/Tour    ( 3424): good back button from Finished sets
+12-23 09:21:02.360 I/Tour    ( 3424): good back button from Gestures
+12-23 09:21:11.204 I/Tour    ( 3424): good back button from Icons and badges
+12-23 09:21:24.589 I/Tour    ( 3424): BAD back button from Scenes: still open: Style(page=com.uruj.launcher.ui.Page$Dials@5452bb6, from=com.uruj.launcher.Panel$None@a57ceed, entry=com.uruj.launcher.ui.Page$Dials@5452bb6) over null at 0.0
+12-23 09:21:31.746 E/TestRunner( 3424): failed: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 09:21:31.747 E/TestRunner( 3424): ----- begin exception -----
+12-23 09:21:31.747 E/TestRunner( 3424): java.lang.AssertionError: "Apps" isn't on screen
+12-23 09:21:31.747 E/TestRunner( 3424): 	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at com.uruj.launcher.Walk.list(Walk.kt:74)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at com.uruj.launcher.DayTest.i_backEverywhere(DayTest.kt:96)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 09:21:31.747 E/TestRunner( 3424): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 09:21:31.747 E/TestRunner( 3424): ----- end exception -----
+12-23 09:21:31.749 E/TestRunner( 3424): failed: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 09:21:31.750 E/TestRunner( 3424): ----- begin exception -----
+12-23 09:21:31.750 E/TestRunner( 3424): java.lang.AssertionError: 
+12-23 09:21:31.750 E/TestRunner( 3424): back button from Scenes: still open: Style(page=com.uruj.launcher.ui.Page$Dials@5452bb6, from=com.uruj.launcher.Panel$None@a57ceed, entry=com.uruj.launcher.ui.Page$Dials@5452bb6) over null at 0.0
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at com.uruj.launcher.Walk.all(Walk.kt:61)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 09:21:31.750 E/TestRunner( 3424): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 09:21:31.750 E/TestRunner( 3424): ----- end exception -----
+12-23 09:21:31.752 I/TestRunner( 3424): finished: i_backEverywhere(com.uruj.launcher.DayTest)
+12-23 09:21:32.581 I/TestRunner( 3424): run finished: 4 tests, 5 failed, 0 ignored
