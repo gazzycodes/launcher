@@ -28,16 +28,16 @@ import kotlin.math.*
  */
 class Over(private val s: Hands) {
     private val desk = (s.application as LauncherApp).desk; private val scope = MainScope(); private val wm = s.service(WindowManager::class.java); private val d = s.resources.displayMetrics.density
-    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
-    private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; fold(); shut(); fit() }; Intent.ACTION_SCREEN_ON -> { on = true; fit() } } } }
+    private var strip: View? = null; private var panel: EdgePanel? = null; private var ring: RingView? = null; private var island: Island? = null; private var top: View? = null; private var shade: ShadeWindow? = null; private var on = true; private var listening = false; private val minis by lazy { Minis(desk) }
+    private val screen = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_SCREEN_OFF -> { on = false; fold(); shut(); shade?.gone(); fit() }; Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> { on = true; fit() } } } }
     private val power = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { when (i?.action) { Intent.ACTION_BATTERY_CHANGED -> ring?.level(i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1).toFloat()); Intent.ACTION_POWER_CONNECTED -> ring?.sweep() } } }
 
     fun start() {
-        on = s.service(PowerManager::class.java).isInteractive; s.registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) })
-        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
+        on = s.service(PowerManager::class.java).isInteractive; s.registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT) })
+        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.shade, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
         scope.launch { var last = Alerts.live.value; Alerts.live.collect { n -> if (n.any { (p, c) -> c > (last[p] ?: 0) }) ring?.glow(); last = n } }
     }
-    fun stop() { scope.cancel(); runCatching { s.unregisterReceiver(screen) }; listen(false); drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
+    fun stop() { scope.cancel(); runCatching { s.unregisterReceiver(screen) }; listen(false); shade?.gone(); drop(top); top = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
     /** The phone was turned. The ring only makes sense upright. */
     fun turned() { fold(); shut(); fit() }
     private fun drop(v: View?) { v?.let { runCatching { wm.removeViewImmediate(it) } } }
@@ -46,6 +46,9 @@ class Over(private val s: Hands) {
 
     private fun fit() {
         val p = desk.store.state.value.prefs; val upright = s.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT; val skin = Skin(desk.derived())
+        // the top left corner, never over the lock screen: notifications are private
+        if (!on || !p.shade || s.service(android.app.KeyguardManager::class.java).isKeyguardLocked) { drop(top); top = null } else if (top == null) { val id = s.resources.getIdentifier("status_bar_height", "dimen", "android"); val h = if (id > 0) s.resources.getDimensionPixelSize(id) else (28 * d).toInt()
+            top = Corner(s).also { v -> v.moved = ::reach; val lp = window((size().x * .42f).toInt(), h, 0).apply { gravity = Gravity.TOP or Gravity.LEFT }; v.full = { f -> val want = if (f) lp.flags or LP.FLAG_NOT_TOUCHABLE else lp.flags and LP.FLAG_NOT_TOUCHABLE.inv(); if (want != lp.flags) { lp.flags = want; v.post { runCatching { wm.updateViewLayout(v, lp) } } } }; runCatching { wm.addView(v, lp) } } }
         // the edge
         if (!on || !p.edge) { drop(strip); strip = null; fold() } else {
             val h = (150 * d).toInt(); val full = size().y; val lp = window((16 * d).toInt(), h, 0).apply { gravity = Gravity.TOP or (if (p.edgeLeft) Gravity.LEFT else Gravity.RIGHT); y = ((full - h) * p.edgeAt.coerceIn(0, 100) / 100) }
@@ -59,6 +62,8 @@ class Over(private val s: Hands) {
     private fun ink(k: Skin) = (if (Engine.lum(desk.derived().accent) > .12) desk.derived().accent else 0xffffff) or (0xff shl 24)
     private fun size() = Point().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(it) }
 
+    /** A finger on the top left corner: it pulls the shade down with it. */
+    private fun reach(e: MotionEvent, dy: Float, v: Float) { when (e.actionMasked) { MotionEvent.ACTION_MOVE -> { val w = shade ?: ShadeWindow(s, desk) { shade = null }.also { w -> shade = w; runCatching { wm.addView(w.view, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).apply { flags = flags and LP.FLAG_NOT_FOCUSABLE.inv(); softInputMode = LP.SOFT_INPUT_ADJUST_RESIZE }) }.onFailure { shade = null; return } }; w.follow(dy) }; else -> shade?.let { it.letGo(if (e.actionMasked == MotionEvent.ACTION_UP) v else 0f) } } }
     private fun shade() { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS) }
     private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, Skin(desk.derived()), hole, desk.type.face("Hanken Grotesk", 600), ::shut, ::shade); island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0)) }.onFailure { island = null; return }
         scope.launch { val f = withContext(Dispatchers.IO) { Island.pick(desk.phone.quick()) }; v.show(Playing.now(s), f) } }

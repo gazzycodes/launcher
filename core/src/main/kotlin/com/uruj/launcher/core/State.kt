@@ -109,6 +109,8 @@ data class Prefs(
     val badges: Int = 2,
     /** A small moon on apps left alone for two weeks. */
     val moons: Boolean = true,
+    /** The launcher's own notification shade, on home and over other apps. */
+    val shade: Boolean = false,
 ) {
     companion object { val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "none", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
 }

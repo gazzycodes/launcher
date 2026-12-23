@@ -26,6 +26,8 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     val store = Store(ctx, scope); val apps = Apps(ctx, scope); val icons = Icons(ctx); val phone = Phone(ctx); val power = Power(ctx, ShizukuShell); val shizuku = MutableStateFlow(ShizukuShell.State.STOPPED)
     val type = Type { f, v -> runCatching { Typeface.Builder(ctx.assets, f).apply { v?.let { setFontVariationSettings(it) } }.build() }.getOrNull() }
     val usage = MutableStateFlow<Usage?>(null); val usageKnown = MutableStateFlow(false); val growth = MutableStateFlow<Pair<Int, Map<String, Long>>?>(null)
+    /** The switches in the launcher's own shade. */
+    val quickly = Quick(ctx) { if (shizuku.value == ShizukuShell.State.READY) power.shell else null }
     private val quick = MutableStateFlow<Map<String, Reading>>(emptyMap()); private val slow = MutableStateFlow<Map<String, Reading>>(emptyMap()); private val net = MutableStateFlow<Reading?>(null)
     private val art = MutableStateFlow(0); private val minute = MutableStateFlow(0L); val photo = MutableStateFlow<Bitmap?>(null)
     /** Which part of home is on screen, so nothing runs for a home nobody sees. */
@@ -62,6 +64,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         scope.launch { store.state.map { s -> needFull(s) to homes(s) }.distinctUntilChanged().collect { loadArt() } }
         scope.launch { Alerts.live.collect { quick.value = withContext(Dispatchers.IO) { phone.quick() } } }
         scope.launch { combine(store.state, moment, hand, focus) { s, _, _, _ -> s }.collect { settle(it) } }
+        scope.launch { store.state.map { it.prefs.shade }.distinctUntilChanged().collect { Alerts.words(it) } }
         scope.launch { visible.collectLatest { on -> if (on) awake() } }
     }
     /** Only a scene that waits for a place makes the phone look up where it is. */

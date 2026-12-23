@@ -1,0 +1,67 @@
+package com.uruj.launcher
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.os.Build
+import android.view.*
+import android.widget.FrameLayout
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.lifecycle.*
+import androidx.savedstate.*
+import com.uruj.launcher.core.Engine
+import com.uruj.launcher.draw.HomePainter
+import com.uruj.launcher.draw.Pen
+import com.uruj.launcher.ui.*
+import kotlin.math.abs
+
+/** The spot at the top left that pulls the launcher's own shade down over any app. It draws nothing. */
+@SuppressLint("ViewConstructor", "ClickableViewAccessibility")
+class Corner(c: Context) : View(c) {
+    var moved: (MotionEvent, Float, Float) -> Unit = { _, _, _ -> }; private var y0 = 0f; private var x0 = 0f; private var going = false; private val slop = ViewConfiguration.get(c).scaledTouchSlop; private val track = VelocityTracker.obtain()
+    /** Whether an app has the whole screen. The corner is out of the way then, so a game or a film gets every touch. */
+    var full: (Boolean) -> Unit = {}
+    init { if (Build.VERSION.SDK_INT < 30) @Suppress("DEPRECATION") setOnSystemUiVisibilityChangeListener { v -> full(v and SYSTEM_UI_FLAG_FULLSCREEN != 0) } }
+    override fun onApplyWindowInsets(i: WindowInsets): WindowInsets { if (Build.VERSION.SDK_INT >= 30) full(!i.isVisible(WindowInsets.Type.statusBars())); return super.onApplyWindowInsets(i) }
+    override fun onTouchEvent(e: MotionEvent): Boolean { val m = MotionEvent.obtain(e).apply { setLocation(e.rawX, e.rawY) }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(m); m.recycle()
+        when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false }
+            MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (!going && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } }
+        return true }
+}
+
+/** The launcher's own shade in a window of its own, for use over other apps. */
+class ShadeWindow(private val s: Hands, private val desk: Desk, private val closed: () -> Unit) {
+    /** Compose needs something that says when it may run. This runs for as long as the window is there. */
+    private class Life : LifecycleOwner, SavedStateRegistryOwner { private val r = LifecycleRegistry(this); private val c = SavedStateRegistryController.create(this); override val lifecycle: Lifecycle get() = r; override val savedStateRegistry get() = c.savedStateRegistry
+        fun go() { c.performRestore(null); r.currentState = Lifecycle.State.RESUMED }
+        fun end() { r.currentState = Lifecycle.State.DESTROYED } }
+    private val life = Life().also { it.go() }; private val pull = Pull<String>(); private var ready = false; private var last = 0f; private var over = false
+    val view: View = object : FrameLayout(s) { override fun dispatchKeyEvent(e: KeyEvent): Boolean { if (e.keyCode == KeyEvent.KEYCODE_BACK) { if (e.action == KeyEvent.ACTION_UP) shut(); return true }; return super.dispatchKeyEvent(e) }
+        override fun onAttachedToWindow() { super.onAttachedToWindow(); if (Build.VERSION.SDK_INT >= 33) findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { shut() } } }.also { f -> f.setViewTreeLifecycleOwner(life); f.setViewTreeSavedStateRegistryOwner(life); f.addView(ComposeView(s).apply { setContent { Content() } }) }
+    init { val m = s.resources.displayMetrics; pull.density = m.density; pull.tall = m.heightPixels.toFloat(); pull.wide = m.widthPixels.toFloat(); pull.grab("shade", 'd') }
+    fun follow(dy: Float) { last = dy; pull.put(dy) }
+    fun letGo(v: Float) { val open = pull.opens(v, false); if (ready) pull.settle(open, v) else if (!open) gone() else late = true }
+    private var late = false
+    fun shut() { if (ready) pull.settle(false) else gone() }
+    fun gone() { if (over) return; over = true; runCatching { s.getSystemService(WindowManager::class.java)!!.removeViewImmediate(view) }; life.end(); closed() }
+    @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+    @Composable private fun Content() {
+        pull.scope = rememberCoroutineScope(); LaunchedEffect(Unit) { ready = true; if (late) pull.settle(true); snapshotFlow { pull.page }.collect { if (it == null) gone() } }
+        val q = remember { desk.derived() }; val f = Engine.FONTS[q.font]; val skin = remember { Skin(q, faceOf(desk.type.face(f.name, f.weight)), faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))), true) }; val painter = remember { HomePainter(Pen(desk.type)) }
+        CompositionLocalProvider(LocalSkin provides skin, LocalBare provides skin, LocalFace provides skin.words, LocalPainter provides painter, LocalIndication provides Press(skin.ink)) {
+            Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull) {}) {
+                ShadePage(desk, { i -> desk.apps.start(i) }) { shut() } } } }
+    }
+}

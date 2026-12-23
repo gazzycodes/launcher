@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.*
 import com.uruj.launcher.core.*
+import com.uruj.launcher.data.Note
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -142,5 +143,30 @@ class TourTest {
     @Test fun r_badgesAndPages() {
         ready(); val h = store.state.value.home; val pk = h.mapNotNull { app.desk.app(it)?.pkg }; com.uruj.launcher.data.Alerts.live.value = mapOf(pk[0] to 3, pk[1] to 128, pk[3] to 1); for (i in listOf(0, 3, 4, 5, 6, 8)) { look(ReadyLooks.ALL[i]); Thread.sleep(700); shot("f0-badges-%02d".format(i)) }; assertNotNull("read out too", look(By.desc(java.util.regex.Pattern.compile(".*3 notifications.*")).pkg(pkg), 3000)); ui { store.update { it.copy(prefs = it.prefs.copy(badges = 0)) } }; Thread.sleep(700); assertTrue(app.desk.items(app.desk.seen).all { it.badge == null })
         look(ReadyLooks.ALL[9]); tag("Apps").click(); tag("Settings").click(); Thread.sleep(600); shot("f1-settings"); tag("Icons and badges").click(); Thread.sleep(500); shot("f2-icons"); tag("Dots").click(); Thread.sleep(500); assertEquals(1, store.state.value.prefs.badges); shot("f3-after-dots"); home(); com.uruj.launcher.data.Alerts.live.value = emptyMap(); look(ReadyLooks.ALL[3]); tag("Apps").click(); tag("Settings").click(); Thread.sleep(500); shot("f4-settings"); tag("Gestures").click(); Thread.sleep(1200); shot("f5-gestures"); tag("Swipe right").click(); Thread.sleep(400); shot("f6-actions"); home(); ui { store.update { it.copy(prefs = Prefs()) } }
+    }
+    @Test fun s_shade() {
+        ready(); val w = dev.displayWidth.toFloat(); val h = dev.displayHeight.toFloat()
+        fun sh(l: String) = dev.executeShellCommand(l).trim()
+        val listener = "$pkg/com.uruj.launcher.data.Alerts"; sh("cmd notification disallow_listener $listener"); look(ReadyLooks.ALL[3]); ui { store.update { it.copy(prefs = it.prefs.copy(shade = true)) } }; Thread.sleep(800)
+        val pk = store.state.value.home.mapNotNull { app.desk.app(it)?.pkg }; val now = System.currentTimeMillis(); val pi = android.app.PendingIntent.getActivity(ctx, 7, Intent(android.provider.Settings.ACTION_SETTINGS), android.app.PendingIntent.FLAG_UPDATE_CURRENT or (if (android.os.Build.VERSION.SDK_INT >= 31) android.app.PendingIntent.FLAG_MUTABLE else 0))
+        fun act(l: String, r: Boolean = false) = Note.Act(l, pi, if (r) android.app.RemoteInput.Builder("words").setLabel(l).build() else null)
+        fun note(i: Int, t: String, x: String, a: List<Note.Act> = emptyList(), stays: Boolean = false, f: Float? = null) = Note("k$i", pk[i % pk.size], t, x, now - i * 1_500_000L, stays, pi, a, f)
+        val some = listOf(note(0, "Family", "Asha: Are you coming on Sunday?\nRavi: Bring the speaker\nAsha: And the good one, please", listOf(act("Reply", true), act("Mark as read"))), note(1, "Your parcel is on its way", "It should arrive tomorrow between 10 and 1. Someone has to be home, because it needs a signature at the door."), note(2, "Standup in 10 minutes", "Meeting room 2", listOf(act("Snooze"))), note(3, "Downloading a map", "61 of 90 MB", stays = true, f = .68f))
+        fun give() = ui { com.uruj.launcher.data.Alerts.notes.value = some }
+        give()
+        val f = Finger(w * .5f, h * .35f).to(w * .5f, h * .6f); shot("g0-pulling-shade"); f.to(w * .5f, h * .9f).up(); assertTrue("pulled down on home, it opens", has("shade")); Thread.sleep(600); shot("g1-shade"); assertTrue(has("note Family"))
+        val sound = ctx.getSystemService(android.media.AudioManager::class.java)!!; val was = sound.ringerMode; tag("knob sound").click(); Thread.sleep(900); val then = sound.ringerMode; tag("knob sound").click(); Thread.sleep(900); assertNotEquals("the sound switch works", was, then); if (was == android.media.AudioManager.RINGER_MODE_NORMAL) assertEquals(was, sound.ringerMode)
+        tag("Show more").click(); Thread.sleep(400); shot("g2-more"); tag("Reply").click(); tag("Reply").text = "On my way"; Thread.sleep(900); shot("g3-reply"); tag("Send").click(); Thread.sleep(500); if (!has("shade", 800)) home() else { dev.pressBack(); if (has("shade", 800)) dev.pressBack() }; assertTrue("back closes it", gone("shade"))
+        Finger(w * .5f, h * .35f).to(w * .5f, h * .9f, 200).up(); assertTrue(has("shade")); Finger(w * .5f, h * .85f).to(w * .5f, h * .3f, 150).up(); assertTrue("pushed up, it closes", gone("shade")); home()
+        for (i in listOf(0, 4, 6, 8, 9, 10)) { look(ReadyLooks.ALL[i]); Thread.sleep(600); give(); Finger(w * .5f, h * .35f).to(w * .5f, h * .9f, 200).up(); tag("shade"); Thread.sleep(500); shot("g4-shade-%02d".format(i)); tag("Close").click(); assertTrue(gone("shade")) }
+        ui { com.uruj.launcher.data.Alerts.notes.value = emptyList() }; sh("cmd notification allow_listener $listener"); Thread.sleep(1500)
+        // over another app, from the corner
+        val me = "$pkg/com.uruj.launcher.Hands"; sh("settings put secure enabled_accessibility_services $me"); sh("settings put secure accessibility_enabled 1"); Thread.sleep(2000); val real = android.os.Build.VERSION.SDK_INT >= 29
+        if (real) { sh("cmd notification post -t Hello one from-the-shell"); sh("cmd notification post -t Second two another-one"); sh("cmd notification post -t Third three and-another"); Thread.sleep(1500) }
+        ctx.startActivity(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); dev.wait(Until.hasObject(By.pkg("com.android.settings")), 8000); Thread.sleep(1000)
+        val g = Finger(w * .15f, 8f).to(w * .15f, h * .35f); shot("g5-over-pulling"); g.to(w * .15f, h * .8f).up(); assertTrue("it comes down over another app", has("shade")); Thread.sleep(700); shot("g6-over"); if (!real) give() else { assertTrue("a real notification shows", has("note Hello")); val b = tag("note Hello").visibleBounds; Finger(b.left + 60f, b.exactCenterY()).to(b.right - 40f, b.exactCenterY(), 200).up(); assertTrue("swiped aside, it is gone", gone("note Hello")); assertFalse("for Android too", sh("dumpsys notification --noredact").lines().any { it.contains("NotificationRecord") && it.contains("tag=one") }); ui { com.uruj.launcher.data.Alerts.notes.value = some + com.uruj.launcher.data.Alerts.notes.value } }
+        tag("Reply").click(); tag("Reply").click(); Thread.sleep(1200); shot("g7-over-reply"); dev.pressBack(); if (has("shade", 700)) dev.pressBack(); if (has("shade", 700)) dev.pressBack(); assertTrue("back closes it", gone("shade")); assertEquals("and the app is still there", "com.android.settings", dev.currentPackageName)
+        if (real) { Finger(w * .15f, 8f).to(w * .15f, h * .8f, 250).up(); tag("Clear all").click(); assertTrue("all cleared", gone("note Second")); tag("Android's shade").click(); Thread.sleep(1500); shot("g8-androids"); assertTrue(gone("shade")); sh("cmd statusbar collapse") }
+        home(); ui { store.update { it.copy(prefs = Prefs()) } }; sh("settings delete secure enabled_accessibility_services"); sh("cmd notification disallow_listener $listener"); Thread.sleep(1500)
     }
 }
