@@ -1,0 +1,35 @@
+--------- beginning of main
+12-23 20:28:06.417 I/TestRunner( 3590): run started: 3 tests
+12-23 20:28:06.418 I/TestRunner( 3590): started: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:28:42.554 I/Tour    ( 3590): windows mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false Frames: parent=[0,0][0,0] display=[0,0][0,0] frame=[0,0][0,0] last=[0,0][0,0] insetsChanged=false mDrawState=NO_SURFACE       mLastHidden=false isVisible=false; mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false Frames: parent=[0,0][0,0] display=[0,0][0,0] frame=[0,0][0,0] last=[0,0][0,0] insetsChanged=false mDrawState=NO_SURFACE       mLastHidden=false isVisible=false; mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false Frames: parent=[0,0][0,0] display=[0,0][0,0] frame=[0,0][0,0] last=[0,0][0,0] insetsChanged=false mDrawState=NO_SURFACE       mLastHidden=false isVisible=false
+12-23 20:28:43.136 I/Tour    ( 3590): windows mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false mDrawState=NO_SURFACE       mLastHidden=false isVisible=false; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=false layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=DRAW_PENDING       mLastHidden=true isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][1080,2400] insetsChanged=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.
+12-23 20:28:43.588 I/Tour    ( 3590): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][108
+12-23 20:28:43.791 I/Tour    ( 3590): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][108
+12-23 20:28:44.270 I/Tour    ( 3590): windows mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[1035,45][1080,2355] last=[1035,45][1080,2355] insetsChanged=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,45][45,2355] last=[0,45][45,2355] insetsChanged=false Surface: shown=true layer=0 alpha=0.8 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0) mDrawState=HAS_DRAWN       mLastHidden=false isVisible=true; mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,2355][1080,2400] last=[0,2355][108
+12-23 20:28:45.467 I/Tour    ( 3590): b0-over-app 163:0/0 265:0/0 486:0/0 910:0/1 1522:0/4 1825:0/4 2162:0/8 2555:0/12 2842:63/14 3093:44/16 3248:44/16 3532:44/17 
+12-23 20:28:55.092 I/Tour    ( 3590): after the swipe com.uruj.launcher.Panel$Board@972b16b over com.uruj.launcher.Panel$Board@972b16b at 0.77114165
+12-23 20:29:31.705 I/Tour    ( 3590): good after notifications
+12-23 20:29:42.404 I/TestRunner( 3590): finished: b_notice(com.uruj.launcher.EdgeTest)
+12-23 20:29:44.363 I/TestRunner( 3590): started: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-23 20:29:52.115 I/Tour    ( 3590): apps 17 here, 17 there
+12-23 20:29:52.136 I/Tour    ( 3590): widgets 28 here, 28 there
+12-23 20:29:52.137 I/Tour    ( 3590): android.intent.action.MAIN 3
+12-23 20:29:52.138 I/Tour    ( 3590): android.intent.action.VIEW 1
+12-23 20:29:52.138 I/Tour    ( 3590): android.media.action.IMAGE_CAPTURE 1
+12-23 20:29:52.188 I/TestRunner( 3590): finished: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-23 20:29:53.426 I/TestRunner( 3590): started: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-23 20:30:02.750 I/Tour    ( 3590): setup code 265 letters, picture 900
+12-23 20:30:05.717 I/Tour    ( 3590): setup straight: true in 251 ms
+12-23 20:30:08.376 I/Tour    ( 3590): setup tilted: true in 114 ms
+12-23 20:30:11.200 I/Tour    ( 3590): setup soft: true in 85 ms
+12-23 20:30:14.040 I/Tour    ( 3590): setup dark: true in 101 ms
+12-23 20:30:16.868 I/Tour    ( 3590): setup upside down: true in 39 ms
+12-23 20:30:19.321 I/Tour    ( 3590): look straight: true in 31 ms
+12-23 20:30:21.854 I/Tour    ( 3590): look tilted: true in 52 ms
+12-23 20:30:24.363 I/Tour    ( 3590): look soft: true in 77 ms
+12-23 20:30:26.802 I/Tour    ( 3590): look dark: true in 108 ms
+12-23 20:30:29.226 I/Tour    ( 3590): look upside down: true in 37 ms
+12-23 20:31:13.203 I/Tour    ( 3590): camera: com.android.camera2
+12-23 20:31:19.779 I/Tour    ( 3590): good after scanning
+12-23 20:31:19.926 I/TestRunner( 3590): finished: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-23 20:31:20.815 I/TestRunner( 3590): run finished: 3 tests, 0 failed, 0 ignored
