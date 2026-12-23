@@ -1,0 +1,10 @@
+ok lib/arm64-v8a/libandroidx.graphics.path.so segments 16384 at 0
+ok lib/x86_64/libandroidx.graphics.path.so segments 16384 at 0
+ok: it is the home screen
+ok: two stops in a row bring the simple home
+    // Injection Failed
+Events injected: 2500
+## Network stats: elapsed time=71077ms (0ms mobile, 0ms wifi, 71077ms not connected)
+ok: no stop during the monkey run
+frames drawn in 15 idle seconds: 15
+           TOTAL PSS:    55909            TOTAL RSS:   166664       TOTAL SWAP PSS:        3
