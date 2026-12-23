@@ -110,7 +110,7 @@ class Over(private val s: Context, private val hands: Hands?) {
         when (key.removePrefix(EdgeTools.TOOL)) { "shot" -> scope.launch { delay(350); if (Build.VERSION.SDK_INT >= 28) go(AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT) }; "quick" -> Hands.shade(s, true); "lock" -> if (!Above.lock(s)) MainActivity.edit(s, "extras"); "notes" -> Hands.shade(s, false); "shade" -> scope.launch { delay(260); drop() }; "recents" -> go(AccessibilityService.GLOBAL_ACTION_RECENTS); "power" -> go(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG); "home" -> Above.home(s); "split" -> go(AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN); "pay" -> { Hands.off(); android.widget.Toast.makeText(s.applicationContext, "The accessibility extras are off.", android.widget.Toast.LENGTH_SHORT).show() }
             "torch" -> desk.quickly.flip(); "sound" -> s.service(android.media.AudioManager::class.java).adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_SAME, android.media.AudioManager.FLAG_SHOW_UI) } }
     fun tidy() { fold(); shut(); shade?.shut() }
-    fun open() = listOfNotNull(panel?.let { "edge panel" }, island?.let { "ring card" }, shade?.let { "shade" })
+    fun open() = listOfNotNull(panel?.let { "edge panel" }, island?.let { "ring card" }, shade?.let { if (it.whole) "shade" else "half a shade" })
     private fun fold() { val v = panel ?: return; panel = null; v.leave { drop(v) } }
 
     companion object {
@@ -133,11 +133,14 @@ object EdgeTools { const val TOOL = "tool:"; class Tool(val key: String, val nam
 
 /** A thin line at the edge, to be pulled inwards. */
 private class EdgeStrip(c: Context, val pull: (MotionEvent) -> Unit) : View(c) {
+    private var down = false
+    /** Taken away under the finger, as when the phone turns. The panel it had pulled out goes too. */
+    override fun onDetachedFromWindow() { if (down) { down = false; val e = MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0f, 0f, 0); pull(e); e.recycle() }; super.onDetachedFromWindow() }
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private var left = false; private var round = true; init { contentDescription = "Edge panel. Pull inwards to open." }
     fun look(l: Boolean, ink: Int, show: Int, round: Boolean) { left = l; this.round = round; p.color = ink; p.alpha = show * 255 / 100; invalidate() }
     override fun onLayout(ch: Boolean, l: Int, t: Int, r: Int, b: Int) { if (Build.VERSION.SDK_INT >= 29) systemGestureExclusionRects = listOf(Rect(0, 0, width, height)) }
     override fun onDraw(c: Canvas) { val d = resources.displayMetrics.density; val x = if (left) 1.5f * d else width - 4.5f * d; val r = if (round) 2 * d else 0f; c.drawRoundRect(x, height * .16f, x + 3 * d, height * .84f, r, r, p) }
-    @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { pull(e); return true }
+    @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { down = e.actionMasked != MotionEvent.ACTION_UP && e.actionMasked != MotionEvent.ACTION_CANCEL; pull(e); return true }
 }
 class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit)
 

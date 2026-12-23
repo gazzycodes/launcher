@@ -43,11 +43,11 @@ class Corner(c: Context) : View(c) {
     /** A window above the status bar isn't told about it, so it is asked when it matters: at a touch, and every few seconds while the corner is out of the way. */
     private fun hidden(): Boolean = if (Build.VERSION.SDK_INT < 30) hid else runCatching { !wm.currentWindowMetrics.windowInsets.isVisible(WindowInsets.Type.statusBars()) }.getOrDefault(false)
     private val again = object : Runnable { override fun run() { if (hidden()) postDelayed(this, 3000) else full(false) } }
-    override fun onDetachedFromWindow() { removeCallbacks(again); removeCallbacks(long); super.onDetachedFromWindow() }
+    override fun onDetachedFromWindow() { removeCallbacks(again); removeCallbacks(long); if (going) { going = false; val e = MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0f, 0f, 0); moved(e, 0f, 0f); e.recycle() }; super.onDetachedFromWindow() }
     override fun onTouchEvent(e: MotionEvent): Boolean { val m = MotionEvent.obtain(e).apply { setLocation(e.rawX, e.rawY) }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(m); m.recycle()
         when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false; held = false; if (hold != null) postDelayed(long, 480); shy = hidden(); if (shy && Build.VERSION.SDK_INT >= 30) { full(true); removeCallbacks(again); postDelayed(again, 3000) } }
             MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (abs(dy) > slop || abs(e.rawX - x0) > slop) removeCallbacks(long); if (!going && !shy && !held && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) else if (abs(e.rawX - x0) > slop) tapped = 0L }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { removeCallbacks(long); if (held) Unit else if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } else if (shy) Unit else if (e.actionMasked == MotionEvent.ACTION_CANCEL) taken() else { val one = tap; if (one != null) { if (abs(e.rawX - x0) < slop && abs(e.rawY - y0) < slop) { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); one() } } else if (e.eventTime - tapped < ViewConfiguration.getDoubleTapTimeout()) { tapped = 0; double() } else tapped = e.eventTime } } }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { removeCallbacks(long); if (held) Unit else if (going) { going = false; track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } else if (shy) Unit else if (e.actionMasked == MotionEvent.ACTION_CANCEL) taken() else { val one = tap; if (one != null) { if (abs(e.rawX - x0) < slop && abs(e.rawY - y0) < slop) { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); one() } } else if (e.eventTime - tapped < ViewConfiguration.getDoubleTapTimeout()) { tapped = 0; double() } else tapped = e.eventTime } } }
         return true }
 }
 
@@ -59,21 +59,23 @@ class ShadeWindow(private val s: Context, private val desk: Desk, private val cl
         fun end() { r.currentState = Lifecycle.State.DESTROYED } }
     private val life = Life().also { it.go() }; private val pull = Pull<String>(); private var ready = false; private var last = 0f; private var over = false
     val view: View = object : FrameLayout(s) { override fun dispatchKeyEvent(e: KeyEvent): Boolean { if (e.keyCode == KeyEvent.KEYCODE_BACK) { if (e.action == KeyEvent.ACTION_UP) shut(); return true }; return super.dispatchKeyEvent(e) }
+        override fun dispatchTouchEvent(e: MotionEvent): Boolean { if (e.actionMasked == MotionEvent.ACTION_DOWN) pull.deaf = false; val t = super.dispatchTouchEvent(e); pull.touched = e.actionMasked != MotionEvent.ACTION_UP && e.actionMasked != MotionEvent.ACTION_CANCEL; return t }
         override fun onAttachedToWindow() { super.onAttachedToWindow(); if (Build.VERSION.SDK_INT >= 33) findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { shut() } } }.also { f -> f.setViewTreeLifecycleOwner(life); f.setViewTreeSavedStateRegistryOwner(life); f.addView(ComposeView(s).apply { setContent { Page() } }) }
     init { val m = s.resources.displayMetrics; pull.density = m.density; pull.tall = m.heightPixels.toFloat(); pull.wide = m.widthPixels.toFloat(); pull.grab("shade", 'd') }
+    val whole get() = pull.at >= 1f
     /** Comes down without a finger. */
-    fun fall() { if (ready) pull.settle(true) else late = true }
-    fun follow(dy: Float) { last = dy; pull.put(dy) }
-    fun letGo(v: Float) { val open = pull.opens(v, false); if (ready) pull.settle(open, v) else if (!open) gone() else late = true }
-    private var late = false
-    fun shut() { if (ready) pull.settle(false) else gone() }
+    fun fall() { pull.touched = false; open = true; if (ready) pull.settle(true) else late = true }
+    fun follow(dy: Float) { last = dy; pull.touched = true; pull.put(dy) }
+    fun letGo(v: Float) { pull.touched = false; open = pull.opens(v, false); if (ready) pull.settle(open, v) else if (!open) gone() else late = true }
+    private var late = false; private var open = false
+    fun shut() { open = false; pull.deaf = pull.touched; if (ready) pull.settle(false) else gone() }
     fun gone() { if (over) return; over = true; runCatching { s.getSystemService(WindowManager::class.java)!!.removeViewImmediate(view) }; life.end(); closed() }
     @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
     @Composable private fun Page() {
-        pull.scope = rememberCoroutineScope(); LaunchedEffect(Unit) { ready = true; if (late) pull.settle(true); snapshotFlow { pull.page }.collect { if (it == null) gone() } }
+        pull.scope = rememberCoroutineScope(); LaunchedEffect(Unit) { pull.want = { open }; pull.watch() }; LaunchedEffect(Unit) { ready = true; if (late) pull.settle(true); snapshotFlow { pull.page }.collect { if (it == null) gone() } }
         val q = remember { Engine.dress(desk.derived(), desk.seen.pieces[Piece.SHADE]) }; val f = Engine.FONTS[q.font]; val skin = remember { Skin(q, faceOf(desk.type.face(f.name, f.weight)), faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))), true, desk.seen.pieces[Piece.SHADE] ?: Piece()) }; val painter = remember { HomePainter(Pen(desk.type)) }
         CompositionLocalProvider(LocalSkin provides skin, LocalBare provides skin, LocalFace provides skin.words, LocalPainter provides painter, LocalIndication provides Press(skin.ink)) {
-            Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * skin.solid * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull, "d", false) {}) {
+            Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * skin.solid * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull, "d", false) { open = false }) {
                 ShadePage(desk, { i -> desk.apps.start(i) }, { shut(); MainActivity.edit(s, "wear shade") }) { shut() } } } }
     }
 }

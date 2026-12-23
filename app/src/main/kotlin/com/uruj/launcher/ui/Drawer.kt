@@ -19,9 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
@@ -57,6 +59,10 @@ class DrawerActions(val open: (String) -> Unit, val hold: (String) -> Unit, val 
     Box(Modifier.offset((s.x + x0).dp, s.y.dp).size(w.dp, h.dp).combinedClickable(src, null, onClick = open, onLongClick = hold).semantics { role = Role.Button; contentDescription = i.name + (i.badge?.let { ", " + Item.waiting(it) } ?: "") + (if (i.frozen) ", frozen" else "") }.testTag("app ${i.name}")
         .graphicsLayer { scaleX = z; scaleY = z }.drawBehind { onPhone { k -> k.save(); k.translate((-x0 * density).toFloat(), 0f); p.cell(k, density, q, i, n, s); k.restore() } })
 }
+/** Where a list goes on beyond its edge it fades out there instead of being cut off. */
+@Composable private fun Modifier.softEdges(l: androidx.compose.foundation.lazy.LazyListState): Modifier { val flip by remember(l) { derivedStateOf { l.layoutInfo.reverseLayout } }; val up by remember(l) { derivedStateOf { if (flip) l.canScrollForward else l.canScrollBackward } }; val down by remember(l) { derivedStateOf { if (flip) l.canScrollBackward else l.canScrollForward } }
+    val a by animateFloatAsState(if (up) 1f else 0f, androidx.compose.animation.core.tween(160), label = "top"); val b by animateFloatAsState(if (down) 1f else 0f, androidx.compose.animation.core.tween(160), label = "bottom")
+    return graphicsLayer { compositingStrategy = if (a > 0f || b > 0f) androidx.compose.ui.graphics.CompositingStrategy.Offscreen else androidx.compose.ui.graphics.CompositingStrategy.Auto }.drawWithContent { drawContent(); val h = 22 * density; fun cut(y: Float, k: Float, top: Boolean) { if (k <= 0f) return; val c = listOf(Color.Black.copy(alpha = 1 - k), Color.Black); drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(if (top) c else c.reversed(), y, y + h), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Size(size.width, h), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn) }; cut(0f, a, true); cut(size.height - h, b, false) } }
 /** Apps laid out in the look's own way, as rows of a scrolling list. */
 fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -> Unit, hold: (String) -> Unit) = itemsIndexed(rows, key = { i, r -> r.apps.firstOrNull()?.let { all.getOrNull(it.first)?.key } ?: "end$i" }) { _, r ->
     val q = LocalSkin.current.q; val p = LocalPainter.current; Box(Modifier.fillMaxWidth().height(r.h.dp).drawBehind { if (r.letter != null || r.deco.isNotEmpty() || r.wave.isNotEmpty()) onPhone { p.behind(it, density, q, r) } }) { r.apps.forEach { (i, s) -> all.getOrNull(i)?.let { a -> key(a.key) { Cell(a, i, s, { open(a.key) }, { hold(a.key) }) } } } }
@@ -79,7 +85,7 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
             LaunchedEffect(rows) { if (top > 0) rows.indexOfFirst { r -> r.apps.any { it.first >= top } }.takeIf { it >= 0 }?.let { list.scrollToItem(it) } }
             if (apps == null) Note("Reading your apps…")
             // while searching, the best answer sits right above the bar and the keyboard
-            LazyColumn(Modifier.fillMaxSize().testTag("app list"), list, contentPadding = PaddingValues(top = 6.dp, bottom = 14.dp), reverseLayout = finding && special == null) {
+            LazyColumn(Modifier.fillMaxSize().softEdges(list).testTag("app list"), list, contentPadding = PaddingValues(top = 6.dp, bottom = 14.dp), reverseLayout = finding && special == null) {
                 items(offers, key = { "o" + it.title }) { o -> Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(s.card).background(s.soft).clickable(onClick = o.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag("offer ${o.title}").padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Box(Modifier.size(44.dp).clip(s.button).background(s.pop), Alignment.Center) { Glyph(Glyphs.NEXT, 22.dp, s.onPop) }; Column(Modifier.weight(1f)) { Text(o.title, size = 17.sp); if (o.sub.isNotEmpty()) Text(o.sub, size = 14.sp, color = s.dim) } } }
                 if (special != null) { if (special.first.isNotEmpty()) item(key = "note") { Note(special.first) }; items(shown, key = { it.key }) { e -> Line(e, icon, { a.open(e.key) }, { a.hold(e.key) }) } }
                 else appRows(rows, cells, a.open, a.hold)
