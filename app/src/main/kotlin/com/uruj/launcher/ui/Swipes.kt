@@ -52,13 +52,14 @@ class Pull<P : Any> {
      * A page never rests halfway. Android can take a finger away without a word, in the middle of anything, so this doesn't wait to be told:
      * as soon as no finger is down and nothing moves, the page goes all the way in or all the way out, whichever is right.
      */
-    suspend fun watch() = snapshotFlow { listOf(page, at, touched, want()) }.collectLatest { while (page != null && !touched && (at < 1f || !want())) { delay(140); if (!touched && job?.isActive != true) { val w = want(); if (!w && at <= 0f) { aim = 0f; page = null } else settle(w) } } }
-    fun put(px: Float) { if (deaf) return; at = (base + px / range).coerceIn(0f, 1f) }
-    fun push(px: Float) { if (deaf) return; hold(); at = (at + px / range).coerceIn(0f, 1f) }
+    suspend fun watch() = snapshotFlow { listOf(page, at, touched, want()) }.collectLatest { if (page == null && at != 0f && job?.isActive != true) at = 0f; while (page != null && !touched && (at < 1f || !want())) { delay(140); if (!touched && job?.isActive != true) { val w = want(); if (!w && at <= 0f) { aim = 0f; page = null } else settle(w) } } }
+    fun put(px: Float) { if (deaf || page == null) return; at = (base + px / range).coerceIn(0f, 1f) }
+    fun push(px: Float) { if (deaf || page == null) return; hold(); at = (at + px / range).coerceIn(0f, 1f) }
     /** Whether letting go now, at [v] pixels a second towards open, opens it. */
     fun opens(v: Float, was: Boolean) = if (abs(v) > 420 * density) v > 0 else at > (if (was) .72f else .3f)
     var density = 1f; var bounce = 0f
     fun settle(open: Boolean, v: Float = 0f) {
+        if (page == null) { drop(); return }
         val to = if (open) 1f else 0f; if (aim == to && job?.isActive == true) return; aim = to; job?.cancel(); if (at == to) { if (!open) page = null; return }
         job = scope.launch { animate(at, to, v / range, spring(if (open) 1f - bounce * .35f else 1f, 340f, .0008f)) { x, _ -> at = x.coerceIn(0f, 1f) }; at = to; if (!open) page = null }
     }

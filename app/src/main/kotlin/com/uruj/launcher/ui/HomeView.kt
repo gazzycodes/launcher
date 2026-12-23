@@ -99,6 +99,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     /** The wallpaper, blurred once and faded in with the page. */
     private fun soft(c: Canvas, w: Bitmap, r: Float) { if (Build.VERSION.SDK_INT < 31 || !c.isHardwareAccelerated) return; val n = mist?.takeIf { mistOf === w && it.hasDisplayList() && it.width == width } ?: RenderNode("mist").also { it.setPosition(0, 0, width, height); it.beginRecording().drawBitmap(w, 0f, 0f, null); it.endRecording(); it.setRenderEffect(RenderEffect.createBlurEffect(r, r, Shader.TileMode.CLAMP)); mist = it; mistOf = w }; n.setAlpha(deep.coerceIn(0f, 1f)); c.drawRenderNode(n) }
     private var still: RenderNode? = null; private var stale = true
+    val sunk get() = deep
     private var deep = 0f; private var slideX = 0f; private var slideY = 0f; private var tugX = 0f; private var tugY = 0f; private var ease: ValueAnimator? = null
     /** How far a page has come over home, 0 to 1, and the side it comes from. The wallpaper stays and dims, so it is one surface all along. */
     fun sink(at: Float, from: Char) { if (at == deep) return; deep = at; slideX = when (from) { 'l' -> -1f; 'r' -> 1f; else -> 0f }; slideY = when (from) { 'u' -> -1f; 'd' -> 1f; else -> 0f }; invalidate() }
