@@ -60,6 +60,8 @@ class Swipes(private val home: HomeView, private val pull: Pull<*>, private val 
     fun start(way: Char) { dir = if (ready()) way else ' '; pulling = false; spent = false; over = false; off = -1f; if (dir != ' ') pulling = grab(way) }
     fun move(dx: Float, dy: Float) { if (dir == ' ') return; val f = far(dx, dy); if (off < 0) off = f.coerceAtLeast(0f); val n = f - off
         if (pulling) pull.put(n) else if (!spent) { home.tug(dir, n); if (quick(dir)) { if (n > 44 * d) { spent = true; home.untug(); fire(dir) } } else if ((n > 64 * d) != over) { over = !over; if (over && haptic()) home.tick() } } }
+    /** The rest of this swipe means nothing any more, because something else already happened. */
+    fun forget() { dir = ' '; home.untug() }
     fun end(vx: Float, vy: Float) { if (dir == ' ') return; val v = far(vx, vy); if (pulling) { val open = pull.opens(v, false); done(open, v) } else if (!spent) { home.untug(); if (over || (v > 700 * d && pull.at == 0f)) fire(dir) }; dir = ' ' }
 }
 fun View.tick() { performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
