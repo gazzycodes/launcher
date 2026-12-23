@@ -1,0 +1,6 @@
+--------- beginning of main
+12-23 12:09:30.834 I/TestRunner( 2541): run started: 1 tests
+12-23 12:09:30.835 I/TestRunner( 2541): started: f_everyTap(com.uruj.launcher.RushTest)
+12-23 12:13:57.878 I/Tour    ( 2541): 0 of 70 taps were lost
+12-23 12:14:09.045 I/TestRunner( 2541): finished: f_everyTap(com.uruj.launcher.RushTest)
+12-23 12:14:09.889 I/TestRunner( 2541): run finished: 1 tests, 0 failed, 0 ignored
