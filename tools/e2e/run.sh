@@ -32,7 +32,7 @@ case "$2" in day*) C=DayTest; N=3;; edge*) C=EdgeTest; N=2; for q in READ_CALEND
 timeout 840 adb shell am instrument -w -e class com.uruj.launcher.$C -e numShards $N -e shardIndex $(( ${2//[a-z]/} % N )) $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
 adb logcat -d -v brief | grep -i "delete_cache\|silently ignoring" | tail -5 > e2e-out/cache.txt; grep -q '^OK ([1-9]' e2e-out/tests.txt || code=1
 adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true
-adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; grep -q "Process: $D" e2e-out/crashes.txt && code=1
+adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; adb logcat -d -v brief DEBUG:F libc:F ActivityManager:E '*:S' | tail -60 >> e2e-out/crashes.txt; grep -q "Process: $D" e2e-out/crashes.txt && code=1
 adb uninstall $D >/dev/null; adb uninstall $D.test >/dev/null
 exit $code
 fi
