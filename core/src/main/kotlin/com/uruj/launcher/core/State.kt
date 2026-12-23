@@ -148,11 +148,15 @@ data class HomeState(
     val prefs: Prefs = Prefs(),
     /** How pieces outside home look, where someone changed them. */
     val pieces: Map<String, Piece> = emptyMap(),
+    /** Styles someone made and kept, to put on any piece. */
+    val mine: List<Piece> = emptyList(),
     val setupDone: Boolean = false,
 ) {
     /** What one step of undo brings back. */
     val style get() = Style(look, own, clockColor, home, folders, scenes, nudges, pieces, prefs)
     fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes, nudges = s.nudges, pieces = s.pieces, prefs = s.prefs?.let { prefs.dressed(it) } ?: prefs)
+    /** Changes how one piece looks. One that is back to following the look is forgotten. */
+    fun wear(piece: String, f: (Piece) -> Piece): HomeState { val n = f(pieces[piece] ?: Piece()).safe(); return copy(pieces = if (n.isPlain) pieces - piece else pieces + (piece to n)) }
     /** Home as it is while the scene [id] is on. */
     fun seen(id: String?): HomeState { val c = scenes.find { it.id == id } ?: return this; return copy(look = c.look, home = c.home ?: home) }
     /** A change made while the scene [id] is on. Its look, and its own apps if it has any, change in the scene; the everyday home stays as it was. */

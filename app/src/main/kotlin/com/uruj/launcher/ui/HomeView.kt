@@ -83,7 +83,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
 
     override fun onDraw(c: Canvas) {
         val s = snap ?: return; if (flat != 0) c.drawColor(flat); if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
-        if (deep > 0) c.drawColor(((deep * veil(s.q) * 255).toInt() shl 24) or s.q.bg)
+        if (deep > 0) { val g = page; val b = g?.blur ?: 0; if (b > 0) wallNow?.let { soft(c, it, b * .45f * d) }; c.drawColor(((deep * veil(s.q) * (1 - (g?.clear ?: 0) * .0085f) * 255).toInt() shl 24) or (g?.back ?: s.q.bg)) }
         if (deep >= GONE) return
         if (deep == 0f && tugX == 0f && tugY == 0f) { painter.draw(c, d, t); if (editing) outlines(c, s.q); return }
         // while a page is being pulled over it, home sinks back. Its drawing is recorded once and only moved, so every frame is cheap
@@ -93,6 +93,11 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
             n.setPivotX(width / 2f); n.setPivotY(height * .45f); n.setScaleX(z); n.setScaleY(z); n.setTranslationX(dx); n.setTranslationY(dy); n.setAlpha(a); c.drawRenderNode(n)
         } else { val k = if (a < 1) c.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (a * 255).toInt()) else c.save(); c.translate(dx, dy); c.scale(z, z, width / 2f, height * .45f); painter.draw(c, d, t); c.restoreToCount(k) }
     }
+    /** How the pages over home look, where someone changed that. */
+    var page: com.uruj.launcher.core.Piece? = null; set(v) { if (v != field) { field = v; mist = null; invalidate() } }
+    private var mist: RenderNode? = null; private var mistOf: Bitmap? = null
+    /** The wallpaper, blurred once and faded in with the page. */
+    private fun soft(c: Canvas, w: Bitmap, r: Float) { if (Build.VERSION.SDK_INT < 31 || !c.isHardwareAccelerated) return; val n = mist?.takeIf { mistOf === w && it.hasDisplayList() && it.width == width } ?: RenderNode("mist").also { it.setPosition(0, 0, width, height); it.beginRecording().drawBitmap(w, 0f, 0f, null); it.endRecording(); it.setRenderEffect(RenderEffect.createBlurEffect(r, r, Shader.TileMode.CLAMP)); mist = it; mistOf = w }; n.setAlpha(deep.coerceIn(0f, 1f)); c.drawRenderNode(n) }
     private var still: RenderNode? = null; private var stale = true
     private var deep = 0f; private var slideX = 0f; private var slideY = 0f; private var tugX = 0f; private var tugY = 0f; private var ease: ValueAnimator? = null
     /** How far a page has come over home, 0 to 1, and the side it comes from. The wallpaper stays and dims, so it is one surface all along. */

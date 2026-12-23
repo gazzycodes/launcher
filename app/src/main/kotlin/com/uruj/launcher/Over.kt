@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.asAndroidPath
 import com.uruj.launcher.core.Engine
 import com.uruj.launcher.core.Derived
 import com.uruj.launcher.core.HomeState
+import com.uruj.launcher.core.Piece
 import com.uruj.launcher.core.Prefs
 import com.uruj.launcher.data.Calls
 import com.uruj.launcher.draw.Reading
@@ -40,7 +41,7 @@ class Over(private val s: Context, private val hands: Hands?) {
 
     fun start() {
         on = s.service(PowerManager::class.java).isInteractive; s.registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT) })
-        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.edgeLine, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.ringKind, h.prefs.ringTint, h.prefs.ringBattery, h.prefs.ringRests, h.prefs.ringColor, h.prefs.ringWide, h.prefs.ringMove, h.prefs.ringCalls, h.prefs.spot, h.prefs.shade, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
+        scope.launch { combine(desk.store.state, desk.worn) { h, w -> listOf(h.prefs.edge, h.prefs.edgeLeft, h.prefs.edgeAt, h.prefs.edgeLine, h.prefs.ring, h.prefs.ringSize, h.prefs.ringDown, h.prefs.ringKind, h.prefs.ringTint, h.prefs.ringBattery, h.prefs.ringRests, h.prefs.ringColor, h.prefs.ringWide, h.prefs.ringMove, h.prefs.ringCalls, h.prefs.spot, h.prefs.shade, h.pieces, h.seen(w).look) }.distinctUntilChanged().collect { fit() } }
         scope.launch { var last = Alerts.live.value; Alerts.live.collect { n -> if (n.any { (p, c) -> c > (last[p] ?: 0) }) ring?.glow(); last = n } }
     }
     fun stop() { scope.cancel(); calls.watch(false); runCatching { s.unregisterReceiver(screen) }; listen(false); player?.stop(); shade?.gone(); drop(top); top = null; drop(spot); spot = null; drop(strip); drop(panel); drop(ring); drop(island); strip = null; island = null; panel = null; ring = null }
@@ -73,15 +74,18 @@ class Over(private val s: Context, private val hands: Hands?) {
     private fun size() = Point().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(it) }
 
     /** A finger on the top left corner: it pulls the shade down with it. */
-    private fun reach(e: MotionEvent, dy: Float, v: Float) { when (e.actionMasked) { MotionEvent.ACTION_MOVE -> { val w = shade ?: ShadeWindow(s, desk) { shade = null }.also { w -> shade = w; runCatching { wm.addView(w.view, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).apply { flags = flags and LP.FLAG_NOT_FOCUSABLE.inv(); softInputMode = LP.SOFT_INPUT_ADJUST_RESIZE }) }.onFailure { shade = null; return } }; w.follow(dy) }; else -> shade?.let { it.letGo(if (e.actionMasked == MotionEvent.ACTION_UP) v else 0f) } } }
+    private fun reach(e: MotionEvent, dy: Float, v: Float) { when (e.actionMasked) { MotionEvent.ACTION_MOVE -> { val w = shade ?: ShadeWindow(s, desk) { shade = null }.also { w -> shade = w; runCatching { wm.addView(w.view, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.SHADE) }.apply { flags = flags and LP.FLAG_NOT_FOCUSABLE.inv(); softInputMode = LP.SOFT_INPUT_ADJUST_RESIZE }) }.onFailure { shade = null; return } }; w.follow(dy) }; else -> shade?.let { it.letGo(if (e.actionMasked == MotionEvent.ACTION_UP) v else 0f) } } }
     private fun shade() { if (desk.store.state.value.prefs.shade) drop() else Hands.shade(s, false) }
     private fun bar(): Int { val id = s.resources.getIdentifier("status_bar_height", "dimen", "android"); return if (id > 0) s.resources.getDimensionPixelSize(id) else (28 * d).toInt() }
     /** Lets the launcher's own shade down by itself. */
     fun drop() { val e = MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, 0f, 0f, 0); reach(e, 1f, 0f); e.recycle(); shade?.fall() }
-    private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, Skin(desk.derived()), hole, face(), ::shut, ::shade); island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0)) }.onFailure { island = null; return }
+    private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, skin(Piece.CARD), hole, face(), ::shut, ::shade, { MainActivity.edit(s, "wear card") }); island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.CARD) }) }.onFailure { island = null; return }
         val live = Player(s) { if (island === v) v.update(it) }; player = live; suspend fun facts(): List<Reading> { val f = withContext(Dispatchers.IO) { Island.pick(desk.phone.quick()) }; return listOfNotNull(if (calls.now == Calls.CALL) Reading("In a call", ((android.os.SystemClock.elapsedRealtime() - calls.since) / 60_000).let { if (it < 1) "Just started" else "$it min" }) else null) + f.take(if (calls.now == Calls.CALL) 2 else 3) }
         scope.launch { v.show(Playing.now(s), facts()); live.start(); while (island === v) { delay(2500); if (island === v) v.facts(facts()) } } }
     private var player: Player? = null
+    private fun skin(piece: String) = desk.seen.pieces[piece].let { Skin(Engine.dress(desk.derived(), it), piece = it ?: Piece()) }
+    /** Blurs what is behind a window, where the phone can. */
+    private fun blur(lp: LP, wm: WindowManager, piece: String) { val b = desk.seen.pieces[piece]?.blur ?: 0; if (b > 0 && Build.VERSION.SDK_INT >= 31 && wm.isCrossWindowBlurEnabled) { lp.flags = lp.flags or LP.FLAG_BLUR_BEHIND; lp.blurBehindRadius = (b * .5f * d).toInt() } }
     private fun face() = Engine.FONTS[desk.derived().font].let { desk.type.face(it.text, maxOf(it.textWeight, 500)) }
     /** Shows on the real ring what a call looks like, for a few seconds. */
     fun demo() { val r = ring ?: return; if (calls.now != Calls.NONE) return; scope.launch { r.call(Calls.RINGS); delay(3200); r.call(Calls.CALL); delay(5200); r.call(calls.now) } }
@@ -89,7 +93,7 @@ class Over(private val s: Context, private val hands: Hands?) {
 
     // ---- the edge panel: pull it out, slide to an app and let go, or let go early and tap ----
     private fun pull(e: MotionEvent) { val p = panel; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> unfold(e.rawY); MotionEvent.ACTION_MOVE -> p?.drag(e.rawX, e.rawY); MotionEvent.ACTION_UP -> p?.let { it.drag(e.rawX, e.rawY); if (!it.letGo()) fold() }; MotionEvent.ACTION_CANCEL -> fold() } }
-    private fun unfold(at: Float) { fold(); val p = desk.store.state.value.prefs; val q = desk.derived(); val v = EdgePanel(s, Skin(q), p.edgeLeft, at, face()) { fold() }; panel = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0)) }.onFailure { panel = null; return }
+    private fun unfold(at: Float) { fold(); val p = desk.store.state.value.prefs; val q = desk.derived(); val v = EdgePanel(s, skin(Piece.EDGE), p.edgeLeft, at, face(), { MainActivity.edit(s, "wear edge") }) { fold() }; panel = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.EDGE) }) }.onFailure { panel = null; return }
         val st = desk.seen; val all = p.edge(st.home, hands != null).mapNotNull { k -> if (k.startsWith(EdgeTools.TOOL)) EdgeTools.ALL.firstOrNull { it.key == k && Build.VERSION.SDK_INT >= it.from }?.let { t -> null to EdgeItem(t.name, t.glyph) { tool(t.key) } } else desk.app(k)?.takeIf { !it.frozen }?.let { a -> a to EdgeItem(st.own[k]?.label ?: a.name, null) { desk.apps.open(a, null) } } }
         v.items(all.map { it.second }); scope.launch { all.forEachIndexed { i, (a, _) -> if (a != null) v.icon(i, minis.icon(a, q, st.own[a.key], desk.apps.all.value?.indexOf(a) ?: 0)) } }
     }
@@ -122,18 +126,21 @@ private class EdgeStrip(c: Context, val pull: (MotionEvent) -> Unit) : View(c) {
     override fun onDraw(c: Canvas) { val d = resources.displayMetrics.density; val x = if (left) 1.5f * d else width - 4.5f * d; val r = if (round) 2 * d else 0f; c.drawRoundRect(x, height * .16f, x + 3 * d, height * .84f, r, r, p) }
     @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { pull(e); return true }
 }
-private class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit)
+class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit)
 
 /** The panel itself: apps and tools in one column, or in more when they don't fit under each other. */
-@Suppress("ViewConstructor") private class EdgePanel(c: Context, val k: Skin, val left: Boolean, val at: Float, face: Typeface?, val gone: () -> Unit) : View(c) {
+@Suppress("ViewConstructor") class EdgePanel(c: Context, val k: Skin, val left: Boolean, val at: Float, face: Typeface?, val change: () -> Unit = {}, val sample: Boolean = false, val gone: () -> Unit) : View(c) {
     private val d = resources.displayMetrics.density; private var list = emptyList<EdgeItem>(); private var pics = arrayOfNulls<Bitmap>(0); private var out = 0f; private var pick = -1; private var from = -1f; private var fromY = 0f; private var chose = false; private var anim: ValueAnimator? = null; private var pulled = false
     private val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG); private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }; private val words = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face; textSize = 17 * d * k.size }; private val way = Path()
-    private val row = 60 * d; private val col = 64 * d; private fun c(x: androidx.compose.ui.graphics.Color) = android.graphics.Color.argb(x.alpha, x.red, x.green, x.blue)
+    private val z = k.scale; private val row = 60 * d * z; private val col = 64 * d * z; private var held = false; private val long = Runnable { held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); gone(); change() }
+    /** Stands open, for a picture of it. */
+    fun stand() { out = 1f; pulled = true; invalidate() }
+    private fun c(x: androidx.compose.ui.graphics.Color) = android.graphics.Color.argb(x.alpha, x.red, x.green, x.blue)
     fun items(l: List<EdgeItem>) { list = l; pics = arrayOfNulls(l.size); contentDescription = "Edge panel: " + l.joinToString { it.name }; invalidate() }
     fun icon(i: Int, b: Bitmap?) { if (i < pics.size) { pics[i] = b; invalidate() } }
-    private val rows get() = max(1, min(list.size, max(1, ((height - 120 * d) / row).toInt()))); private val cols get() = max(1, (list.size + rows - 1) / rows)
-    private fun box(): RectF { val n = cols; val wide = n * col + 12 * d; val h = ((list.size + n - 1) / n) * row + 16 * d; val t = (at - h / 2).coerceIn(48 * d, max(48 * d, height - h - 48 * d)); val x = if (left) -wide - 14 * d + out * (wide + 24 * d) else width + 14 * d - out * (wide + 24 * d); return RectF(x, t, x + wide, t + h) }
-    private fun slide(to: Float, then: () -> Unit = {}) { anim?.cancel(); anim = ValueAnimator.ofFloat(out, to).apply { duration = if (to > 0) 240 else 180; interpolator = if (to > 0 && k.q.bounce > .2) android.view.animation.OvershootInterpolator((k.q.bounce * 1.1).toFloat()) else DecelerateInterpolator(2f); addUpdateListener { out = it.animatedValue as Float; invalidate() }; addListener(object : android.animation.AnimatorListenerAdapter() { override fun onAnimationEnd(a: android.animation.Animator) = then() }); start() } }
+    private val rows get() = max(1, min(list.size, max(1, ((height - (if (sample) 20 else 120) * d) / row).toInt()))); private val cols get() = max(1, (list.size + rows - 1) / rows)
+    private fun box(): RectF { val n = cols; val wide = n * col + 12 * d; val h = ((list.size + n - 1) / n) * row + 16 * d; val far = if (sample) 6 * d else 48 * d; val t = (at - h / 2).coerceIn(far, max(far, height - h - far)); val x = if (left) -wide - 14 * d + out * (wide + 24 * d) else width + 14 * d - out * (wide + 24 * d); return RectF(x, t, x + wide, t + h) }
+    private fun slide(to: Float, then: () -> Unit = {}) { anim?.cancel(); anim = ValueAnimator.ofFloat(out, to).apply { duration = ((if (to > 0) 240 else 180) * k.slow).toLong(); interpolator = if (to > 0 && k.q.bounce > .2) android.view.animation.OvershootInterpolator((k.q.bounce * 1.1).toFloat()) else DecelerateInterpolator(2f); addUpdateListener { out = it.animatedValue as Float; invalidate() }; addListener(object : android.animation.AnimatorListenerAdapter() { override fun onAnimationEnd(a: android.animation.Animator) = then() }); start() } }
     /** The finger that pulled the panel out is still down. */
     fun drag(x: Float, y: Float) { if (from < 0) { from = x; fromY = y }; val way = if (left) x - from else from - x; if (way > 14 * d && !pulled) { pulled = true; performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); slide(1f) }; if (abs(y - fromY) > 22 * d || (cols > 1 && way > col * 1.4f)) chose = true; if (pulled && chose) choose(if (way > 20 * d) find(x, y, true) else -1) }
     /** What is under the finger. While it still slides, it may be beside the panel. */
@@ -142,12 +149,12 @@ private class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit
     /** True when the panel stays open for a tap. */
     fun letGo(): Boolean { val i = pick; if (i >= 0) { list[i].run(); return false }; return pulled }
     fun leave(done: () -> Unit) { slide(0f, done) }
-    @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { when (e.actionMasked) { MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> choose(find(e.x, e.y, false)); MotionEvent.ACTION_UP -> { val i = pick; if (i >= 0) list[i].run(); gone() } }; return true }
+    @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { if (sample) return false; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { held = false; choose(find(e.x, e.y, false)); if (box().contains(e.x, e.y)) postDelayed(long, 480) }; MotionEvent.ACTION_MOVE -> { val was = pick; choose(find(e.x, e.y, false)); if (pick != was) removeCallbacks(long) }; MotionEvent.ACTION_CANCEL -> removeCallbacks(long); MotionEvent.ACTION_UP -> { removeCallbacks(long); if (held) return true; val i = pick; if (i >= 0) list[i].run(); gone() } }; return true }
     /** Something in the outline of the look. */
-    private fun plate(cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, most: Float, edge: Int? = null) { way.reset(); com.uruj.launcher.draw.Outline.add(way, l, t, r - l, b - t, k.q.shape, (most * d / min(r - l, b - t)).toDouble()); p.color = color; cv.drawPath(way, p); if (edge != null) { p.style = Paint.Style.STROKE; p.strokeWidth = 1.2f * d; p.color = edge; cv.drawPath(way, p); p.style = Paint.Style.FILL } }
-    override fun onDraw(cv: Canvas) { if (out <= 0f || list.isEmpty()) return; val b = box(); val n = cols; p.color = Color.BLACK; p.alpha = (70 * out).toInt().coerceIn(0, 255); cv.drawRect(0f, 0f, width.toFloat(), height.toFloat(), p); plate(cv, b.left, b.top, b.right, b.bottom, c(k.tray), 28f, if (k.lined) c(k.soft2) else null)
-        list.forEachIndexed { i, it -> val cy = b.top + 8 * d + row * (i / n + .5f); val cx = b.left + 6 * d + col * (i % n + .5f); val s = (if (i == pick) 24 else 21) * d; if (i == pick) plate(cv, cx - 29 * d, cy - 28 * d, cx + 29 * d, cy + 28 * d, c(k.soft2), 20f)
-            val pic = pics.getOrNull(i); if (it.glyph != null) { cv.save(); cv.translate(cx - 12 * d, cy - 12 * d); cv.scale(d, d); line.strokeWidth = 2f; line.color = c(k.ink); cv.drawPath(Glyphs.path(it.glyph).asAndroidPath(), line); cv.restore() } else if (pic != null) { p.color = Color.WHITE; cv.drawBitmap(pic, null, RectF(cx - s, cy - s, cx + s, cy + s), p) } else plate(cv, cx - s, cy - s, cx + s, cy + s, c(k.soft), 14f) }
+    private fun plate(cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, most: Float, edge: Int? = null) { way.reset(); com.uruj.launcher.draw.Outline.add(way, l, t, r - l, b - t, k.q.shape, (most * d / min(r - l, b - t)).toDouble()); p.color = color; cv.drawPath(way, p); if (edge != null) { p.style = Paint.Style.STROKE; p.strokeWidth = k.stroke * d; p.color = edge; cv.drawPath(way, p); p.style = Paint.Style.FILL } }
+    override fun onDraw(cv: Canvas) { if (out <= 0f || list.isEmpty()) return; val b = box(); val n = cols; if (!sample) { p.color = Color.BLACK; p.alpha = (70 * out).toInt().coerceIn(0, 255); cv.drawRect(0f, 0f, width.toFloat(), height.toFloat(), p) }; plate(cv, b.left, b.top, b.right, b.bottom, c(k.tray), 28f, if (k.lined) c(k.soft2) else null)
+        list.forEachIndexed { i, it -> val cy = b.top + 8 * d + row * (i / n + .5f); val cx = b.left + 6 * d + col * (i % n + .5f); val s = (if (i == pick) 24 else 21) * d * z; if (i == pick) plate(cv, cx - 29 * d * z, cy - 28 * d * z, cx + 29 * d * z, cy + 28 * d * z, c(k.soft2), 20f)
+            val pic = pics.getOrNull(i); if (it.glyph != null) { cv.save(); cv.translate(cx - 12 * d * z, cy - 12 * d * z); cv.scale(d * z, d * z); line.strokeWidth = 2f; line.color = c(k.ink); cv.drawPath(Glyphs.path(it.glyph).asAndroidPath(), line); cv.restore() } else if (pic != null) { p.color = Color.WHITE; cv.drawBitmap(pic, null, RectF(cx - s, cy - s, cx + s, cy + s), p) } else plate(cv, cx - s, cy - s, cx + s, cy + s, c(k.soft), 14f) }
         if (pick >= 0 && pick < list.size) { val it = list[pick]; val cy = b.top + 8 * d + row * (pick / n + .5f); val w = min(words.measureText(it.name), width - b.width() - 70 * d) + 28 * d; val x0 = if (left) b.right + 10 * d else b.left - 10 * d - w; plate(cv, x0, cy - 20 * d, x0 + w, cy + 20 * d, c(k.pop), 20f); words.color = c(k.onPop); val fit = words.breakText(it.name, true, w - 27 * d, null); cv.drawText(if (fit < it.name.length) it.name.take(max(0, fit - 1)) + "…" else it.name, x0 + 14 * d, cy + 6 * d, words) } }
 }
 

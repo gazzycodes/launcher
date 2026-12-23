@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.*
 import androidx.savedstate.*
 import com.uruj.launcher.core.Engine
+import com.uruj.launcher.core.Piece
 import com.uruj.launcher.draw.HomePainter
 import com.uruj.launcher.draw.Pen
 import com.uruj.launcher.ui.*
@@ -68,9 +69,9 @@ class ShadeWindow(private val s: Context, private val desk: Desk, private val cl
     @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
     @Composable private fun Page() {
         pull.scope = rememberCoroutineScope(); LaunchedEffect(Unit) { ready = true; if (late) pull.settle(true); snapshotFlow { pull.page }.collect { if (it == null) gone() } }
-        val q = remember { desk.derived() }; val f = Engine.FONTS[q.font]; val skin = remember { Skin(q, faceOf(desk.type.face(f.name, f.weight)), faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))), true) }; val painter = remember { HomePainter(Pen(desk.type)) }
+        val q = remember { Engine.dress(desk.derived(), desk.seen.pieces[Piece.SHADE]) }; val f = Engine.FONTS[q.font]; val skin = remember { Skin(q, faceOf(desk.type.face(f.name, f.weight)), faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))), true, desk.seen.pieces[Piece.SHADE] ?: Piece()) }; val painter = remember { HomePainter(Pen(desk.type)) }
         CompositionLocalProvider(LocalSkin provides skin, LocalBare provides skin, LocalFace provides skin.words, LocalPainter provides painter, LocalIndication provides Press(skin.ink)) {
-            Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull, "d", false) {}) {
+            Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.drawBehind { drawRect(skin.tray.copy(alpha = .96f * skin.solid * (pull.at / .5f).coerceIn(0f, 1f))) }) { Box(Modifier.fillMaxSize().graphicsLayer { translationY = -(1 - pull.at) * size.height * .72f; alpha = ((pull.at - .12f) / .4f).coerceIn(0f, 1f) }.clickable(remember { MutableInteractionSource() }, null) {}.pushBack(pull, "d", false) {}) {
                 ShadePage(desk, { i -> desk.apps.start(i) }) { shut() } } } }
     }
 }
