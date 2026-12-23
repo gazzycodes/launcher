@@ -1,0 +1,32 @@
+
+com.uruj.launcher.RushTest:
+Error in f_everyTap(com.uruj.launcher.RushTest):
+java.lang.AssertionError: 
+1 of 110 taps on Apps were lost
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+Error in g_backThenTap(com.uruj.launcher.RushTest):
+java.lang.AssertionError: 
+10 of 45 clicks after a back swipe were lost
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 685.22
+There were 2 failures:
+1) f_everyTap(com.uruj.launcher.RushTest)
+java.lang.AssertionError: 
+1 of 110 taps on Apps were lost
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+2) g_backThenTap(com.uruj.launcher.RushTest)
+java.lang.AssertionError: 
+10 of 45 clicks after a back swipe were lost
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
