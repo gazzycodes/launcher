@@ -1,0 +1,32 @@
+--------- beginning of main
+12-23 20:41:43.129 I/TestRunner( 2593): run started: 3 tests
+12-23 20:41:43.129 I/TestRunner( 2593): started: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 20:41:57.875 I/Tour    ( 2593): good typing in the list, home button
+12-23 20:42:01.349 I/Tour    ( 2593): good typing in the list, home button again
+12-23 20:42:11.296 I/Tour    ( 2593): good typing in the list, back
+12-23 20:42:24.520 I/Tour    ( 2593): good typing in the list, recent apps and then home
+12-23 20:42:42.685 I/Tour    ( 2593): good typing in the list, swipe home
+12-23 20:42:51.752 I/Tour    ( 2593): good typing in the list, swipe home twice
+12-23 20:43:02.524 I/TestRunner( 2593): finished: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 20:43:03.101 I/TestRunner( 2593): started: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 20:43:22.462 I/Tour    ( 2593): good button: home after a searched app
+12-23 20:43:25.393 I/Tour    ( 2593): good button: home again
+12-23 20:43:29.466 I/Tour    ( 2593): good button: home after an app without a keyboard
+12-23 20:43:34.871 I/Tour    ( 2593): good button: home after a chat
+12-23 20:43:39.654 I/Tour    ( 2593): good button: home after a chat whose keyboard was closed
+12-23 20:43:44.377 I/Tour    ( 2593): good button: screen off and on
+12-23 20:44:07.683 I/Tour    ( 2593): good swipe: home after a searched app
+12-23 20:44:11.869 I/Tour    ( 2593): good swipe: home again
+12-23 20:44:17.486 I/Tour    ( 2593): good swipe: home after an app without a keyboard
+12-23 20:44:23.762 I/Tour    ( 2593): good swipe: home after a chat
+12-23 20:44:31.709 I/Tour    ( 2593): good swipe: home after a chat whose keyboard was closed
+12-23 20:44:36.417 I/Tour    ( 2593): good swipe: screen off and on
+12-23 20:44:46.620 I/TestRunner( 2593): finished: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 20:44:47.017 I/TestRunner( 2593): started: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 20:44:56.598 I/Tour    ( 2593): good dark mode on
+12-23 20:44:59.496 I/Tour    ( 2593): good dark mode off
+12-23 20:45:06.169 I/Tour    ( 2593): good dark mode while typing
+12-23 20:45:28.714 I/Tour    ( 2593): good text size back to normal
+12-23 20:45:43.519 I/Tour    ( 2593): good display size back to normal
+12-23 20:45:43.630 I/TestRunner( 2593): finished: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 20:45:43.960 I/TestRunner( 2593): run finished: 3 tests, 0 failed, 0 ignored
