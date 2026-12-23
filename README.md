@@ -48,4 +48,7 @@ Everything is optional and can be left off.
 - [Product spec](docs/SPEC.md), [privacy policy](docs/PRIVACY.md), [notes for the stores](docs/STORES.md)
 - `core/` is the look engine in plain Kotlin, `app/` is the Android app, `mockup/` is the tappable web mockup.
 - `./gradlew :core:test :app:assembleOpenDebug`
-- Fonts are under the SIL Open Font License, see `app/src/main/assets/fonts/OFL.txt`.
+
+## Licence
+Unplain is free software under the [GNU General Public License, version 3](LICENSE). Anyone may use, study, share and change it, and what they pass on has to stay open under the same licence.
+The libraries and fonts inside keep their own licences, see [NOTICES.md](NOTICES.md) and `app/src/main/assets/fonts/OFL.txt`. All of them can be used together with this one.

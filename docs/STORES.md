@@ -12,6 +12,7 @@ Draft from 24 December 2026, written from what the code does. Nothing has been s
 - `core/.../Pro.kt` is the only place that decides what is Pro. `Shop.kt` exists once per version and is the only place that talks to a store.
 - Selling is off in both. In `app/src/play/.../Shop.kt`, `ON` switches it on, after a one-time product named `pro` exists in the Play Console and a licence tester has bought it there. The price is set in the Console.
 - Pro stands in front of the editors for the ring, the lights and the pieces, scenes, and all but the first four finished sets. It never takes away what is already set up, and someone else's setup always loads whole.
+- The payment library isn't free software. The owner of the code may still offer that version, because the GPL binds everyone else, not the owner. Someone else's contribution would need their agreement to that first.
 - Both versions have the same app id, so one replaces the other only when both are signed with the same key.
 
 ## Google Play
@@ -65,7 +66,7 @@ Text for the form: "Unplain is a home screen. It uses the AccessibilityService A
 Not a rejection, but it takes time: a new personal developer account first needs a closed test with at least 12 testers who stay in it for 14 days without a break. After that Google asks how the test went, and usually answers within seven days ([Google's page](https://support.google.com/googleplay/android-developer/answer/14151465)).
 
 ## F-Droid
-- Needs a free and open licence. None is chosen yet, so it can't be submitted.
+- The licence is the GNU GPL, version 3 (`LICENSE`).
 - Builds from source with `./gradlew :app:assembleOpenRelease`, with no secret: without the key it signs with a test key.
 - Libraries: AndroidX and Compose, Kotlin, kotlinx (all Apache 2.0), ZXing core (Apache 2.0), Shizuku API (MIT). The fonts are under the SIL Open Font License. No trackers, no ads, no Google Play services.
 - One of the download addresses in `settings.gradle.kts` is Google's copy of Maven Central. F-Droid may want only the original.
