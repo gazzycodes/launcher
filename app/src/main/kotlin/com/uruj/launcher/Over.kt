@@ -48,7 +48,7 @@ class Over(private val s: Hands) {
         val p = desk.store.state.value.prefs; val upright = s.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT; val skin = Skin(desk.derived())
         // the top left corner, never over the lock screen: notifications are private
         if (!on || !p.shade || s.service(android.app.KeyguardManager::class.java).isKeyguardLocked) { drop(top); top = null } else if (top == null) { val id = s.resources.getIdentifier("status_bar_height", "dimen", "android"); val h = if (id > 0) s.resources.getDimensionPixelSize(id) else (28 * d).toInt()
-            top = Corner(s).also { v -> v.moved = ::reach; val lp = window((size().x * .42f).toInt(), h, 0).apply { gravity = Gravity.TOP or Gravity.LEFT }; v.full = { f -> val want = if (f) lp.flags or LP.FLAG_NOT_TOUCHABLE else lp.flags and LP.FLAG_NOT_TOUCHABLE.inv(); if (want != lp.flags) { lp.flags = want; v.post { runCatching { wm.updateViewLayout(v, lp) } } } }; runCatching { wm.addView(v, lp) } } }
+            top = Corner(s).also { v -> v.moved = ::reach; val lp = window((size().x * .42f).toInt(), h, 0).apply { gravity = Gravity.TOP or Gravity.LEFT; title = "Shade corner" }; v.full = { f -> val want = if (f) lp.flags or LP.FLAG_NOT_TOUCHABLE else lp.flags and LP.FLAG_NOT_TOUCHABLE.inv(); if (want != lp.flags) { lp.flags = want; v.post { runCatching { wm.updateViewLayout(v, lp) } } } }; runCatching { wm.addView(v, lp) } } }
         // the edge
         if (!on || !p.edge) { drop(strip); strip = null; fold() } else {
             val h = (150 * d).toInt(); val full = size().y; val lp = window((16 * d).toInt(), h, 0).apply { gravity = Gravity.TOP or (if (p.edgeLeft) Gravity.LEFT else Gravity.RIGHT); y = ((full - h) * p.edgeAt.coerceIn(0, 100) / 100) }

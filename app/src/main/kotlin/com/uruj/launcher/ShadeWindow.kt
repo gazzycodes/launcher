@@ -29,14 +29,17 @@ import kotlin.math.abs
 /** The spot at the top left that pulls the launcher's own shade down over any app. It draws nothing. */
 @SuppressLint("ViewConstructor", "ClickableViewAccessibility")
 class Corner(c: Context) : View(c) {
-    var moved: (MotionEvent, Float, Float) -> Unit = { _, _, _ -> }; private var y0 = 0f; private var x0 = 0f; private var going = false; private val slop = ViewConfiguration.get(c).scaledTouchSlop; private val track = VelocityTracker.obtain()
-    /** Whether an app has the whole screen. The corner is out of the way then, so a game or a film gets every touch. */
-    var full: (Boolean) -> Unit = {}
-    init { if (Build.VERSION.SDK_INT < 30) @Suppress("DEPRECATION") setOnSystemUiVisibilityChangeListener { v -> full(v and SYSTEM_UI_FLAG_FULLSCREEN != 0) } }
-    override fun onApplyWindowInsets(i: WindowInsets): WindowInsets { if (Build.VERSION.SDK_INT >= 30) full(!i.isVisible(WindowInsets.Type.statusBars())); return super.onApplyWindowInsets(i) }
+    var moved: (MotionEvent, Float, Float) -> Unit = { _, _, _ -> }; private var y0 = 0f; private var x0 = 0f; private var going = false; private var shy = false; private val slop = ViewConfiguration.get(c).scaledTouchSlop; private val track = VelocityTracker.obtain()
+    /** Whether an app has the whole screen. The corner gets out of the way then, so a game or a film has every touch. */
+    var full: (Boolean) -> Unit = {}; private var hid = false; private val wm = c.getSystemService(WindowManager::class.java)!!
+    init { if (Build.VERSION.SDK_INT < 30) @Suppress("DEPRECATION") setOnSystemUiVisibilityChangeListener { v -> hid = v and SYSTEM_UI_FLAG_FULLSCREEN != 0; full(hid) } }
+    /** A window above the status bar isn't told about it, so it is asked when it matters: at a touch, and every few seconds while the corner is out of the way. */
+    private fun hidden(): Boolean = if (Build.VERSION.SDK_INT < 30) hid else runCatching { !wm.currentWindowMetrics.windowInsets.isVisible(WindowInsets.Type.statusBars()) }.getOrDefault(false)
+    private val again = object : Runnable { override fun run() { if (hidden()) postDelayed(this, 3000) else full(false) } }
+    override fun onDetachedFromWindow() { removeCallbacks(again); super.onDetachedFromWindow() }
     override fun onTouchEvent(e: MotionEvent): Boolean { val m = MotionEvent.obtain(e).apply { setLocation(e.rawX, e.rawY) }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(m); m.recycle()
-        when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false }
-            MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (!going && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) }
+        when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false; shy = hidden(); if (shy && Build.VERSION.SDK_INT >= 30) { full(true); removeCallbacks(again); postDelayed(again, 3000) } }
+            MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (!going && !shy && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } }
         return true }
 }

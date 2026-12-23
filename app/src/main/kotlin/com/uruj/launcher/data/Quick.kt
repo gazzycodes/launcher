@@ -20,16 +20,19 @@ class Quick(private val ctx: Context, private val shell: () -> Shell?) {
     /** [on] is null for something that is pressed rather than switched. [direct] says whether a press does it here or opens Android's page. */
     class Tile(val id: String, val label: String, val glyph: String, val on: Boolean?, val direct: Boolean)
     private val torch = MutableStateFlow(false); private val cams = ctx.getSystemService(CameraManager::class.java)!!; private val sound = ctx.getSystemService(AudioManager::class.java)!!
+    @Suppress("DEPRECATION") private val hums by lazy { (ctx.getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator)?.hasVibrator() == true }
     private val lamp by lazy { runCatching { cams.cameraIdList.firstOrNull { cams.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true } }.getOrNull() }
     private val back = object : CameraManager.TorchCallback() { override fun onTorchModeChanged(id: String, on: Boolean) { if (id == lamp) torch.value = on } }
     fun watch(on: Boolean) { runCatching { if (on) cams.registerTorchCallback(back, null) else cams.unregisterTorchCallback(back) } }
     private fun global(k: String) = Settings.Global.getInt(ctx.contentResolver, k, 0); private fun system(k: String, d: Int = 0) = Settings.System.getInt(ctx.contentResolver, k, d)
     fun tiles(): List<Tile> { val s = shell() != null; val dark = ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         return listOfNotNull(Tile("wifi", "Wi-Fi", Glyphs.WIFI, global("wifi_on") > 0, s), Tile("data", "Mobile data", Glyphs.SIGNAL, global("mobile_data") > 0, s), Tile("bluetooth", "Bluetooth", Glyphs.BLUE, global("bluetooth_on") > 0, s), if (lamp != null) Tile("torch", "Torch", Glyphs.TORCH, torch.value, true) else null,
-            Tile("sound", when (sound.ringerMode) { AudioManager.RINGER_MODE_SILENT -> "Silent"; AudioManager.RINGER_MODE_VIBRATE -> "Vibrate"; else -> "Ring" }, Glyphs.BELL, sound.ringerMode == AudioManager.RINGER_MODE_NORMAL, true), Tile("turn", "Auto-rotate", Glyphs.TURN, system("accelerometer_rotation") > 0, s), Tile("dark", "Dark mode", Glyphs.MOON, dark, s), Tile("plane", "Flight mode", Glyphs.PLANE, global("airplane_mode_on") > 0, s)) }
+            Tile("sound", when (sound.ringerMode) { AudioManager.RINGER_MODE_SILENT -> "Silent"; AudioManager.RINGER_MODE_VIBRATE -> "Vibrate"; else -> "Ring" }, Glyphs.BELL, sound.ringerMode == AudioManager.RINGER_MODE_NORMAL, hums), Tile("turn", "Auto-rotate", Glyphs.TURN, system("accelerometer_rotation") > 0, s), Tile("dark", "Dark mode", Glyphs.MOON, dark, s), Tile("plane", "Flight mode", Glyphs.PLANE, global("airplane_mode_on") > 0, s)) }
     /** Does it, or gives the page to open instead. Call off the main thread. */
     fun press(t: Tile): Intent? { val go = t.on != true; val sh = shell(); val w = if (go) "enable" else "disable"
-        when (t.id) { "torch" -> { lamp?.let { runCatching { cams.setTorchMode(it, go) } }; return null }; "sound" -> { runCatching { sound.ringerMode = if (sound.ringerMode == AudioManager.RINGER_MODE_NORMAL) AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL }; return null } }
+        when (t.id) { "torch" -> { lamp?.let { runCatching { cams.setTorchMode(it, go) } }; return null }; "sound" -> { if (!hums) return page("sound"); val to = if (sound.ringerMode == AudioManager.RINGER_MODE_NORMAL) AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL
+            // Android guards the way out of silent, so that one may need its own page
+            return if (runCatching { sound.ringerMode = to }.isSuccess) null else page("sound") } }
         val line = when (t.id) { "wifi" -> "svc wifi $w"; "data" -> "svc data $w"; "bluetooth" -> "svc bluetooth $w"; "turn" -> "settings put system accelerometer_rotation ${if (go) 1 else 0}"; "dark" -> "cmd uimode night ${if (go) "yes" else "no"}"; else -> "cmd connectivity airplane-mode $w" }
         if (sh != null && sh.run(line).ok) return null
         return page(t.id) }
