@@ -1,0 +1,8 @@
+
+com.uruj.launcher.EdgeTest:
+Error in b_notice(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: they can be seen: 0%
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.EdgeTest.b_notice(EdgeTest.kt:51)
+.
