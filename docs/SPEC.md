@@ -83,6 +83,19 @@ Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and S
 - Editing starts from home, the app list, the widgets page, the shade, settings or a scene. That place stays on screen above the tray and changes with it. Done, back and pushing the tray down all return there, scrolled to where it was.
 - Nothing in the editor closes when another piece is tapped; it moves to that piece.
 
+### Pieces, sets and setups
+- A piece (ring card, edge panel, shade, pages) keeps only what someone changed. The rest follows the look. Text stays readable on any background, by the same rules as home.
+- Blur works from Android 12, where the phone allows it. Elsewhere the slider isn't shown, and the page says why.
+- A finished set is a look, one style for all pieces and a ring. It never switches anything on.
+- A whole setup is a code that starts with `FACET1.`: compressed JSON with the look, scenes, saved looks, ring, edge panel, shade, gestures and pieces. Apps, folders, hidden apps, places, Wi-Fi names and permissions are left out when it's made, and again when it's read. Short ones also show as a QR picture.
+
+### Hints and Explore
+- Each place says one thing the first time someone is there. Leaving counts as having seen it. Explore can bring them all back.
+- In Explore only the two pictures nearest the middle move, three times each.
+
+### This hour
+- The row counts what Android still remembers of the last 12 days, near this time of day, with recent and similar days counting more. Nothing is stored.
+
 ### What a data link needs
 Tracker Map and Storage X-ray would each offer a small read-only provider that only apps signed with the same key can open:
 - Tracker Map: for each package, how many trackers it reached today and how many times.

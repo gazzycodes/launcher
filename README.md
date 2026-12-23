@@ -11,6 +11,11 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 - Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
 - Over every app: an edge panel with up to 24 apps and tools of your choice, your own notification shade, and a ring round the camera that follows your look, moves during calls and opens a live card. Each part of the ring can be changed.
 - Editing starts from any screen, and back returns to the same spot.
+- Everything outside home can be styled too: the ring's card, the edge panel, the shade and all pages, with their own background, blur, colour, shape, size and outline. 17 finished sets change all of it in one press.
+- Slide a thumb along the search bar to jump to a letter. A small row above it shows what you usually open at this hour.
+- Hold an app to peek at what waits in it, and answer without opening it.
+- **Explore** shows every feature as a small moving picture, and each place says once what it can do.
+- Share the whole setup as a file or a code. It never holds your apps, places or habits.
 - Shuffle for a surprise, or share a look as a short code or a QR picture.
 - It has no internet permission, so it can't send anything anywhere.
 
