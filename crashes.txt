@@ -1,0 +1,26 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 2006): Failed to schedule configuration change
+E/ActivityManager( 2006): android.os.DeadObjectException
+E/ActivityManager( 2006): 	at android.os.BinderProxy.transactNative(Native Method)
+E/ActivityManager( 2006): 	at android.os.BinderProxy.transact(Binder.java:1127)
+E/ActivityManager( 2006): 	at android.app.IApplicationThread$Stub$Proxy.scheduleTransaction(IApplicationThread.java:1777)
+E/ActivityManager( 2006): 	at android.app.servertransaction.ClientTransaction.schedule(ClientTransaction.java:129)
+E/ActivityManager( 2006): 	at com.android.server.am.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:47)
+E/ActivityManager( 2006): 	at com.android.server.am.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:100)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityManagerService.updateGlobalConfigurationLocked(ActivityManagerService.java:22631)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityManagerService.updateDisplayOverrideConfigurationLocked(ActivityManagerService.java:22744)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityManagerService.updateDisplayOverrideConfigurationLocked(ActivityManagerService.java:22721)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityStackSupervisor.ensureVisibilityAndConfig(ActivityStackSupervisor.java:1666)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityStack.resumeTopActivityInnerLocked(ActivityStack.java:2648)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityStack.resumeTopActivityUncheckedLocked(ActivityStack.java:2302)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityStackSupervisor.resumeFocusedStackTopActivityLocked(ActivityStackSupervisor.java:2234)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityStackSupervisor.resumeFocusedStackTopActivityLocked(ActivityStackSupervisor.java:2218)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityStack.activityDestroyedLocked(ActivityStack.java:4413)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityStack.activityDestroyedLocked(ActivityStack.java:4389)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityManagerService.activityDestroyed(ActivityManagerService.java:8197)
+E/ActivityManager( 2006): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:787)
+E/ActivityManager( 2006): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+E/ActivityManager( 2006): 	at android.os.Binder.execTransact(Binder.java:731)
