@@ -26,8 +26,10 @@ import com.uruj.launcher.draw.Lights
  */
 class EdgeLights(private val c: Context, private val wm: WindowManager, private val lp: (Int, Int, Int) -> WindowManager.LayoutParams, private val plain: Boolean, private val set: () -> Pair<Derived, Prefs>) {
     private class Strip(c: Context, val art: Lights, val at: Rect) : View(c) { var first: (() -> Unit)? = null; private val part = RectF(at); init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
-        override fun onDraw(cv: Canvas) { first?.let { first = null; post(it) }; cv.translate(-at.left.toFloat(), -at.top.toFloat()); art.draw(cv, part) } }
+        override fun onDraw(cv: Canvas) { drawn++; first?.let { first = null; post(it) }; cv.translate(-at.left.toFloat(), -at.top.toFloat()); art.draw(cv, part) } }
     private var strips = emptyList<Strip>(); private var anim: ValueAnimator? = null; private var act = -1; private var ending = false
+    /** How often they were drawn since the phone started, for tests. */
+    companion object { @Volatile var drawn = 0; /** A phone that nobody answers doesn't glow for longer than this. */ private const val MOST = 60_000L }
     /** What is lit right now, for tests. */
     val on get() = strips.isNotEmpty()
     fun size() = Point().also { @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(it) }
@@ -52,7 +54,6 @@ class EdgeLights(private val c: Context, private val wm: WindowManager, private 
         strips.first().first = { val v = strips.firstOrNull(); if (anim === run && v != null) { art.fit(w.toFloat(), h.toFloat(), Lights.corner(v)); began = android.os.SystemClock.uptimeMillis(); last = began; run.start() } }; strips.first().postDelayed({ if (anim === run && !run.isStarted) gone() }, 4000) }
     /** Away at once: the screen went off, the phone was turned, or they were switched off. */
     fun gone() { val a = anim; anim = null; act = -1; a?.cancel(); val l = strips; strips = emptyList(); l.forEach { v -> runCatching { wm.removeViewImmediate(v) } } }
-    companion object { /** A phone that nobody answers doesn't glow for longer than this. */ private const val MOST = 60_000L }
 }
 
 /**
