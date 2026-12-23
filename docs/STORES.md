@@ -48,7 +48,8 @@ Text for the form: "Unplain is a home screen. It uses the AccessibilityService A
 - **One undocumented call** opens Android's own shade or quick settings when the extras are off. It is common in home screens. Google warns about such calls and could stop them.
 - **Notification and usage access** get a closer look in new apps from new developers.
 - **The name.** Nothing called Unplain was found in a web search. That is not a trademark check.
-- **A new personal account** has to run a closed test with real testers before it may publish. Check the number and the days in the Console when the account exists.
+
+Not a rejection, but it takes time: a new personal developer account first needs a closed test with at least 12 testers who stay in it for 14 days without a break. After that Google asks how the test went, and usually answers within seven days ([Google's page](https://support.google.com/googleplay/android-developer/answer/14151465)).
 
 ## F-Droid
 - Needs a free and open licence. None is chosen yet, so it can't be submitted.
