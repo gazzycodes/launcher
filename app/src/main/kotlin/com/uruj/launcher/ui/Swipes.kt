@@ -39,6 +39,8 @@ class Pull<P : Any> {
     private var base = 0f
     /** Away at once, for when nobody is looking. */
     fun drop() { job?.cancel(); at = 0f; aim = 0f; page = null }
+    /** A page that is all the way in can leave any way. After this, [way] is the way out. */
+    fun turn(way: Char) { if (at >= 1f) from = when (way) { 'd' -> 'u'; 'u' -> 'd'; 'r' -> 'l'; else -> 'r' } }
     fun hold() { job?.cancel(); aim = -1f }
     fun put(px: Float) { at = (base + px / range).coerceIn(0f, 1f) }
     fun push(px: Float) { hold(); at = (at + px / range).coerceIn(0f, 1f) }
@@ -63,27 +65,33 @@ class Swipes(private val home: HomeView, private val pull: Pull<*>, private val 
 fun View.tick() { performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
 
 /** Swipes that start on a widget on home. The widget keeps taps and its own scrolling; anything else moves home. */
-fun Modifier.homeSwipes(s: Swipes) = pointerInput(s) { awaitEachGesture {
-    val d = awaitFirstDown(requireUnconsumed = false); val v = VelocityTracker(); v.addPosition(d.uptimeMillis, d.position); val slop = viewConfiguration.touchSlop * 1.5f; var on = false
+fun Modifier.homeSwipes(s: Swipes, blank: () -> Unit = {}) = pointerInput(s) { awaitEachGesture {
+    val d = awaitFirstDown(requireUnconsumed = false); val v = VelocityTracker(); v.addPosition(d.uptimeMillis, d.position); val slop = viewConfiguration.touchSlop * 1.5f; var on = false; var free = true
     while (true) { val c = awaitPointerEvent().changes.firstOrNull { it.id == d.id } ?: break; val m = c.position - d.position; v.addPosition(c.uptimeMillis, c.position)
-        if (!on) { if (c.isConsumed || !c.pressed) break; if (m.getDistance() > slop) { on = true; s.start(way(m.x, m.y)) } }
+        if (!on) { if (c.isConsumed) free = false; if (free && !c.pressed && c.uptimeMillis - d.uptimeMillis < 300) blank(); if (c.isConsumed || !c.pressed) break; if (m.getDistance() > slop) { on = true; s.start(way(m.x, m.y)) } }
         if (on) { if (!c.pressed) break; c.consume(); s.move(m.x, m.y) } }
     if (on) { val k = v.calculateVelocity(); s.end(k.x, k.y) }
 } }
 
-/** Lets a finger push a pulled page back where it came from: from any spot that doesn't scroll, and from a list once that has reached its end. */
+/**
+ * Lets a finger send a pulled page away, whichever way it goes: down, up, left or right. The page leaves the way the finger moves.
+ * From a list it works once the list has no further to go. Upwards that takes a new swipe, so running to the end of the apps doesn't close them.
+ */
 fun <P : Any> Modifier.pushBack(p: Pull<P>, close: () -> Unit) = composed {
     fun end(v: Float) { val open = p.opens(v, true); if (open) p.settle(true, v) else { p.settle(false, v); close() } }
     val link = remember(p) { object : NestedScrollConnection {
-        private var moved = false
+        private var moved = false; private var ran = 0f
         private fun part(o: Offset) = if (p.sideways) o.x else o.y
         private fun give(px: Float) = if (p.sideways) Offset(px, 0f) else Offset(0f, px)
         // while it is partly away, moving back brings it in before the list scrolls again
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset { val g = part(available) * p.sign; if (source != NestedScrollSource.UserInput || p.at >= 1f || g <= 0) return Offset.Zero; p.push(g); return give(part(available)) }
-        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset { val g = part(available) * p.sign; if (source != NestedScrollSource.UserInput || g >= 0) return Offset.Zero; moved = true; p.push(g); return give(part(available)) }
-        override suspend fun onPreFling(available: Velocity): Velocity { if (p.at >= 1f || !moved) { moved = false; return Velocity.Zero }; moved = false; end((if (p.sideways) available.x else available.y) * p.sign); return available }
+        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset { if (source != NestedScrollSource.UserInput) return Offset.Zero; ran += abs(consumed.y) + abs(consumed.x)
+            if (p.at >= 1f) { if (abs(available.y) < .5f || (available.y < 0 && ran > 6 * p.density)) return Offset.Zero; p.turn(if (available.y > 0) 'd' else 'u') }
+            val g = part(available) * p.sign; if (g >= 0) return Offset.Zero; moved = true; p.push(g); return give(part(available)) }
+        override suspend fun onPreFling(available: Velocity): Velocity { ran = 0f; if (p.at >= 1f || !moved) { moved = false; return Velocity.Zero }; moved = false; end((if (p.sideways) available.x else available.y) * p.sign); return available }
     } }
-    nestedScroll(link).draggable(rememberDraggableState { p.push(it * p.sign) }, if (p.sideways) Orientation.Horizontal else Orientation.Vertical, onDragStopped = { end(it * p.sign) })
+    @Composable fun Modifier.along(side: Boolean) = draggable(rememberDraggableState { if (p.at >= 1f && it != 0f) p.turn(if (side) (if (it > 0) 'r' else 'l') else if (it > 0) 'd' else 'u'); if (p.sideways == side) p.push(it * p.sign) }, if (side) Orientation.Horizontal else Orientation.Vertical, onDragStopped = { if (p.sideways == side) end(it * p.sign) else end(0f) })
+    nestedScroll(link).along(false).along(true)
 }
 
 /** A sheet or page that can be flicked away in one direction: 'd' down for sheets, 'r' to the right for pages that opened from the right. */

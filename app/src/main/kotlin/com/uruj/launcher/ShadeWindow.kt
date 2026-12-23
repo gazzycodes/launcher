@@ -30,6 +30,8 @@ import kotlin.math.abs
 @SuppressLint("ViewConstructor", "ClickableViewAccessibility")
 class Corner(c: Context) : View(c) {
     var moved: (MotionEvent, Float, Float) -> Unit = { _, _, _ -> }; private var y0 = 0f; private var x0 = 0f; private var going = false; private var shy = false; private val slop = ViewConfiguration.get(c).scaledTouchSlop; private val track = VelocityTracker.obtain()
+    /** Two taps on the corner do what two taps on an empty spot of home do, when that is locking. */
+    var double: () -> Unit = {}; private var tapped = 0L
     /** Whether an app has the whole screen. The corner gets out of the way then, so a game or a film has every touch. */
     var full: (Boolean) -> Unit = {}; private var hid = false; private val wm = c.getSystemService(WindowManager::class.java)!!
     init { if (Build.VERSION.SDK_INT < 30) @Suppress("DEPRECATION") setOnSystemUiVisibilityChangeListener { v -> hid = v and SYSTEM_UI_FLAG_FULLSCREEN != 0; full(hid) } }
@@ -39,8 +41,8 @@ class Corner(c: Context) : View(c) {
     override fun onDetachedFromWindow() { removeCallbacks(again); super.onDetachedFromWindow() }
     override fun onTouchEvent(e: MotionEvent): Boolean { val m = MotionEvent.obtain(e).apply { setLocation(e.rawX, e.rawY) }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(m); m.recycle()
         when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; going = false; shy = hidden(); if (shy && Build.VERSION.SDK_INT >= 30) { full(true); removeCallbacks(again); postDelayed(again, 3000) } }
-            MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (!going && !shy && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } }
+            MotionEvent.ACTION_MOVE -> { val dy = e.rawY - y0; if (!going && !shy && dy > slop && dy > abs(e.rawX - x0)) { going = true; y0 = e.rawY }; if (going) moved(e, e.rawY - y0, 0f) else if (abs(e.rawX - x0) > slop) tapped = 0L }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (going) { track.computeCurrentVelocity(1000); moved(e, e.rawY - y0, track.yVelocity) } else if (e.actionMasked == MotionEvent.ACTION_UP && !shy) { if (e.eventTime - tapped < ViewConfiguration.getDoubleTapTimeout()) { tapped = 0; double() } else tapped = e.eventTime } }
         return true }
 }
 
@@ -52,7 +54,7 @@ class ShadeWindow(private val s: Hands, private val desk: Desk, private val clos
         fun end() { r.currentState = Lifecycle.State.DESTROYED } }
     private val life = Life().also { it.go() }; private val pull = Pull<String>(); private var ready = false; private var last = 0f; private var over = false
     val view: View = object : FrameLayout(s) { override fun dispatchKeyEvent(e: KeyEvent): Boolean { if (e.keyCode == KeyEvent.KEYCODE_BACK) { if (e.action == KeyEvent.ACTION_UP) shut(); return true }; return super.dispatchKeyEvent(e) }
-        override fun onAttachedToWindow() { super.onAttachedToWindow(); if (Build.VERSION.SDK_INT >= 33) findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { shut() } } }.also { f -> f.setViewTreeLifecycleOwner(life); f.setViewTreeSavedStateRegistryOwner(life); f.addView(ComposeView(s).apply { setContent { Content() } }) }
+        override fun onAttachedToWindow() { super.onAttachedToWindow(); if (Build.VERSION.SDK_INT >= 33) findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { shut() } } }.also { f -> f.setViewTreeLifecycleOwner(life); f.setViewTreeSavedStateRegistryOwner(life); f.addView(ComposeView(s).apply { setContent { Page() } }) }
     init { val m = s.resources.displayMetrics; pull.density = m.density; pull.tall = m.heightPixels.toFloat(); pull.wide = m.widthPixels.toFloat(); pull.grab("shade", 'd') }
     fun follow(dy: Float) { last = dy; pull.put(dy) }
     fun letGo(v: Float) { val open = pull.opens(v, false); if (ready) pull.settle(open, v) else if (!open) gone() else late = true }
@@ -60,7 +62,7 @@ class ShadeWindow(private val s: Hands, private val desk: Desk, private val clos
     fun shut() { if (ready) pull.settle(false) else gone() }
     fun gone() { if (over) return; over = true; runCatching { s.getSystemService(WindowManager::class.java)!!.removeViewImmediate(view) }; life.end(); closed() }
     @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
-    @Composable private fun Content() {
+    @Composable private fun Page() {
         pull.scope = rememberCoroutineScope(); LaunchedEffect(Unit) { ready = true; if (late) pull.settle(true); snapshotFlow { pull.page }.collect { if (it == null) gone() } }
         val q = remember { desk.derived() }; val f = Engine.FONTS[q.font]; val skin = remember { Skin(q, faceOf(desk.type.face(f.name, f.weight)), faceOf(desk.type.face(f.text, maxOf(f.textWeight, 500))), true) }; val painter = remember { HomePainter(Pen(desk.type)) }
         CompositionLocalProvider(LocalSkin provides skin, LocalBare provides skin, LocalFace provides skin.words, LocalPainter provides painter, LocalIndication provides Press(skin.ink)) {

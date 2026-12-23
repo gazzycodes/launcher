@@ -63,6 +63,9 @@
             </intent-filter>
         </activity>
 
+        <!-- Opened from the gear in Android's own accessibility list. -->
+        <activity-alias android:name=".OverSettings" android:exported="true" android:targetActivity=".MainActivity" />
+
         <service android:name=".data.Alerts" android:exported="true" android:label="@string/alerts_name" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
         </service>

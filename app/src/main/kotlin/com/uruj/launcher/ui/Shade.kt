@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.uruj.launcher.Desk
 import com.uruj.launcher.Hands
+import com.uruj.launcher.Player
 import com.uruj.launcher.Playing
 import com.uruj.launcher.data.Alerts
 import com.uruj.launcher.data.Note
@@ -47,15 +48,16 @@ private fun ago(at: Long): String { val m = (System.currentTimeMillis() - at) / 
     val s = LocalSkin.current; val scope = rememberCoroutineScope(); val notes by Alerts.notes.collectAsState(); val apps by desk.apps.all.collectAsState(); val art by desk.artVersion.collectAsState(); var turn by remember { mutableIntStateOf(0) }; val quick = desk.quickly
     DisposableEffect(Unit) { quick.watch(true); onDispose { quick.watch(false) } }
     LaunchedEffect(Unit) { while (true) { delay(3000); turn++ } } // while it is open, so the switches and the clock stay true
-    val tiles by produceState(emptyList<Quick.Tile>(), turn) { value = withContext(Dispatchers.IO) { runCatching { quick.tiles() }.getOrDefault(emptyList()) } }; val play = remember(turn) { Playing.now(desk.ctx) }; val now = remember(turn) { desk.now() }
+    val tiles by produceState(emptyList<Quick.Tile>(), turn) { value = withContext(Dispatchers.IO) { runCatching { quick.tiles() }.getOrDefault(emptyList()) } }; var play by remember { mutableStateOf(Playing.now(desk.ctx)) }; DisposableEffect(Unit) { val live = Player(desk.ctx) { play = it }; live.start(); onDispose { live.stop() } }; val now = remember(turn) { desk.now() }
     var vol by remember { mutableIntStateOf(quick.volume) }; var light by remember { mutableIntStateOf(quick.light) }; val canLight = remember(turn) { quick.canLight }
+    LaunchedEffect(turn) { vol = quick.volume; light = quick.light }
     val cells = remember(notes.map { it.pkg }.toSet(), apps, art, s.q) { val by = apps?.filter { it.main }?.associateBy { it.pkg } ?: emptyMap(); val all = desk.items(desk.seen, notes.mapNotNull { by[it.pkg]?.key }.distinct()).associateBy { it.key }; notes.map { it.pkg }.distinct().associateWith { p -> by[p]?.let { all[it.key] }?.let { Item(it.key, it.name, it.art, null) } } }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("shade")) {
         Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("${now.hh}:${now.mm}", size = 40.sp * s.headSize, face = s.display, lines = 1); Text(now.date, size = 14.sp, color = s.dim, lines = 1) }; Round(Glyphs.GEAR, "Phone settings", { start(Intent(android.provider.Settings.ACTION_SETTINGS)) }); Round(Glyphs.UP, "Close", close) }
         tiles.chunked(4).forEach { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { r.forEach { t -> Knob(t, Modifier.weight(1f), { quick.page(t.id).let { close(); start(it) } }) { scope.launch { val go = withContext(Dispatchers.IO) { quick.press(t) }; if (go != null) { close(); start(go) } else repeat(3) { turn++; delay(700) } } } }; repeat(4 - r.size) { Spacer(Modifier.weight(1f)) } } }
         Slide("Volume", vol, 0..100) { vol = it; quick.volume(it) }
         if (canLight) Slide("Brightness", light, 0..100) { v -> light = v; scope.launch(Dispatchers.IO) { quick.light(v) } }
-        play?.let { p -> Card { Row(Modifier.fillMaxWidth().padding(12.dp, 4.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f).clickable { if (p.open()) close() }) { Text(p.title, lines = 1); if (p.by.isNotEmpty()) Text(p.by, size = 14.sp, color = s.dim, lines = 1) }; Round(Glyphs.PREV, "Previous", { p.back(); turn++ }); Round(if (p.on) Glyphs.PAUSE else Glyphs.PLAY, if (p.on) "Pause" else "Play", { p.toggle(); scope.launch { delay(300); turn++ } }, on = true); Round(Glyphs.SKIP, "Next", { p.next(); scope.launch { delay(500); turn++ } }) } } }
+        play?.let { p -> Card { Row(Modifier.fillMaxWidth().padding(12.dp, 4.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f).clickable { if (p.open()) close() }) { Text(p.title, lines = 1); if (p.by.isNotEmpty()) Text(p.by, size = 14.sp, color = s.dim, lines = 1) }; Round(Glyphs.PREV, "Previous", { p.back() }); Round(if (p.on) Glyphs.PAUSE else Glyphs.PLAY, if (p.on) "Pause" else "Play", { p.toggle() }, on = true); Round(Glyphs.SKIP, "Next", { p.next() }) } } }
         LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("notes"), contentPadding = PaddingValues(vertical = 6.dp)) {
             if (notes.isEmpty()) item(key = "none") { val ok = remember(turn) { Alerts.allowed(desk.ctx) }; Column(Modifier.padding(16.dp, 18.dp), Arrangement.spacedBy(10.dp)) { Text(if (ok) "Nothing is waiting." else "It can't see your notifications yet.", size = 16.sp, color = s.dim); if (!ok) Pill("Allow it", { close(); start(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }, main = true) } }
             items(notes, key = { it.key }) { n -> NoteCard(n, cells[n.pkg], apps?.firstOrNull { it.pkg == n.pkg }?.name ?: n.pkg.substringAfterLast('.'), { if (n.open?.go() == true) { if (!n.stays) Alerts.dismiss(n.key); close() } }, { a, w -> if (w != null) Alerts.reply(desk.ctx, a, w) else if (a.run.go() && Build.VERSION.SDK_INT >= 31 && a.run.isActivity) close() }) }

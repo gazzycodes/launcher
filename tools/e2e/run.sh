@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs on the emulator. walk0 to walk2 are parts of the tests with their pictures; release is the real (shrunk) build with stops and a monkey.
+# Runs on the emulator. walk0 to walk3 are parts of the tests with their pictures; release is the real (shrunk) build with stops and a monkey.
 # run.sh <api> <part>
 set -u
 mkdir -p e2e-out; code=0; P=com.uruj.launcher; D=$P.debug
@@ -7,7 +7,7 @@ adb wait-for-device; adb logcat -c; adb shell settings put secure long_press_tim
 if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0
-timeout 420 adb shell am instrument -w -e numShards 3 -e shardIndex "${2#walk}" $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
+timeout 420 adb shell am instrument -w -e numShards 4 -e shardIndex "${2#walk}" $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
 adb logcat -d -v brief | grep -i "delete_cache\|silently ignoring" | tail -5 > e2e-out/cache.txt; grep -q '^OK (' e2e-out/tests.txt || code=1
 adb pull /sdcard/Android/data/$D/files/shots e2e-out/ >/dev/null 2>&1 || true
 adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; grep -q "Process: $D" e2e-out/crashes.txt && code=1

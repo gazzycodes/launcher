@@ -24,6 +24,8 @@ class Quick(private val ctx: Context, private val shell: () -> Shell?) {
     private val lamp by lazy { runCatching { cams.cameraIdList.firstOrNull { cams.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true } }.getOrNull() }
     private val back = object : CameraManager.TorchCallback() { override fun onTorchModeChanged(id: String, on: Boolean) { if (id == lamp) torch.value = on } }
     fun watch(on: Boolean) { runCatching { if (on) cams.registerTorchCallback(back, null) else cams.unregisterTorchCallback(back) } }
+    /** Turns the torch on or off from anywhere. */
+    fun flip() { val id = lamp ?: return; watch(true); android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ runCatching { cams.setTorchMode(id, !torch.value) }; watch(false) }, 120) }
     private fun global(k: String) = Settings.Global.getInt(ctx.contentResolver, k, 0); private fun system(k: String, d: Int = 0) = Settings.System.getInt(ctx.contentResolver, k, d)
     fun tiles(): List<Tile> { val s = shell() != null; val dark = ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         return listOfNotNull(Tile("wifi", "Wi-Fi", Glyphs.WIFI, global("wifi_on") > 0, s), Tile("data", "Mobile data", Glyphs.SIGNAL, global("mobile_data") > 0, s), Tile("bluetooth", "Bluetooth", Glyphs.BLUE, global("bluetooth_on") > 0, s), if (lamp != null) Tile("torch", "Torch", Glyphs.TORCH, torch.value, true) else null,

@@ -104,7 +104,15 @@ data class Prefs(
     val wallDim: Int = 0,
     /** Drawn over other apps: a panel at the edge, and a ring round the front camera. Heights and sizes are 0 to 100. */
     val edge: Boolean = false, val edgeLeft: Boolean = false, val edgeAt: Int = 40,
+    /** What the edge panel holds: app keys and "tool:" names. Null is the first six apps on home and three tools. How strong the line shows is 0 to 100. */
+    val edgeItems: List<String>? = null, val edgeLine: Int = 60,
     val ring: Boolean = false, val ringSize: Int = 20, val ringDown: Int = 50,
+    /** The ring's kind (0 goes with the look), its colour (0 accent, 1 second colour, 2 white, 3 both), whether it shows the battery, and whether it hides until something happens. */
+    val ringKind: Int = 0, val ringTint: Int = 0, val ringBattery: Boolean = false, val ringRests: Boolean = false,
+    /** A colour of its own for the ring, how thick it is, how much it moves (0 lively, 1 calm, 2 hardly), and what it reacts to. */
+    val ringColor: Int? = null, val ringWide: Int = 50, val ringMove: Int = 0, val ringCalls: Boolean = true, val ringNotes: Boolean = true, val ringPower: Boolean = true,
+    /** Features that have introduced themselves already. */
+    val met: Set<String> = emptySet(),
     /** Waiting notifications on icons: 0 nothing, 1 a dot, 2 how many. */
     val badges: Int = 2,
     /** A small moon on apps left alone for two weeks. */
@@ -112,7 +120,8 @@ data class Prefs(
     /** The launcher's own notification shade, on home and over other apps. */
     val shade: Boolean = false,
 ) {
-    companion object { val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "none", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
+    fun edge(home: List<String>) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) }.take(6) + listOf("tool:shot", "tool:quick", "tool:lock"))
+    companion object { const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
 }
 
 /** Everything the launcher remembers. Saved as one JSON file, which is also the backup file. */
@@ -168,9 +177,11 @@ data class HomeState(
     companion object {
         const val FOLDER = "folder:"
         val START = Look(121, 92, 88, 11, mapOf("palette" to 11, "layout" to 9, "font" to 9))
+        /** The format on disk. Files from before 2 were written while a double tap did nothing unless someone chose something for it. */
+        private const val SAVED = 2
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false; coerceInputValues = true }
-        fun read(text: String): HomeState? = runCatching { json.decodeFromString<HomeState>(text).safe() }.getOrNull()
-        fun write(s: HomeState): String = json.encodeToString(s)
+        fun read(text: String): HomeState? = runCatching { json.decodeFromString<HomeState>(text).safe().let { s -> if (s.version >= SAVED) s.copy(version = 1) else s.copy(prefs = s.prefs.copy(gestures = s.prefs.gestures.let { g -> if (g["double"] == "none") g + ("double" to "lock") else g })) } }.getOrNull()
+        fun write(s: HomeState): String = json.encodeToString(s.copy(version = SAVED))
     }
     private fun Look.safe() = Look(d.coerceIn(0, 127), e.coerceIn(0, 127), s.coerceIn(0, 127), seed and 65535, pins.filter { (k, v) -> k in ShareCode.PINS && v in 0..63 })
     private fun safe() = copy(look = look.safe(), saved = saved.map { it.safe() }, scenes = scenes.map { it.copy(look = it.look.safe()) })

@@ -3,4 +3,5 @@
     android:accessibilityEventTypes=""
     android:accessibilityFeedbackType="feedbackGeneric"
     android:canRetrieveWindowContent="false"
+    android:settingsActivity="com.uruj.launcher.OverSettings"
     android:description="@string/hands_why" />
