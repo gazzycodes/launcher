@@ -1,0 +1,21 @@
+
+com.uruj.launcher.RushTest:
+Error in f_everyTap(com.uruj.launcher.RushTest):
+java.lang.AssertionError: 
+1 of 70 taps on Apps were lost
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 243.431
+There was 1 failure:
+1) f_everyTap(com.uruj.launcher.RushTest)
+java.lang.AssertionError: 
+1 of 70 taps on Apps were lost
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

@@ -1,0 +1,49 @@
+--------- beginning of main
+--------- beginning of system
+12-23 12:09:33.300 I/TestRunner( 3546): run started: 1 tests
+12-23 12:09:33.301 I/TestRunner( 3546): started: f_everyTap(com.uruj.launcher.RushTest)
+12-23 12:12:02.809 I/Tour    ( 3546): BAD tap 42 after 438 ms: com.uruj.launcher.Panel$None@84f7208 over null at 0.0 
+12-23 12:13:32.916 I/Tour    ( 3546): 1 of 70 taps were lost
+12-23 12:13:34.690 E/TestRunner( 3546): failed: f_everyTap(com.uruj.launcher.RushTest)
+12-23 12:13:34.690 E/TestRunner( 3546): ----- begin exception -----
+12-23 12:13:34.690 E/TestRunner( 3546): java.lang.AssertionError: 
+12-23 12:13:34.690 E/TestRunner( 3546): 1 of 70 taps on Apps were lost
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 12:13:34.690 E/TestRunner( 3546): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+12-23 12:13:34.690 E/TestRunner( 3546): ----- end exception -----
+12-23 12:13:34.691 I/TestRunner( 3546): finished: f_everyTap(com.uruj.launcher.RushTest)
+12-23 12:13:36.731 I/TestRunner( 3546): run finished: 1 tests, 1 failed, 0 ignored
