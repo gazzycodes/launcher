@@ -40,6 +40,10 @@ android {
         debug { applicationIdSuffix = ".debug" }
     }
 
+    // One source, two versions. "open" is for F-Droid and GitHub: everything is free and no payment library is inside. "play" is for Google Play.
+    flavorDimensions += "store"
+    productFlavors { create("open") { dimension = "store"; isDefault = true }; create("play") { dimension = "store" } }
+
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
@@ -63,6 +67,7 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
+    "playImplementation"(libs.billing)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)

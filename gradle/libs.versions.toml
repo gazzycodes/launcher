@@ -10,6 +10,7 @@ coreKtx = "1.15.0"
 shizuku = "13.1.5"
 zxing = "3.5.3"
 junit = "4.13.2"
+billing = "9.2.1"
 androidxTestRunner = "1.6.2"
 androidxTestRules = "1.6.1"
 androidxTestExtJunit = "1.2.1"
@@ -29,6 +30,7 @@ androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx"
 shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
 shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
 junit = { module = "junit:junit", version.ref = "junit" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 androidx-test-rules = { module = "androidx.test:rules", version.ref = "androidxTestRules" }

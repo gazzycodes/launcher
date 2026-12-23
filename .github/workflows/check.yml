@@ -16,4 +16,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:compileDebugAndroidTestKotlin
+      - run: ./gradlew :core:test :app:testOpenDebugUnitTest :app:assembleOpenDebug :app:assemblePlayRelease :app:compileOpenDebugAndroidTestKotlin
+      # neither version may go online, and only the one for Google Play may know about payments
+      - run: |
+          for v in open/debug/app-open-debug play/release/app-play-release; do P=$("$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/aapt2" dump permissions "app/build/outputs/apk/$v.apk"); echo "$v"; echo "$P"; if grep -q "android.permission.INTERNET" <<<"$P"; then exit 1; fi; done
+          if grep -q BILLING <<<"$("$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/aapt2" dump permissions app/build/outputs/apk/open/debug/app-open-debug.apk)"; then exit 1; fi

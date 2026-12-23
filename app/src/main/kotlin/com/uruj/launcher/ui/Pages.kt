@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.uruj.launcher.core.HomeState
 import com.uruj.launcher.core.Prefs
+import com.uruj.launcher.core.Pro
 import com.uruj.launcher.draw.Item
 
 /** The skin for pages that lie on the wallpaper itself. */
@@ -122,6 +123,12 @@ class OverActions(val allow: (String) -> Unit, val page: (String) -> Unit, val l
     Text("Google Pay and some other payment apps may refuse to pay while it is on. You can turn it off here in one press. Everything else in Unplain works without it.", Modifier.padding(16.dp, 4.dp), 16.sp, s.dim)
     Text("If you agree, Android's accessibility list opens. Find \"$name\" there and turn it on.", Modifier.padding(16.dp, 8.dp), 16.sp, s.dim); Agree(false, agree, back); Hardly(restricted, info)
 } }
+
+/** What Pro is, once, and nothing that pushes: what it opens, what stays free, and a way back. */
+@Composable fun ProPage(part: Pro.Part, price: String?, buy: () -> Unit, again: () -> Unit, back: () -> Unit) = FullPage("Unplain Pro", back) { Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) { val s = LocalSkin.current
+    Text("${part.words}: that's part of Pro.", Modifier.padding(16.dp, 4.dp), 17.sp); Card { Pro.Part.entries.forEach { t -> Row(Modifier.padding(16.dp, 6.dp), Arrangement.spacedBy(12.dp)) { Glyph(Glyphs.CHECK, 20.dp, if (t == part) s.say else s.dim); Text(t.words, Modifier.weight(1f), 16.sp) } } }
+    Text("One payment, once. No subscription and no ads. Every layout, the dials, shuffle, the ring, the edge lights and other people's setups stay free, whatever is in them.", Modifier.padding(16.dp, 8.dp), 16.sp, s.dim)
+    Row(Modifier.fillMaxWidth().padding(16.dp, 10.dp), Arrangement.spacedBy(8.dp)) { Pill("Not now", back, Modifier.weight(1f)); Pill(if (price != null) "Get Pro, $price" else "Get Pro", buy, Modifier.weight(1f), main = true, tag = "Get Pro") }; Row(Modifier.padding(16.dp, 2.dp)) { Pill("I bought it before", again) } } }
 
 /** The privacy policy, as it also stands in the repository. */
 @Composable fun PrivacyPage(text: String, back: () -> Unit) = FullPage("Privacy", back) { val s = LocalSkin.current; Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp).testTag("privacy")) { text.lines().filter { it.isNotBlank() }.forEach { l -> when { l.startsWith("# ") -> Text(l.drop(2), Modifier.padding(16.dp, 4.dp), 20.sp, face = s.display); l.startsWith("## ") -> Group(l.drop(3)); l.startsWith("- ") -> Row(Modifier.padding(16.dp, 5.dp), Arrangement.spacedBy(10.dp)) { Text("•", size = 16.sp, color = s.say); Text(l.drop(2), Modifier.weight(1f), 16.sp) }; else -> Text(l, Modifier.padding(16.dp, 5.dp), 16.sp) } } } }

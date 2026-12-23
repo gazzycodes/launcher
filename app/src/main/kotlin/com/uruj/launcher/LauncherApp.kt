@@ -10,6 +10,6 @@ fun <T : Any> android.content.Context.service(c: Class<T>): T = getSystemService
 
 class LauncherApp : Application() {
     lateinit var desk: Desk; private set
-    override fun onCreate() { super.onCreate(); Guard.watch(this); desk = Desk(this, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)); if (!Guard.unsafe(this)) { desk.start(); Above.check(this) } }
+    override fun onCreate() { super.onCreate(); Guard.watch(this); Shop.start(this); desk = Desk(this, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)); if (!Guard.unsafe(this)) { desk.start(); Above.check(this) } }
     override fun onConfigurationChanged(c: android.content.res.Configuration) { super.onConfigurationChanged(c); Above.turned() }
 }

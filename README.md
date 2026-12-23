@@ -47,5 +47,5 @@ Everything is optional and can be left off.
 ## For developers
 - [Product spec](docs/SPEC.md), [privacy policy](docs/PRIVACY.md), [notes for the stores](docs/STORES.md)
 - `core/` is the look engine in plain Kotlin, `app/` is the Android app, `mockup/` is the tappable web mockup.
-- `./gradlew :core:test :app:assembleDebug`
+- `./gradlew :core:test :app:assembleOpenDebug`
 - Fonts are under the SIL Open Font License, see `app/src/main/assets/fonts/OFL.txt`.

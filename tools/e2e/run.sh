@@ -12,7 +12,7 @@ see() { for i in $(seq 25); do X=$(now); grep -q 'resource-id="Apps"' <<<"$X" &&
 for n in 3 6; do
   adb install -r -g -t $A/old$n/app-debug.apk && adb install -r -t $A/old$n/app-debug-androidTest.apk || code=1
   timeout 200 adb shell am instrument -w -e class com.uruj.launcher.OldSave $T | tee -a e2e-out/tests.txt | grep -q '^OK (' || { note "FAIL: build $n couldn't be set up"; code=1; }; for i in $(seq 8); do adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity 2>&1 | grep -q Success && break; sleep 4; done; adb shell input keyevent HOME; sleep 3; pic "old$n-home"
-  adb install -r -t $A/debug/app-debug.apk && adb install -r -t $A/androidTest/debug/app-debug-androidTest.apk || { note "FAIL: it doesn't install over build $n"; code=1; }
+  adb install -r -t $A/open/debug/app-open-debug.apk && adb install -r -t $A/androidTest/open/debug/app-open-debug-androidTest.apk || { note "FAIL: it doesn't install over build $n"; code=1; }
   # Android 9 can forget the chosen home when it looks for one in the very moment of an update. Newer ones keep it
   [ "$1" -lt 29 ] && adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity
   adb shell input keyevent HOME; see "home is back by itself after the update from build $n"
@@ -26,7 +26,7 @@ sleep 15; adb shell sync; adb reboot; adb wait-for-device; for i in $(seq 90); d
 adb logcat -d -v time Tour:I TestRunner:I '*:S' > e2e-out/steps.txt; adb logcat -d -v brief AndroidRuntime:E '*:S' > e2e-out/crashes.txt; exit $code
 fi
 if [ "$2" != release ]; then
-adb install -r -g app/build/outputs/apk/debug/app-debug.apk && adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb install -r -g app/build/outputs/apk/open/debug/app-open-debug.apk && adb install -r app/build/outputs/apk/androidTest/open/debug/app-open-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0
 case "$2" in day*) C=DayTest; N=3;; edge*) C=EdgeTest; N=3; for q in READ_CALENDAR ACCESS_COARSE_LOCATION; do adb shell pm revoke $D android.permission.$q; done;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
 timeout 840 adb shell am instrument -w -e class com.uruj.launcher.$C -e numShards $N -e shardIndex $(( ${2//[a-z]/} % N )) $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt
@@ -37,11 +37,11 @@ adb uninstall $D >/dev/null; adb uninstall $D.test >/dev/null
 exit $code
 fi
 
-echo "--- the release build ---"; adb logcat -c; python3 tools/e2e/pages.py app/build/outputs/apk/release/app-release.apk | tee -a e2e-out/release.txt; [ "${PIPESTATUS[0]}" = 0 ] || code=1
+echo "--- the release build ---"; adb logcat -c; python3 tools/e2e/pages.py app/build/outputs/apk/open/release/app-open-release.apk | tee -a e2e-out/release.txt; [ "${PIPESTATUS[0]}" = 0 ] || code=1
 home() { for i in 1 2 3 4 5 6 7 8; do adb shell cmd package set-home-activity $P/.MainActivity 2>&1 | grep -q Success && return; sleep 4; done; } # right after starting, Android may refuse for a moment
 say() { echo "$*" | tee -a e2e-out/release.txt; }
 shot() { adb exec-out screencap -p > "e2e-out/release-$1.png"; }
-adb install -r app/build/outputs/apk/release/app-release.apk || code=1
+adb install -r app/build/outputs/apk/open/release/app-open-release.apk || code=1
 home; adb shell input keyevent HOME; sleep 6; shot start
 front() { adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity:' | head -1; }
 front | grep -q "$P" && say "ok: it is the home screen" || { say "FAIL: not in front: $(front)"; code=1; }

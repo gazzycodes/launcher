@@ -26,10 +26,10 @@ jobs:
         env: { SIGNING_PASSPHRASE: "${{ secrets.SIGNING_PASSPHRASE }}" }
         run: bash tools/signing/key.sh ready
       - name: Test and build
-        run: ./gradlew :core:test :app:testReleaseUnitTest :app:assembleRelease
+        run: ./gradlew :core:test :app:testOpenReleaseUnitTest :app:assembleOpenRelease
       - name: Check the signature
         run: |
-          mkdir -p out && cp app/build/outputs/apk/release/*.apk "out/Unplain-${{ github.run_number }}.apk"
+          mkdir -p out && cp app/build/outputs/apk/open/release/*.apk "out/Unplain-${{ github.run_number }}.apk"
           bash tools/signing/key.sh apk "out/Unplain-${{ github.run_number }}.apk"
           ls -la out
       - name: Publish as a release
