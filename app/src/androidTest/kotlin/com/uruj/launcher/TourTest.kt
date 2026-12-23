@@ -46,7 +46,7 @@ class TourTest {
         tag("Shuffle").click(); Thread.sleep(900); shot("21-shuffle"); assertNotEquals(turned, store.state.value.look); tag("Save this look").click(); Thread.sleep(300); assertEquals(1, store.state.value.saved.size); shot("22-saved"); dev.pressBack(); assertTrue(has("Apps"))
     }
     @Test fun d_edit() {
-        ready(); look(ReadyLooks.ALL[0]); tag("Style").click(); tag("Edit").click(); Thread.sleep(600); shot("30-edit"); tag("Clock").click(); tag("Segments").click(); Thread.sleep(500); shot("31-clock"); assertEquals(4, store.state.value.look.pins["clock"]); tag("Back").click()
+        ready(); look(ReadyLooks.ALL[0]); tag("Style").click(); tag("Edit"); Thread.sleep(700); tag("Edit").click(); Thread.sleep(600); shot("30-edit"); tag("Clock").click(); tag("Segments").click(); Thread.sleep(500); shot("31-clock"); assertEquals(4, store.state.value.look.pins["clock"]); tag("Back").click()
         listOf("Layout", "Colours", "Font", "Icons", "Wallpaper").forEach { tag(it).click(); Thread.sleep(700); shot("32-$it"); tag("Back").click() }; Thread.sleep(700)
         val key = store.state.value.home[2]; val name = app.desk.app(key)!!.name; app(name).click(); Thread.sleep(500); tag("colour 1").click(); Thread.sleep(400); shot("33-one-icon"); assertEquals(1, store.state.value.own[key]?.color); dev.pressBack(); dev.pressBack(); dev.pressBack()
     }

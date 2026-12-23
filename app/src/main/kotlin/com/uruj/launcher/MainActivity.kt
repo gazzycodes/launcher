@@ -101,10 +101,15 @@ class MainActivity : ComponentActivity() {
     private var shown = false; private var shownAt = 0L
     override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check() }
     override fun onStop() { super.onStop(); if (!started) return; shown = false; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() } }
-    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
+    // Over the keyboard the finger is never ours, so all that shows of a swipe home there is Android looking away from the list and straight back
+    private var typing = false; private var typedAt = 0L; private var lostAt = 0L
+    /** Whether the phone uses Android's swipes in place of its three buttons. */
+    private fun swipesHome() = resources.getIdentifier("config_navBarInteractionMode", "integer", "android").let { it > 0 && resources.getInteger(it) == 2 }
+    private fun blink(f: Boolean) { val now = android.os.SystemClock.elapsedRealtime(); if (!f) lostAt = if (panel is Panel.All && (typing || now - typedAt < 700)) now else 0L else { val quick = lostAt > 0 && now - lostAt < 1500; lostAt = 0L; if (quick && shown && panel is Panel.All && swipesHome()) goHome() } }
+    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (started) blink(f); if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
 
     // ---- bars and room ----
-    private fun read(i: WindowInsets) { if (Build.VERSION.SDK_INT >= 30) { val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); insetTop = b.top; insetBottom = b.bottom } else @Suppress("DEPRECATION") { val r = frame.rootWindowInsets ?: i; insetTop = maxOf(r.systemWindowInsetTop, r.stableInsetTop.takeIf { store.state.value.prefs.showStatusBar } ?: 0); insetBottom = maxOf(r.stableInsetBottom, r.systemWindowInsetBottom.takeIf { it < 100 * resources.displayMetrics.density } ?: 0) }; pads(store.state.value) }
+    private fun read(i: WindowInsets) { if (Build.VERSION.SDK_INT >= 30) { val on = i.isVisible(WindowInsets.Type.ime()); if (typing && !on) typedAt = android.os.SystemClock.elapsedRealtime(); typing = on; val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); insetTop = b.top; insetBottom = b.bottom } else @Suppress("DEPRECATION") { val r = frame.rootWindowInsets ?: i; insetTop = maxOf(r.systemWindowInsetTop, r.stableInsetTop.takeIf { store.state.value.prefs.showStatusBar } ?: 0); insetBottom = maxOf(r.stableInsetBottom, r.systemWindowInsetBottom.takeIf { it < 100 * resources.displayMetrics.density } ?: 0) }; pads(store.state.value) }
     private fun pads(s: HomeState) { val d = resources.displayMetrics.density; val top = (insetTop / d).coerceAtLeast(24f) + 14f; val bot = insetBottom / d + (if (s.prefs.navButtons) 64f else 18f); roomTop = top; roomBottom = bot
         fun band(at: Int) = Shelf.height(Shelf.place(s.board.filter { it.at == at })).let { if (it > 0) it + 14f else 0f }
         home.pads(top + band(BoardItem.TOP), bot + band(BoardItem.BOTTOM)) }
