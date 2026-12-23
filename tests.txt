@@ -1,0 +1,8 @@
+
+com.uruj.launcher.RushTest:..
+
+Time: 727.136
+
+OK (2 tests)
+
+
