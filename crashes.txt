@@ -1,0 +1,41 @@
+--------- beginning of system
+E/ActivityManager(  557): ANR in com.google.android.as
+E/ActivityManager(  557): PID: 1466
+E/ActivityManager(  557): Reason: No response to onStartJob
+E/ActivityManager(  557): ErrorId: acdd9132-8a37-4512-8545-172395b4a048
+E/ActivityManager(  557): Frozen: false
+E/ActivityManager(  557): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  557): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  557): some avg10=16.13 avg60=4.19 avg300=0.93 total=3189554
+E/ActivityManager(  557): full avg10=0.25 avg60=0.08 avg300=0.01 total=151178
+E/ActivityManager(  557): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  557): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  557): some avg10=83.91 avg60=35.88 avg300=9.15 total=29418613
+E/ActivityManager(  557): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  557): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  557): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  557): some avg10=12.85 avg60=6.22 avg300=1.66 total=5554075
+E/ActivityManager(  557): full avg10=0.05 avg60=0.24 avg300=0.07 total=378172
+E/ActivityManager(  557): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  557): 
+E/ActivityManager(  557): CPU usage from 18359ms to -2ms ago (2026-12-23 21:24:03.750 to 2026-12-23 21:24:22.110):
+E/ActivityManager(  557):   39% 557/system_server: 30% user + 9% kernel / faults: 61636 minor 419 major
+E/ActivityManager(  557):   14% 401/android.hardware.graphics.composer3-service.ranchu: 0% user + 14% kernel / faults: 22 minor
+E/ActivityManager(  557):   7.9% 474/logcat: 0.3% user + 7.6% kernel / faults: 3 minor
+E/ActivityManager(  557):   3.5% 430/surfaceflinger: 0.7% user + 2.7% kernel / faults: 2494 minor
+E/ActivityManager(  557):   3.3% 79/kworker/1:9H-kverityd: 0% user + 3.3% kernel
+E/ActivityManager(  557):   2.4% 148/logd: 0.7% user + 1.6% kernel / faults: 1790 minor
+E/ActivityManager(  557):   1% 375/android.hardware.graphics.allocator@3.0-service.ranchu: 0% user + 0.9% kernel
+E/ActivityManager(  557):   1.6% 150/servicemanager: 0.4% user + 1.2% kernel / faults: 9 minor
+E/ActivityManager(  557):   1.6% 1/init: 0.4% user + 1.1% kernel / faults: 842 minor
+E/ActivityManager(  557):   0.7% 43/kswapd0: 0% user + 0.7% kernel
+E/ActivityManager(  557): 99% TOTAL: 54% user + 44% kernel + 0% iowait + 0.9% softirq
+E/ActivityManager(  557): CPU usage from 48765ms to 48765ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  557): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  557): Unable to freeze binder for 2704: -11
+--------- beginning of main
+E/ActivityManager(  557): Cannot find package for uid: 1013
+E/ActivityManager(  557): Unable to freeze binder for 2945: -11
+E/ActivityManager(  557): Cannot find package for uid: 1013
+E/ActivityManager(  557): Cannot find package for uid: 1013
+E/ActivityManager(  557): Unable to freeze binder for 2179: -11
