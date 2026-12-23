@@ -1,0 +1,30 @@
+
+com.uruj.launcher.EdgeTest:
+Error in c_chargeAndCalls(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: dark means dark
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.EdgeTest.c_chargeAndCalls(EdgeTest.kt:60)
+
+Error in d_darkPhone(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: 
+after lights in the dark: com.android.systemui is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 160.319
+There were 2 failures:
+1) c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: dark means dark
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.EdgeTest.c_chargeAndCalls(EdgeTest.kt:60)
+2) d_darkPhone(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: 
+after lights in the dark: com.android.systemui is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
