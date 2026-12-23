@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TourTest:
+Error in zzz(com.uruj.launcher.TourTest):
+java.lang.AssertionError: stuck: [false 3 40]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TourTest.zzz(TourTest.kt:189)
+
+
+Time: 262.152
+There was 1 failure:
+1) zzz(com.uruj.launcher.TourTest)
+java.lang.AssertionError: stuck: [false 3 40]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TourTest.zzz(TourTest.kt:189)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
