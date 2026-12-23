@@ -1,0 +1,9 @@
+--------- beginning of main
+12-23 21:49:36.475 I/TestRunner( 6059): run started: 3 tests
+12-23 21:49:36.475 I/TestRunner( 6059): started: f_holdAndFolder(com.uruj.launcher.TourTest)
+12-23 21:49:49.137 I/TestRunner( 6059): finished: f_holdAndFolder(com.uruj.launcher.TourTest)
+12-23 21:49:49.765 I/TestRunner( 6059): started: t_waysHome(com.uruj.launcher.TourTest)
+12-23 21:51:54.268 I/TestRunner( 6059): finished: t_waysHome(com.uruj.launcher.TourTest)
+12-23 21:51:54.718 I/TestRunner( 6059): started: x_sameSpot(com.uruj.launcher.TourTest)
+12-23 21:53:02.180 I/TestRunner( 6059): finished: x_sameSpot(com.uruj.launcher.TourTest)
+12-23 21:53:02.929 I/TestRunner( 6059): run finished: 3 tests, 0 failed, 0 ignored
