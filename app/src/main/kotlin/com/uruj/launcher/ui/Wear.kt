@@ -49,7 +49,7 @@ val WORN = mapOf(Piece.CARD to "The card that opens from the ring", Piece.EDGE t
         // down here, so nothing jumps under a finger that is on a slider
         if (!p.isPlain && p !in s.mine && Piece.READY.none { it.piece == p }) Row(Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp)) { Pill("Keep this style", { a.change(null) { it.copy(mine = (listOf(p) + it.mine).distinct().take(12)) } }, glyph = Glyphs.HEART) }
         if (p in s.mine) Row(Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp)) { Pill("Forget this style", { a.change(null) { it.copy(mine = it.mine - p) } }, glyph = Glyphs.TRASH) }
-        Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp, 16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { Pill("Use it everywhere", { a.change(null) { h -> Piece.ALL.fold(h) { x, i -> x.wear(i) { p } } } }, Modifier.weight(1f)); Pill("Match the look", { drag++; set(null) { Piece() } }, Modifier.weight(1f), enabled = !p.isPlain) }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp, 16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { Pill("Use everywhere", { a.change(null) { h -> Piece.ALL.fold(h) { x, i -> x.wear(i) { p } } } }, Modifier.weight(1f)); Pill("Match the look", { drag++; set(null) { Piece() } }, Modifier.weight(1f), enabled = !p.isPlain) }
         a.real?.let { r -> Row(Modifier.padding(16.dp, 4.dp)) { Pill("Show the real one", r, main = true) } }
         Note("Whatever you leave alone follows your look, so it changes along with it.")
     } }

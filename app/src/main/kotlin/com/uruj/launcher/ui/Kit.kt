@@ -164,7 +164,7 @@ object Glyphs {
 @Composable fun Slide(label: String, value: Int, range: IntRange, words: androidx.compose.ui.unit.Dp = 92.dp, onChange: (Int) -> Unit) {
     val s = LocalSkin.current; val change by rememberUpdatedState(onChange)
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(52.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.width(words), 15.sp, lines = 1)
+        Text(label, Modifier.width(words * s.size.coerceIn(1f, 1.4f)), 15.sp, lines = 1)
         Canvas(Modifier.weight(1f).height(48.dp).testTag("slider $label").semantics { contentDescription = label; progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), range.first.toFloat()..range.last.toFloat()); setProgress { change(it.roundToInt().coerceIn(range)); true } }
             .pointerInput(range) { fun at(x: Float) { val r = 13.dp.toPx(); change((range.first + ((x - r) / (size.width - 2 * r)).coerceIn(0f, 1f) * (range.last - range.first)).roundToInt()) }; detectHorizontalDragGestures(onDragStart = { at(it.x) }) { ch, _ -> ch.consume(); at(ch.position.x) } }
             .pointerInput(range) { detectTapGestures { val r = 13.dp.toPx(); change((range.first + ((it.x - r) / (size.width - 2 * r)).coerceIn(0f, 1f) * (range.last - range.first)).roundToInt()) } }) {
