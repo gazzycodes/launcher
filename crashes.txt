@@ -1,0 +1,60 @@
+E/ActivityManager(  578): 	at android.os.Binder.execTransact(Binder.java:1365)
+E/ActivityManager(  578): ANR in com.google.android.dialer
+E/ActivityManager(  578): PID: 3087
+E/ActivityManager(  578): Reason: No response to onStartJob
+E/ActivityManager(  578): ErrorId: b3501825-ce11-41e7-8f03-dcce73800f99
+E/ActivityManager(  578): Frozen: false
+E/ActivityManager(  578): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  578): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  578): some avg10=3.85 avg60=2.36 avg300=0.92 total=3695230
+E/ActivityManager(  578): full avg10=0.12 avg60=0.05 avg300=0.00 total=416765
+E/ActivityManager(  578): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  578): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  578): some avg10=92.70 avg60=73.29 avg300=25.91 total=90782347
+E/ActivityManager(  578): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  578): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  578): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  578): some avg10=13.39 avg60=13.78 avg300=5.93 total=22447446
+E/ActivityManager(  578): full avg10=0.00 avg60=0.99 avg300=0.89 total=4102585
+E/ActivityManager(  578): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  578): 
+E/ActivityManager(  578): CPU usage from 11593ms to 2731ms ago (2026-12-23 20:04:13.179 to 2026-12-23 20:04:22.040):
+E/ActivityManager(  578):   27% 2278/com.uruj.launcher.debug: 15% user + 11% kernel / faults: 51019 minor
+E/ActivityManager(  578):   27% 578/system_server: 21% user + 5.8% kernel / faults: 16586 minor 16 major
+E/ActivityManager(  578):   18% 490/android.hardware.graphics.composer3-service.ranchu: 0.3% user + 18% kernel / faults: 9 minor
+E/ActivityManager(  578):   9.6% 2279/com.google.android.gms.persistent: 7.5% user + 2.1% kernel / faults: 8355 minor 5 major
+E/ActivityManager(  578):   9.3% 1446/com.google.android.inputmethod.latin: 6.5% user + 2.8% kernel / faults: 1707 minor 1 major
+E/ActivityManager(  578):   8.2% 3087/com.google.android.dialer: 6.9% user + 1.2% kernel / faults: 25998 minor 3 major
+E/ActivityManager(  578):   7.5% 517/surfaceflinger: 1.3% user + 6.2% kernel / faults: 152 minor
+E/ActivityManager(  578):   7.3% 1271/com.google.android.apps.nexuslauncher: 5.4% user + 1.9% kernel / faults: 29643 minor 3 major
+E/ActivityManager(  578):   4.9% 1024/com.android.systemui: 1.6% user + 3.2% kernel / faults: 3433 minor 1 major
+E/ActivityManager(  578):   4.8% 595/logcat: 0.1% user + 4.7% kernel
+E/ActivityManager(  578): 98% TOTAL: 50% user + 44% kernel + 0.3% iowait + 1.6% irq + 0.9% softirq
+E/ActivityManager(  578): CPU usage from 131081ms to 131081ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  578): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  578): Unknown process: com.google.android.dialer
+E/ActivityManager(  578): Unable to freeze binder for 3844: -11
+E/ActivityManager(  578): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_UNPLUGGING from system 1024:com.android.systemui/u0a185 pkg com.android.systemui
+E/ActivityManager(  578): java.lang.Throwable
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2141)
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.broadcastIntentWithFeature(BroadcastController.java:740)
+E/ActivityManager(  578): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:14408)
+E/ActivityManager(  578): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2888)
+E/ActivityManager(  578): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2735)
+E/ActivityManager(  578): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+E/ActivityManager(  578): 	at android.os.Binder.execTransact(Binder.java:1365)
+E/ActivityManager(  578): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_PLUGGING from system 1024:com.android.systemui/u0a185 pkg com.android.systemui
+E/ActivityManager(  578): java.lang.Throwable
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2141)
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  578): 	at com.android.server.am.BroadcastController.broadcastIntentWithFeature(BroadcastController.java:740)
+E/ActivityManager(  578): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:14408)
+E/ActivityManager(  578): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2888)
+E/ActivityManager(  578): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2735)
+E/ActivityManager(  578): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+E/ActivityManager(  578): 	at android.os.Binder.execTransact(Binder.java:1365)
+E/ActivityManager(  578): Unable to freeze binder for 3902: -11
+E/ActivityManager(  578): Unable to freeze binder for 2278: -11
