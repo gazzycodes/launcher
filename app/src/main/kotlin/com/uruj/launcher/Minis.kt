@@ -46,5 +46,7 @@ class Minis(private val desk: Desk) {
     }.getOrNull() }
     /** Finds a look's code in a picture. */
     fun read(b: Bitmap): Look? { for (s in listOf(1f, .5f, 2f)) { val z = if (s == 1f) b else Bitmap.createScaledBitmap(b, (b.width * s).toInt().coerceAtLeast(1), (b.height * s).toInt().coerceAtLeast(1), true); if (z.width > 4000 || z.height > 6000) continue; val p = IntArray(z.width * z.height); z.getPixels(p, 0, z.width, 0, 0, z.width, z.height); runCatching { QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(z.width, z.height, p)))).text }.getOrNull()?.let { t -> ShareCode.find(t.removePrefix(SCHEME))?.let { return it } } }; return null }
-    companion object { const val SCHEME = "uruj-look:" }
+    /** Any text as a QR picture, or null when it is too long for one that a phone can read. */
+    fun plain(t: String): Bitmap? = runCatching { code(t, 720, Color.BLACK, Color.WHITE) }.getOrNull()
+    companion object { const val SCHEME = "uruj-look:"; const val QR_MOST = 1100 }
 }
