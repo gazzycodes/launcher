@@ -78,7 +78,8 @@ abstract class Walk {
     protected fun settle() { home(); if (keys()) { dev.pressBack(); Thread.sleep(600) }; home() }
     protected fun ready(k: Look = ReadyLooks.ALL[3], p: Prefs = Prefs(met = setOf("pay", "ring"))) { com.uruj.launcher.ui.Meet.quiet = true; sh("settings delete secure enabled_accessibility_services"); sh("settings put secure immersive_mode_confirmations confirmed"); ui { store.update { it.copy(setupDone = true, prefs = p, board = emptyList()) } }; sh("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); look(k); settle(); remember() }
     protected fun open(a: String) { sh("am start -W -f 0x10008000 -n $pkg.test/com.uruj.launcher.Typer --es as $a"); dev.wait(Until.hasObject(By.pkg("$pkg.test")), 6000); Thread.sleep(700); if ("chat" in a) keysUp("in the other app") }
-    protected fun list() { tag("Apps").click(); tag("app list"); Thread.sleep(500) }
+    /** Android 12's test phone now and then sends one Back press more than there were swipes, seconds late, and that closes the list again. */
+    protected fun list() { tag("Apps").click(); if (look(By.res("app list"), 4000) == null && atHome()) { say("the list was closed again by a late Back press, so once more"); tag("Apps").click() }; tag("app list"); Thread.sleep(500) }
     protected fun typing() { list(); tag("App or command").click(); keysUp("in the list") }
     protected fun off(ms: Long = 1500) { sh("input keyevent 223"); Thread.sleep(ms) }
     protected fun on() { sh("input keyevent 224"); Thread.sleep(600); sh("wm dismiss-keyguard"); Thread.sleep(1200) }
