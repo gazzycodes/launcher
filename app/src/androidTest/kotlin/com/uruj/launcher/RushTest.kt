@@ -65,6 +65,14 @@ class RushTest : Walk() {
     }
     @Test fun c_rushOne() = rush(1, 26)
     @Test fun d_rushTwo() = rush(2, 26)
+    /** One tap is enough, at whatever moment it comes. Around a second after home is back the list is laid out unseen, so most taps come then. */
+    @Test fun f_everyTap() {
+        ready(p = every); val r = Random(5 + sdk); var lost = 0; if (sdk >= 29) nav(true)
+        repeat(70) { n -> val b = tag("Apps").visibleCenter; act(AccessibilityService.GLOBAL_ACTION_HOME); val ms = r.nextLong(300, 1900); Thread.sleep(ms); val f = Finger(b.x.toFloat(), b.y.toFloat()); Thread.sleep(r.nextLong(20, 120)); f.lift()
+            val end = System.currentTimeMillis() + 3000; while (MainActivity.where.let { !it.startsWith("All") } && System.currentTimeMillis() < end) Thread.sleep(50)
+            if (!MainActivity.where.startsWith("All")) { lost++; shot("bad-tap-$n"); say("BAD tap $n after $ms ms: ${MainActivity.where} ${MainActivity.astray()}") } else { Thread.sleep(r.nextLong(100, 700)); if (r.nextBoolean()) act(AccessibilityService.GLOBAL_ACTION_BACK) else act(AccessibilityService.GLOBAL_ACTION_HOME); val e2 = System.currentTimeMillis() + 3000; while (!atHome() && System.currentTimeMillis() < e2) Thread.sleep(50); Thread.sleep(500) } }
+        say("$lost of 70 taps were lost"); nav(false); if (lost > 0) wrong += "$lost of 70 taps on Apps were lost"
+    }
     /** The same hurry with what lies over other apps. */
     @Test fun e_overAnApp() {
         ready(p = every.copy(edge = true, edgeAt = 50, ring = sdk >= 34, edgeItems = listOf("tool:torch", "tool:sound"))); sh("appops set $pkg SYSTEM_ALERT_WINDOW allow"); Thread.sleep(400); ui { Above.check(ctx) }; button(); Thread.sleep(800); remember(); val r = Random(77 + sdk); val u = Over.spotAt(app, Over.hole(app)); val d = ctx.resources.displayMetrics.density; fun wait() { Thread.sleep(r.nextLong(0, 260)) }
