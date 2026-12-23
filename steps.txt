@@ -1,0 +1,38 @@
+--------- beginning of main
+12-23 13:01:58.265 I/TestRunner( 2605): run started: 3 tests
+12-23 13:01:58.266 I/TestRunner( 2605): started: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 13:02:35.652 I/Tour    ( 2605): good typing in the list, home button
+12-23 13:02:37.824 I/Tour    ( 2605): good typing in the list, home button again
+12-23 13:02:50.195 I/Tour    ( 2605): good typing in the list, back
+12-23 13:03:09.629 I/Tour    ( 2605): good typing in the list, recent apps and then home
+12-23 13:03:29.197 I/Tour    ( 2605): that swipe ended in the recent apps
+12-23 13:03:31.571 I/Tour    ( 2605): good typing in the list, swipe home
+12-23 13:03:37.989 I/Tour    ( 2605): that swipe ended in the recent apps
+12-23 13:03:42.169 I/Tour    ( 2605): good typing in the list, swipe home twice
+12-23 13:03:52.423 I/TestRunner( 2605): finished: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 13:03:53.346 I/TestRunner( 2605): started: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 13:04:13.259 I/Tour    ( 2605): good button: home after a searched app
+12-23 13:04:16.310 I/Tour    ( 2605): good button: home again
+12-23 13:04:21.885 I/Tour    ( 2605): good button: home after an app without a keyboard
+12-23 13:04:29.616 I/Tour    ( 2605): good button: home after a chat
+12-23 13:04:36.795 I/Tour    ( 2605): good button: home after a chat whose keyboard was closed
+12-23 13:04:41.795 I/Tour    ( 2605): good button: screen off and on
+12-23 13:05:07.518 I/Tour    ( 2605): good swipe: home after a searched app
+12-23 13:05:11.774 I/Tour    ( 2605): good swipe: home again
+12-23 13:05:20.679 I/Tour    ( 2605): that swipe ended in the recent apps
+12-23 13:05:28.380 I/Tour    ( 2605): good swipe: home after an app without a keyboard
+12-23 13:05:35.842 I/Tour    ( 2605): good swipe: home after a chat
+12-23 13:05:42.130 I/Tour    ( 2605): Android let that swipe pass, so once more
+12-23 13:05:48.944 I/Tour    ( 2605): that swipe ended in the recent apps
+12-23 13:05:56.698 I/Tour    ( 2605): good swipe: home after a chat whose keyboard was closed
+12-23 13:06:02.069 I/Tour    ( 2605): good swipe: screen off and on
+12-23 13:06:12.333 I/TestRunner( 2605): finished: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-23 13:06:13.382 I/TestRunner( 2605): started: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 13:06:24.381 I/Tour    ( 2605): good dark mode on
+12-23 13:06:27.517 I/Tour    ( 2605): good dark mode off
+12-23 13:06:35.183 I/Tour    ( 2605): good dark mode while typing
+12-23 13:06:58.418 I/Tour    ( 2605): good text size back to normal
+12-23 13:07:13.445 I/Tour    ( 2605): good display size back to normal
+12-23 13:07:48.610 I/Tour    ( 2605): good language back
+12-23 13:07:48.700 I/TestRunner( 2605): finished: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 13:07:49.439 I/TestRunner( 2605): run finished: 3 tests, 0 failed, 0 ignored
