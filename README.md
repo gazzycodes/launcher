@@ -1,4 +1,4 @@
-# Facet (working name)
+# Unplain
 
 A home screen for Android that restyles itself from three dials: minimal to geek, calm to loud, soft to sharp. No root needed.
 
@@ -10,13 +10,14 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 - Badges as numbers or dots, or none.
 - Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
 - Over every app: an edge panel with up to 24 apps and tools of your choice, your own notification shade, and a ring round the camera that follows your look, moves during calls and opens a live card. Each part of the ring can be changed.
+- Edge lights: light along the edges of the screen for notifications, calls and charging, in your look's colours. If you ask for it, also on a dark, locked phone, without saying who wrote.
 - Editing starts from any screen, and back returns to the same spot.
 - Everything outside home can be styled too: the ring's card, the edge panel, the shade and all pages, with their own background, blur, colour, shape, size and outline. 17 finished sets change all of it in one press.
 - Slide a thumb along the search bar to jump to a letter. A small row above it shows what you usually open at this hour.
 - Hold an app to peek at what waits in it, and answer without opening it.
 - **Explore** shows every feature as a small moving picture, and each place says once what it can do.
 - Share the whole setup as a file or a code. It never holds your apps, places or habits.
-- Shuffle for a surprise, or share a look as a short code or a QR picture.
+- Shuffle for a surprise, or share a look as a short code or a QR picture. Read codes with the camera, from a picture, or by pasting them.
 - It has no internet permission, so it can't send anything anywhere.
 
 ## Install
@@ -35,16 +36,19 @@ Everything is optional and can be left off.
 | Access | What it is for |
 |---|---|
 | Usage access | Most used apps, screen time, how big apps are |
-| Notifications | Badges on icons, and what is playing. If you switch on its own shade, it also shows what your notifications say. That stays in memory while they wait and is never saved |
+| Notifications | Badges on icons, what is playing, and the edge lights. If you switch on its own shade, it also shows what your notifications say. That stays in memory while they wait and is never saved |
 | Calendar | Your next event |
 | Physical activity | Steps today |
-| Display over other apps | The camera ring, the edge panel and your own shade on top of other apps |
+| Display over other apps | The camera ring, the edge lights, the edge panel and your own shade on top of other apps |
 | Accessibility service | Extras only: lock with a double tap, screenshots and split screen from the edge panel, and taps right on the ring. It asks for no screen content, so it can't read your screen. Google Pay and some other payment apps may refuse to pay while it is on, so leave it off if you pay by phone. One press turns it off |
-| Location | Only for a scene that waits for a place, looked up only while home is on screen |
+| Rough location | Only for a scene that waits for a place, looked up only while home is on screen |
 | Shizuku | Only for the power tools: freezing apps, clearing caches, colouring the phone, hiding status bar icons |
 
 ## For developers
-- [Product spec](docs/SPEC.md)
+- [Product spec](docs/SPEC.md), [privacy policy](docs/PRIVACY.md), [notes for the stores](docs/STORES.md)
 - `core/` is the look engine in plain Kotlin, `app/` is the Android app, `mockup/` is the tappable web mockup.
 - `./gradlew :core:test :app:assembleDebug`
-- Fonts are under the SIL Open Font License, see `app/src/main/assets/fonts/OFL.txt`.
+
+## Licence
+Unplain is free software under the [GNU General Public License, version 3](LICENSE). Anyone may use, study, share and change it, and what they pass on has to stay open under the same licence.
+The libraries and fonts inside keep their own licences, see [NOTICES.md](NOTICES.md) and `app/src/main/assets/fonts/OFL.txt`. All of them can be used together with this one.

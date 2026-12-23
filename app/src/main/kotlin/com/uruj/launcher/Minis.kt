@@ -4,8 +4,10 @@ import android.graphics.*
 import android.util.LruCache
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
+import com.google.zxing.DecodeHintType
 import com.google.zxing.EncodeHintType
 import com.google.zxing.RGBLuminanceSource
+import com.google.zxing.common.GlobalHistogramBinarizer
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeReader
 import com.google.zxing.qrcode.QRCodeWriter
@@ -44,9 +46,12 @@ class Minis(private val desk: Desk) {
         c.drawBitmap(code(SCHEME + ShareCode.encode(k), 260, Color.BLACK, Color.WHITE), 140f, 1840f, null); val back = Engine.mix(q.bg, if (q.dark) 0 else 0xffffff, .3); val ink = if (Engine.contrast(q.ink, back) > 4.5) q.ink else Engine.on(back, 0xffffff, 0x0b0b0b)
         pen.text(q.name, 440f, 1920f, 58f, ink, 's', pen.display(q), 520f); val t = ShareCode.encode(k); val rows = t.split('-').chunked(3).map { it.joinToString("-") }; rows.forEachIndexed { i, x -> pen.text(x, 440f, 1995f + i * 50, 42f, ink, 's', type.face("JetBrains Mono", 500), 520f) }; b
     }.getOrNull() }
-    /** Finds a look's code in a picture. */
-    fun read(b: Bitmap): Look? { for (s in listOf(1f, .5f, 2f)) { val z = if (s == 1f) b else Bitmap.createScaledBitmap(b, (b.width * s).toInt().coerceAtLeast(1), (b.height * s).toInt().coerceAtLeast(1), true); if (z.width > 4000 || z.height > 6000) continue; val p = IntArray(z.width * z.height); z.getPixels(p, 0, z.width, 0, 0, z.width, z.height); runCatching { QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(z.width, z.height, p)))).text }.getOrNull()?.let { t -> ShareCode.find(t.removePrefix(SCHEME))?.let { return it } } }; return null }
-    /** Any text as a QR picture, or null when it is too long for one that a phone can read. */
-    fun plain(t: String): Bitmap? = runCatching { code(t, 720, Color.BLACK, Color.WHITE) }.getOrNull()
+    /** Finds what a QR code in a picture says, also when it was photographed from the side or in poor light. */
+    fun text(b: Bitmap): String? { for (s in listOf(1f, .5f, 2f, .3f)) { val z = if (s == 1f) b else Bitmap.createScaledBitmap(b, (b.width * s).toInt().coerceAtLeast(1), (b.height * s).toInt().coerceAtLeast(1), true); if (z.width > 4000 || z.height > 6000) continue; val p = IntArray(z.width * z.height); z.getPixels(p, 0, z.width, 0, 0, z.width, z.height); val l = RGBLuminanceSource(z.width, z.height, p)
+        for (f in listOf(HybridBinarizer(l), GlobalHistogramBinarizer(l))) runCatching { QRCodeReader().decode(BinaryBitmap(f), mapOf(DecodeHintType.TRY_HARDER to true)).text }.getOrNull()?.let { return it } }; return null }
+    /** A look or a whole setup from a picture, whichever it holds. */
+    fun scan(b: Bitmap): Any? = text(b)?.let { t -> Setup.find(t) ?: ShareCode.find(t.removePrefix(SCHEME)) }
+    /** A whole setup as a QR picture that any camera app can open with, or null when it is too long for one that a phone can read. */
+    fun setup(code: String): Bitmap? = if (code.length > QR_MOST) null else runCatching { code(SCHEME + code, 900, Color.BLACK, Color.WHITE) }.getOrNull()
     companion object { const val SCHEME = "uruj-look:"; const val QR_MOST = 1100 }
 }

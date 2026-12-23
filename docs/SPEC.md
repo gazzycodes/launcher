@@ -1,6 +1,6 @@
 # Product spec
 
-Working name: Facet. App id: `com.uruj.launcher`.
+Name: Unplain (until build 6 it was called Facet). App id: `com.uruj.launcher`.
 
 ## What it is
 A home screen that looks like nobody else's after about a minute, with nothing to design by hand.
@@ -79,6 +79,18 @@ Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and S
 - Calls are noticed by the phone's sound mode, without any call permission. An app that calls without that mode isn't noticed.
 - The card listens to the player only while it is open.
 
+### Edge lights
+- Four thin windows along the edges, there only while they shine. Touches go through them. Nothing listens or draws in between.
+- They show a new notification (one that Android itself would sound or show, and only its app's colour), a ringing phone, and the charger going in.
+- Locked with the screen on: Android draws the lock screen above such windows, so they only show there with the accessibility extras.
+- Locked and dark: the panel is off, so an app has to wake the screen to show anything. Android's always-on display is closed to apps. If someone asks for it, and the phone is locked with a PIN, pattern or password, a black page with only the lights wakes the screen once per notification, at most every 15 seconds, never in a pocket, face down or with battery saver. It then takes the lock screen's own short time to go dark, or goes dark at once with Shizuku or the extras. It never says who or what. Android's own lock screen is seen for a moment before and after, and Android can drop its own pop-up over the page, both by the person's own lock screen rules.
+- The camera ring stays away from the lock screen for the same reason. The extras could draw it there, but it would lie over the lock screen's own signs.
+- They are part of a shared setup, except for waking a dark phone, which everyone decides for their own.
+
+### Asking first
+- Before Android asks for anything, a page of our own says what is read, what for and what is kept, with "Agree" and "Not now". Leaving it is a no. Accessibility has a page to itself.
+- Which apps are installed is asked with a list of what a home screen looks for (apps that open, widgets, icon packs), not with the permission to see everything.
+
 ### Editing
 - Editing starts from home, the app list, the widgets page, the shade, settings or a scene. That place stays on screen above the tray and changes with it. Done, back and pushing the tray down all return there, scrolled to where it was.
 - Nothing in the editor closes when another piece is tapped; it moves to that piece.
@@ -87,7 +99,7 @@ Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and S
 - A piece (ring card, edge panel, shade, pages) keeps only what someone changed. The rest follows the look. Text stays readable on any background, by the same rules as home.
 - Blur works from Android 12, where the phone allows it. Elsewhere the slider isn't shown, and the page says why.
 - A finished set is a look, one style for all pieces and a ring. It never switches anything on.
-- A whole setup is a code that starts with `FACET1.`: compressed JSON with the look, scenes, saved looks, ring, edge panel, shade, gestures and pieces. Apps, folders, hidden apps, places, Wi-Fi names and permissions are left out when it's made, and again when it's read. Short ones also show as a QR picture.
+- A whole setup is a code that starts with `UNPLAIN1.` (older ones start with `FACET1.` and still load): compressed JSON with the look, scenes, saved looks, ring, edge panel, shade, gestures and pieces. Apps, folders, hidden apps, places, Wi-Fi names and permissions are left out when it's made, and again when it's read. Short ones also show as a QR picture that camera apps open here. The app reads looks and setups from a picture or from a photo taken with the phone's own camera app, so it needs no camera permission.
 
 ### Hints and Explore
 - Each place says one thing the first time someone is there. Leaving counts as having seen it. Explore can bring them all back.

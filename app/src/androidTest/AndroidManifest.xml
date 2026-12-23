@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A stand-in for the other apps of a day: a chat with its keyboard open, a full-screen film, a game on its side, a call that lights up a locked phone. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application>
         <activity android:name="com.uruj.launcher.Typer" android:exported="true" android:label="Some chat" android:resizeableActivity="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden" android:windowSoftInputMode="stateAlwaysVisible|adjustResize" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+        <receiver android:name="com.uruj.launcher.Poster" android:exported="true" />
     </application>
 </manifest>

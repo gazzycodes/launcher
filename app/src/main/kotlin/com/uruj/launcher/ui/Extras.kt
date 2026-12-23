@@ -24,6 +24,7 @@ import androidx.compose.ui.zIndex
 import com.uruj.launcher.EdgeTools
 import com.uruj.launcher.core.Prefs
 import com.uruj.launcher.core.Search
+import com.uruj.launcher.draw.Lights
 import com.uruj.launcher.draw.Ring
 import kotlinx.coroutines.delay
 import kotlin.math.*
@@ -69,6 +70,33 @@ private enum class Act(val words: String) { REST("Resting"), NOTE("Notification"
         val r = 13.dp.toPx(); val y = size.height / 2; drawRoundRect(brush, Offset(0f, y - 9.dp.toPx()), Size(size.width, 18.dp.toPx()), CornerRadius(9.dp.toPx())); val x = r + at * (size.width - 2 * r); drawCircle(Color.White, r, Offset(x, y)); drawCircle(Skin.c(made()), r - 3.dp.toPx(), Offset(x, y)); drawCircle(s.soft2, r, Offset(x, y), style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx())) } }
     bar("Hue", h / 360f, Brush.horizontalGradient(List(13) { Color.hsv((it * 30f).coerceAtMost(359.9f), .9f, 1f) })) { h = (it * 360).coerceAtMost(359.9f); out(made()) }
     bar("Dark to light", l, Brush.horizontalGradient(listOf(Color.Black, Color.hsv(h, 1f, 1f), Color.White))) { l = it.coerceIn(.08f, .97f); out(made()) } }
+
+/** What the lights on a preview are acting out. */
+private enum class Shine(val words: String, val act: Int) { NOTE("Notification", Lights.NOTE), RINGS("Ringing", Lights.RINGS), POWER("Charging", Lights.POWER) }
+
+/** A small phone with the lights round it, drawn by the same code as the real ones. */
+@Composable private fun LightStage(p: Prefs, act: Shine, once: Int, m: Modifier) { val s = LocalSkin.current; val t = remember { Animatable(.45f) }; val all = remember { Animatable(1f) }; val art = remember { arrayOfNulls<Lights>(1) }
+    LaunchedEffect(act, once, p.lightMove, p.lightKind, p.lightWhere) { val ms = Lights.time(act.act, p.lightMove).toInt(); all.snapTo(1f); if (act == Shine.RINGS) { repeat(4) { t.snapTo(0f); t.animateTo(1f, tween(ms, easing = LinearEasing)) }; t.snapTo(.3f) } else { t.snapTo(0f); t.animateTo(1f, tween(ms, easing = LinearEasing)); t.snapTo(.45f) } }
+    Canvas(m) { val h = size.height - 20 * density; val w = h * .47f; val x = (size.width - w) / 2; val y = 10 * density; val r = 20 * density; val k = t.value; val a = art[0] ?: Lights(density * .62f).also { art[0] = it }; a.look(s.q, p); a.fit(w, h, r); a.light(act.act, k, all.value, .72f)
+        drawRoundRect(s.soft2, Offset(x - 5 * density, y - 5 * density), Size(w + 10 * density, h + 10 * density), CornerRadius(r + 5 * density)); drawRoundRect(Color(0xff0b0c0f), Offset(x, y), Size(w, h), CornerRadius(r)); drawCircle(Color(0xff20242c), 4 * density, Offset(x + w / 2, y + 12 * density)); onPhone { c -> c.save(); c.clipPath(android.graphics.Path().apply { addRoundRect(x, y, x + w, y + h, r, r, android.graphics.Path.Direction.CW) }); c.translate(x, y); a.draw(c); c.restore() } } }
+
+/** The edge lights' own editor. A small phone at the top shows every change at once. */
+@Composable fun LightsPage(p: Prefs, alerts: Boolean, brand: String, set: ((Prefs) -> Prefs) -> Unit, allow: (String) -> Unit, real: ((Int) -> Unit)?, theirs: () -> Unit, back: () -> Unit) = FullPage("Edge lights", back) { val s = LocalSkin.current; var act by remember { mutableStateOf(Shine.NOTE) }; var once by remember { mutableIntStateOf(0) }
+    Column(Modifier.fillMaxWidth().padding(16.dp, 0.dp).clip(s.card).background(s.soft)) { LightStage(p, act, once, Modifier.fillMaxWidth().height(228.dp).semantics { contentDescription = "The lights, ${act.words.lowercase()}" }.testTag("light stage"))
+        Text("Press one to see it:", Modifier.padding(16.dp, 0.dp), 14.sp, s.dim); Scroller(Modifier.padding(vertical = 10.dp)) { Shine.entries.forEach { a -> Pill(a.words, { act = a; once++ }, on = act == a) } } }
+    Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
+        if (p.lightNotes && !alerts) { Note("They can't notice notifications yet."); Row(Modifier.padding(16.dp, 4.dp)) { Pill("Let it notice notifications", { allow("alerts") }, main = true) } }
+        Sub("Style"); Scroller { listOf(Lights.AUTO to "Match the look", Lights.GLOW to "Glow", Lights.LINE to "Line", Lights.COMETS to "Comets", Lights.DASHES to "Segments", Lights.DOTS to "Dots").forEach { (k, n) -> Pick(n, p.lightKind == k, { set { it.copy(lightKind = k) }; once++ }) { Canvas(Modifier.size(34.dp, 56.dp)) { val a = Lights(density * .5f); a.look(s.q, p.copy(lightKind = k, lightWide = 60, lightWhere = 0, lightMove = 0)); a.fit(size.width, size.height, 7 * density); a.light(Lights.NOTE, .3f); drawRoundRect(Color(0xff0b0c0f), cornerRadius = CornerRadius(7 * density)); onPhone { c -> c.save(); c.clipPath(android.graphics.Path().apply { addRoundRect(0f, 0f, size.width, size.height, 7 * density, 7 * density, android.graphics.Path.Direction.CW) }); a.draw(c); c.restore() } } } } }
+        Sub("Where"); Box(Modifier.padding(16.dp, 4.dp)) { OneOf(listOf(0 to "All round", 1 to "Sides", 2 to "Top and bottom"), p.lightWhere) { v -> set { it.copy(lightWhere = v) } } }
+        Sub("Colour"); Scroller { listOf("Accent" to 0, "Second" to 1, "White" to 2, "Both" to 3, "The app's" to 4).forEach { (n, k) -> Pill(n, { set { it.copy(lightTint = k, lightColor = null) } }, on = p.lightColor == null && p.lightTint == k) }; Pill("My own", { set { it.copy(lightColor = it.lightColor ?: (s.q.accent and 0xffffff)) } }, on = p.lightColor != null) }
+        p.lightColor?.let { c -> Hues(c) { v -> set { it.copy(lightColor = v) } } }; if (p.lightColor == null && p.lightTint == 4) Note("The colour each app gives its notifications. Apps that give none, calls and charging get your accent.")
+        Sub("Width and movement"); Slide("Width", p.lightWide, 0..100) { v -> set { it.copy(lightWide = v) } }; Box(Modifier.padding(16.dp, 4.dp)) { OneOf(listOf(0 to "Lively", 1 to "Calm", 2 to "Hardly"), p.lightMove) { v -> set { it.copy(lightMove = v) } } }
+        Sub("What they show"); Card { Switch("Notifications", "Shine once when something arrives that your phone would also sound or show", p.lightNotes) { v -> set { it.copy(lightNotes = v) }; if (v && !alerts) allow("alerts") }; Switch("Calls", "Run until you answer or it stops ringing", p.lightCalls) { v -> set { it.copy(lightCalls = v) } }; Switch("Charging", "Fill up as far as the battery is when the charger goes in", p.lightPower) { v -> set { it.copy(lightPower = v) } } }
+        Sub("While the phone is locked"); Card { Switch("Wake the dark screen", "When a notification arrives, the screen comes on for a few seconds, black with only the lights, and goes dark again. The lights never say who wrote or what. Android's own lock screen shows just before and after, with whatever you let it show", p.lightLocked) { v -> set { it.copy(lightLocked = v) } } }
+        if (p.lightLocked) Note("It works when your lock screen has a PIN, pattern or password. It costs some battery, as every wake of the screen does. It stays dark in a pocket, face down, with battery saver on and while Do not disturb holds a notification back, and it waits 15 seconds between two."); Note("Calls that come in while it's locked show the phone's own call screen.")
+        Sub("Lights your phone already has"); Note(if (brand == "motorola") "Your Motorola has edge lights of its own, under Settings, Display, Edge lights. With both on you'd see two. Keep Motorola's if you want them for calls and alarms on a dark screen. Keep these if you want them in your look." else "Some phones have edge lights of their own. With both on you'd see two, so keep only one of them."); Row(Modifier.padding(16.dp, 6.dp)) { Pill("Open display settings", theirs, glyph = Glyphs.NEXT) }
+        Row(Modifier.padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { if (real != null) Pill("Play it on the real screen", { real(act.act) }, main = true); Pill("Start again", { set { it.copy(lightKind = 0, lightWhere = 0, lightTint = 0, lightColor = null, lightWide = 50, lightMove = 0, lightNotes = true, lightCalls = true, lightPower = true, lightLocked = false) } }) }
+    } }
 
 /** One thing in the edge panel, for its own page. */
 class EdgeEntry(val key: String, val name: String, val glyph: String?)
