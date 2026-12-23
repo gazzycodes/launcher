@@ -107,8 +107,6 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     /** Lets home give a little under a swipe that has no page to pull, then lets it go. */
     var given by mutableStateOf(0f to 0f); private set
     fun tug(dir: Char, px: Float) { ease?.cancel(); val far = 46 * d * (1 - exp(-px.coerceAtLeast(0f) / (110 * d))); tugX = when (dir) { 'l' -> -far; 'r' -> far; else -> 0f }; tugY = when (dir) { 'u' -> -far; 'd' -> far; else -> 0f }; given = tugX to tugY; invalidate() }
-    /** Nothing pulls any more. */
-    fun rest() { if ((tugX != 0f || tugY != 0f) && ease?.isRunning != true) untug() }
     fun untug() { val x = tugX; val y = tugY; if (x == 0f && y == 0f) return; ease = ValueAnimator.ofFloat(1f, 0f).apply { duration = 340; interpolator = Spring(.3f); addUpdateListener { val k = it.animatedValue as Float; tugX = x * k; tugY = y * k; given = tugX to tugY; invalidate() }; start() } }
     private val ep = Paint(Paint.ANTI_ALIAS_FLAG); private val dash = DashPathEffect(floatArrayOf(5 * d, 4 * d), 0f)
     private fun outlines(c: Canvas, q: Derived) {
@@ -141,8 +139,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private val sure = Runnable { val h = down ?: return@Runnable; if (moved || editing) return@Runnable; held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); onHold(h) }
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
-        // a page opened under the finger: whatever it was doing here ends
-        if (!live) { if (e.actionMasked != MotionEvent.ACTION_DOWN) cancelled(); return false }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(e)
+        if (!live) return false; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(e)
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> { x0 = e.x; y0 = e.y; moved = false; held = false; swiped = false; down = find(e.x, e.y); postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong()) }
             MotionEvent.ACTION_POINTER_DOWN -> { unhold(); moved = true }
@@ -160,11 +157,10 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
             MotionEvent.ACTION_UP -> { unhold(); val g = dragging; val h = down; down = null
                 if (moving != null) stopMoving(true) else if (g != null) { val (i, on) = target(g, e.x, e.y); endDrag(); if (on != null) onGroup(g.key, on) else if (i >= 0) onMove(g.key, i) }
                 else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; val open = !editing && (h is Hit.Empty || h is Hit.ClockHit); if (open && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; removeCallbacks(later); onDouble() } else { lastTap = if (open) now else 0; playSoundEffect(SoundEffectConstants.CLICK); if (open && h is Hit.ClockHit) { clockAt = h; removeCallbacks(later); postDelayed(later, ViewConfiguration.getDoubleTapTimeout().toLong()) } else onTap(h) } } }
-            MotionEvent.ACTION_CANCEL -> cancelled()
+            MotionEvent.ACTION_CANCEL -> { unhold(); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopMoving(false); if (dragging != null) endDrag() }
         }
         return true
     }
-    private fun cancelled() { unhold(); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopMoving(false); if (dragging != null) endDrag() }
     // the clock waits a moment for a second tap, because in some looks it covers nearly all of home
     private var clockAt: Hit? = null; private val later = Runnable { clockAt?.let { onTap(it) } }
     private fun endDrag() { dragging = null; painter.lift = null; painter.over = null; painter.liftX = 0f; painter.liftY = 0f; invalidate() }

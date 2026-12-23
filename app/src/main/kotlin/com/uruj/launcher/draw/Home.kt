@@ -60,9 +60,8 @@ class HomePainter(val pen: Pen) {
         old = cur; cur = f
     }
 
-    /** Where a piece belongs. [most] is how big someone's own size may make it. In a list the neighbours are close, so there it can only grow a little. */
-    private fun aim(v: Vis, q: Derived, item: Item, i: Int, s: Slot, most: Float = 9f) {
-        val b = v.b; val o = item.own ?: Own(); val z = if (s.band || s.plate == null) 1f else min((o.size ?: 32) / 32f, most); val w = s.w.toFloat(); val h = s.h.toFloat()
+    private fun aim(v: Vis, q: Derived, item: Item, i: Int, s: Slot) {
+        val b = v.b; val o = item.own ?: Own(); val z = if (s.band || s.plate == null) 1f else (o.size ?: 32) / 32f; val w = s.w.toFloat(); val h = s.h.toFloat()
         b[X] = s.x.toFloat(); b[Y] = s.y.toFloat(); b[W] = w; b[H] = h; val p = s.plate ?: Box(0.0, 0.0, s.w, s.h)
         val pw = p.w.toFloat() * z; val ph = p.h.toFloat() * z; b[PX] = p.x.toFloat() + (p.w.toFloat() - pw) / 2; b[PY] = p.y.toFloat() + (p.h.toFloat() - ph) / 2; b[PW] = pw; b[PH] = ph
         val g = s.glyph ?: Box(s.w / 2, s.h / 2, 0.0, 0.0); b[GS] = g.w.toFloat() * z; b[GX] = w / 2 + (g.x.toFloat() - w / 2) * z; b[GY] = h / 2 + (g.y.toFloat() - h / 2) * z
@@ -161,7 +160,7 @@ class HomePainter(val pen: Pen) {
     }
     /** One app anywhere, drawn by the same rules as on home. The canvas starts at the slot's own corner. */
     fun cell(canvas: Canvas, scale: Float, q: Derived, i: Item, n: Int, s: Slot) {
-        val v = Vis(i); v.slot = s.copy(x = 0.0, y = 0.0); aim(v, q, i, n, v.slot, 1.06f); v.b.copyInto(v.a); v.cb.copyInto(v.ca); pen.c = canvas; canvas.save(); canvas.scale(scale, scale); item(q, v, 1f, 1f); canvas.restore(); pen.alpha = 1f
+        val v = Vis(i); v.slot = s.copy(x = 0.0, y = 0.0); aim(v, q, i, n, v.slot); v.b.copyInto(v.a); v.cb.copyInto(v.ca); pen.c = canvas; canvas.save(); canvas.scale(scale, scale); item(q, v, 1f, 1f); canvas.restore(); pen.alpha = 1f
     }
     /** What stands behind and beside the apps of one row in the list of all apps. */
     fun behind(canvas: Canvas, scale: Float, q: Derived, r: ListRow) {

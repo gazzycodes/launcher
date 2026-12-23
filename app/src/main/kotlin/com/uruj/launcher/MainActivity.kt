@@ -86,7 +86,7 @@ class MainActivity : ComponentActivity() {
     }
     private fun restart() { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)); finish(); android.os.Process.killProcess(android.os.Process.myPid()) }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (!started) return; if (!take(i) && panel !is Panel.Deck && panel !is Panel.Setup && !(panel is Panel.Permit && away)) goHome() }
-    private fun goHome() { home.swipes?.forget(); pull.deaf = pull.touched; panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false); alone(); quietly() }
+    private fun goHome() { home.swipes?.forget(); panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false); alone(); quietly() }
     /** Nothing that was open over other apps comes along to home. */
     private fun alone() = Above.tidy()
 
@@ -102,11 +102,7 @@ class MainActivity : ComponentActivity() {
     private fun stray() { window.decorView.postDelayed({ if (panel !is Panel.None && hasWindowFocus() && keysShown() && !keys.isAcceptingText) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }, 400) }
     // The phone's own swipe up from the bottom takes the finger away from us, and Android doesn't always say that it meant home. So a swipe that began down there and was taken away counts as going home
     private var low = -1f; private var high = 0f
-    private fun touch(on: Boolean) { pull.touched = on; com.uruj.launcher.ui.Touch.down = on }
-    /** Whether [p] is one of the pages that lie over home, or stands on one. */
-    private fun keeps(p: Panel) = (p is Panel.Hold && !p.home) || ground(p).let { it is Panel.All || it is Panel.Board || it is Panel.Shade } || (p is Panel.Picker && pull.page is Panel.Board)
-    override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { if (started) { if (e.actionMasked == android.view.MotionEvent.ACTION_DOWN) pull.deaf = false; if (e.actionMasked != android.view.MotionEvent.ACTION_CANCEL) touch(true) }; val took = super.dispatchTouchEvent(e); if (!started) return took
-        if (e.actionMasked == android.view.MotionEvent.ACTION_UP || e.actionMasked == android.view.MotionEvent.ACTION_CANCEL) { touch(false); frame.postDelayed({ if (!pull.touched) swipes.rest() }, 60) }
+    override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { val took = super.dispatchTouchEvent(e); if (!started) return took
         when (e.actionMasked) { android.view.MotionEvent.ACTION_DOWN -> { low = if (e.y > frame.height - gestureEdge()) e.y else -1f; high = e.y }; android.view.MotionEvent.ACTION_MOVE -> high = minOf(high, e.y)
             android.view.MotionEvent.ACTION_CANCEL -> { val p = panel; if (low >= 0 && low - minOf(high, e.y) > 8 * resources.displayMetrics.density && p !is Panel.None && p !is Panel.Deck && p !is Panel.Setup && p !is Panel.Permit) { if (p is Panel.All || p is Panel.Board || p is Panel.Shade || p is Panel.Hold || p is Panel.InFolder) goHome() else window.decorView.postDelayed({ if (panel == p && hasWindowFocus()) goHome() }, 1200) }; low = -1f } }
         return took }
@@ -121,13 +117,13 @@ class MainActivity : ComponentActivity() {
     override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check(); alone(); if (panel is Panel.None) quietly() }
     // while this window is still in front, a keyboard of ours can be put away for certain. An app that opens next then starts without it
     override fun onPause() { super.onPause(); if (started && panel is Panel.All && keysShown()) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }
-    override fun onStop() { super.onStop(); if (!started) return; touch(false); shown = false; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() }; if (panel is Panel.None) { home.swipes?.forget(); if (pull.page != null) pull.drop(); currentFocus?.clearFocus() }; manners() }
+    override fun onStop() { super.onStop(); if (!started) return; shown = false; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Shade || panel is Panel.Hold || panel is Panel.InFolder || (panel as? Panel.Style)?.from.let { it is Panel.All || it is Panel.Shade }) { panel = Panel.None; pull.drop() }; if (panel is Panel.None) { home.swipes?.forget(); if (pull.page != null) pull.drop(); currentFocus?.clearFocus() }; manners() }
     // Over the keyboard the finger is never ours, so all that shows of a swipe home there is Android looking away from the list and straight back
     private var typing = false; private var typedAt = 0L; private var lostAt = 0L
     /** Whether the phone uses Android's swipes in place of its three buttons. */
     private fun swipesHome() = resources.getIdentifier("config_navBarInteractionMode", "integer", "android").let { it > 0 && resources.getInteger(it) == 2 }
     private fun blink(f: Boolean) { val now = android.os.SystemClock.elapsedRealtime(); if (!f) lostAt = if (panel is Panel.All && (typing || now - typedAt < 700)) now else 0L else { val quick = lostAt > 0 && now - lostAt < 1500; lostAt = 0L; if (quick && shown && panel is Panel.All && swipesHome()) goHome() } }
-    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (started) { blink(f); if (!f) touch(false) }; if (f && started) { if (panel is Panel.None) quietly() else stray() }; if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
+    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (started) blink(f); if (f && started) { if (panel is Panel.None) quietly() else stray() }; if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
 
     // ---- bars and room ----
     private fun read(i: WindowInsets) { if (panel is Panel.None && keysShown(i) && hasWindowFocus()) window.decorView.post { quiet() }; if (Build.VERSION.SDK_INT >= 30) { val on = i.isVisible(WindowInsets.Type.ime()); if (typing && !on) typedAt = android.os.SystemClock.elapsedRealtime(); typing = on; val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); insetTop = b.top; insetBottom = b.bottom } else @Suppress("DEPRECATION") { val r = frame.rootWindowInsets ?: i; insetTop = maxOf(r.systemWindowInsetTop, r.stableInsetTop.takeIf { store.state.value.prefs.showStatusBar } ?: 0); insetBottom = maxOf(r.stableInsetBottom, r.systemWindowInsetBottom.takeIf { it < 100 * resources.displayMetrics.density } ?: 0) }; pads(store.state.value) }
@@ -295,8 +291,7 @@ class MainActivity : ComponentActivity() {
         LaunchedEffect(p, pull.page) { where = "$p over ${pull.page} at ${pull.at}" }
         LaunchedEffect(p is Panel.Away) { if (p is Panel.Away) { runCatching { moveTaskToBack(true) }; delay(350); panel = Panel.None } }
         pull.scope = rememberCoroutineScope(); pull.bounce = q.bounce.toFloat(); pull.tall = home.height.coerceAtLeast(1).toFloat(); pull.wide = home.width.coerceAtLeast(1).toFloat()
-        LaunchedEffect(p) { if (p is Panel.All || p is Panel.Board || p is Panel.Shade) { if (pull.page != p) { val from = side(p); if (pull.page == null || pull.page!!::class != p::class) pull.grab(p, from) else pull.page = p }; pull.settle(true) } else if (!keeps(p)) pull.settle(false) }
-        LaunchedEffect(Unit) { pull.want = { panel.let { it is Panel.All || it is Panel.Board || it is Panel.Shade || keeps(it) } }; pull.watch() }
+        LaunchedEffect(p) { if (p is Panel.All || p is Panel.Board || p is Panel.Shade) { if (pull.page != p) { val from = side(p); if (pull.page == null || pull.page!!::class != p::class) pull.grab(p, from) else pull.page = p }; pull.settle(true) } else if (!((p is Panel.Hold && !p.home) || ground(p).let { it is Panel.All || it is Panel.Board || it is Panel.Shade } || (p is Panel.Picker && pull.page is Panel.Board))) pull.settle(false) }
         LaunchedEffect(Unit) { snapshotFlow { Triple(maxOf(pull.at, over.value), if (pull.at >= over.value) pull.from else ' ', home.given) }.collect { (at, from, t) -> home.sink(at, from); val a = (1 - at / HomeView.GONE).coerceIn(0f, 1f); bands.alpha = a; bands.visibility = if (a <= 0f) View.INVISIBLE else View.VISIBLE; val z = 1 - at * .16f; bands.scaleX = z; bands.scaleY = z; bands.translationX = t.first + at * home.width * .3f * (if (from == 'l') -1 else if (from == 'r') 1 else 0); bands.translationY = t.second + at * home.height * .16f * (if (from == 'u') -1 else if (from == 'd') 1 else 0) } }
         LaunchedEffect(styling, trayHeight) { stage(styling && trayHeight > 0) }
         // a page that is being styled shrinks above the tray just like home does
@@ -368,7 +363,6 @@ class MainActivity : ComponentActivity() {
     companion object { const val EDIT = "com.uruj.launcher.EDIT"
         /** What is on top right now, for the tests' notes. */
         @Volatile var where = ""; private set
-        /** What isn't in its place right now, or nothing. For the tests, too. */
         @Volatile var astray: () -> String = { "" }; private set
         /** Opens the editor of something that is drawn over other apps. */
         fun edit(c: android.content.Context, page: String) { runCatching { c.startActivity(Intent(c, MainActivity::class.java).setAction(EDIT).putExtra("page", page).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
