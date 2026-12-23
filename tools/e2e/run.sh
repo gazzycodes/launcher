@@ -16,16 +16,17 @@ exit $code
 fi
 
 echo "--- the release build ---"; adb logcat -c
+home() { for i in 1 2 3 4 5 6 7 8; do adb shell cmd package set-home-activity $P/.MainActivity 2>&1 | grep -q Success && return; sleep 4; done; } # right after starting, Android may refuse for a moment
 say() { echo "$*" | tee -a e2e-out/release.txt; }
 shot() { adb exec-out screencap -p > "e2e-out/release-$1.png"; }
 adb install -r app/build/outputs/apk/release/app-release.apk || code=1
-adb shell cmd package set-home-activity $P/.MainActivity; adb shell input keyevent HOME; sleep 6; shot start
+home; adb shell input keyevent HOME; sleep 6; shot start
 front() { adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity:' | head -1; }
 front | grep -q "$P" && say "ok: it is the home screen" || { say "FAIL: not in front: $(front)"; code=1; }
 if [ "$1" -ge 26 ]; then
-  for i in 1 2; do adb shell am crash $P; sleep 4; adb shell cmd package set-home-activity $P/.MainActivity; adb shell input keyevent HOME; sleep 4; done; shot simple
+  for i in 1 2; do adb shell am crash $P; sleep 4; home; adb shell input keyevent HOME; sleep 4; done; shot simple
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -q 'Simple home' && say "ok: two stops in a row bring the simple home" || { say "FAIL: no simple home after two stops"; code=1; }
-  adb shell pm clear $P >/dev/null; adb shell cmd package set-home-activity $P/.MainActivity; adb logcat -c
+  adb shell pm clear $P >/dev/null; home; adb logcat -c
 fi
 adb shell input keyevent HOME; sleep 5
 timeout 240 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 2 --throttle 60 -s 7 --ignore-security-exceptions 2500 2>&1 | tail -3 | tee -a e2e-out/release.txt
