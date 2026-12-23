@@ -50,7 +50,7 @@ object Widgets {
                 pen.text(r.label, p, y - 9, 13 * ts, mu, 's', tx, bw - vw - 8); pen.text(v, w - p, y - 9, 15 * ts, if (r.missing) q.accent else q.ink, 'e', tx, bw * .6f); pen.rect(p, y, bw, bh, ink(q, .16), if (rd) bh / 2 else 0f); if (r.share != null && !r.missing) pen.rect(p, y, max(bw * share, if (share > 0) bh else 0f), bh, q.accent, if (rd) bh / 2 else 0f)
             }
             b.type == "weather" -> { // the big tile
-                val f = q.pair(); val dp = pen.display(q); val e = pen.type.edges(value, f.name, f.weight); val fs = min(h * .42f / e.up, (w - 2 * p) / e.advance); val cr = w * .13f
+                val cr = min(w * .13f, h * .15f); val f = q.pair(); val dp = pen.display(q); val e = pen.type.edges(value, f.name, f.weight); val fs = min(h * .42f / e.up, (w - 2 * p - (if (w > h * 1.15f) 2 * cr + 12 else 0f)) / e.advance)
                 if (r.share != null && !r.missing) { pen.ring(w - p - cr, p + cr, cr - 3, ink(q, .16), 5f); pen.arc(w - p - cr, p + cr, cr - 3, share, q.accent, 5f, rd) } else pen.dot(w - p - cr, p + cr, cr, q.accent)
                 pen.text(value, p - e.l * fs * .5f, h * .5f + e.up * fs * .45f, fs, if (r.missing) q.accent else q.ink, 's', dp); pen.text(listOf(r.label, r.sub).filter { it.isNotEmpty() }.joinToString(", "), p, h - p + 2, 13 * ts, mu, 's', tx, w - 2 * p)
             }

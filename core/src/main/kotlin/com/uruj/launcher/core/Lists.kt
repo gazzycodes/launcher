@@ -72,8 +72,8 @@ object Lists {
             if (out.isNotEmpty()) out += ListRow(hh * .25, emptyList()); return out }
 
         /** A dense board: every row says which letters it holds, against a ruler. */
-        fun cockpit(): List<ListRow> { val m = 16.0; val c = if (q.d > .85) 5 else 4; val pw = (W - 2 * m) / c; val s = min(pw - 16, 52.0) * q.iconSize; val h = s + 60 * ts
-            return (0 until n).chunked(c).map { r -> val a = firsts[r.first()]; val b = firsts[r.last()]; ListRow(h, r.mapIndexed { k, i -> i to icon(m + pw * (k + .5), 26 + s / 2, s, 11.5 * ts, pw - 4) }, letter = if (found) null else Label(m, 0.0, 11.0 * ts, 's', 60.0), word = if (a == b) a else "$a–$b", deco = listOf(Deco("ticks", m + 34, 6.0, W - 2 * m - 34))) } }
+        fun cockpit(): List<ListRow> { val m = 16.0; val c = if (q.d > .85) 5 else 4; val pw = (W - 2 * m) / c; val s = min(pw - 16, 52.0) * q.iconSize; val h = s + (if (found) 44 else 60) * ts; val top = if (found) 10.0 else 26.0
+            return (0 until n).chunked(c).map { r -> val a = firsts[r.first()]; val b = firsts[r.last()]; ListRow(h, r.mapIndexed { k, i -> i to icon(m + pw * (k + .5), top + s / 2, s, 11.5 * ts, pw - 4) }, letter = if (found) null else Label(m, 0.0, 11.0 * ts, 's', 60.0), word = if (a == b) a else "$a–$b", deco = if (found) emptyList() else listOf(Deco("ticks", m + 34, 6.0, W - 2 * m - 34))) } }
 
         fun terminal(): List<ListRow> { val f = 16.5 * ts; val h = 42.0; val m = 20.0; return List(n) { i -> ListRow(h, listOf(i to Slot(m, 0.0, W - 2 * m, h, null, null, Label(if (found) 0.0 else 24.0, h / 2 - f * .6, f, 's', W - 2 * m - 130), Label(W - 2 * m, h / 2 - f * .5, f * .82, 'e', 96.0))), letter = if (opens(i)) Label(m, h / 2 - f * .6, f, 's', 20.0) else null, word = firsts[i].lowercase()) } }
     }

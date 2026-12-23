@@ -41,7 +41,11 @@ The same look is always the same code (`core/`), checked against the mockup's ve
 - Tap any piece to change only that piece, down to one icon, or drag it anywhere on the screen.
 - All apps with search, hidden apps, icon packs, folders, drag to rearrange, hold menu with app shortcuts.
 - Command bar: sums, timers, settings pages, "what grew", "unused", "most used", "more geek".
-- Widgets from other apps on their own page. Built-in readings for battery, next event, steps, screen time and storage.
+- Widgets from other apps on their own page or at the top or bottom of home, fitted on four columns and resized by dragging. Our own widgets are drawn in the look. Built-in readings for battery, next event, steps, screen time and storage.
+- Home, all apps and widgets are one surface: a page follows the finger, settles by speed, and is pushed back the same way. Each swipe can do something else instead, and buttons do the same as swipes.
+- The list of all apps has one layout per home layout. Search sits at the thumb, with the best answer right above it.
+- Badges: numbers, dots or off. An app left alone for two weeks gets a small moon, never a grey icon.
+- An icon with no clean symbol shows its real picture in the look's two colours.
 - Gestures, backup and restore, simple home after repeated stops.
 
 ### Stage 2: scenes and living icons

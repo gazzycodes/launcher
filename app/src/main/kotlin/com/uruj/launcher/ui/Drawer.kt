@@ -67,7 +67,7 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
     val shown = remember(q, apps, cmd) { when { apps == null -> emptyList(); special != null -> special.second; q.isBlank() -> apps.filter { !it.hidden }; else -> Search.rank(apps, q, { it.name }, { it.use }).filter { !it.hidden || it.name.equals(q.trim(), true) } } }
     LaunchedEffect(q) { list.scrollToItem(0) }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
-        Head(if (s.q.layout == 10) "~/apps" else "Apps") { if (apps != null) Text("${shown.size}", size = 15.sp, color = s.dim); Round(Glyphs.GEAR, "Settings", a.settings) }
+        Head(if (s.q.layout == 10) "~/apps" else "Apps") { if (apps != null && cmd == null) Text("${shown.size}", size = 15.sp, color = s.dim); Round(Glyphs.GEAR, "Settings", a.settings) }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) { val w = maxWidth.value.toDouble(); val rows = remember(shown, w, s.q, items) { if (special != null) emptyList() else Lists.rows(s.q, w, shown.map { it.name }, shown.map { it.use }, finding) }; val cells = remember(shown, items) { shown.map { e -> items[e.key] ?: Item(e.key, e.name, null, null) } }
             if (apps == null) Note("Reading your apps…")
             // while searching, the best answer sits right above the bar and the keyboard

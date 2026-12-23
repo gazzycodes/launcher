@@ -71,7 +71,7 @@ object Layouts {
     }
 
     private fun L.strata(): Arrangement {
-        val n = min(n, 6); val flip = rand(11, 1) > .5; val w = List(n) { i -> 1 + (if (flip) n - 1 - i else i) * .16 }; val ch = H * .33; val under = max(bot * .9, bot - 14); val k = (H - ch - under) / max(1.0, w.sum())
+        val n = min(n, 6); val flip = rand(11, 1) > .5; val w = List(n) { i -> 1 + (if (flip) n - 1 - i else i) * .16 }; val ch = max(H * .33, top + 132); val under = max(bot * .9, bot - 14); val k = (H - ch - under) / max(1.0, w.sum())
         var y = ch
         val apps = w.mapIndexed { i, v ->
             val last = if (i == n - 1) under else 0.0; val h = v * k + last; val f = min((h - last) * .62, 62.0) * ts; val yy = y; y += h
@@ -143,9 +143,9 @@ object Layouts {
         for ((c, z) in b) {
             val o = box(z); val k = KIND[c]
             if (c == 'c') C = o else if (k != null) ws += WidgetSlot(k.first, o.x, o.y, o.w, o.h, k.second, panel = true) else {
-                val wide = o.w > o.h * 1.4; val s = min(o.w, o.h) * .42 * IS
-                apps += Slot(o.x, o.y, o.w, o.h, Box(0.0, 0.0, o.w, o.h), if (wide) Box(16.0, o.h / 2 - s / 2, s, s) else Box(o.w / 2 - s / 2, o.h / 2 - s / 2 - (if (q.labels) 7 else 0), s, s),
-                    if (!q.labels) null else if (wide) Label(26 + s, o.h / 2 - 10, 15 * ts, 's', o.w - s - 30, inside = true) else Label(o.w / 2, o.h - 21, 11 * ts, 'm', o.w, inside = true), tile = true)
+                val wide = o.w > o.h * 1.4; val s = min(o.w, o.h) * .42 * IS; val tight = wide && o.w < cw * 1.5 // squeezed by widgets on home
+                apps += Slot(o.x, o.y, o.w, o.h, Box(0.0, 0.0, o.w, o.h), if (tight) Box(o.w / 2 - s / 2, o.h / 2 - s / 2, s, s) else if (wide) Box(16.0, o.h / 2 - s / 2, s, s) else Box(o.w / 2 - s / 2, o.h / 2 - s / 2 - (if (q.labels) 7 else 0), s, s),
+                    if (!q.labels || tight) null else if (wide) Label(26 + s, o.h / 2 - 10, 15 * ts, 's', o.w - s - 30, inside = true) else Label(o.w / 2, o.h - 21, 11 * ts, 'm', o.w, inside = true), tile = true)
             }
         }
         val p = 14.0

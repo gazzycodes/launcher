@@ -110,11 +110,11 @@ class TourTest {
         tag("Put it back in its place").click(); Thread.sleep(400); assertTrue(store.state.value.nudges.isEmpty()); tag("Undo").click(); Thread.sleep(300); assertEquals(1, store.state.value.nudges.size); tag("Undo").click(); Thread.sleep(300); assertTrue(store.state.value.nudges.isEmpty()); dev.pressBack(); dev.pressBack(); dev.pressBack()
     }
     /** One finger, moved step by step, so the screen can be looked at while it is still down. */
-    private inner class Finger(var x: Float, var y: Float) { private val t0 = android.os.SystemClock.uptimeMillis(); private fun send(a: Int) { val e = android.view.MotionEvent.obtain(t0, android.os.SystemClock.uptimeMillis(), a, x, y, 0); e.source = android.view.InputDevice.SOURCE_TOUCHSCREEN; inst.getUiAutomation(android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES).injectInputEvent(e, true); e.recycle() }
+    private inner class Finger(var x: Float, var y: Float) { private val t0 = android.os.SystemClock.uptimeMillis(); /** The finger's own clock, so a slow emulator doesn't turn a flick into a crawl. */ private var t = t0; private fun send(a: Int) { val e = android.view.MotionEvent.obtain(t0, t, a, x, y, 0); e.source = android.view.InputDevice.SOURCE_TOUCHSCREEN; inst.getUiAutomation(android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES).injectInputEvent(e, true); e.recycle() }
         init { send(android.view.MotionEvent.ACTION_DOWN) }
-        fun to(nx: Float, ny: Float, ms: Long = 300): Finger { val n = (ms / 16).toInt().coerceAtLeast(2); val sx = x; val sy = y; for (i in 1..n) { x = sx + (nx - sx) * i / n; y = sy + (ny - sy) * i / n; send(android.view.MotionEvent.ACTION_MOVE); Thread.sleep(8) }; return this }
-        fun rest(ms: Long): Finger { Thread.sleep(ms); send(android.view.MotionEvent.ACTION_MOVE); Thread.sleep(20); send(android.view.MotionEvent.ACTION_MOVE); return this }
-        fun up() { send(android.view.MotionEvent.ACTION_UP); Thread.sleep(700) } }
+        fun to(nx: Float, ny: Float, ms: Long = 300): Finger { val n = (ms / 16).toInt().coerceAtLeast(2); val sx = x; val sy = y; for (i in 1..n) { x = sx + (nx - sx) * i / n; y = sy + (ny - sy) * i / n; t += ms / n; val early = t - android.os.SystemClock.uptimeMillis(); if (early > 0) Thread.sleep(early); send(android.view.MotionEvent.ACTION_MOVE) }; return this }
+        fun rest(ms: Long): Finger { Thread.sleep(ms); t = android.os.SystemClock.uptimeMillis(); send(android.view.MotionEvent.ACTION_MOVE); Thread.sleep(20); t += 20; send(android.view.MotionEvent.ACTION_MOVE); return this }
+        fun up() { t += 2; send(android.view.MotionEvent.ACTION_UP); Thread.sleep(700) } }
     private fun gone(t: String, ms: Long = 3000): Boolean { val end = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < end) { fresh(); if (dev.findObject(By.res(t)) == null) return true; Thread.sleep(100) }; return false }
     @Test fun o_swipes() {
         ready(); look(ReadyLooks.ALL[5]); Thread.sleep(900); val w = dev.displayWidth.toFloat(); val h = dev.displayHeight.toFloat(); val x = w * .5f
@@ -128,7 +128,7 @@ class TourTest {
     }
     @Test fun p_lists() { ready(); com.uruj.launcher.data.Alerts.live.value = app.desk.apps.all.value!!.filterIndexed { i, _ -> i % 5 == 1 }.mapIndexed { i, a -> a.pkg to (if (i % 2 == 0) 3 else 12) }.toMap()
         ReadyLooks.ALL.forEach { k -> look(k); Thread.sleep(500); tag("Apps").click(); tag("app list"); Thread.sleep(700); shot("d-list-%02d".format(Engine.derive(k).layout)); tag("Close").click(); gone("app list") }
-        look(ReadyLooks.ALL[1]); tag("Apps").click(); tag("app list"); val f = Finger(dev.displayWidth * .4f, dev.displayHeight * .5f); Thread.sleep(900); f.up(); tag("App info"); shot("d-hold"); dev.pressBack(); assertTrue("back to the list, not home", has("app list")); tag("Close").click(); com.uruj.launcher.data.Alerts.live.value = emptyMap() }
+        look(ReadyLooks.ALL[1]); tag("Apps").click(); tag("app list"); val at = tag("app Chrome").visibleCenter; val f = Finger(at.x.toFloat(), at.y.toFloat()); Thread.sleep(900); f.up(); tag("App info"); shot("d-hold"); dev.pressBack(); assertTrue("back to the list, not home", has("app list")); tag("Close").click(); com.uruj.launcher.data.Alerts.live.value = emptyMap() }
     @Test fun q_widgets() {
         ready(); look(ReadyLooks.ALL[6]); ui { store.update { it.copy(board = emptyList()) } }; Thread.sleep(700); val w = dev.displayWidth.toFloat(); val h = dev.displayHeight.toFloat(); val d = ctx.resources.displayMetrics.density
         Finger(w * .8f, h * .5f).to(w * .2f, h * .5f).up(); shot("e0-empty"); tag("Add").click(); Thread.sleep(2500); shot("e1-picker"); tag("own Screen time").click(); tag("Done"); shot("e2-arranging"); assertEquals(1, store.state.value.board.size); val b = tag("widget Screen time").visibleBounds; val h0 = store.state.value.board[0].height

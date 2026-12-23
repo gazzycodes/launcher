@@ -4,6 +4,10 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 
 - Every look sets the layout, colours, font, wallpaper, icons and clock together.
 - Tap any piece to change only that piece, or drag it anywhere. Everything can be undone.
+- Pages follow your finger: swipe up for apps, left for widgets, and the other way to send them back. The buttons do the same.
+- The list of all apps is laid out by the look too: words, stripes, stones, tiles, a honeycomb, a console.
+- Widgets from any app, and a set that wears your look. Hold one to move or resize it, or to put it on home.
+- Badges as numbers or dots, or none.
 - Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
 - An edge panel and a battery ring round the camera work over every app.
 - Shuffle for a surprise, or share a look as a short code or a QR picture.
@@ -25,7 +29,7 @@ Everything is optional and can be left off.
 | Access | What it is for |
 |---|---|
 | Usage access | Most used apps, screen time, how big apps are |
-| Notifications | Marks on icons, and what is playing |
+| Notifications | Badges on icons, and what is playing |
 | Calendar | Your next event |
 | Physical activity | Steps today |
 | Accessibility service | The edge panel, the camera ring and the lock gesture. It asks for no screen content, so it can't read your screen |

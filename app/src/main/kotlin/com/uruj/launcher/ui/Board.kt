@@ -122,7 +122,7 @@ private fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: 
 @Composable fun BoardPage(all: List<BoardItem>, sel: Int?, host: Host, live: Live?, a: BoardActions, add: () -> Unit, home: (Int) -> Unit, remove: (Int) -> Unit, close: () -> Unit) { val s = LocalSkin.current; val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         if (sel == null) Head(if (s.q.layout == 10) "~/widgets" else "Widgets") { if (all.isNotEmpty()) Pill("Arrange", { a.select(all.first().id) }); Pill("Add", add, glyph = Glyphs.PLUS, main = true); Round(Glyphs.CLOSE, "Close", close) }
-        else Head("Arrange") { Pill("Put on home", { home(sel) }, glyph = Glyphs.HOME); Round(Glyphs.TRASH, "Remove", { remove(sel) }); Pill("Done", { a.select(null) }, main = true) }
+        else Head("Edit") { Pill("To home", { home(sel) }, glyph = Glyphs.HOME, tag = "Put on home"); Round(Glyphs.TRASH, "Remove", { remove(sel) }); Pill("Done", { a.select(null) }, main = true) }
         if (sel != null) Note("Drag a widget to move it. Drag its right or lower edge to resize it.")
         if (all.isEmpty()) Column(Modifier.fillMaxWidth().padding(16.dp, 24.dp), Arrangement.spacedBy(14.dp)) { Text("Nothing here yet", size = 21.sp, face = s.display); Text("Add widgets from your other apps, or the ones that wear your look. Any of them can also sit on home.", size = 16.sp, color = s.dim); Row { Pill("Add a widget", add, glyph = Glyphs.PLUS, main = true) } }
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp, 8.dp, 16.dp, 20.dp).navigationBarsPadding()) { Board(all, sel, host, live, 100_000, a, scroll = scroll) }

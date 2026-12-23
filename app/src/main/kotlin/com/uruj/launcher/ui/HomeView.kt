@@ -84,10 +84,10 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     override fun onDraw(c: Canvas) {
         val s = snap ?: return; if (flat != 0) c.drawColor(flat); if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
         if (deep > 0) c.drawColor(((deep * veil(s.q) * 255).toInt() shl 24) or s.q.bg)
-        if (deep >= .62f) return
+        if (deep >= GONE) return
         if (deep == 0f && tugX == 0f && tugY == 0f) { painter.draw(c, d, t); if (editing) outlines(c, s.q); return }
         // while a page is being pulled over it, home sinks back. Its drawing is recorded once and only moved, so every frame is cheap
-        val z = 1 - deep * .16f; val dx = tugX + slideX * deep * width * .3f; val dy = tugY + slideY * deep * height * .16f; val a = (1 - deep / .62f).coerceIn(0f, 1f)
+        val z = 1 - deep * .16f; val dx = tugX + slideX * deep * width * .3f; val dy = tugY + slideY * deep * height * .16f; val a = (1 - deep / GONE).coerceIn(0f, 1f)
         if (Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated && t >= 1f) {
             val n = (still ?: RenderNode("home").also { still = it }); if (stale || !n.hasDisplayList()) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, t); n.endRecording(); stale = false }
             n.setPivotX(width / 2f); n.setPivotY(height * .45f); n.setScaleX(z); n.setScaleY(z); n.setTranslationX(dx); n.setTranslationY(dy); n.setAlpha(a); c.drawRenderNode(n)
@@ -184,5 +184,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     }
     override fun getAccessibilityNodeProvider() = provider
     override fun onDetachedFromWindow() { super.onDetachedFromWindow(); run?.cancel(); fader?.cancel(); removeCallbacks(hold) }
-    companion object { private val THREAD = Executors.newSingleThreadExecutor { Thread(it, "wallpaper") } }
+    companion object { /** How far a page has come when home has faded away behind it. */
+        const val GONE = .42f
+         private val THREAD = Executors.newSingleThreadExecutor { Thread(it, "wallpaper") } }
 }

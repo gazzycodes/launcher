@@ -9,9 +9,9 @@ import kotlin.math.*
 
 /** An app's picture: [mono] is its symbol as a white mask, [full] its real icon as a square picture. */
 class Art(val mono: Bitmap?, val full: Bitmap?) {
-    /** How light the picture's own background is, 0 to 1, and whether what stands on it is lighter still. For showing it in two colours. */
-    val ground: Pair<Float, Boolean> by lazy { val b = full ?: return@lazy 0f to true; val n = 24; val s = Bitmap.createScaledBitmap(b, n, n, true); var rim = 0f; var k = 0; var up = 0f; val l = FloatArray(n * n) { val c = s.getPixel(it % n, it / n); ((c shr 16 and 255) * .3f + (c shr 8 and 255) * .59f + (c and 255) * .11f) / 255 }
-        for (i in l.indices) { val x = i % n; val y = i / n; if (x in 2..3 || y in 2..3 || x in n - 4..n - 3 || y in n - 4..n - 3) if (x in 2..n - 3 && y in 2..n - 3) { rim += l[i]; k++ } }; rim /= k; for (i in l.indices) { val x = i % n; val y = i / n; if (x in 5..n - 6 && y in 5..n - 6) (l[i] - rim).let { up += it * abs(it) } }; rim to (up >= 0) }
+    /** How light the picture's own background is, 0 to 1, and whether what stands on it is lighter still, and by how much. For showing it in two colours. */
+    val ground: Triple<Float, Boolean, Float> by lazy { val b = full ?: return@lazy Triple(0f, true, 1f); val n = 24; val s = Bitmap.createScaledBitmap(b, n, n, true); var rim = 0f; var k = 0; var up = 0f; val l = FloatArray(n * n) { val c = s.getPixel(it % n, it / n); ((c shr 16 and 255) * .3f + (c shr 8 and 255) * .59f + (c and 255) * .11f) / 255 }
+        for (i in l.indices) { val x = i % n; val y = i / n; if (x in 2..3 || y in 2..3 || x in n - 4..n - 3 || y in n - 4..n - 3) if (x in 2..n - 3 && y in 2..n - 3) { rim += l[i]; k++ } }; rim /= k; for (i in l.indices) { val x = i % n; val y = i / n; if (x in 5..n - 6 && y in 5..n - 6) (l[i] - rim).let { up += it * abs(it) } }; val far = l.map { if (up >= 0) it - rim else rim - it }.sorted()[(n * n * .97f).toInt()].coerceIn(.2f, 1f); Triple(rim, up >= 0, far) }
 }
 /** One thing on the home screen, with what the phone said about it. Shares are 0..1; null = not known. [badge] is null for none, empty for a dot, else a number. */
 class Item(val key: String, val name: String, val art: Art?, val own: Own?, val used: Float? = null, val grew: Float? = null, val idleDays: Int? = null, val alerts: Boolean = false, val frozen: Boolean = false, val members: List<Art?> = emptyList(), val meta: String = "", val badge: String? = null, val resting: Boolean = false) {
@@ -127,7 +127,7 @@ class HomePainter(val pen: Pen) {
             }
         }
         val lv = ease(v, LIVE, u); if (lv > 0) { pen.alpha = a * lv; val cx = px + pw / 2; val cy = py + ph / 2; val R = max(pw, ph) / 2 + 3.5f; i.used?.let { pen.arc(cx, cy, R, it, q.accent, 2f) }; i.grew?.let { pen.arc(cx, cy, R + 3.4f, it, q.second, 2f) } }
-        val onIcon = ga > .5f; val bare = onIcon && pa + la + full <= 0
+        val onIcon = ga > .5f && v.slot.meta == null; val bare = onIcon && pa + la + full <= 0
         if (i.badge != null && onIcon) {
             pen.alpha = a; val r = (gs * .15f).coerceIn(4f, 7f); val wide = i.badge.isNotEmpty(); val rr = if (wide) r * 1.3f else r
             val dx = if (v.slot.band) ease(v, GX, t) - rr * 2f else if (bare) ease(v, GX, t) + gs + r * .4f else if (v.slot.hex) px + pw * .82f else px + pw - ease(v, RX, t) * .293f - r * .3f; val dy = if (v.slot.band) ease(v, GY, t) + gs / 2 else if (bare) ease(v, GY, t) else if (v.slot.hex) py + ph * .18f else py + ease(v, RY, t) * .293f + r * .3f
@@ -166,7 +166,7 @@ class HomePainter(val pen: Pen) {
         r.letter?.let { l -> pen.label(r.word, l.x.toFloat(), l.y.toFloat(), l.size.toFloat(), if (Engine.contrast(q.accent, q.bg) > 2.6) q.accent else q.ink, l.align, if (l.big) pen.display(q) else pen.words(q), l.w.toFloat()) }; canvas.restore()
     }
     /** An icon that has no clean symbol keeps its picture, but in the look's own two colours, so it belongs with the rest. */
-    private fun tones(q: Derived, plate: Int, glyph: Int, s: Slot, g: Pair<Float, Boolean>): Tones { val a = if (s.band || s.tile || s.hex || (plate != q.bg && Engine.contrast(plate, glyph) > 2.5)) plate else Engine.mix(q.bg, q.ink, .1); return Tones(a, glyph, (g.first * 20).roundToInt() / 20f, g.second) }
+    private fun tones(q: Derived, plate: Int, glyph: Int, s: Slot, g: Triple<Float, Boolean, Float>): Tones { val a = if (s.band || s.tile || s.hex || (plate != q.bg && Engine.contrast(plate, glyph) > 2.5)) plate else Engine.mix(q.bg, q.ink, .1); return Tones(a, glyph, (g.first * 20).roundToInt() / 20f, g.second, (g.third * 20).roundToInt() / 20f) }
     /** For an app with no usable symbol: its first letter in the look's own type. */
     private fun letter(q: Derived, i: Item, x: Float, y: Float, s: Float, rgb: Int) { val t = i.name.trim().let { if (it.isEmpty()) "?" else it.substring(0, it.offsetByCodePoints(0, 1)).uppercase() }; val f = pen.display(q); pen.label(t, x + s / 2, y - s * .1f, s, rgb, 'm', f, s * 1.3f) }
 }
