@@ -1,0 +1,70 @@
+--------- beginning of main
+--------- beginning of system
+12-23 10:40:48.803 I/TestRunner( 3376): run started: 1 tests
+12-23 10:40:48.805 I/TestRunner( 3376): started: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 10:41:15.068 I/Tour    ( 3376): updating com.google.android.calendar: Failure [INSTALL_FAILED_INVALID_APK: Package couldn't be installed in /data/app/com.google.android.calendar-jMgxCqVeSTR4myZrQvmYsA==: Package /data/app/com.google.android.calendar-jMgxCqVeSTR4myZrQvmYsA==/base.apk code is missing]
+12-23 10:41:19.855 I/Tour    ( 3376): good after an app was updated
+12-23 10:41:23.658 I/Tour    ( 3376): before gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:23.668 I/Tour    ( 3376): Package com.google.android.calendar new state: disabled-user
+12-23 10:41:23.672 I/Tour    ( 3376): off 0 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:24.073 I/Tour    ( 3376): off 1 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:24.475 I/Tour    ( 3376): off 2 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:24.877 I/Tour    ( 3376): off 3 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:25.279 I/Tour    ( 3376): off 4 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:25.680 I/Tour    ( 3376): off 5 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:26.081 I/Tour    ( 3376): off 6 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:26.482 I/Tour    ( 3376): off 7 gone=false la=Success(false 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:27.479 I/Tour    ( 3376): on 0 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:27.881 I/Tour    ( 3376): on 1 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:28.282 I/Tour    ( 3376): on 2 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:28.685 I/Tour    ( 3376): on 3 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:29.088 I/Tour    ( 3376): on 4 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:29.491 I/Tour    ( 3376): on 5 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:29.893 I/Tour    ( 3376): on 6 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=true listed=false
+12-23 10:41:30.296 I/Tour    ( 3376): on 7 gone=true la=Success(true 38cbbe45) pm=Failure(android.content.pm.PackageManager$NameNotFoundException: com.google.android.calendar) acts=Success(0) home=false listed=false
+12-23 10:41:31.302 E/TestRunner( 3376): failed: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 10:41:31.302 E/TestRunner( 3376): ----- begin exception -----
+12-23 10:41:31.302 E/TestRunner( 3376): java.lang.AssertionError: expected:<[com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.google.android.apps.maps/com.google.android.maps.MapsActivity#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.calendar/com.android.calendar.AllInOneActivity#0, com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.android.settings/com.android.settings.Settings#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.google.android.videos/com.google.android.youtube.videos.EntryPoint#0, com.google.android.music/com.android.music.activitymanagement.TopLevelActivity#0, com.google.android.apps.wallpaper/com.google.android.apps.wallpaper.picker.CategoryPickerActivity#0, org.chromium.webview_shell/org.chromium.webview_shell.WebViewBrowserActivity#0]> but was:<[com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity#0, com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0, com.android.camera2/com.android.camera.CameraLauncher#0, com.google.android.apps.maps/com.google.android.maps.MapsActivity#0, com.google.android.gm/com.google.android.gm.ConversationListActivityGmail#0, com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity#0, com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0, com.google.android.deskclock/com.android.deskclock.DeskClock#0, com.android.settings/com.android.settings.Settings#0, com.android.chrome/com.google.android.apps.chrome.Main#0, com.android.contacts/com.android.contacts.activities.PeopleActivity#0, com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity#0, com.android.documentsui/com.android.documentsui.LauncherActivity#0, com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity#0, com.google.android.videos/com.google.android.youtube.videos.EntryPoint#0, com.google.android.music/com.android.music.activitymanagement.TopLevelActivity#0, com.google.android.apps.wallpaper/com.google.android.apps.wallpaper.picker.CategoryPickerActivity#0, org.chromium.webview_shell/org.chromium.webview_shell.WebViewBrowserActivity#0]>
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.Assert.failNotEquals(Assert.java:835)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.Assert.assertEquals(Assert.java:120)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.Assert.assertEquals(Assert.java:146)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at com.uruj.launcher.DayTest.g_appsComeAndGo(DayTest.kt:99)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 10:41:31.302 E/TestRunner( 3376): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+12-23 10:41:31.303 E/TestRunner( 3376): ----- end exception -----
+12-23 10:41:31.305 I/TestRunner( 3376): finished: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-23 10:41:33.337 I/TestRunner( 3376): run finished: 1 tests, 1 failed, 0 ignored
