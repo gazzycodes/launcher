@@ -35,7 +35,7 @@ class RushTest : Walk() {
     /** Android 12 and later can photograph a page while it scrolls, and a page that closed meanwhile stopped the whole launcher. */
     @Test fun aa_longScreenshots() { if (sdk < 31) return; ready(p = every)
         fun offered(): Int { var n = 0; ui { n = LongShots.offered(w.toInt(), h.toInt()) }; Thread.sleep(300); return n }
-        list(); assertEquals("a page that may close can't be photographed while it scrolls", 0, offered()); tag("Settings").click(); tag("Gestures"); assertEquals(0, offered())
+        list(); assertEquals("a page that may close can't be photographed while it scrolls", 0, offered()); tag("Settings").click(); tag("Gestures"); assertEquals(0, offered()); home()
         // as someone would: a screenshot on the way home
         for (i in 0..5) { list(); sh("input keyevent 120"); Thread.sleep(150L * i); button() }; Thread.sleep(3000); clean("home after screenshots on the way") }
     /** Sheets and pages that follow a finger come back when it is taken away. */
