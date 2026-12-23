@@ -1,0 +1,54 @@
+--------- beginning of main
+--------- beginning of system
+12-23 22:32:31.801 I/TestRunner( 5330): run started: 1 tests
+12-23 22:32:31.802 I/TestRunner( 5330): started: initializationError(com.uruj.launcher.RushTest)
+12-23 22:32:31.803 E/TestRunner( 5330): failed: initializationError(com.uruj.launcher.RushTest)
+12-23 22:32:31.804 E/TestRunner( 5330): ----- begin exception -----
+12-23 22:32:31.804 E/TestRunner( 5330): java.lang.RuntimeException: Failed to instantiate test runner class androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner
+12-23 22:32:31.804 E/TestRunner( 5330): 
+12-23 22:32:31.804 E/TestRunner( 5330): 
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.ext.junit.runners.AndroidJUnit4.throwInitializationError(AndroidJUnit4.java:129)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:121)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:82)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.ext.junit.runners.AndroidJUnit4.<init>(AndroidJUnit4.java:56)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.internal.builders.AnnotatedBuilder.buildRunner(AnnotatedBuilder.java:104)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.internal.builders.AnnotatedBuilder.runnerForClass(AnnotatedBuilder.java:86)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.internal.runner.junit4.AndroidAnnotatedBuilder.runnerForClass(AndroidAnnotatedBuilder.java:70)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.internal.builders.AllDefaultPossibilitiesBuilder.runnerForClass(AllDefaultPossibilitiesBuilder.java:37)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.internal.runner.AndroidRunnerBuilder.runnerForClass(AndroidRunnerBuilder.java:152)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:45)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+12-23 22:32:31.804 E/TestRunner( 5330): Caused by: java.lang.reflect.InvocationTargetException
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.ext.junit.runners.AndroidJUnit4.loadRunner(AndroidJUnit4.java:112)
+12-23 22:32:31.804 E/TestRunner( 5330): 	... 17 more
+12-23 22:32:31.804 E/TestRunner( 5330): Caused by: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/view/ScrollCaptureTarget;
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.reflect.Executable.getParameterTypesInternal(Native Method)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.reflect.Method.getParameterTypes(Method.java:186)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.Class.getDeclaredMethods(Class.java:1881)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.internal.MethodSorter.getDeclaredMethods(MethodSorter.java:54)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.runners.model.TestClass.scanAnnotatedMembers(TestClass.java:65)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.runners.model.TestClass.<init>(TestClass.java:57)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.runners.ParentRunner.createTestClass(ParentRunner.java:111)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.runners.ParentRunner.<init>(ParentRunner.java:91)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at org.junit.runners.BlockJUnit4ClassRunner.<init>(BlockJUnit4ClassRunner.java:74)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:50)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:55)
+12-23 22:32:31.804 E/TestRunner( 5330): 	... 20 more
+12-23 22:32:31.804 E/TestRunner( 5330): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.view.ScrollCaptureTarget" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/data/app/com.uruj.launcher.debug.test-PJ4Q8fmgJmOUCk-ZtB3Bbg==/base.apk", zip file "/data/app/com.uruj.launcher.debug-c754Ebr5F1bKZ0nkk6ITLw==/base.apk"],nativeLibraryDirectories=[/data/app/com.uruj.launcher.debug.test-PJ4Q8fmgJmOUCk-ZtB3Bbg==/lib/x86_64, /data/app/com.uruj.launcher.debug-c754Ebr5F1bKZ0nkk6ITLw==/lib/x86_64, /data/app/com.uruj.launcher.debug.test-PJ4Q8fmgJmOUCk-ZtB3Bbg==/base.apk!/lib/x86_64, /data/app/com.uruj.launcher.debug-c754Ebr5F1bKZ0nkk6ITLw==/base.apk!/lib/x86_64, /system/lib64]]
+12-23 22:32:31.804 E/TestRunner( 5330): 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:134)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+12-23 22:32:31.804 E/TestRunner( 5330): 	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+12-23 22:32:31.804 E/TestRunner( 5330): 	... 31 more
+12-23 22:32:31.804 E/TestRunner( 5330): ----- end exception -----
+12-23 22:32:31.807 I/TestRunner( 5330): finished: initializationError(com.uruj.launcher.RushTest)
+12-23 22:32:31.808 I/TestRunner( 5330): run finished: 1 tests, 1 failed, 0 ignored
