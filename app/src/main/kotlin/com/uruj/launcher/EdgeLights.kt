@@ -58,7 +58,7 @@ class EdgeLights(private val c: Context, private val wm: WindowManager, private 
  * The screen is on for a few seconds each time, so this is off until someone asks for it.
  */
 class DarkLights : Activity() {
-    private var anim: ValueAnimator? = null; private val hand = Handler(Looper.getMainLooper()); private var over = false
+    private var anim: ValueAnimator? = null; private val hand = Handler(Looper.getMainLooper()); private var over = false; private val began = android.os.SystemClock.uptimeMillis()
     override fun onCreate(b: Bundle?) { super.onCreate(b); if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true) } else @Suppress("DEPRECATION") window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         val desk = (application as LauncherApp).desk; val p = desk.store.state.value.prefs; val art = Lights(resources.displayMetrics.density); art.look(desk.derived(), p, intent.getIntExtra("color", 0).takeIf { it != 0 })
         if (Build.VERSION.SDK_INT >= 28) window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
@@ -67,14 +67,15 @@ class DarkLights : Activity() {
         shown = true; val a = ValueAnimator.ofFloat(0f, 1f).apply { duration = Lights.time(Lights.NOTE, p.lightMove); startDelay = 180; interpolator = LinearInterpolator(); addUpdateListener { if (v.width > 0) { art.fit(v.width.toFloat(), v.height.toFloat(), Lights.corner(v)); art.light(Lights.NOTE, it.animatedFraction); v.invalidate() } }; addListener(object : android.animation.AnimatorListenerAdapter() { override fun onAnimationEnd(x: android.animation.Animator) = end(true) }) }; anim = a; a.start(); hand.postDelayed({ end(true) }, 6000) }
     /** With [sleep] nobody touched it, so the screen goes dark again: at once where the launcher may do that, and by Android's own short lock screen time everywhere else. */
     private fun end(sleep: Boolean) { if (over) return; over = true; anim?.cancel(); if (sleep) Above.lock(this); finish(); @Suppress("DEPRECATION") overridePendingTransition(0, 0) }
-    override fun onStop() { super.onStop(); if (!over) { over = true; anim?.cancel(); finish() } }
+    /** Before Android 10 a page that wakes the screen is stopped once and started again on the way up. That isn't the end yet. */
+    override fun onStop() { super.onStop(); if (!over && android.os.SystemClock.uptimeMillis() - began > 1200) { over = true; anim?.cancel(); finish() } }
     override fun onDestroy() { shown = false; hand.removeCallbacksAndMessages(null); super.onDestroy() }
 
     companion object {
         @Volatile var shown = false; private set
         private var last = 0L
-        /** Shows them once, unless the phone lies in a pocket or face down, saves battery, or did so a moment ago. */
-        fun show(c: Context, color: Int?) { val now = android.os.SystemClock.elapsedRealtime(); val pm = c.service(PowerManager::class.java); if (now - last < 15_000 || pm.isPowerSaveMode || pm.isInteractive || (!Hands.on && !android.provider.Settings.canDrawOverlays(c))) return; last = now
+        /** Shows them once, unless the phone lies in a pocket or face down, saves battery, or did so a moment ago. Only on a locked phone: Android's lock screen goes dark by itself within seconds, while an open app would stay lit. */
+        fun show(c: Context, color: Int?) { val now = android.os.SystemClock.elapsedRealtime(); val pm = c.service(PowerManager::class.java); if (now - last < 15_000 || pm.isPowerSaveMode || pm.isInteractive || !c.service(android.app.KeyguardManager::class.java).isKeyguardLocked || (!Hands.on && !android.provider.Settings.canDrawOverlays(c))) return; last = now
             // the phone may fall asleep again right after the notification, before the sensor has answered
             val wake = runCatching { pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "unplain:lights").apply { acquire(4000) } }.getOrNull(); val sm = c.service(SensorManager::class.java); val near = sm.getDefaultSensor(Sensor.TYPE_PROXIMITY); val h = Handler(Looper.getMainLooper()); var done = false
             fun go(free: Boolean) { if (done) return; done = true; if (free && !pm.isInteractive) runCatching { c.startActivity(Intent(c, DarkLights::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS).putExtra("color", color ?: 0)) }; h.postDelayed({ runCatching { if (wake?.isHeld == true) wake.release() } }, 1500) }
