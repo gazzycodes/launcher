@@ -71,10 +71,10 @@ object Layouts {
     }
 
     private fun L.strata(): Arrangement {
-        val n = min(n, 6); val flip = rand(11, 1) > .5; val w = List(n) { i -> 1 + (if (flip) n - 1 - i else i) * .16 }; val ch = H * .33; val k = (H - ch - bot * .9) / max(1.0, w.sum())
+        val n = min(n, 6); val flip = rand(11, 1) > .5; val w = List(n) { i -> 1 + (if (flip) n - 1 - i else i) * .16 }; val ch = H * .33; val under = max(bot * .9, bot - 14); val k = (H - ch - under) / max(1.0, w.sum())
         var y = ch
         val apps = w.mapIndexed { i, v ->
-            val last = if (i == n - 1) bot * .9 else 0.0; val h = v * k + last; val f = min((h - last) * .62, 62.0) * ts; val yy = y; y += h
+            val last = if (i == n - 1) under else 0.0; val h = v * k + last; val f = min((h - last) * .62, 62.0) * ts; val yy = y; y += h
             Slot(0.0, yy, W, h + 1, Box(0.0, 0.0, W, h + 1), Box(W - 24 - f * .8, (h - last - f * .8) / 2, f * .8, f * .8), Label(22.0, (h - last) / 2 - f * .6, f, 's', W - 90, big = true), band = true)
         }
         return Arrangement(ClockSlot(20.0, top, W - 40, ch - top - 34, 's', fill = true),

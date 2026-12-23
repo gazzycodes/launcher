@@ -1,9 +1,16 @@
 package com.uruj.launcher.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
@@ -11,8 +18,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -20,60 +30,81 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.uruj.launcher.core.Command
-import com.uruj.launcher.core.Commands
-import com.uruj.launcher.core.Search
+import com.uruj.launcher.core.*
+import com.uruj.launcher.draw.HomePainter
+import com.uruj.launcher.draw.Item
+import kotlin.math.*
 
-/** One line in the list of all apps. */
-class DrawerApp(val key: String, val name: String, val hidden: Boolean, val frozen: Boolean, val work: Boolean, val alerts: Boolean, val use: Double, val side: String = "")
+/** Draws anything in the panels that should look exactly as it does on home. */
+val LocalPainter = staticCompositionLocalOf<HomePainter> { error("no painter") }
+
+/** One app in a list. [share] is how it compares with the first in a ranking, 0 to 1. */
+class DrawerApp(val key: String, val name: String, val hidden: Boolean, val frozen: Boolean, val work: Boolean, val alerts: Boolean, val use: Double, val side: String = "", val share: Float? = null)
 /** A command that was understood, with the words to show and what it does. */
 class Offer(val title: String, val sub: String, val run: () -> Unit)
 
 class DrawerActions(val open: (String) -> Unit, val hold: (String) -> Unit, val close: () -> Unit, val offers: (Command, String) -> List<Offer>, val listFor: (Command) -> Pair<String, List<DrawerApp>>?, val web: (String) -> Unit, val settings: () -> Unit)
 
-@Composable fun Drawer(apps: List<DrawerApp>?, start: String, keyboard: Boolean, icon: @Composable (String) -> State<ImageBitmap?>, a: DrawerActions) {
-    val s = LocalSkin.current; var q by remember { mutableStateOf(start) }; val focus = remember { FocusRequester() }; val list = rememberLazyListState()
-    LaunchedEffect(Unit) { if (keyboard) runCatching { focus.requestFocus() } }
-    val cmd = remember(q) { Commands.parse(q) }; val special = remember(cmd, apps) { cmd?.let { a.listFor(it) } }; val offers = remember(cmd, q, apps) { if (cmd == null) emptyList() else a.offers(cmd, q) }
+/** One app, drawn by the look's own rules in the place its list gives it. It gives a little when pressed. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable fun Cell(i: Item, n: Int, s: Slot, open: () -> Unit, hold: () -> Unit) {
+    val q = LocalSkin.current.q; val p = LocalPainter.current; val src = remember { MutableInteractionSource() }; val down by src.collectIsPressedAsState(); val z by animateFloatAsState(if (down) (if (s.band || s.plate == null) .97f else .9f) else 1f, spring(.6f, 900f), label = "press")
+    // the name under an icon can be pressed too
+    val m = s.name; val under = m != null && m.align == 'm' && !m.inside; val x0 = if (under) min(0.0, m!!.x - m.w / 2) else 0.0; val w = if (under) max(s.w, m!!.w) else s.w; val h = if (under) max(s.h, m!!.y + m.size * 1.3) else s.h
+    Box(Modifier.offset((s.x + x0).dp, s.y.dp).size(w.dp, h.dp).combinedClickable(src, null, onClick = open, onLongClick = hold).semantics { role = Role.Button; contentDescription = i.name + (i.badge?.let { ", " + Item.waiting(it) } ?: "") + (if (i.frozen) ", frozen" else "") }.testTag("app ${i.name}")
+        .graphicsLayer { scaleX = z; scaleY = z }.drawBehind { onPhone { k -> k.save(); k.translate((-x0 * density).toFloat(), 0f); p.cell(k, density, q, i, n, s); k.restore() } })
+}
+/** Apps laid out in the look's own way, as rows of a scrolling list. */
+fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -> Unit, hold: (String) -> Unit) = itemsIndexed(rows, key = { i, r -> r.apps.firstOrNull()?.let { all.getOrNull(it.first)?.key } ?: "end$i" }) { _, r ->
+    val q = LocalSkin.current.q; val p = LocalPainter.current; Box(Modifier.fillMaxWidth().height(r.h.dp).drawBehind { if (r.letter != null || r.deco.isNotEmpty() || r.wave.isNotEmpty()) onPhone { p.behind(it, density, q, r) } }) { r.apps.forEach { (i, s) -> all.getOrNull(i)?.let { a -> key(a.key) { Cell(a, i, s, { open(a.key) }, { hold(a.key) }) } } } }
+}
+
+/** Every app, in the look's own layout, with one bar at the thumb that finds apps and runs commands. */
+@Composable fun Drawer(apps: List<DrawerApp>?, items: Map<String, Item>, start: String, keyboard: Boolean, icon: @Composable (String) -> State<ImageBitmap?>, a: DrawerActions) {
+    val s = LocalSkin.current; var q by remember { mutableStateOf(start) }; val focus = remember { FocusRequester() }; val list = rememberLazyListState(); var typing by remember { mutableStateOf(false) }
+    LaunchedEffect(keyboard) { if (keyboard) runCatching { focus.requestFocus() } }
+    val cmd = remember(q) { Commands.parse(q) }; val special = remember(cmd, apps) { cmd?.let { a.listFor(it) } }; val offers = remember(cmd, q, apps) { if (cmd == null) emptyList() else a.offers(cmd, q) }; val finding = q.isNotBlank()
     val shown = remember(q, apps, cmd) { when { apps == null -> emptyList(); special != null -> special.second; q.isBlank() -> apps.filter { !it.hidden }; else -> Search.rank(apps, q, { it.name }, { it.use }).filter { !it.hidden || it.name.equals(q.trim(), true) } } }
     LaunchedEffect(q) { list.scrollToItem(0) }
-    Column(Modifier.fillMaxSize().background(s.tray).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.statusBarsPadding().imePadding()) {
-        Head("All apps") { Round(Glyphs.GEAR, "Settings", a.settings); Round(Glyphs.DOWN, "Close", a.close) }
-        Field(q, { q = it }, "App or command", Modifier.padding(horizontal = 16.dp), focus, onGo = { if (offers.isNotEmpty()) offers.first().run() else if (shown.isNotEmpty()) a.open(shown.first().key) else if (q.isNotBlank()) a.web(q) })
-        Scroller(Modifier.padding(top = 8.dp, bottom = 4.dp)) { if (q.isNotEmpty()) Pill("Clear", { q = "" }, glyph = Glyphs.CLOSE); Commands.EXAMPLES.forEach { e -> Pill(e, { q = e }, on = q == e) } }
-        if (apps == null) Note("Reading your apps…")
-        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("app list"), list, contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(offers, key = { "o" + it.title }) { o -> Row(Modifier.fillMaxWidth().clickable(onClick = o.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag("offer ${o.title}").padding(horizontal = 16.dp, vertical = 9.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Box(Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(s.pop), Alignment.Center) { Glyph(Glyphs.NEXT, 22.dp, s.onPop) }; Column(Modifier.weight(1f)) { Text(o.title, size = 17.sp); if (o.sub.isNotEmpty()) Text(o.sub, size = 14.sp, color = s.dim) } } }
-            special?.first?.takeIf { it.isNotEmpty() }?.let { n -> item(key = "note") { Note(n) } }
-            items(shown, key = { it.key }) { e -> Line(e, icon, { a.open(e.key) }, { a.hold(e.key) }) }
-            if (apps != null && shown.isEmpty() && offers.isEmpty() && special == null) item(key = "none") { Column { Note("No app called \"${q.trim()}\"."); Row(Modifier.padding(16.dp, 8.dp)) { Pill("Search the web", { a.web(q) }, glyph = Glyphs.SEARCH, main = true) } } }
-        }
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
+        Head(if (s.q.layout == 10) "~/apps" else "Apps") { if (apps != null) Text("${shown.size}", size = 15.sp, color = s.dim); Round(Glyphs.GEAR, "Settings", a.settings) }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) { val w = maxWidth.value.toDouble(); val rows = remember(shown, w, s.q, items) { if (special != null) emptyList() else Lists.rows(s.q, w, shown.map { it.name }, shown.map { it.use }, finding) }; val cells = remember(shown, items) { shown.map { e -> items[e.key] ?: Item(e.key, e.name, null, null) } }
+            if (apps == null) Note("Reading your apps…")
+            // while searching, the best answer sits right above the bar and the keyboard
+            LazyColumn(Modifier.fillMaxSize().testTag("app list"), list, contentPadding = PaddingValues(top = 6.dp, bottom = 14.dp), reverseLayout = finding && special == null) {
+                items(offers, key = { "o" + it.title }) { o -> Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(s.card).background(s.soft).clickable(onClick = o.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag("offer ${o.title}").padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Box(Modifier.size(44.dp).clip(s.button).background(s.pop), Alignment.Center) { Glyph(Glyphs.NEXT, 22.dp, s.onPop) }; Column(Modifier.weight(1f)) { Text(o.title, size = 17.sp); if (o.sub.isNotEmpty()) Text(o.sub, size = 14.sp, color = s.dim) } } }
+                if (special != null) { if (special.first.isNotEmpty()) item(key = "note") { Note(special.first) }; items(shown, key = { it.key }) { e -> Line(e, icon, { a.open(e.key) }, { a.hold(e.key) }) } }
+                else appRows(rows, cells, a.open, a.hold)
+                if (apps != null && shown.isEmpty() && offers.isEmpty() && special == null) item(key = "none") { Column { Note("No app called \"${q.trim()}\"."); Row(Modifier.padding(16.dp, 8.dp)) { Pill("Search the web", { a.web(q) }, glyph = Glyphs.SEARCH, main = true) } } }
+            } }
+        AnimatedVisibility(typing || finding) { Scroller(Modifier.padding(top = 6.dp)) { if (q.isNotEmpty()) Pill("Clear", { q = "" }, glyph = Glyphs.CLOSE); Commands.EXAMPLES.forEach { e -> Pill(e, { q = e }, on = q == e) } } }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Field(q, { q = it }, "App or command", Modifier.weight(1f).onFocusChanged { typing = it.isFocused }, focus, onGo = { if (offers.isNotEmpty()) offers.first().run() else if (shown.isNotEmpty()) a.open(shown.first().key) else if (q.isNotBlank()) a.web(q) }); Round(Glyphs.DOWN, "Close", a.close, m = Modifier.height(54.dp)) }
     }
 }
 @OptIn(ExperimentalFoundationApi::class)
 @Composable fun Line(e: DrawerApp, icon: @Composable (String) -> State<ImageBitmap?>, open: () -> Unit, hold: () -> Unit) { val s = LocalSkin.current; val img by icon(e.key)
-    Row(Modifier.fillMaxWidth().combinedClickable(onClick = open, onLongClick = hold).semantics(mergeDescendants = true) { role = Role.Button; contentDescription = e.name + (if (e.alerts) ", new notification" else "") }.testTag("app ${e.name}").padding(horizontal = 16.dp, vertical = 7.dp).alpha(if (e.frozen || e.hidden) .55f else 1f), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-        Box(Modifier.size(44.dp)) { img?.let { Image(it, null, Modifier.fillMaxSize()) } }; Text(e.name, Modifier.weight(1f), 17.sp, lines = 1); if (e.alerts) Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(s.pop)); val side = listOf(e.side, if (e.work) "Work" else "", if (e.frozen) "Frozen" else "", if (e.hidden) "Hidden" else "").filter { it.isNotEmpty() }.joinToString(", "); if (side.isNotEmpty()) Text(side, size = 14.sp, color = s.dim, lines = 1)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp).clip(s.card).background(s.soft).drawBehind { e.share?.let { drawRect(s.pop.copy(alpha = .22f), size = size.copy(width = size.width * it.coerceIn(0f, 1f))) } }.combinedClickable(onClick = open, onLongClick = hold).semantics(mergeDescendants = true) { role = Role.Button; contentDescription = e.name + (if (e.alerts) ", new notification" else "") }.testTag("app ${e.name}").padding(10.dp, 7.dp).alpha(if (e.frozen || e.hidden) .6f else 1f), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        Box(Modifier.size(44.dp)) { img?.let { Image(it, null, Modifier.fillMaxSize()) } }; Text(e.name, Modifier.weight(1f), 17.sp, lines = 1); val side = listOf(e.side, if (e.work) "Work" else "", if (e.frozen) "Frozen" else "", if (e.hidden) "Hidden" else "").filter { it.isNotEmpty() }.joinToString(", "); if (side.isNotEmpty()) Text(side, Modifier.padding(end = 4.dp), size = 14.sp, color = s.dim, lines = 1)
     }
 }
+
+/** A sheet that rises from the bottom. Pull it down, press beside it, or go back to close it. */
+@Composable fun Sheet(close: () -> Unit, content: @Composable ColumnScope.() -> Unit) { val s = LocalSkin.current
+    Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black.copy(alpha = .38f)).clickable(remember { MutableInteractionSource() }, null, onClick = close), Alignment.BottomCenter) {
+        Column(Modifier.fillMaxWidth().widthIn(max = 640.dp).flickAway('d', close).clip(s.sheetTop).background(s.tray).clickable(remember { MutableInteractionSource() }, null) {}.navigationBarsPadding().imePadding().padding(bottom = 12.dp)) { Grip(); content() } } }
 
 /** What opens when an app is held: what the phone knows about it first, then what can be done. */
 class MenuItem(val label: String, val end: String = "", val glyph: String? = null, val icon: ImageBitmap? = null, val run: () -> Unit)
-@Composable fun HoldMenu(title: String, facts: String, items: List<MenuItem>, close: () -> Unit) { val s = LocalSkin.current
-    Box(Modifier.fillMaxSize().clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClick = close), Alignment.BottomCenter) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(s.tray).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.navigationBarsPadding().padding(bottom = 8.dp).verticalScroll(rememberScrollState())) {
-            Head(title) { Round(Glyphs.DOWN, "Close", close) }; if (facts.isNotEmpty()) Note(facts)
-            items.forEach { i -> Row(Modifier.fillMaxWidth().clickable(onClick = i.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag(i.label).heightIn(min = 52.dp).padding(horizontal = 16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { if (i.icon != null) Image(i.icon, null, Modifier.size(26.dp)) else Box(Modifier.size(26.dp), Alignment.Center) { i.glyph?.let { Glyph(it, 20.dp) } }; Text(i.label, Modifier.weight(1f), lines = 1); if (i.end.isNotEmpty()) Text(i.end, size = 14.sp, color = s.dim, lines = 1) } }
-        }
+@Composable fun HoldMenu(app: Item?, title: String, facts: String, all: List<MenuItem>, close: () -> Unit) = Sheet(close) { val s = LocalSkin.current; val p = LocalPainter.current; val (first, acts) = all.partition { it.glyph == null }
+    Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) { if (app != null) Box(Modifier.size(64.dp).drawBehind { onPhone { p.icon(it, density, s.q, app, 0, 64.0) } }); Column(Modifier.weight(1f)) { Text(title, size = 25.sp * s.headSize, lines = 2, face = s.display); if (facts.isNotEmpty()) Text(facts, size = 14.sp, color = s.dim) }; Round(Glyphs.DOWN, "Close", close) }
+    Column(Modifier.verticalScroll(rememberScrollState())) {
+        if (first.isNotEmpty()) Card { first.forEach { i -> Row(Modifier.fillMaxWidth().clickable(onClick = i.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag(i.label).heightIn(min = 50.dp).padding(horizontal = 16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Box(Modifier.size(26.dp)) { i.icon?.let { Image(it, null, Modifier.fillMaxSize()) } }; Text(i.label, Modifier.weight(1f), lines = 1) } } }
+        acts.chunked(3).forEach { r -> Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) { r.forEach { i -> Column(Modifier.weight(1f).fillMaxHeight().heightIn(min = 84.dp).clip(s.card).background(s.soft).let { if (s.lined) it.border(1.2.dp, s.soft2, s.card) else it }.clickable(onClick = i.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag(i.label).padding(8.dp, 12.dp), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { Glyph(i.glyph!!, 22.dp); Text(i.label, size = 13.5.sp, lines = 3, align = androidx.compose.ui.text.style.TextAlign.Center) } }; repeat(3 - r.size) { Spacer(Modifier.weight(1f)) } } }
     }
 }
 
-@Composable fun FolderPanel(name: String, apps: List<DrawerApp>, icon: @Composable (String) -> State<ImageBitmap?>, rename: (String) -> Unit, open: (String) -> Unit, takeOut: (String) -> Unit, close: () -> Unit) { val s = LocalSkin.current; var edit by remember { mutableStateOf(false) }
-    Box(Modifier.fillMaxSize().clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClick = close), Alignment.BottomCenter) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(s.tray).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.navigationBarsPadding().imePadding().padding(bottom = 12.dp)) {
-            Head(name) { Pill(if (edit) "Done" else "Change", { edit = !edit }, on = edit); Round(Glyphs.DOWN, "Close", close) }
-            if (edit) { Field(name, { rename(it.take(30)) }, "Folder name", Modifier.padding(horizontal = 16.dp)); Note("Press an app to take it out of the folder.") }
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp)) { items(apps, key = { it.key }) { e -> Line(e, icon, { if (edit) takeOut(e.key) else open(e.key) }, { takeOut(e.key) }) } }
-        }
-    }
+@Composable fun FolderPanel(name: String, apps: List<Item>, rename: (String) -> Unit, open: (String) -> Unit, takeOut: (String) -> Unit, close: () -> Unit) = Sheet(close) { var edit by remember { mutableStateOf(false) }; val s = LocalSkin.current
+    Head(name) { Pill(if (edit) "Done" else "Change", { edit = !edit }, on = edit); Round(Glyphs.DOWN, "Close", close) }
+    if (edit) { Field(name, { rename(it.take(30)) }, "Folder name", Modifier.fillMaxWidth().padding(horizontal = 16.dp)); Note("Press an app to take it out of the folder.") }
+    BoxWithConstraints(Modifier.fillMaxWidth()) { val w = maxWidth.value.toDouble(); val rows = remember(apps, w, s.q) { Lists.rows(s.q, w, apps.map { it.name }, apps.map { 0.0 }, true) }; LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp), contentPadding = PaddingValues(top = 8.dp)) { appRows(rows, apps, { if (edit) takeOut(it) else open(it) }, takeOut) } }
 }

@@ -22,8 +22,8 @@ import com.uruj.launcher.core.*
 class SceneActions(val page: (String) -> Unit, val add: (Scene) -> Unit, val set: (String?, Scene) -> Unit, val drop: (Scene) -> Unit, val wear: (String?) -> Unit, val style: (Scene) -> Unit, val allowUsage: () -> Unit, val here: (Scene) -> Unit, val back: () -> Unit)
 class SceneData(val all: List<Scene>, val everyday: Look, val home: List<String>, val worn: String?, val h24: Boolean, val usage: Boolean, val finding: Boolean, val name: (String) -> String?, val mini: @Composable (Look) -> State<ImageBitmap?>)
 
-@Composable private fun Mini(k: Look, d: SceneData, w: Int = 40) { val s = LocalSkin.current; val img by d.mini(k); Box(Modifier.size(w.dp, (w * 2.1f).dp).clip(RoundedCornerShape(10.dp)).background(s.soft).border(1.dp, s.soft2, RoundedCornerShape(10.dp))) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } } }
-@Composable private fun Title(t: String) = Text(t, Modifier.padding(16.dp, 16.dp, 16.dp, 6.dp), 15.sp, LocalSkin.current.dim)
+@Composable private fun Mini(k: Look, d: SceneData, w: Int = 40) { val s = LocalSkin.current; val img by d.mini(k); Box(Modifier.size(w.dp, (w * 2.1f).dp).clip(s.small).background(s.soft).border(1.dp, s.soft2, s.small)) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } } }
+@Composable private fun Title(t: String) = Text(t, Modifier.padding(16.dp, 16.dp, 16.dp, 6.dp), 15.sp, LocalSkin.current.say)
 
 @Composable fun ScenesPage(page: String, d: SceneData, a: SceneActions) {
     val c = d.all.find { it.id == page.substringAfter(':', "") }
@@ -35,13 +35,13 @@ class SceneData(val all: List<Scene>, val everyday: Look, val home: List<String>
     if (on != null) Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Text("${on.name} is on now", Modifier.weight(1f)); Pill("Turn it off", { a.wear(null) }) }
     if (d.all.isEmpty()) Note("None yet. Press New scene to start from an idea or from the look you have now.")
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) { items(d.all, key = { it.id }) { c ->
-        Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp).clip(RoundedCornerShape(18.dp)).background(s.soft).clickable { a.page("scene:" + c.id) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag("scene ${c.name}").padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Mini(c.look, d); Column(Modifier.weight(1f)) { Text(c.name, size = 18.sp, lines = 1); Text(if (!c.on) "Off" else Scenes.words(c, d.h24, d.name), size = 14.sp, color = s.dim, lines = 3) }; Glyph(Glyphs.NEXT, 18.dp, s.dim) }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp).clip(s.card).background(s.soft).clickable { a.page("scene:" + c.id) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag("scene ${c.name}").padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Mini(c.look, d); Column(Modifier.weight(1f)) { Text(c.name, size = 18.sp, lines = 1); Text(if (!c.on) "Off" else Scenes.words(c, d.h24, d.name), size = 14.sp, color = s.dim, lines = 3) }; Glyph(Glyphs.NEXT, 18.dp, s.dim) }
     } }
 }
 @Composable private fun Ideas(d: SceneData, a: SceneActions) = FullPage("New scene", { a.page("") }) { val s = LocalSkin.current
     Note("Each one bends your own look, so it still feels like yours. You can change everything about it next.")
     Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) { (SceneIdeas.ALL + SceneIdeas.Idea("From scratch", "Starts from the look you have now") { Scene("", "Scene ${d.all.size + 1}", it) }).forEach { i -> val c = remember(d.everyday) { i.make(d.everyday) }
-        Row(Modifier.fillMaxWidth().clickable { a.add(c) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag(i.name).padding(16.dp, 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Mini(c.look, d); Column(Modifier.weight(1f)) { Text(i.name, size = 18.sp); Text(i.why, size = 14.sp, color = s.dim) }; Glyph(Glyphs.PLUS, 20.dp, s.dim) } } }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 5.dp).clip(s.card).background(s.soft).clickable { a.add(c) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag(i.name).padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Mini(c.look, d); Column(Modifier.weight(1f)) { Text(i.name, size = 18.sp); Text(i.why, size = 14.sp, color = s.dim) }; Glyph(Glyphs.PLUS, 20.dp, s.dim) } } }
 }
 private val DAYS = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 @Composable private fun Choose(label: String, now: Boolean?, any: String, yes: String, no: String, set: (Boolean?) -> Unit) { Title(label); Scroller { Pill(any, { set(null) }, on = now == null, tag = "$label any"); Pill(yes, { set(true) }, on = now == true, tag = "$label yes"); Pill(no, { set(false) }, on = now == false, tag = "$label no") } }
@@ -49,15 +49,15 @@ private val DAYS = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
     var name by remember(c.id) { mutableStateOf(c.name) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) { Mini(c.look, d, 64); Column(Modifier.weight(1f), Arrangement.spacedBy(8.dp)) { Pill("Change its look", { a.style(c) }, Modifier.fillMaxWidth(), Glyphs.STYLE); Pill("Copy my everyday look", { a.set(null, c.copy(look = d.everyday)) }, Modifier.fillMaxWidth()) } }
-        Switch("Starts by itself", if (c.hasTrigger) Scenes.words(c, d.h24, d.name) else "Pick a time or something else below first", c.on) { a.set(null, c.copy(on = it)) }
+        Card { Switch("Starts by itself", if (c.hasTrigger) Scenes.words(c, d.h24, d.name) else "Pick a time or something else below first", c.on) { a.set(null, c.copy(on = it)) }
         Switch("Its own apps", if (c.home != null) "Show it now, then move, add and remove apps. The everyday home keeps its own" else "Now it shows the same apps as always", c.home != null) { a.set(null, c.copy(home = if (it) d.home else null)) }
         Switch("At a set time", null, c.from != null) { a.set(null, if (it) c.copy(from = 22 * 60, to = 6 * 60) else c.copy(from = null, to = null)) }
-        c.from?.let { f -> Slide("From " + Scenes.clock(f, d.h24), f / 15, 0..95, 124.dp) { v -> a.set("from", c.copy(from = v * 15)) }; Slide("To " + Scenes.clock(c.to ?: 0, d.h24), (c.to ?: 0) / 15, 0..95, 124.dp) { v -> a.set("to", c.copy(to = v * 15)) }; if (c.from == c.to) Note("The same start and end means all day.") }
+        c.from?.let { f -> Slide("From " + Scenes.clock(f, d.h24), f / 15, 0..95, 124.dp) { v -> a.set("from", c.copy(from = v * 15)) }; Slide("To " + Scenes.clock(c.to ?: 0, d.h24), (c.to ?: 0) / 15, 0..95, 124.dp) { v -> a.set("to", c.copy(to = v * 15)) }; if (c.from == c.to) Note("The same start and end means all day.") } }
         Title("Days"); Scroller { Pill("Every day", { a.set(null, c.copy(days = emptySet())) }, on = c.days.isEmpty()); DAYS.forEachIndexed { i, n -> Pill(n, { a.set(null, c.copy(days = if (i + 1 in c.days) c.days - (i + 1) else c.days + (i + 1))) }, on = i + 1 in c.days) } }
         Choose("Charging", c.charging, "Doesn't matter", "While charging", "On battery") { a.set(null, c.copy(charging = it)) }
         Choose("Headphones", c.headphones, "Doesn't matter", "When connected", "When not") { a.set(null, c.copy(headphones = it)) }
         Choose("Wi-Fi", c.wifi, "Doesn't matter", "On Wi-Fi", "Off Wi-Fi") { a.set(null, c.copy(wifi = it)) }
-        Title("After leaving an app"); Go(c.afterApp?.let { d.name(it) ?: "An app that is gone" } ?: "Doesn't matter", if (c.afterApp != null && !d.usage) "Needs usage access, which is off" else "Home wears this scene when you come back from that app") { if (!d.usage) a.allowUsage() else a.page("app:" + c.id) }
+        Title("After leaving an app"); Card { Go(c.afterApp?.let { d.name(it) ?: "An app that is gone" } ?: "Doesn't matter", if (c.afterApp != null && !d.usage) "Needs usage access, which is off" else "Home wears this scene when you come back from that app") { if (!d.usage) a.allowUsage() else a.page("app:" + c.id) } }
         Title("At a place"); Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) { Pill(if (d.finding) "Finding you…" else if (c.place == null) "Use where I am now" else "Move it to where I am", { a.here(c) }, enabled = !d.finding, tag = "place here"); if (c.place != null) Pill("Any place", { a.set(null, c.copy(place = null)) }) }; Note("Within about 200 metres. The place stays on this phone, and is looked up only while home is on screen.")
         Title("Name"); Field(name, { name = it.take(24); if (name.isNotBlank()) a.set("name", c.copy(name = name.trim())) }, "Scene name", Modifier.padding(horizontal = 16.dp))
         Row(Modifier.padding(16.dp, 18.dp)) { Pill("Delete this scene", { a.drop(c) }, glyph = Glyphs.TRASH) }

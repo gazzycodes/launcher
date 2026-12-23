@@ -13,8 +13,24 @@ data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = n
 /** How far a piece was moved from where its layout puts it, in thousandths of the screen. */
 @Serializable data class Nudge(val x: Int, val y: Int)
 @Serializable data class Folder(val name: String, val apps: List<String>)
-/** A widget from another app on the board, one swipe from home. Height in dp. */
-@Serializable data class BoardItem(val id: Int, val height: Int, val half: Boolean = false)
+/**
+ * A widget. [height] is in dp and [cols] is how many of the page's four columns it takes. [at] says where it sits: 0 on the widgets page,
+ * 1 at the top of home, 2 at the bottom. [kind] is only set for the launcher's own widgets ("type:what:kind"), whose ids are below zero.
+ */
+@Serializable data class BoardItem(val id: Int, val height: Int, val half: Boolean = false, val cols: Int = 4, val at: Int = PAGE, val kind: String = "") { companion object { const val PAGE = 0; const val TOP = 1; const val BOTTOM = 2 } }
+
+/** Fits widgets of different widths together, each as high up as it can go. */
+object Shelf {
+    const val COLS = 4; const val GAP = 10
+    class Spot(val item: BoardItem, val col: Int, val y: Int)
+    fun place(items: List<BoardItem>): List<Spot> { val top = IntArray(COLS); return items.map { w -> val c = w.cols.coerceIn(1, COLS); var best = 0; var y = Int.MAX_VALUE
+        for (s in 0..COLS - c) { val t = (s until s + c).maxOf { top[it] }; if (t < y) { y = t; best = s } }
+        for (i in best until best + c) top[i] = y + w.height + GAP; Spot(w, best, y) } }
+    fun height(s: List<Spot>) = s.maxOfOrNull { it.y + it.item.height } ?: 0
+    /** A good first size for another app's widget. [cw] and [ch] are how many squares of a home screen it asks for, [w] and [h] its smallest size in dp. */
+    fun size(cw: Int, ch: Int, w: Int, h: Int, canGrow: Boolean): Pair<Int, Int> { val c = (if (cw > 0) cw else (w + 25) / 80 + 1).coerceIn(1, COLS); val r = (if (ch > 0) ch else (h + 20) / 80 + 1).coerceIn(1, 5)
+        val cols = if (c == 3) 4 else c; val rows = if (canGrow && r == 1 && cols == 4) 2 else r; return cols to maxOf(rows * 96 - GAP, h.coerceAtMost(560)) }
+}
 
 /** A spot on the map. [within] is how far off, in metres, the phone's own answer may be. */
 @Serializable data class Place(val lat: Double, val lon: Double, val within: Int = 0) {
@@ -89,6 +105,10 @@ data class Prefs(
     /** Drawn over other apps: a panel at the edge, and a ring round the front camera. Heights and sizes are 0 to 100. */
     val edge: Boolean = false, val edgeLeft: Boolean = false, val edgeAt: Int = 40,
     val ring: Boolean = false, val ringSize: Int = 20, val ringDown: Int = 50,
+    /** Waiting notifications on icons: 0 nothing, 1 a dot, 2 how many. */
+    val badges: Int = 2,
+    /** A small moon on apps left alone for two weeks. */
+    val moons: Boolean = true,
 ) {
     companion object { val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "none", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
 }

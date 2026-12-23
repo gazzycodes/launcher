@@ -114,16 +114,18 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     fun now(s: HomeState = store.state.value): Now { val c = Calendar.getInstance(); return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString()) }
     fun seeShizuku() { shizuku.value = if (power.shell === ShizukuShell) ShizukuShell.state(ctx) else ShizukuShell.State.READY }
 
-    fun items(s: HomeState): List<Item> {
+    fun items(s: HomeState, keys: List<String> = s.home, sayWork: Boolean = false): List<Item> {
         val all = apps.all.value?.associateBy { it.key } ?: emptyMap(); val u = usage.value; val g = growth.value; val alerts = Alerts.live.value; val top = (u?.today?.filterKeys { it != ctx.packageName }?.values?.maxOrNull() ?: 0L).coerceAtLeast(600_000L); val now = System.currentTimeMillis()
+        val living = Engine.derive(s.look).living > .1
         fun item(key: String): Item? {
-            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; return Item(key, f.name, null, s.own[key], alerts = m.any { (alerts[it.pkg] ?: 0) > 0 }, members = m.map { icons.ready(it.key) }) }
+            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; return Item(key, f.name, null, s.own[key], alerts = m.any { (alerts[it.pkg] ?: 0) > 0 }, members = m.map { icons.ready(it.key) }, badge = badge(s, m.distinctBy { it.pkg }.sumOf { alerts[it.pkg] ?: 0 })) }
             val a = all[key] ?: return null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val rest = u?.idle(a); val idle = rest?.first; val grew = g?.second?.get(a.pkg)
-            return Item(key, o?.label ?: a.name, icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, grew?.let { Phone.grewShare(it) }?.takeIf { it > .02f && a.main }, idle, a.main && (alerts[a.pkg] ?: 0) > 0, a.frozen,
-                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "")
+            return Item(key, (o?.label ?: a.name) + (if (sayWork && !a.main) " (work)" else ""), icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, grew?.let { Phone.grewShare(it) }?.takeIf { it > .02f && a.main }, idle, a.main && (alerts[a.pkg] ?: 0) > 0, a.frozen || (sayWork && a.quiet),
+                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "", badge = if (a.main) badge(s, alerts[a.pkg] ?: 0) else null, resting = s.prefs.moons && living && (idle ?: 0) > 14)
         }
-        return s.home.mapNotNull { item(it) }
+        return keys.mapNotNull { item(it) }
     }
+    private fun badge(s: HomeState, n: Int) = if (n <= 0 || s.prefs.badges == 0) null else if (s.prefs.badges == 1) "" else if (n > 99) "99+" else n.toString()
     fun readings(items: List<Item>): Readings = Readings(quick.value + slow.value + (net.value?.let { mapOf("net" to it) } ?: emptyMap()), usage.value?.hours, items.filter { (it.used ?: 0f) > 0 }.map { Readings.AppUse(it.used!!, it.alerts, it.key) }, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
 
     fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome, s.nudges) }

@@ -24,7 +24,7 @@ object Widgets {
     /** Places whose content can be chosen. */
     fun choosable(type: String) = type in DEFAULTS
 
-    fun draw(pen: Pen, q: Derived, b: WidgetSlot, now: Now, data: Readings, what: String) {
+    fun draw(pen: Pen, q: Derived, b: WidgetSlot, now: Now, data: Readings, what: String, corner: Double = .34) {
         val w = b.w.toFloat(); val h = b.h.toFloat(); val tx = pen.words(q); val mu = q.muted; val ts = q.textSize.toFloat(); val rd = q.roundCaps
         when (b.type) {
             "date" -> { pen.text(if (q.layout == 10) now.date.lowercase() else now.date, if (b.align == 'e') w else if (b.align == 'm') w / 2 else 0f, 14f, 15 * ts, mu, b.align, tx, w); return }
@@ -32,7 +32,7 @@ object Widgets {
             "prompt" -> { pen.shape(.5f, .5f, w - 1, h - 1, q.shape, q.surface, Engine.mix(q.bg, q.accent, .6)); pen.text("›", 14f, h / 2 + 5, 18f, q.accent, 's', tx); pen.text("Type an app or a command", 30f, h / 2 + 5, 13.5f * ts, mu, 's', tx, w - 40); return }
         }
         val r = data.of[if (what == "steps" && data.of.isNotEmpty() && what !in data.of) "screen" else what] ?: Reading(what.replaceFirstChar { it.uppercase() }, "–"); val p = if (b.panel) min(18f, w * .14f) else 0f
-        if (b.panel) pen.shape(0f, 0f, w, h, q.shape, if (q.icon <= 1) null else q.surface, if (q.icon == 1 || q.icon == 6) ink(q, .4) else null, maxR = .34)
+        if (b.panel) pen.shape(0f, 0f, w, h, q.shape, if (q.icon <= 1) null else q.surface, if (q.icon == 1 || q.icon == 6) ink(q, .4) else null, maxR = corner)
         val value = if (r.missing) "Allow" else r.value; val share = r.share ?: 0f
         when {
             b.kind == "num" -> pen.text(if (r.missing) "" else r.value + r.unit, if (b.align == 'e') w else 0f, 14f, 15 * ts, mu, b.align, tx, w)
@@ -61,6 +61,19 @@ object Widgets {
         }
     }
 
+    /** The launcher's own widgets, for the widgets page and home: a name, how many columns, how tall in dp, and "type:what:kind". */
+    class Mine(val name: String, val cols: Int, val height: Int, val kind: String)
+    val MINE = listOf(Mine("Clock", 4, 182, "clock::"), Mine("Screen time", 2, 182, "weather:screen:"), Mine("Next event", 4, 86, "event:event:"), Mine("Hours of the day", 4, 182, "graph::"), Mine("Most used", 2, 182, "radar::"), Mine("Battery", 2, 86, "battery:battery:bar"), Mine("Storage", 2, 86, "storage:storage:bar"), Mine("Memory", 2, 86, "memory:memory:bar"), Mine("Steps", 1, 86, "steps:steps:ring"), Mine("Next alarm", 2, 86, "event:alarm:"), Mine("Notifications", 1, 86, "alerts:alerts:ring"))
+    private val nowhere by lazy { android.graphics.Canvas(android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ALPHA_8)) }
+    fun own(pen: Pen, q: Derived, kind: String, w: Float, h: Float, now: Now, data: Readings) {
+        val (type, what, k) = (kind.split(':') + listOf("", "", "")).take(3); fun plate() = pen.shape(0f, 0f, w, h, q.shape, if (q.icon <= 1) Engine.mix(q.bg, q.ink, .05) else q.surface, if (q.icon == 1 || q.icon == 6) ink(q, .4) else null, maxR = min(.34, 27.0 / min(w, h)))
+        val p = 16f; pen.alpha = 1f; when (type) {
+            "clock" -> { plate(); val c = pen.c; val b = com.uruj.launcher.core.ClockSlot(0.0, 0.0, (w - 2 * p).toDouble(), (h - 2 * p).toDouble(), 'm'); pen.c = nowhere; val low = Clock.draw(pen, q, b, now, q.accent); pen.c = c; c.save(); c.translate(p, p + max(0f, h - 2 * p - low) / 2); Clock.draw(pen, q, b, now, q.accent); c.restore() }
+            "graph" -> { plate(); pen.c.save(); pen.c.translate(p, p); graph(pen, q, w - 2 * p, h - 2 * p, data, q.textSize.toFloat() * 1.1f); pen.c.restore() }
+            "radar" -> { plate(); val s = min(w - 2 * p, h - 2 * p - 14); pen.c.save(); pen.c.translate((w - s) / 2, p); radar(pen, q, s, data); pen.c.restore() }
+            else -> draw(pen, q, WidgetSlot(type, 0.0, 0.0, w.toDouble(), h.toDouble(), k, panel = true), now, data, what, min(.34, 27.0 / min(w, h)))
+        }
+    }
     private fun radar(pen: Pen, q: Derived, w: Float, data: Readings) {
         val c = w / 2; val r = c - 3; val l = ink(q, .28); for (k in listOf(1f, .66f, .33f)) pen.ring(c, c, r * k, l); pen.stroke(c, 3f, c, w - 3, l, 1f); pen.stroke(3f, c, w - 3, c, l, 1f)
         // the wedge points at the hour on a 24-hour dial

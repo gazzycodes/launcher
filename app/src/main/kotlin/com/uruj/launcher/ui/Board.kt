@@ -5,45 +5,139 @@ import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
+import android.util.SizeF
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.zIndex
 import com.uruj.launcher.core.BoardItem
-import kotlin.math.roundToInt
+import com.uruj.launcher.core.Search
+import com.uruj.launcher.core.Shelf
+import com.uruj.launcher.draw.Now
+import com.uruj.launcher.draw.Pen
+import com.uruj.launcher.draw.Readings
+import com.uruj.launcher.draw.Widgets
+import kotlinx.coroutines.launch
+import kotlin.math.*
 
 /** Holds widgets that belong to other apps. */
 class Host(val ctx: Context) {
-    val manager: AppWidgetManager = AppWidgetManager.getInstance(ctx); val host = AppWidgetHost(ctx, 0x4c55)
+    val manager: AppWidgetManager = AppWidgetManager.getInstance(ctx); val host = AppWidgetHost(ctx, 0x4c55); private val d = ctx.resources.displayMetrics.density
     fun listen(on: Boolean) { runCatching { if (on) host.startListening() else host.stopListening() } }
-    fun view(id: Int): AppWidgetHostView? = runCatching { manager.getAppWidgetInfo(id)?.let { host.createView(ctx, id, it) } }.getOrNull()
-    fun remove(id: Int) { runCatching { host.deleteAppWidgetId(id) } }
-    class Choice(val info: AppWidgetProviderInfo, val app: String, val name: String)
-    fun choices(): List<Choice> = runCatching { manager.installedProviders.map { i -> Choice(i, runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(i.provider.packageName, 0)).toString() }.getOrDefault(i.provider.packageName), i.loadLabel(ctx.packageManager) ?: "") } }.getOrDefault(emptyList()).sortedWith(compareBy({ it.app.lowercase() }, { it.name.lowercase() }))
-    fun size(id: Int, w: Int, h: Int) { runCatching { manager.updateAppWidgetOptions(id, Bundle().apply { putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, w); putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, w); putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, h); putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, h) }) } }
+    /** Widgets bring a margin of their own on some phones. Without it they all line up and take the look's corners. */
+    fun view(id: Int): AppWidgetHostView? = runCatching { manager.getAppWidgetInfo(id)?.let { host.createView(ctx, id, it).apply { setPadding(0, 0, 0, 0) } } }.getOrNull()
+    fun remove(id: Int) { if (id >= 0) runCatching { host.deleteAppWidgetId(id) } }
+    class Choice(val info: AppWidgetProviderInfo, val app: String, val name: String, val cols: Int, val height: Int)
+    fun choices(): List<Choice> = runCatching { manager.installedProviders.map { i -> val (c, h) = first(i); Choice(i, runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(i.provider.packageName, 0)).toString() }.getOrDefault(i.provider.packageName), i.loadLabel(ctx.packageManager) ?: "", c, h) } }.getOrDefault(emptyList()).sortedWith(compareBy({ it.app.lowercase() }, { it.name.lowercase() }))
+    /** The size a new widget starts at: what its maker asks for, and never the cramped smallest one when it can grow. */
+    fun first(i: AppWidgetProviderInfo?): Pair<Int, Int> { if (i == null) return 4 to 182; val s = Build.VERSION.SDK_INT >= 31; return Shelf.size(if (s) i.targetCellWidth else 0, if (s) i.targetCellHeight else 0, (i.minWidth / d).roundToInt(), (i.minHeight / d).roundToInt(), i.resizeMode and AppWidgetProviderInfo.RESIZE_VERTICAL != 0) }
+    fun picture(i: AppWidgetProviderInfo): android.graphics.Bitmap? = runCatching { val p = i.loadPreviewImage(ctx, 0) ?: i.loadIcon(ctx, 0) ?: return null; val w = p.intrinsicWidth.coerceIn(1, 4000); val h = p.intrinsicHeight.coerceIn(1, 4000); val k = min(1f, 420f / max(w, h)); android.graphics.Bitmap.createBitmap((w * k).toInt().coerceAtLeast(1), (h * k).toInt().coerceAtLeast(1), android.graphics.Bitmap.Config.ARGB_8888).also { b -> p.setBounds(0, 0, b.width, b.height); p.draw(android.graphics.Canvas(b)) } }.getOrNull()
+    fun size(v: AppWidgetHostView, w: Int, h: Int) { runCatching { if (Build.VERSION.SDK_INT >= 31) v.updateAppWidgetSize(Bundle(), listOf(SizeF(w.toFloat(), h.toFloat()))) else @Suppress("DEPRECATION") v.updateAppWidgetSize(Bundle(), w, h, w, h) } }
 }
 
-/** One swipe from home: widgets from any app, stacked, each as tall as it needs. The controls stay at the top however long it gets. */
-@Composable fun BoardPage(items: List<BoardItem>, host: Host, add: () -> Unit, change: ((List<BoardItem>) -> List<BoardItem>) -> Unit, close: () -> Unit) { val s = LocalSkin.current; var edit by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().background(s.tray).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.statusBarsPadding()) {
-        Head("Widgets") { if (items.isNotEmpty()) Pill(if (edit) "Done" else "Arrange", { edit = !edit }, on = edit); Pill("Add", add, glyph = Glyphs.PLUS, main = true); Round(Glyphs.CLOSE, "Close", close) }
-        if (items.isEmpty()) Note("Widgets from your other apps live here. Press Add to pick the first one.")
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 40.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { items(items, key = { it.id }) { w -> Column(Modifier.fillMaxWidth()) {
-            val view = remember(w.id) { host.view(w.id) }; var wide by remember { mutableIntStateOf(0) }
-            BoxWithConstraints(Modifier.fillMaxWidth().height(w.height.dp).clip(RoundedCornerShape(22.dp))) { val now = maxWidth.value.roundToInt(); LaunchedEffect(now, w.height) { wide = now; host.size(w.id, now, w.height) }
-                if (view == null) Box(Modifier.fillMaxSize().background(s.soft), Alignment.Center) { Text("This widget's app is gone or updating", color = s.dim) } else AndroidView({ (view.parent as? android.view.ViewGroup)?.removeView(view); view }, Modifier.fillMaxSize()) }
-            if (edit) Row(Modifier.fillMaxWidth().padding(top = 6.dp).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Shorter", { change { l -> l.map { if (it.id == w.id) it.copy(height = (it.height - 40).coerceAtLeast(60)) else it } } }); Pill("Taller", { change { l -> l.map { if (it.id == w.id) it.copy(height = (it.height + 40).coerceAtMost(760)) else it } } }); Round(Glyphs.UP, "Move up", { change { l -> val i = l.indexOfFirst { it.id == w.id }; if (i <= 0) l else l.toMutableList().apply { add(i - 1, removeAt(i)) } } }); Round(Glyphs.TRASH, "Remove", { host.remove(w.id); change { l -> l.filter { it.id != w.id } } }) }
-        } } }
+/** What the launcher's own widgets need to draw themselves. */
+class Live(val pen: Pen, val now: Now, val data: Readings)
+/** What the widgets of one place can do. [sel] is the one being arranged, or null while they are simply in use. */
+class BoardActions(val change: ((List<BoardItem>) -> List<BoardItem>) -> Unit, val select: (Int?) -> Unit, val tap: (String) -> Unit, val tick: () -> Unit)
+
+private enum class Grab { NONE, MOVE, WIDE, TALL }
+/**
+ * Widgets fitted together on four columns. Hold one to arrange: then drag it to move it, or drag its right or lower edge to resize it.
+ * [tallest] is how high all of them together may get.
+ */
+@Composable fun Board(all: List<BoardItem>, sel: Int?, host: Host, live: Live?, tallest: Int, a: BoardActions, m: Modifier = Modifier, scroll: ScrollState? = null) = BoxWithConstraints(m.fillMaxWidth()) {
+    val s = LocalSkin.current; val gap = Shelf.GAP; val W = maxWidth.value; val col = (W - gap * (Shelf.COLS - 1)) / Shelf.COLS; var draft by remember(all) { mutableStateOf(all) }; val spots = remember(draft) { Shelf.place(draft) }; val tall = Shelf.height(spots); var lift by remember { mutableStateOf<Offset?>(null) }; val scope = rememberCoroutineScope()
+    fun wide(c: Int) = c * col + (c - 1) * gap
+    fun box(p: Shelf.Spot) = androidx.compose.ui.geometry.Rect(Offset(p.col * (col + gap), p.y.toFloat()), Size(wide(p.item.cols), p.item.height.toFloat()))
+    val now by rememberUpdatedState(sel); val list by rememberUpdatedState(spots); val act by rememberUpdatedState(a); val limit by rememberUpdatedState(tallest)
+    fun fit(l: List<BoardItem>) = Shelf.height(Shelf.place(l)) <= limit
+    Box(Modifier.fillMaxWidth().height(tall.dp).pointerInput(col) { awaitEachGesture {
+        val down = awaitFirstDown(false, PointerEventPass.Initial); val u = density; fun at(o: Offset) = Offset(o.x / u, o.y / u)
+        val p0 = at(down.position); var what = Grab.NONE; var id = list.firstOrNull { box(it).contains(p0) }?.item?.id
+        val cur = now; if (cur == null) { // in use: only a long press is ours
+            if (id == null) return@awaitEachGesture
+            val left = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) { while (true) { val e = awaitPointerEvent(PointerEventPass.Initial); val c = e.changes.first(); if (!c.pressed || e.changes.size > 1 || (c.position - down.position).getDistance() > viewConfiguration.touchSlop) break }; true }
+            if (left != null) return@awaitEachGesture; act.tick(); act.select(id); what = Grab.MOVE
+        } else { val e = list.firstOrNull { it.item.id == cur }?.let { box(it) }; down.consume(); val r = 26f
+            if (e != null && abs(p0.x - e.right) < r && p0.y > e.top - r && p0.y < e.bottom - r) { what = Grab.WIDE; id = cur } else if (e != null && abs(p0.y - e.bottom) < r && p0.x > e.left - r && p0.x < e.right + r) { what = Grab.TALL; id = cur }
+            else if (id == null) return@awaitEachGesture else { if (id != cur) act.select(id); what = Grab.MOVE } }
+        val w0 = draft.first { it.id == id }; val b0 = box(list.first { it.item.id == id }); var moved = false
+        while (true) { val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break; c.consume(); if (!c.pressed) break; val p = at(c.position); val go = p - p0; if (!moved && go.getDistance() < 6) continue; moved = true
+            when (what) {
+                Grab.WIDE -> { val n = ((b0.width + go.x + gap) / (col + gap)).roundToInt().coerceIn(1, Shelf.COLS); val x = draft.map { if (it.id == id) it.copy(cols = n) else it }; if (draft.first { it.id == id }.cols != n && fit(x)) { draft = x; act.tick() } }
+                Grab.TALL -> { val h = ((w0.height + go.y) / 4).roundToInt() * 4; val x = draft.map { if (it.id == id) it.copy(height = h.coerceIn(60, 700)) else it }; if (fit(x) || h < draft.first { it.id == id }.height) draft = x }
+                else -> { lift = b0.topLeft + go; val mid = b0.center + go; val to = list.firstOrNull { it.item.id != id && box(it).contains(mid) }; if (to != null) { val i = draft.indexOfFirst { it.id == to.item.id }; val l = draft.toMutableList(); val me = l.removeAt(l.indexOfFirst { it.id == id }); l.add(i.coerceAtMost(l.size), me); if (fit(l) && Shelf.place(l).map { it.col to it.y } != list.map { it.col to it.y } || l.map { it.id } != draft.map { it.id }) { draft = l; act.tick() } }
+                    scroll?.let { v -> val y = p.y * u - v.value; val edge = 110 * u; if (y > v.viewportSize - edge) scope.launch { v.scrollBy(14 * u) } else if (y < edge && v.value > 0) scope.launch { v.scrollBy(-14 * u) } } }
+            } }
+        lift = null; if (draft != all) { val d = draft; act.change { old -> val by = d.associateBy { it.id }; d.filter { x -> old.any { it.id == x.id } } + old.filter { it.id !in by } } }
+    } }) {
+        for (p in spots) key(p.item.id) { val w = p.item; val r = box(p); val mine = w.id == sel; val up = if (mine) lift else null; val still = up != null; val glide = if (still) snap<Float>() else spring(.85f, 500f)
+            val x by animateFloatAsState(up?.x ?: r.left, glide, label = "x"); val y by animateFloatAsState(up?.y ?: r.top, glide, label = "y"); val z by animateFloatAsState(if (still) 1.04f else 1f, label = "z")
+            Box(Modifier.zIndex(if (mine) 1f else 0f).offset { androidx.compose.ui.unit.IntOffset((x * density).roundToInt(), (y * density).roundToInt()) }.size(r.width.dp, r.height.dp).graphicsLayer { scaleX = z; scaleY = z; alpha = if (still) .9f else 1f }) {
+                if (w.kind.isNotEmpty()) Canvas(Modifier.fillMaxSize().then(if (sel == null) Modifier.clickable { act.tap(w.kind) } else Modifier).semantics { role = Role.Button; contentDescription = name(w.kind) }.testTag("widget ${name(w.kind)}")) { live?.let { l -> onPhone { k -> l.pen.c = k; k.save(); k.scale(density, density); Widgets.own(l.pen, s.q, w.kind, size.width / density, size.height / density, l.now, l.data); k.restore() } } }
+                else { val v = remember(w.id) { host.view(w.id) }; val set = all.firstOrNull { it.id == w.id }; LaunchedEffect(v, col, set?.cols, set?.height) { if (v != null && set != null) host.size(v, wide(set.cols).roundToInt(), set.height) }
+                    Box(Modifier.fillMaxSize().clip(s.card)) { if (v == null) Box(Modifier.fillMaxSize().background(s.soft), Alignment.Center) { Text("This widget's app is gone or updating", Modifier.padding(8.dp), color = s.dim, size = 14.sp, align = androidx.compose.ui.text.style.TextAlign.Center) } else AndroidView({ (v.parent as? android.view.ViewGroup)?.removeView(v); v }, Modifier.fillMaxSize()) } }
+                if (sel != null) Canvas(Modifier.fillMaxSize()) { val c = if (mine) s.pop else s.dim; val k = CornerRadius(10.dp.toPx()); drawRoundRect(c, cornerRadius = k, style = Stroke((if (mine) 2.5.dp else 1.2.dp).toPx(), pathEffect = if (mine) null else PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx()))))
+                    if (mine) { val l = min(44.dp.toPx(), size.height * .5f); val b = 7.dp.toPx(); fun grip(o: Offset, z: Size) { drawRoundRect(s.tray, o - Offset(2.dp.toPx(), 2.dp.toPx()), Size(z.width + 4.dp.toPx(), z.height + 4.dp.toPx()), CornerRadius(b)); drawRoundRect(s.pop, o, z, CornerRadius(b)) }
+                        grip(Offset(size.width - b / 2, (size.height - l) / 2), Size(b, l)); grip(Offset((size.width - 44.dp.toPx()) / 2, size.height - b / 2), Size(44.dp.toPx(), b)) } }
+            } }
     }
 }
-@Composable fun WidgetPicker(all: List<Host.Choice>?, pick: (Host.Choice) -> Unit, back: () -> Unit) = FullPage("Add a widget", back) { var q by remember { mutableStateOf("") }; val s = LocalSkin.current
-    Field(q, { q = it }, "Find a widget", Modifier.padding(horizontal = 16.dp)); if (all == null) Note("Looking for widgets…") else { val shown = all.filter { q.isBlank() || com.uruj.launcher.core.Search.score(it.app, q) > 0 || com.uruj.launcher.core.Search.score(it.name, q) > 0 }; if (shown.isEmpty()) Note("No widget found."); LazyColumn { items(shown) { c -> Go(c.name.ifEmpty { c.app }, c.app, glyph = Glyphs.PLUS) { pick(c) } } } } }
+private fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: "Widget"
+
+/** The widgets page, one swipe from home. What can be done with a widget shows at the top, however long the page gets. */
+@Composable fun BoardPage(all: List<BoardItem>, sel: Int?, host: Host, live: Live?, a: BoardActions, add: () -> Unit, home: (Int) -> Unit, remove: (Int) -> Unit, close: () -> Unit) { val s = LocalSkin.current; val scroll = rememberScrollState()
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        if (sel == null) Head(if (s.q.layout == 10) "~/widgets" else "Widgets") { if (all.isNotEmpty()) Pill("Arrange", { a.select(all.first().id) }); Pill("Add", add, glyph = Glyphs.PLUS, main = true); Round(Glyphs.CLOSE, "Close", close) }
+        else Head("Arrange") { Pill("Put on home", { home(sel) }, glyph = Glyphs.HOME); Round(Glyphs.TRASH, "Remove", { remove(sel) }); Pill("Done", { a.select(null) }, main = true) }
+        if (sel != null) Note("Drag a widget to move it. Drag its right or lower edge to resize it.")
+        if (all.isEmpty()) Column(Modifier.fillMaxWidth().padding(16.dp, 24.dp), Arrangement.spacedBy(14.dp)) { Text("Nothing here yet", size = 21.sp, face = s.display); Text("Add widgets from your other apps, or the ones that wear your look. Any of them can also sit on home.", size = 16.sp, color = s.dim); Row { Pill("Add a widget", add, glyph = Glyphs.PLUS, main = true) } }
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp, 8.dp, 16.dp, 20.dp).navigationBarsPadding()) { Board(all, sel, host, live, 100_000, a, scroll = scroll) }
+    }
+}
+
+/** Every widget there is to add: the launcher's own, drawn in the look, then those of other apps with the picture their maker gave them. */
+@Composable fun WidgetPicker(all: List<Host.Choice>?, host: Host, live: Live?, pick: (Host.Choice) -> Unit, mine: (Widgets.Mine) -> Unit, back: () -> Unit) = FullPage("Add a widget", back) { var q by remember { mutableStateOf("") }; val s = LocalSkin.current
+    Field(q, { q = it }, "Find a widget", Modifier.padding(horizontal = 16.dp)); val shown = remember(all, q) { all?.filter { q.isBlank() || Search.score(it.app, q) > 0 || Search.score(it.name, q) > 0 }?.groupBy { it.app } }; val own = remember(q) { Widgets.MINE.filter { q.isBlank() || Search.score(it.name, q) > 0 } }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp, bottom = 48.dp)) {
+        if (own.isNotEmpty()) item(key = "own") { Column { Text("In your look", Modifier.padding(16.dp, 10.dp, 16.dp, 8.dp), 15.sp, s.dim); Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(12.dp)) { own.forEach { o -> Column(Modifier.clickable { mine(o) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag("own ${o.name}"), Arrangement.spacedBy(6.dp)) { val w = o.cols * 90f - 10; val h = o.height.toFloat(); val k = 112f / 182
+            Box(Modifier.height((182 * k).dp).drawBehind { }, Alignment.CenterStart) { Canvas(Modifier.size((w * k).dp, (h * k).dp)) { live?.let { l -> onPhone { n -> l.pen.c = n; n.save(); n.scale(density * k, density * k); Widgets.own(l.pen, s.q, o.kind, w, h, l.now, l.data); n.restore() } } } }; Text(o.name, size = 14.sp, lines = 1) } } } } }
+        if (shown == null) item(key = "wait") { Note("Looking for widgets…") } else if (shown.isEmpty() && own.isEmpty()) item(key = "none") { Note("No widget found.") }
+        shown?.forEach { (app, l) -> item(key = "a$app") { Text(app, Modifier.padding(16.dp, 18.dp, 16.dp, 6.dp), 15.sp, s.dim) }
+            items(l.chunked(2), key = { r -> r.first().info.provider.flattenToString() + r.first().info.profile.hashCode() }) { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp).height(IntrinsicSize.Max), Arrangement.spacedBy(10.dp)) { r.forEach { c -> val img by produceState<ImageBitmap?>(null, c) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { host.picture(c.info) }?.asImageBitmap() }
+                Column(Modifier.weight(1f).fillMaxHeight().clip(s.card).background(s.soft).clickable { pick(c) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag(c.name.ifEmpty { c.app }).padding(12.dp), Arrangement.spacedBy(8.dp)) { Box(Modifier.fillMaxWidth().height(96.dp), Alignment.Center) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }; Text(c.name.ifEmpty { c.app }, size = 15.sp, lines = 2); Text("${c.cols} wide, ${(c.height + 10) / 96} high", size = 13.sp, color = s.dim) } }; if (r.size == 1) Spacer(Modifier.weight(1f)) } } }
+    }
+}

@@ -8,7 +8,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,8 +31,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.node.DelegatableNode
+import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
@@ -45,20 +52,54 @@ import com.uruj.launcher.core.Derived
 import com.uruj.launcher.core.Engine
 import com.uruj.launcher.core.Engine.contrast
 import com.uruj.launcher.core.Engine.mix
+import kotlinx.coroutines.launch
 import kotlin.math.*
 
-/** The colours of the launcher's own panels. They follow the look, so the controls never clash with what they change. */
-class Skin(q: Derived) {
-    private val sheet = if (q.dark) mix(q.bg, 0xffffff, .09) else mix(q.bg, 0xffffff, .55)
-    private val text = if (contrast(q.ink, sheet) > 6) q.ink else Engine.on(sheet, 0xffffff, 0x0b0b0b)
+/**
+ * The colours, shapes and type of the launcher's own panels. They follow the look, so a panel looks like it belongs to the home it opens over.
+ * With [bare], for pages that lie straight on the wallpaper; without, for sheets with a body of their own.
+ */
+class Skin(val q: Derived, val display: FontFamily = FontFamily.Default, val words: FontFamily = FontFamily.Default, bare: Boolean = false) {
+    private val sheet = if (bare) q.bg else if (q.dark) mix(q.bg, 0xffffff, .09) else mix(q.bg, 0xffffff, .55)
+    private val text = if (contrast(q.ink, sheet) > 6 || (bare && contrast(q.ink, sheet) > 4.5)) q.ink else Engine.on(sheet, 0xffffff, 0x0b0b0b)
     private val strong = if (contrast(q.accent, sheet) < 1.7) text else q.accent
-    val tray = c(sheet); val ink = c(text); val soft = c(mix(sheet, text, .10)); val soft2 = c(mix(sheet, text, .30)); val dim = c(mix(sheet, text, .72)); val pop = c(strong); val onPop = c(Engine.on(strong, 0xffffff, 0x0b0b0b)); val onInk = tray
+    val tray = c(sheet); val ink = c(text); val soft = c(mix(sheet, text, .10)); val soft2 = c(mix(sheet, text, .30)); val dim = c(mix(sheet, text, .74)); val pop = c(strong); val onPop = c(Engine.on(strong, 0xffffff, 0x0b0b0b)); val onInk = tray
+    /** The accent where it is readable as text, else the plain text colour. */
+    val say = c(if (contrast(q.accent, sheet) > 3.2) q.accent else text)
     val page = if (q.dark) mix(q.bg, 0, .25) else mix(q.bg, 0, .08); val warn = c(if (contrast(0xe5484d, sheet) > 3) 0xe5484d else if (q.dark) 0xff8f8f else 0xa3122a)
-    val lightBars = !q.dark
+    /** Some fonts run large or small for their size. */
+    val size = when (q.pair().text) { "Big Shoulders Text" -> 1.17f; "Unbounded" -> .84f; "Space Mono", "JetBrains Mono" -> .92f; "Chakra Petch", "Oxanium" -> 1.02f; "Syne" -> .94f; else -> 1f }
+    val headSize = when (q.pair().name) { "Big Shoulders Display", "Anton" -> 1.2f; "Unbounded" -> .8f; "Doto", "JetBrains Mono" -> .92f; "Instrument Serif" -> 1.15f; else -> 1f }
+    /** Outlines for buttons and small things, for cards, and for sheets that rise from the bottom. */
+    val button = LookShape(q.shape, 100f); val card = LookShape(q.shape, 24f); val sheetTop = LookShape(q.shape, 30f, top = true); val small = LookShape(q.shape, 14f)
+    /** Looks made of lines get lines here as well. */
+    val lined = q.icon == 1 || q.icon == 6
     companion object { fun c(rgb: Int) = Color(rgb or (0xff shl 24)) }
+}
+private fun Derived.pair() = Engine.FONTS[font]
+/** The same outline as the look's icons, for anything drawn here. [most] is the largest corner in dp. */
+class LookShape(private val s: com.uruj.launcher.core.Shape, private val most: Float, private val top: Boolean = false) : Shape {
+    override fun createOutline(size: Size, layoutDirection: androidx.compose.ui.unit.LayoutDirection, density: androidx.compose.ui.unit.Density): Outline {
+        val m = min(size.width, size.height); val r = min(min((s.r * m).toFloat(), most * density.density * (.35f + 1.3f * s.r.toFloat())), m / 2); val c = s.c.toFloat(); val k = s.round.toFloat(); val w = size.width; val h = size.height; val p = Path()
+        fun l(a: Float, b: Float, t: Float) = a + (b - a) * t
+        fun corner(x0: Float, y0: Float, x1: Float, y1: Float, cx: Float, cy: Float) = p.cubicTo(l(l(x0, x1, 1 / 3f), l(x0, cx, c), k), l(l(y0, y1, 1 / 3f), l(y0, cy, c), k), l(l(x0, x1, 2 / 3f), l(x1, cx, c), k), l(l(y0, y1, 2 / 3f), l(y1, cy, c), k), x1, y1)
+        p.moveTo(r, 0f); p.lineTo(w - r, 0f); corner(w - r, 0f, w, r, w, 0f); val b = if (top) 0f else r
+        p.lineTo(w, h - b); if (!top) corner(w, h - b, w - b, h, w, h); p.lineTo(b, h); if (!top) corner(b, h, 0f, h - b, 0f, h); p.lineTo(0f, r); corner(0f, r, r, 0f, 0f, 0f); p.close(); return Outline.Generic(p)
+    }
 }
 val LocalSkin = staticCompositionLocalOf<Skin> { error("no skin") }
 val LocalFace = staticCompositionLocalOf<FontFamily> { FontFamily.Default }
+/** A light wash of the text colour while something is pressed. Nothing shows for focus or hover, which touch screens leave behind. */
+class Press(private val c: Color) : IndicationNodeFactory {
+    override fun create(interactionSource: InteractionSource): DelegatableNode = N(interactionSource, c)
+    override fun equals(other: Any?) = other is Press && other.c == c
+    override fun hashCode() = c.hashCode()
+    private class N(private val i: InteractionSource, private val c: Color) : Modifier.Node(), DrawModifierNode {
+        private var on = false
+        override fun onAttach() { coroutineScope.launch { var n = 0; i.interactions.collect { when (it) { is PressInteraction.Press -> n++; is PressInteraction.Release, is PressInteraction.Cancel -> n-- }; if (on != n > 0) { on = n > 0; invalidateDraw() } } } }
+        override fun ContentDrawScope.draw() { drawContent(); if (on) drawRect(c.copy(alpha = .14f)) }
+    }
+}
 
 object Glyphs {
     const val UP = "M6 15l6-6 6 6"; const val DOWN = "M6 9l6 6 6-6"; const val BACK = "M14 6l-6 6 6 6"; const val NEXT = "M10 6l6 6-6 6"; const val STYLE = "M4 7h9M19 7h1M4 17h1M11 17h9M19 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM11 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
@@ -67,23 +108,35 @@ object Glyphs {
     const val GEAR = "M12 8.5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"; const val PLUS = "M12 5v14M5 12h14"; const val TRASH = "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"; const val CHECK = "M5 12.500l4.500 4.500L19 7.500"; const val SEARCH = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.500 4.500"
     const val PLAY = "M8 5l11 7-11 7z"; const val PAUSE = "M8 5v14M16 5v14"; const val SKIP = "M6 5l9 7-9 7zM18 5v14"; const val PREV = "M18 5l-9 7 9 7zM6 5v14"
     const val LOCK = "M6 11h12v9H6zM8.5 11V8a3.500 3.500 0 0 1 7 0v3"; const val SHOT = "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"
+    const val HAND = "M9 11V5.500a1.500 1.500 0 0 1 3 0V10M12 10V4.500a1.500 1.500 0 0 1 3 0V10M15 10.500V6.500a1.500 1.500 0 0 1 3 0V14a6 6 0 0 1-6 6c-3 0-4.500-1.500-6-4l-2-3.500a1.500 1.500 0 0 1 2.500-1.600L9 13"; const val GRID = "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"; const val BELL = "M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"; const val MOON = "M19 14.500A8 8 0 1 1 9.500 5a6.500 6.500 0 0 0 9.500 9.500z"; const val EYE = "M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"; const val BOLT = "M13 3L5 14h6l-1 7 8-11h-6z"; const val LAYERS = "M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"; const val CLOCKG = "M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2"; const val SAVE = "M12 4v11M8 11l4 4 4-4M5 20h14"; const val LOAD = "M12 15V4M8 8l4-4 4 4M5 20h14"; const val HOME = "M4 11l8-7 8 7v9h-5v-6H9v6H4z"; const val BAR = "M3 6h18M3 11h18v9H3zM6 8.500h0"; const val INFO = "M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 11v5.500M12 7.500v.500"; const val SNOW = "M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9"; const val FOLDERG = "M3 6h6l2 2.500h10V19H3z"; const val LEFT = "M19 12H5M11 6l-6 6 6 6"; const val RIGHT = "M5 12h14M13 6l6 6-6 6"; const val UPP = "M12 19V5M6 11l6-6 6 6"; const val DOWNN = "M12 5v14M6 13l6 6 6-6"
     private val cache = HashMap<String, Path>()
     fun path(d: String) = cache.getOrPut(d) { PathParser().parsePathString(d).toPath() }
 }
 @Composable fun Glyph(d: String, size: Dp = 20.dp, color: Color = LocalSkin.current.ink) = Canvas(Modifier.size(size)) { scale(this.size.width / 24f, Offset.Zero) { drawPath(Glyphs.path(d), color, style = Stroke(2f, cap = StrokeCap.Round, join = StrokeJoin.Round)) } }
 
 @Composable fun Text(t: String, m: Modifier = Modifier, size: TextUnit = 16.sp, color: Color = LocalSkin.current.ink, weight: FontWeight = FontWeight.Medium, lines: Int = Int.MAX_VALUE, face: FontFamily = LocalFace.current, align: androidx.compose.ui.text.style.TextAlign? = null) =
-    androidx.compose.foundation.text.BasicText(t, m, TextStyle(color = color, fontSize = size, fontWeight = weight, fontFamily = face, lineHeight = size * 1.3f, textAlign = align ?: androidx.compose.ui.text.style.TextAlign.Unspecified), maxLines = lines, overflow = TextOverflow.Ellipsis)
+    androidx.compose.foundation.text.BasicText(t, m, TextStyle(color = color, fontSize = size * (if (face === LocalSkin.current.words) LocalSkin.current.size else 1f), fontWeight = weight, fontFamily = face, lineHeight = size * 1.3f, textAlign = align ?: androidx.compose.ui.text.style.TextAlign.Unspecified), maxLines = lines, overflow = TextOverflow.Ellipsis)
 
 /** Every button in the app is one of these two, so what can be pressed always looks it. */
 @Composable fun Pill(label: String, onClick: () -> Unit, m: Modifier = Modifier, glyph: String? = null, main: Boolean = false, on: Boolean = false, enabled: Boolean = true, tag: String? = null, face: FontFamily = LocalFace.current, lead: (@Composable () -> Unit)? = null) {
     val s = LocalSkin.current; val bg by animateColorAsState(if (main) s.pop else if (on) s.ink else s.soft, tween(200)); val fg = if (main) s.onPop else if (on) s.onInk else s.ink
-    Row(m.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(bg).clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button; selected = on }.testTag(tag ?: label).alpha(if (enabled) 1f else .4f).padding(horizontal = 17.dp), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) { lead?.invoke(); glyph?.let { Glyph(it, 20.dp, fg) }; if (label.isNotEmpty()) Text(label, color = fg, lines = 1, face = face) }
+    Row(m.heightIn(min = 48.dp).clip(s.button).background(bg).let { if (s.lined && !main && !on) it.border(1.2.dp, s.soft2, s.button) else it }.clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button; selected = on }.testTag(tag ?: label).alpha(if (enabled) 1f else .4f).padding(horizontal = 17.dp), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) { lead?.invoke(); glyph?.let { Glyph(it, 20.dp, fg) }; if (label.isNotEmpty()) Text(label, color = fg, lines = 1, face = face) }
 }
-@Composable fun Round(glyph: String, label: String, onClick: () -> Unit, enabled: Boolean = true, m: Modifier = Modifier) { val s = LocalSkin.current; Box(m.size(48.dp).clip(RoundedCornerShape(24.dp)).background(s.soft).clickable(enabled = enabled, onClick = onClick).semantics { contentDescription = label; role = Role.Button }.testTag(label).alpha(if (enabled) 1f else .35f), Alignment.Center) { Glyph(glyph, 20.dp) } }
+@Composable fun Round(glyph: String, label: String, onClick: () -> Unit, enabled: Boolean = true, m: Modifier = Modifier, on: Boolean = false) { val s = LocalSkin.current; Box(m.size(48.dp).clip(s.button).background(if (on) s.ink else s.soft).let { if (s.lined && !on) it.border(1.2.dp, s.soft2, s.button) else it }.clickable(enabled = enabled, onClick = onClick).semantics { contentDescription = label; role = Role.Button }.testTag(label).alpha(if (enabled) 1f else .35f), Alignment.Center) { Glyph(glyph, 20.dp, if (on) s.onInk else s.ink) } }
 
 @Composable fun Scroller(m: Modifier = Modifier, content: @Composable RowScope.() -> Unit) = Row(m.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically, content)
-@Composable fun Head(title: String, back: (() -> Unit)? = null, content: @Composable RowScope.() -> Unit = {}) = Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).heightIn(min = 56.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { back?.let { Round(Glyphs.BACK, "Back", it) }; Text(title, Modifier.weight(1f).padding(start = if (back != null) 4.dp else 0.dp).semantics { heading() }, 20.sp, lines = 1); content() }
+@Composable fun Head(title: String, back: (() -> Unit)? = null, content: @Composable RowScope.() -> Unit = {}) { val s = LocalSkin.current; Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).heightIn(min = 60.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { back?.let { Round(Glyphs.BACK, "Back", it) }; Text(title, Modifier.weight(1f).padding(start = if (back != null) 4.dp else 0.dp).semantics { heading() }, (if (title.length > 20) 20 else if (title.length > 14) 23 else 27).sp * s.headSize, lines = 1, face = s.display); content() } }
+/** The small bar at the top of a sheet that says it can be pulled down. */
+@Composable fun Grip() = Box(Modifier.fillMaxWidth().padding(top = 8.dp), Alignment.Center) { Box(Modifier.size(36.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(LocalSkin.current.soft2)) }
+/** A group of rows that belong together, on a plate of their own. */
+@Composable fun Card(m: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) { val s = LocalSkin.current; Column(m.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp).clip(s.card).background(s.soft).let { if (s.lined) it.border(1.2.dp, s.soft2, s.card) else it }.padding(vertical = 6.dp), content = content) }
+/** A square to press: what it is, how it stands now, and lit up when it is on. */
+@Composable fun Tile(label: String, state: String?, glyph: String, m: Modifier = Modifier, on: Boolean = false, tag: String = label, onClick: () -> Unit) { val s = LocalSkin.current; val bg by animateColorAsState(if (on) s.pop else s.soft, tween(200)); val fg = if (on) s.onPop else s.ink
+    Column(m.heightIn(min = 104.dp).clip(s.card).background(bg).let { if (s.lined && !on) it.border(1.2.dp, s.soft2, s.card) else it }.clickable(onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button; selected = on }.testTag(tag).padding(14.dp), Arrangement.SpaceBetween) { Glyph(glyph, 24.dp, fg); Column(Modifier.padding(top = 14.dp)) { Text(label, size = 16.sp, color = fg, lines = 2); state?.let { Text(it, size = 13.sp, color = fg.copy(alpha = .78f), lines = 2) } } } }
+/** Tiles side by side, all as tall as the tallest. */
+@Composable fun Tiles(content: @Composable RowScope.() -> Unit) = Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp).height(IntrinsicSize.Max), Arrangement.spacedBy(10.dp), content = content)
+/** One choice out of a few, in one bar. */
+@Composable fun <T> OneOf(all: List<Pair<T, String>>, cur: T, m: Modifier = Modifier, pick: (T) -> Unit) { val s = LocalSkin.current; Row(m.fillMaxWidth().clip(s.button).background(s.soft2.copy(alpha = .35f)).padding(4.dp), Arrangement.spacedBy(4.dp)) { all.forEach { (v, n) -> val on = v == cur; Box(Modifier.weight(1f).heightIn(min = 44.dp).clip(s.button).background(if (on) s.pop else Color.Transparent).clickable { pick(v) }.semantics { role = Role.Button; selected = on }.testTag(n), Alignment.Center) { Text(n, color = if (on) s.onPop else s.ink, size = 15.sp, lines = 1) } } } }
 @Composable fun Note(t: String, m: Modifier = Modifier) = Text(t, m.padding(horizontal = 16.dp, vertical = 4.dp), 14.sp, LocalSkin.current.dim)
 
 /** A ridged wheel to turn sideways. It says which end it is nearer to by how strongly the two words show. */
@@ -91,7 +144,7 @@ object Glyphs {
     val s = LocalSkin.current; val v by rememberUpdatedState(value); val start by rememberUpdatedState(onStart); val change by rememberUpdatedState(onChange); val f = value / 127f
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(56.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(low, Modifier.width(66.dp).alpha(.5f + .5f * (1 - f)), 15.sp, lines = 1)
-        Canvas(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(12.dp)).background(s.soft).testTag("dial $low")
+        Canvas(Modifier.weight(1f).height(48.dp).clip(s.small).background(s.soft).testTag("dial $low")
             .semantics { contentDescription = "$low to $high"; progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), 0f..127f); setProgress { change(it.roundToInt()); true } }
             .pointerInput(Unit) { var at = 0f; detectHorizontalDragGestures(onDragStart = { at = v.toFloat(); start() }) { ch, dx -> ch.consume(); at = (at - dx / (size.width / 110f)).coerceIn(0f, 127f); val n = at.roundToInt(); if (n != v) change(n) } }) {
             val w = size.width; val h = size.height; val R = w * .54f; val u = density
@@ -114,10 +167,10 @@ object Glyphs {
     }
 }
 
-@Composable fun Switch(label: String, sub: String?, on: Boolean, onChange: (Boolean) -> Unit) { val s = LocalSkin.current; Row(Modifier.fillMaxWidth().clickable { onChange(!on) }.semantics(mergeDescendants = true) { role = Role.Switch; stateDescription = if (on) "On" else "Off" }.testTag(label).padding(horizontal = 16.dp, vertical = 10.dp).heightIn(min = 36.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(label); sub?.let { Text(it, size = 14.sp, color = s.dim) } }; Box(Modifier.size(50.dp, 30.dp).clip(RoundedCornerShape(15.dp)).background(if (on) s.pop else s.soft2).padding(4.dp), if (on) Alignment.CenterEnd else Alignment.CenterStart) { Box(Modifier.size(22.dp).clip(RoundedCornerShape(11.dp)).background(if (on) s.onPop else s.tray)) } } }
+@Composable fun Switch(label: String, sub: String?, on: Boolean, onChange: (Boolean) -> Unit) { val s = LocalSkin.current; Row(Modifier.fillMaxWidth().clickable { onChange(!on) }.semantics(mergeDescendants = true) { role = Role.Switch; stateDescription = if (on) "On" else "Off" }.testTag(label).padding(horizontal = 16.dp, vertical = 10.dp).heightIn(min = 36.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(label); sub?.let { Text(it, size = 14.sp, color = s.dim) } }; Box(Modifier.size(50.dp, 30.dp).clip(s.button).background(if (on) s.pop else s.soft2).padding(4.dp), if (on) Alignment.CenterEnd else Alignment.CenterStart) { Box(Modifier.size(22.dp).clip(s.button).background(if (on) s.onPop else s.tray)) } } }
 /** A row that opens something. The arrow says so. */
 @Composable fun Go(label: String, sub: String? = null, end: String? = null, glyph: String = Glyphs.NEXT, onClick: () -> Unit) { val s = LocalSkin.current; Row(Modifier.fillMaxWidth().clickable(onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button }.testTag(label).padding(horizontal = 16.dp, vertical = 10.dp).heightIn(min = 36.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(label); sub?.let { Text(it, size = 14.sp, color = s.dim) } }; end?.let { Text(it, size = 14.sp, color = s.dim, lines = 1) }; Glyph(glyph, 18.dp, s.dim) } }
 
 @Composable fun Field(value: String, onChange: (String) -> Unit, hint: String, m: Modifier = Modifier, focus: FocusRequester? = null, action: ImeAction = ImeAction.Go, onGo: () -> Unit = {}) { val s = LocalSkin.current
-    BasicTextField(value, onChange, m.fillMaxWidth().heightIn(min = 54.dp).clip(RoundedCornerShape(16.dp)).background(s.soft).border(1.5.dp, s.soft2, RoundedCornerShape(16.dp)).let { if (focus != null) it.focusRequester(focus) else it }.testTag(hint).semantics { contentDescription = hint }, textStyle = TextStyle(color = s.ink, fontSize = 18.sp, fontFamily = LocalFace.current, fontWeight = FontWeight.Medium), singleLine = true, cursorBrush = SolidColor(s.pop), keyboardOptions = KeyboardOptions(imeAction = action, autoCorrectEnabled = false), keyboardActions = KeyboardActions(onAny = { onGo() }), decorationBox = { f -> Box(Modifier.padding(horizontal = 16.dp), Alignment.CenterStart) { if (value.isEmpty()) Text(hint, color = s.dim, size = 18.sp, lines = 1); f() } }) }
+    BasicTextField(value, onChange, m.fillMaxWidth().heightIn(min = 54.dp).clip(s.button).background(s.soft).border(1.5.dp, s.soft2, s.button).let { if (focus != null) it.focusRequester(focus) else it }.testTag(hint).semantics { contentDescription = hint }, textStyle = TextStyle(color = s.ink, fontSize = 18.sp, fontFamily = LocalFace.current, fontWeight = FontWeight.Medium), singleLine = true, cursorBrush = SolidColor(s.pop), keyboardOptions = KeyboardOptions(imeAction = action, autoCorrectEnabled = false), keyboardActions = KeyboardActions(onAny = { onGo() }), decorationBox = { f -> Box(Modifier.padding(horizontal = 16.dp), Alignment.CenterStart) { if (value.isEmpty()) Text(hint, color = s.dim, size = 18.sp, lines = 1); f() } }) }
 @Composable fun Swatch(vararg c: Int) = Row(Modifier.clip(RoundedCornerShape(8.dp))) { c.forEach { Box(Modifier.size(if (c.size == 1) 28.dp else 13.dp, 22.dp).background(Skin.c(it))) } }

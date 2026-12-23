@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.*
+import android.os.Build
 import android.os.Bundle
 import android.view.*
 import android.view.accessibility.AccessibilityEvent
@@ -11,6 +12,9 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeProvider
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.Interpolator
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.uruj.launcher.core.*
 import com.uruj.launcher.draw.*
 import java.util.concurrent.Executors
@@ -32,7 +36,9 @@ class Snap(val q: Derived, val items: List<Item>, val data: Readings, val now: N
  */
 @SuppressLint("ViewConstructor")
 class HomeView(ctx: Context, type: Type) : View(ctx) {
-    var onTap: (Hit) -> Unit = {}; var onHold: (Hit) -> Unit = {}; var onSwipe: (Char) -> Unit = {}; var onDouble: () -> Unit = {}
+    var onTap: (Hit) -> Unit = {}; var onHold: (Hit) -> Unit = {}; var onDouble: () -> Unit = {}
+    /** Fingers that swipe over home, wherever they start. */
+    var swipes: Swipes? = null
     var onMove: (String, Int) -> Unit = { _, _ -> }; var onGroup: (String, String) -> Unit = { _, _ -> }; var onDragStart: () -> Unit = {}
     private val d = resources.displayMetrics.density; private val painter = HomePainter(Pen(type)); private var snap: Snap? = null; private var t = 1f; private var run: ValueAnimator? = null
     private var topPad = 0f; private var botPad = 0f
@@ -53,7 +59,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     fun submit(s: Snap, animate: Boolean) {
         snap = s; if (width == 0 || height == 0) return
         val (w, h) = room(); val arr = Layouts.moved(painter.settle(s.q, Layouts.arrangeWide(s.q, w, h, s.items.size, topPad.toDouble(), botPad.toDouble()), s.now), s.q.layout, s.items.map { it.key }, s.nudges + trial, w, h)
-        val at = if (run?.isRunning == true) t else 1f; run?.cancel(); painter.show(Frame(s.q, arr, s.items, s.now, s.data, s.picks, s.clockColor), at); wall(s, animate); rebuildNodes()
+        val at = if (run?.isRunning == true) t else 1f; run?.cancel(); stale = true; painter.show(Frame(s.q, arr, s.items, s.now, s.data, s.picks, s.clockColor), at); wall(s, animate); rebuildNodes()
         if (animate && isShown) { t = 0f; run = ValueAnimator.ofFloat(0f, 1f).apply { duration = s.q.ms.toLong(); interpolator = Spring(s.q.bounce.toFloat()); addUpdateListener { t = it.animatedValue as Float; invalidate() }; start() } } else t = 1f
         invalidate()
     }
@@ -77,8 +83,26 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
 
     override fun onDraw(c: Canvas) {
         val s = snap ?: return; if (flat != 0) c.drawColor(flat); if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
-        painter.draw(c, d, t); if (editing) outlines(c, s.q)
+        if (deep > 0) c.drawColor(((deep * veil(s.q) * 255).toInt() shl 24) or s.q.bg)
+        if (deep >= .62f) return
+        if (deep == 0f && tugX == 0f && tugY == 0f) { painter.draw(c, d, t); if (editing) outlines(c, s.q); return }
+        // while a page is being pulled over it, home sinks back. Its drawing is recorded once and only moved, so every frame is cheap
+        val z = 1 - deep * .16f; val dx = tugX + slideX * deep * width * .3f; val dy = tugY + slideY * deep * height * .16f; val a = (1 - deep / .62f).coerceIn(0f, 1f)
+        if (Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated && t >= 1f) {
+            val n = (still ?: RenderNode("home").also { still = it }); if (stale || !n.hasDisplayList()) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, t); n.endRecording(); stale = false }
+            n.setPivotX(width / 2f); n.setPivotY(height * .45f); n.setScaleX(z); n.setScaleY(z); n.setTranslationX(dx); n.setTranslationY(dy); n.setAlpha(a); c.drawRenderNode(n)
+        } else { val k = if (a < 1) c.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (a * 255).toInt()) else c.save(); c.translate(dx, dy); c.scale(z, z, width / 2f, height * .45f); painter.draw(c, d, t); c.restoreToCount(k) }
     }
+    private var still: RenderNode? = null; private var stale = true
+    private var deep = 0f; private var slideX = 0f; private var slideY = 0f; private var tugX = 0f; private var tugY = 0f; private var ease: ValueAnimator? = null
+    /** How far a page has come over home, 0 to 1, and the side it comes from. The wallpaper stays and dims, so it is one surface all along. */
+    fun sink(at: Float, from: Char) { if (at == deep) return; deep = at; slideX = when (from) { 'l' -> -1f; 'r' -> 1f; else -> 0f }; slideY = when (from) { 'u' -> -1f; 'd' -> 1f; else -> 0f }; invalidate() }
+    /** How much of the wallpaper a page covers: less when it is plain anyway, most over a photo or the phone's own. */
+    private fun veil(q: Derived) = if (q.wall >= 11) .8f else .84f
+    /** Lets home give a little under a swipe that has no page to pull, then lets it go. */
+    var given by mutableStateOf(0f to 0f); private set
+    fun tug(dir: Char, px: Float) { ease?.cancel(); val far = 46 * d * (1 - exp(-px.coerceAtLeast(0f) / (110 * d))); tugX = when (dir) { 'l' -> -far; 'r' -> far; else -> 0f }; tugY = when (dir) { 'u' -> -far; 'd' -> far; else -> 0f }; given = tugX to tugY; invalidate() }
+    fun untug() { val x = tugX; val y = tugY; if (x == 0f && y == 0f) return; ease = ValueAnimator.ofFloat(1f, 0f).apply { duration = 340; interpolator = Spring(.3f); addUpdateListener { val k = it.animatedValue as Float; tugX = x * k; tugY = y * k; given = tugX to tugY; invalidate() }; start() } }
     private val ep = Paint(Paint.ANTI_ALIAS_FLAG); private val dash = DashPathEffect(floatArrayOf(5 * d, 4 * d), 0f)
     private fun outlines(c: Canvas, q: Derived) {
         val col = (0xff shl 24) or (if (Engine.contrast(q.accent, q.bg) > 2) q.accent else q.ink); for (h in hits()) { val id = idOf(h); val on = id == picked; val app = h is Hit.AppHit; ep.color = col; ep.style = Paint.Style.STROKE; ep.strokeWidth = (if (on) 3f else 1.3f) * d; ep.pathEffect = if (on) null else dash; val o = (if (app) 2f else 5f) * d; val r = RectF(h.box).apply { inset(-o, -o); intersect(2f, 2f, width() + left, this@HomeView.height - 2f) }; c.drawRoundRect(r, 8 * d, 8 * d, ep); if (!on) { ep.style = Paint.Style.FILL; ep.pathEffect = null; c.drawCircle(r.right - 2 * d, r.top + 2 * d, (if (app) 4f else 6f) * d, ep) } }
@@ -104,11 +128,11 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private fun stopMoving(keep: Boolean) { val id = moving ?: return; val n = trial[nudgeKey(id)]; moving = null; if (keep && n != null) onNudge(id, n); trial = emptyMap(); if (!keep) snap?.let { submit(it, false) } }
 
     // ---- fingers ----
-    private val slop = ViewConfiguration.get(ctx).scaledTouchSlop; private var x0 = 0f; private var y0 = 0f; private var down: Hit? = null; private var moved = false; private var held = false; private var dragging: Hit.AppHit? = null; private var lastTap = 0L; private var swiped = false
+    private val slop = ViewConfiguration.get(ctx).scaledTouchSlop; private var x0 = 0f; private var y0 = 0f; private var down: Hit? = null; private var moved = false; private var held = false; private var dragging: Hit.AppHit? = null; private var lastTap = 0L; private var swiped = false; private var track: VelocityTracker = VelocityTracker.obtain()
     private val hold = Runnable { val h = down ?: return@Runnable; if (moved || editing) return@Runnable; held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); onHold(h) }
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
-        if (!live) return false
+        if (!live) return false; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(e)
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> { x0 = e.x; y0 = e.y; moved = false; held = false; swiped = false; down = find(e.x, e.y); postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong()) }
             MotionEvent.ACTION_POINTER_DOWN -> { removeCallbacks(hold); moved = true }
@@ -116,16 +140,17 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
                 val dx = e.x - x0; val dy = e.y - y0; val g = dragging
                 if (moving != null) { moveTo(dx, dy); return true }
                 if (g != null) { painter.liftX = dx / d; painter.liftY = dy / d; painter.over = target(g, e.x, e.y).second; invalidate(); return true }
+                if (swiped) { swipes?.move(dx, dy); return true }
                 if (hypot(dx, dy) > slop) {
                     val first = !moved; moved = true; removeCallbacks(hold); val h = down; if (editing && first && e.pointerCount == 1 && startMoving(h)) return true
                     if (held && h is Hit.AppHit && snap?.lock != true) { dragging = h; painter.lift = h.key; onDragStart(); parent?.requestDisallowInterceptTouchEvent(true); invalidate() }
-                    else if (!held && !swiped && !editing && hypot(dx, dy) > slop * 4 && e.pointerCount == 1) { swiped = true; onSwipe(if (abs(dy) > abs(dx)) (if (dy < 0) 'u' else 'd') else if (dx < 0) 'l' else 'r') }
+                    else if (!held && !swiped && !editing && e.pointerCount == 1) { swiped = true; swipes?.start(way(dx, dy)) }
                 }
             }
             MotionEvent.ACTION_UP -> { removeCallbacks(hold); val g = dragging; val h = down; down = null
                 if (moving != null) stopMoving(true) else if (g != null) { val (i, on) = target(g, e.x, e.y); endDrag(); if (on != null) onGroup(g.key, on) else if (i >= 0) onMove(g.key, i) }
-                else if (!moved && !held && h != null) { val now = e.eventTime; if (h is Hit.Empty && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; onDouble() } else { lastTap = if (h is Hit.Empty) now else 0; playSoundEffect(SoundEffectConstants.CLICK); onTap(h) } } }
-            MotionEvent.ACTION_CANCEL -> { removeCallbacks(hold); down = null; stopMoving(false); if (dragging != null) endDrag() }
+                else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; if (h is Hit.Empty && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; onDouble() } else { lastTap = if (h is Hit.Empty) now else 0; playSoundEffect(SoundEffectConstants.CLICK); onTap(h) } } }
+            MotionEvent.ACTION_CANCEL -> { removeCallbacks(hold); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopMoving(false); if (dragging != null) endDrag() }
         }
         return true
     }
@@ -138,15 +163,16 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     }
 
     // ---- screen readers and tests: every piece is a real, named, pressable thing ----
+    private val zoom get() = (parent as? View)?.scaleX ?: 1f
     private var nodes: List<Hit> = emptyList(); private var focusNode = -1
     private fun rebuildNodes() { nodes = hits(); sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) }
-    private fun say(h: Hit): String { val f = painter.frame ?: return ""; return when (h) { is Hit.AppHit -> { val i = f.items.find { it.key == h.key }; h.name + (if (i?.alerts == true) ", new notification" else "") + (if (i?.frozen == true) ", frozen" else "") }; is Hit.ClockHit -> "${f.now.hour}:${f.now.mm}"; is Hit.Prompt -> "Type an app or a command"; is Hit.Empty -> ""
+    private fun say(h: Hit): String { val f = painter.frame ?: return ""; return when (h) { is Hit.AppHit -> { val i = f.items.find { it.key == h.key }; h.name + (if (i?.badge != null) ", " + Item.waiting(i.badge) else "") + (if (i?.resting == true) ", not used lately" else "") + (if (i?.frozen == true) ", frozen" else "") }; is Hit.ClockHit -> "${f.now.hour}:${f.now.mm}"; is Hit.Prompt -> "Type an app or a command"; is Hit.Empty -> ""
         is Hit.WidgetHit -> when (h.slot.type) { "date" -> f.now.date; "radar" -> "Most used apps"; "graph" -> "Screen time by hour"; "text" -> listOf("battery", "storage", "memory").mapNotNull { k -> f.data.of[k]?.let { "${it.label} ${it.value}${it.unit}" } }.joinToString(); else -> f.data.of[h.what]?.let { if (it.missing) "${it.label}, tap to allow" else "${it.label} ${it.value} ${it.unit} ${it.sub}".trim() } ?: h.what } } }
     private val provider = object : AccessibilityNodeProvider() {
         override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {
             if (id == HOST_VIEW_ID) return AccessibilityNodeInfo.obtain(this@HomeView).also { n -> onInitializeAccessibilityNodeInfo(n); nodes.indices.forEach { n.addChild(this@HomeView, it) } }
             val h = nodes.getOrNull(id) ?: return null; val n = AccessibilityNodeInfo.obtain(this@HomeView, id); n.setParent(this@HomeView); n.packageName = context.packageName; n.className = "android.widget.Button"; n.contentDescription = say(h); n.isEnabled = true; n.isClickable = true; n.isLongClickable = h is Hit.AppHit; n.isFocusable = true; n.isVisibleToUser = isShown
-            val at = IntArray(2); getLocationOnScreen(at); val r = Rect(); h.box.roundOut(r); @Suppress("DEPRECATION") n.setBoundsInParent(Rect(r)); n.setBoundsInScreen(Rect((r.left * scaleX).toInt() + at[0], (r.top * scaleY).toInt() + at[1], (r.right * scaleX).toInt() + at[0], (r.bottom * scaleY).toInt() + at[1])); n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK); if (h is Hit.AppHit) n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK)
+            val at = IntArray(2); getLocationOnScreen(at); val r = Rect(); h.box.roundOut(r); @Suppress("DEPRECATION") n.setBoundsInParent(Rect(r)); n.setBoundsInScreen(Rect((r.left * zoom).toInt() + at[0], (r.top * zoom).toInt() + at[1], (r.right * zoom).toInt() + at[0], (r.bottom * zoom).toInt() + at[1])); n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK); if (h is Hit.AppHit) n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK)
             n.isAccessibilityFocused = focusNode == id; n.addAction(if (focusNode == id) AccessibilityNodeInfo.AccessibilityAction.ACTION_CLEAR_ACCESSIBILITY_FOCUS else AccessibilityNodeInfo.AccessibilityAction.ACTION_ACCESSIBILITY_FOCUS); return n
         }
         override fun performAction(id: Int, action: Int, args: Bundle?): Boolean {

@@ -32,13 +32,13 @@ sealed class Page { object Dials : Page(); object Edit : Page(); data class Piec
 /** What the tray can do. The activity fills it in, so this file only draws. */
 class TrayActions(
     val change: (String?, (HomeState) -> HomeState) -> Unit, val undo: () -> Unit, val redo: () -> Unit, val shuffle: () -> Unit, val save: () -> Unit, val go: (Page) -> Unit, val close: () -> Unit,
-    val copy: (String) -> Unit, val send: () -> Unit, val scan: () -> Unit, val photo: () -> Unit, val wallpaper: (Boolean) -> Unit, val choose: (String, String?) -> Unit, val allow: (String) -> Unit, val drop: (Look) -> Unit, val scenes: () -> Unit, val everyday: () -> Unit,
+    val copy: (String) -> Unit, val send: () -> Unit, val scan: () -> Unit, val photo: () -> Unit, val wallpaper: (Boolean) -> Unit, val choose: (String, String?) -> Unit, val allow: (String) -> Unit, val drop: (Look) -> Unit, val scenes: () -> Unit, val everyday: () -> Unit, val widget: () -> Unit,
 )
 class TrayData(val s: HomeState, val q: Derived, val undo: Int, val redo: Int, val name: (String) -> String, val picks: Map<String, String>, val missing: Set<String>, val mini: @Composable (Look) -> State<ImageBitmap?>, val face: (String, Int) -> FontFamily, val qr: ImageBitmap?, val scene: String?)
 
 @Composable fun Tray(page: Page, d: TrayData, a: TrayActions) {
     val s = LocalSkin.current
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(s.tray).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.padding(top = 4.dp, bottom = 12.dp).navigationBarsPadding().verticalScroll(rememberScrollState())) {
+    Column(Modifier.fillMaxWidth().flickAway('d', a.close).clip(s.sheetTop).background(s.tray).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.padding(bottom = 12.dp).navigationBarsPadding().verticalScroll(rememberScrollState())) { Grip()
         when (page) { is Page.Dials -> Dials(d, a); is Page.Edit -> Edit(d, a); is Page.Piece -> Piece(page.id, d, a); else -> SharePage(d, a) }
     }
 }
@@ -52,13 +52,14 @@ class TrayData(val s: HomeState, val q: Derived, val undo: Int, val redo: Int, v
     LazyRow(Modifier.fillMaxWidth().height(112.dp), rememberLazyListState(), PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { itemsIndexed(all) { i, k -> val on = ShareCode.encode(k) == code; LookCard(k, d, on, (if (i < d.s.saved.size) "Saved look " else "Ready look ") + (if (i < d.s.saved.size) i + 1 else i - d.s.saved.size + 1)) { a.change(null) { it.copy(look = k) } } } }
     if (d.s.saved.any { ShareCode.encode(it) == code }) Row(Modifier.padding(16.dp, 6.dp, 16.dp, 0.dp)) { Pill("Forget this saved look", { a.drop(d.s.look) }, glyph = Glyphs.TRASH) }
 }
-@Composable fun LookCard(k: Look, d: TrayData, on: Boolean, label: String, m: Modifier = Modifier, pick: () -> Unit) { val s = LocalSkin.current; val img by d.mini(k); Box(m.size(52.dp, 110.dp).clip(RoundedCornerShape(12.dp)).background(s.soft).border(if (on) 3.dp else 1.dp, if (on) s.pop else s.soft2, RoundedCornerShape(12.dp)).clickable(onClick = pick).semantics { contentDescription = label }.testTag(label)) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } } }
+@Composable fun LookCard(k: Look, d: TrayData, on: Boolean, label: String, m: Modifier = Modifier, pick: () -> Unit) { val s = LocalSkin.current; val img by d.mini(k); Box(m.size(52.dp, 110.dp).clip(s.small).background(s.soft).border(if (on) 3.dp else 1.dp, if (on) s.pop else s.soft2, s.small).clickable(onClick = pick).semantics { contentDescription = label }.testTag(label)) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } } }
 
 private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font" to "Font", "clock" to "Clock", "icon" to "Icons", "wall" to "Wallpaper")
 @Composable private fun Edit(d: TrayData, a: TrayActions) {
     val here = "${d.q.layout}/"; val shifted = d.s.nudges.keys.any { it.startsWith(here) }
     Head("Tap or drag any piece") { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Pill("Done", { a.go(Page.Dials) }, main = true) }
     PIECES.chunked(3).forEach { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { r.forEach { (k, n) -> Pill(if (k in d.s.look.pins) "$n •" else n, { a.go(Page.Piece(k)) }, Modifier.weight(1f), tag = n) } } }
+    Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Add a widget to home", a.widget, glyph = Glyphs.PLUS) }
     if (shifted) Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Put moved pieces back", { a.change(null) { h -> h.copy(nudges = h.nudges.filterKeys { !it.startsWith(here) }) } }) }
     Note("What you change here stays put when you turn a dial or shuffle. A dot marks what you changed.")
 }
@@ -92,10 +93,10 @@ private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font"
 }
 @Composable private fun Colours(q: Derived, cur: Int?, set: (Int?) -> Unit) = Scroller(Modifier.padding(top = 8.dp)) { Pill("Auto", { set(null) }, on = cur == null, tag = "colour auto"); q.spectrum.forEachIndexed { i, c -> Pill("", { set(i) }, Modifier.semantics { contentDescription = "Colour ${i + 1}" }, on = cur == i, tag = "colour $i") { Swatch(c) } } }
 
-@Composable private fun SharePage(d: TrayData, a: TrayActions) {
+@Composable private fun SharePage(d: TrayData, a: TrayActions) { val s = LocalSkin.current
     val code = remember(d.s.look) { ShareCode.encode(d.s.look) }; var text by remember { mutableStateOf("") }; var bad by remember { mutableStateOf(false) }
     Head("This look as a code", { a.go(Page.Dials) })
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) { d.qr?.let { Image(it, "QR code of this look", Modifier.size(112.dp).clip(RoundedCornerShape(12.dp))) }; Text(code.split('-').chunked(3).joinToString("\n") { it.joinToString("-") }, Modifier.weight(1f).testTag("code"), 20.sp, face = d.face("JetBrains Mono", 500)) }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) { d.qr?.let { Image(it, "QR code of this look", Modifier.size(112.dp).clip(s.small)) }; Text(code.split('-').chunked(3).joinToString("\n") { it.joinToString("-") }, Modifier.weight(1f).testTag("code"), 20.sp, face = d.face("JetBrains Mono", 500)) }
     Scroller(Modifier.padding(top = 12.dp)) { Pill("Copy", { a.copy(code) }); Pill("Send as a picture", a.send, glyph = Glyphs.SHARE); Pill("Read one from a picture", a.scan) }
     Note("Load someone else's", Modifier.padding(top = 10.dp))
     Field(text, { t -> text = t; val k = ShareCode.find(t); if (k != null) { a.change(null) { it.copy(look = k) }; text = ""; bad = false; a.go(Page.Dials) } else bad = t.length > 8 }, "Paste a code", Modifier.padding(horizontal = 16.dp))
