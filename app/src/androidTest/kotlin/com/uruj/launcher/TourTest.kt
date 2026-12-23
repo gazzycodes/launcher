@@ -184,7 +184,7 @@ class TourTest {
     private fun openList() { tag("Apps").click(); tag("app list"); Thread.sleep(500) }
     private fun back(why: String) { assertTrue(why, gone("app list")); assertTrue("$why, and home is there", has("Apps", 9000)); Thread.sleep(400) }
     /** After the phone's own swipe home. An emulator sometimes shows recent apps instead, and then home has to be clean when it comes back. */
-    private fun swiped(why: String) { assertTrue(why, gone("app list", 5000)); Thread.sleep(600); if (dev.currentPackageName != pkg) home(); assertTrue("$why, and home is there", has("Apps", 9000)); assertTrue("$why, for good", gone("app list", 600)); Thread.sleep(400) }
+    private fun swiped(why: String) { assertTrue(why, gone("app list", 5000)); Thread.sleep(600); var still = 0; for (n in 1..12) { if (dev.currentPackageName == pkg) still++ else { still = 0; home() }; if (still == 4) break; Thread.sleep(500) }; assertTrue("$why, and home is there", has("Apps", 9000)); assertTrue("$why, for good", gone("app list", 600)); Thread.sleep(400) }
     @Test fun t_waysHome() {
         ready(); val w = dev.displayWidth.toFloat(); val h = dev.displayHeight.toFloat(); val x = w * .5f; look(ReadyLooks.ALL[1]); Thread.sleep(700)
         openList(); val f = Finger(w * .25f, h * .5f).to(w * .6f, h * .5f); shot("i0-leaving-right"); f.to(w * .9f, h * .5f, 150).up(); back("a swipe to the right leaves the apps")
@@ -196,9 +196,9 @@ class TourTest {
         openList(); tag("App or command").click(); Thread.sleep(900); dev.pressHome(); back("Home with the keyboard up"); openList(); Finger(x, h * .7f).to(x, h * .2f, 70).up(); dev.pressHome(); back("Home while it scrolls")
         val k = Finger(x, h * .75f).to(x, h * .5f); dev.pressHome(); Thread.sleep(300); k.up(); assertTrue("Home while it is half open", gone("app list")); assertTrue(has("Apps"))
         tag("Apps"); Finger(w * .85f, h * .5f).to(w * .2f, h * .5f).up(); tag("Add"); Finger(x, h * .75f).to(x, h * .25f, 180).up(); assertTrue("the widgets page leaves upwards too", gone("Add")); assertTrue(has("Apps"))
-        if (android.os.Build.VERSION.SDK_INT >= 29) { val mode = sh("settings get secure navigation_mode"); val nav = "com.android.internal.systemui.navbar"; sh("cmd overlay enable-exclusive --category $nav.gestural"); Thread.sleep(4500); home()
+        if (android.os.Build.VERSION.SDK_INT >= 29) { val mode = sh("settings get secure navigation_mode"); val nav = "com.android.internal.systemui.navbar"; sh("cmd overlay enable-exclusive --category $nav.gestural"); Thread.sleep(4500); home(); try {
             openList(); shot("i3-gesture-bar"); dev.swipe((w / 2).toInt(), h.toInt() - 4, (w / 2).toInt(), (h * .45f).toInt(), 14); swiped("the phone's own swipe up goes home"); openList(); dev.swipe(3, (h / 2).toInt(), (w * .6f).toInt(), (h / 2).toInt(), 14); Thread.sleep(700); back("the phone's own back swipe does")
-            openList(); tag("App or command").click(); Thread.sleep(900); dev.swipe((w / 2).toInt(), h.toInt() - 4, (w / 2).toInt(), (h * .45f).toInt(), 14); swiped("and with the keyboard up"); if (mode != "2") { sh("cmd overlay enable-exclusive --category $nav.threebutton"); Thread.sleep(4500) } }
+            openList(); tag("App or command").click(); Thread.sleep(900); dev.swipe((w / 2).toInt(), h.toInt() - 4, (w / 2).toInt(), (h * .45f).toInt(), 14); swiped("and with the keyboard up"); } finally { if (mode != "2") { sh("cmd overlay enable-exclusive --category $nav.threebutton"); Thread.sleep(4500) } } }
     }
     /** The plain permission to display over other apps, given or taken back. */
     private fun above(on: Boolean) { sh("appops set $pkg SYSTEM_ALERT_WINDOW ${if (on) "allow" else "deny"}"); Thread.sleep(400); ui { com.uruj.launcher.Above.check(ctx) }; other(); home() }
