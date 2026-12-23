@@ -26,7 +26,7 @@ import com.uruj.launcher.draw.Item
 val LocalBare = staticCompositionLocalOf<Skin> { error("no skin") }
 /** A full page over home, on the same wallpaper, with its title and way back always in the same place. A swipe to the right goes back too. */
 @Composable fun FullPage(title: String, back: () -> Unit, end: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) = CompositionLocalProvider(LocalSkin provides LocalBare.current) {
-    Column(Modifier.fillMaxSize().flickAway('r', back).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.statusBarsPadding()) { Head(title, back, end); content() } }
+    Column(Modifier.fillMaxSize().flickAway('r', back).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.statusBarsPadding()) { Head(title, back, content = end); content() } }
 @Composable private fun Group(t: String) = Text(t, Modifier.padding(16.dp, 18.dp, 16.dp, 4.dp), 15.sp, LocalSkin.current.say)
 
 /** What the launcher may read, and what each one is for. */

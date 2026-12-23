@@ -59,9 +59,10 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
     val q = LocalSkin.current.q; val p = LocalPainter.current; Box(Modifier.fillMaxWidth().height(r.h.dp).drawBehind { if (r.letter != null || r.deco.isNotEmpty() || r.wave.isNotEmpty()) onPhone { p.behind(it, density, q, r) } }) { r.apps.forEach { (i, s) -> all.getOrNull(i)?.let { a -> key(a.key) { Cell(a, i, s, { open(a.key) }, { hold(a.key) }) } } } }
 }
 
-/** Every app, in the look's own layout, with one bar at the thumb that finds apps and runs commands. */
-@Composable fun Drawer(apps: List<DrawerApp>?, items: Map<String, Item>, start: String, keyboard: Boolean, icon: @Composable (String) -> State<ImageBitmap?>, a: DrawerActions) {
+/** Every app, in the look's own layout, with one bar at the thumb that finds apps and runs commands. While [asleep] it is laid out but not shown. */
+@Composable fun Drawer(asleep: Boolean, apps: List<DrawerApp>?, items: Map<String, Item>, start: String, keyboard: Boolean, icon: @Composable (String) -> State<ImageBitmap?>, a: DrawerActions) {
     val s = LocalSkin.current; var q by remember { mutableStateOf(start) }; val focus = remember { FocusRequester() }; val list = rememberLazyListState(); var typing by remember { mutableStateOf(false) }
+    LaunchedEffect(asleep) { if (asleep) { q = start; list.scrollToItem(0) } }
     LaunchedEffect(keyboard) { if (keyboard) runCatching { focus.requestFocus() } }
     val cmd = remember(q) { Commands.parse(q) }; val special = remember(cmd, apps) { cmd?.let { a.listFor(it) } }; val offers = remember(cmd, q, apps) { if (cmd == null) emptyList() else a.offers(cmd, q) }; val finding = q.isNotBlank()
     val shown = remember(q, apps, cmd) { when { apps == null -> emptyList(); special != null -> special.second; q.isBlank() -> apps.filter { !it.hidden }; else -> Search.rank(apps, q, { it.name }, { it.use }).filter { !it.hidden || it.name.equals(q.trim(), true) } } }

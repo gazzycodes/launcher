@@ -37,6 +37,8 @@ class Pull<P : Any> {
     val sign get() = if (from == 'u' || from == 'l') -1f else 1f
     fun grab(p: P, dir: Char) { job?.cancel(); if (page != p || from != dir) at = 0f; from = dir; page = p; aim = -1f; base = at }
     private var base = 0f
+    /** Away at once, for when nobody is looking. */
+    fun drop() { job?.cancel(); at = 0f; aim = 0f; page = null }
     fun hold() { job?.cancel(); aim = -1f }
     fun put(px: Float) { at = (base + px / range).coerceIn(0f, 1f) }
     fun push(px: Float) { hold(); at = (at + px / range).coerceIn(0f, 1f) }

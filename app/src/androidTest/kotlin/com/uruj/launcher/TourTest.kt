@@ -49,7 +49,7 @@ class TourTest {
     }
     @Test fun e_apps() {
         ready(); look(ReadyLooks.ALL[0].pin("palette", 7)); tag("Apps").click(); tag("app list"); Thread.sleep(1500); shot("40-apps"); tag("App or command").click(); tag("App or command").text = "sett"; Thread.sleep(700); shot("41-search"); assertTrue(has("app Settings")); tag("App or command").text = "12*7"; Thread.sleep(500); shot("42-sum"); assertTrue("84 is offered", has("offer 84"))
-        tag("App or command").text = "more minimal"; Thread.sleep(500); shot("43-command"); tag("App or command").text = "most used"; Thread.sleep(700); shot("44-most-used"); tag("App or command").text = "settings"; Thread.sleep(500); tag("app Settings").click(); assertTrue("Settings opens", dev.wait(Until.hasObject(By.pkg("com.android.settings")), 8000) == true); home(); assertTrue("home comes back clean", has("Apps"))
+        tag("App or command").text = "more minimal"; Thread.sleep(500); shot("43-command"); tag("App or command").text = "most used"; Thread.sleep(700); shot("44-most-used"); tag("App or command").text = "settings"; Thread.sleep(500); tag("app Settings").click(); assertTrue("Settings opens", dev.wait(Until.hasObject(By.pkg("com.android.settings")), 8000) == true); home(); tag("Apps"); assertTrue("home comes back clean", gone("app list"))
     }
     @Test fun f_holdAndFolder() {
         ready(); look(ReadyLooks.ALL[0]); Thread.sleep(700); val (a, b) = store.state.value.home.let { it[0] to it[1] }; app(app.desk.app(a)!!.name).longClick(); tag("Style this icon"); shot("50-hold"); dev.pressBack()

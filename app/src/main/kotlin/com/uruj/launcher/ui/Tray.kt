@@ -44,7 +44,7 @@ class TrayData(val s: HomeState, val q: Derived, val undo: Int, val redo: Int, v
 }
 
 @Composable private fun Dials(d: TrayData, a: TrayActions) {
-    Head(d.q.name) { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Round(Glyphs.REDO, "Redo", a.redo, d.redo > 0); Round(Glyphs.HEART, "Save this look", a.save); Round(Glyphs.DOWN, "Close", a.close) }
+    Head(d.q.name, small = true) { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Round(Glyphs.REDO, "Redo", a.redo, d.redo > 0); Round(Glyphs.HEART, "Save this look", a.save); Round(Glyphs.DOWN, "Close", a.close) }
     d.scene?.let { n -> Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 6.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Text("You're changing the scene $n", Modifier.weight(1f), 15.sp, LocalSkin.current.dim); Pill("Everyday look", a.everyday) } }
     listOf(Triple('d', "Minimal", "Geek"), Triple('e', "Calm", "Loud"), Triple('s', "Soft", "Sharp")).forEach { (k, lo, hi) -> var drag by remember { mutableIntStateOf(0) }; Dial(lo, hi, d.s.look.dial(k), { drag++ }) { v -> a.change("dial$k$drag") { it.copy(look = it.look.dial(k, v)) } } }
     Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { Pill("Shuffle", a.shuffle, Modifier.weight(1.35f), Glyphs.MIX, main = true); Pill("Edit", { a.go(Page.Edit) }, Modifier.weight(.75f)); Pill("Scenes", a.scenes, Modifier.weight(1f)); Round(Glyphs.SHARE, "Share", { a.go(Page.Share) }) }
@@ -57,7 +57,7 @@ class TrayData(val s: HomeState, val q: Derived, val undo: Int, val redo: Int, v
 private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font" to "Font", "clock" to "Clock", "icon" to "Icons", "wall" to "Wallpaper")
 @Composable private fun Edit(d: TrayData, a: TrayActions) {
     val here = "${d.q.layout}/"; val shifted = d.s.nudges.keys.any { it.startsWith(here) }
-    Head("Tap or drag any piece") { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Pill("Done", { a.go(Page.Dials) }, main = true) }
+    Head("Tap or drag any piece", small = true) { Round(Glyphs.UNDO, "Undo", a.undo, d.undo > 0); Pill("Done", { a.go(Page.Dials) }, main = true) }
     PIECES.chunked(3).forEach { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { r.forEach { (k, n) -> Pill(if (k in d.s.look.pins) "$n •" else n, { a.go(Page.Piece(k)) }, Modifier.weight(1f), tag = n) } } }
     Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Add a widget to home", a.widget, glyph = Glyphs.PLUS) }
     if (shifted) Row(Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)) { Pill("Put moved pieces back", { a.change(null) { h -> h.copy(nudges = h.nudges.filterKeys { !it.startsWith(here) }) } }) }

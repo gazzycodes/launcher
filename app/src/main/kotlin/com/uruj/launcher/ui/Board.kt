@@ -58,8 +58,12 @@ class Host(val ctx: Context) {
     val manager: AppWidgetManager = AppWidgetManager.getInstance(ctx); val host = AppWidgetHost(ctx, 0x4c55); private val d = ctx.resources.displayMetrics.density
     fun listen(on: Boolean) { runCatching { if (on) host.startListening() else host.stopListening() } }
     /** Widgets bring a margin of their own on some phones. Without it they all line up and take the look's corners. */
-    fun view(id: Int): AppWidgetHostView? = runCatching { manager.getAppWidgetInfo(id)?.let { host.createView(ctx, id, it).apply { setPadding(0, 0, 0, 0) } } }.getOrNull()
-    fun remove(id: Int) { if (id >= 0) runCatching { host.deleteAppWidgetId(id) } }
+    private val made = HashMap<Int, AppWidgetHostView>()
+    /** Builds widgets one at a time while nothing else happens, so their page opens without a hitch. */
+    suspend fun prepare(ids: List<Int>) { made.keys.retainAll(ids.toSet()); for (i in ids) if (i !in made) { kotlinx.coroutines.delay(250); view(i) } }
+    fun view(id: Int): AppWidgetHostView? = made[id] ?: make(id)?.also { made[id] = it }
+    private fun make(id: Int): AppWidgetHostView? = runCatching { manager.getAppWidgetInfo(id)?.let { host.createView(ctx, id, it).apply { setPadding(0, 0, 0, 0) } } }.getOrNull()
+    fun remove(id: Int) { made.remove(id); if (id >= 0) runCatching { host.deleteAppWidgetId(id) } }
     class Choice(val info: AppWidgetProviderInfo, val app: String, val name: String, val cols: Int, val height: Int)
     fun choices(): List<Choice> = runCatching { manager.installedProviders.map { i -> val (c, h) = first(i); Choice(i, runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(i.provider.packageName, 0)).toString() }.getOrDefault(i.provider.packageName), i.loadLabel(ctx.packageManager) ?: "", c, h) } }.getOrDefault(emptyList()).sortedWith(compareBy({ it.app.lowercase() }, { it.name.lowercase() }))
     /** The size a new widget starts at: what its maker asks for, and never the cramped smallest one when it can grow. */

@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.semantics.semantics
@@ -88,7 +89,7 @@ class MainActivity : ComponentActivity() {
     /** Android's own settings are open for the page that asked, so coming back by Home still lands on that page. */
     private var away = false
     override fun onStart() { super.onStart(); if (!started) return; window.decorView.post { away = false }; desk.visible.value = true; widgets.listen(true); check() }
-    override fun onStop() { super.onStop(); if (!started) return; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Hold || panel is Panel.InFolder) panel = Panel.None }
+    override fun onStop() { super.onStop(); if (!started) return; desk.visible.value = false; widgets.listen(false); arranging = null; if (panel is Panel.All || panel is Panel.Hold || panel is Panel.InFolder) { panel = Panel.None; pull.drop() } }
     override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
 
     // ---- bars and room ----
@@ -243,11 +244,13 @@ class MainActivity : ComponentActivity() {
         val icon: @Composable (String) -> State<ImageBitmap?> = { key -> produceState<ImageBitmap?>(null, key, look, art) { val a = desk.app(key); if (a != null) value = minis.icon(a, q, s.own[key], apps?.indexOf(a) ?: 0)?.asImageBitmap() } }
         CompositionLocalProvider(LocalSkin provides skin, LocalBare provides skins.second, LocalFace provides skin.words, LocalPainter provides painter, LocalIndication provides remember(look) { Press(skin.ink) }) { Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
             val live = snap?.let { Live(painter.pen, it.now, it.data) }; val acts = remember { boardActions() }
-            pull.page?.let { page -> CompositionLocalProvider(LocalSkin provides skins.second) { Box(Modifier.fillMaxSize().graphicsLayer { val off = 1 - pull.at; val far = if (pull.sideways) size.width else size.height * .72f; if (pull.sideways) translationX = -pull.sign * off * far else translationY = -pull.sign * off * far; alpha = ((pull.at - .22f) / .4f).coerceIn(0f, 1f) * (1 - over.value) }
+            // once home has been still for a moment, the list of apps is laid out unseen, so the first swipe has nothing left to build
+            var warm by remember(look, apps, art, styling) { mutableStateOf(false) }; LaunchedEffect(look, apps, art, p) { if (p is Panel.None && all.setupDone && apps != null) { delay(1300); warm = true; widgets.prepare(s.board.filter { it.kind.isEmpty() }.map { it.id }) } }; val asleep = pull.page == null
+            (pull.page ?: if (warm) Panel.All("", false) else null)?.let { page -> CompositionLocalProvider(LocalSkin provides skins.second) { Box(Modifier.fillMaxSize().layout { m, c -> val b = m.measure(c); layout(b.width, b.height) { if (!asleep) b.place(0, 0) } }.graphicsLayer { val off = 1 - pull.at; val far = if (pull.sideways) size.width else size.height * .72f; if (pull.sideways) translationX = -pull.sign * off * far else translationY = -pull.sign * off * far; alpha = ((pull.at - .22f) / .4f).coerceIn(0f, 1f) * (1 - over.value) }
                 .clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.pushBack(pull) { arranging = null; panel = Panel.None }) { key(page::class, (page as? Panel.All)?.query) {
                 when (page) {
                     is Panel.All -> { val list = remember(apps, s.hidden, s.own, alerts, usage) { apps?.map { entry(it, s) } }; val cells = remember(apps, s.own, alerts, usage, art, look, s.prefs) { desk.items(s, apps?.map { it.key } ?: emptyList(), true).associateBy { it.key } }
-                        Drawer(list, cells, page.query, page.keyboard && p === page && pull.at >= 1f, icon, DrawerActions({ k -> open(k) }, { k -> panel = Panel.Hold(k, false) }, { panel = Panel.None }, { c, _ -> offers(c, apps ?: emptyList(), s) }, { c -> listFor(c, apps ?: emptyList(), s) }, ::web) { panel = Panel.Setting("") }) }
+                        Drawer(asleep, list, cells, page.query, page.keyboard && p === page && pull.at >= 1f, icon, DrawerActions({ k -> open(k) }, { k -> panel = Panel.Hold(k, false) }, { panel = Panel.None }, { c, _ -> offers(c, apps ?: emptyList(), s) }, { c -> listFor(c, apps ?: emptyList(), s) }, ::web) { panel = Panel.Setting("") }) }
                     is Panel.Board -> BoardPage(s.board.filter { it.at == BoardItem.PAGE }, arranging, widgets, live, acts, { addAt = BoardItem.PAGE; panel = Panel.Picker }, { move(it, BoardItem.TOP) }, ::drop) { arranging = null; panel = Panel.None }
                     else -> Unit } } } } }
             val onHome = p is Panel.None && pull.page == null
