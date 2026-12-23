@@ -1,0 +1,21 @@
+
+com.uruj.launcher.DayTest:.
+Error in c_openedFromSearch(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+opened with the keyboard's own button: home looks different: 15%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+
+Time: 246.151
+There was 1 failure:
+1) c_openedFromSearch(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+opened with the keyboard's own button: home looks different: 15%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
