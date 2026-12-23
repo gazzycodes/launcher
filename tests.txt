@@ -1,0 +1,27 @@
+
+com.uruj.launcher.DayTest:
+Error in b_typingInTheList(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+typing in the list, home button: home looks different: 37%
+typing in the list, home button again: home looks different: 38%
+typing in the list, back: home looks different: 38%
+typing in the list, recent apps and then home: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+.
+
+Time: 228.067
+There was 1 failure:
+1) b_typingInTheList(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+typing in the list, home button: home looks different: 37%
+typing in the list, home button again: home looks different: 38%
+typing in the list, back: home looks different: 38%
+typing in the list, recent apps and then home: home looks different: 38%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:61)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+

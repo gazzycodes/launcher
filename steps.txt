@@ -1,0 +1,63 @@
+--------- beginning of main
+12-23 09:15:12.078 I/TestRunner( 3127): run started: 2 tests
+12-23 09:15:12.079 I/TestRunner( 3127): started: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 09:15:51.819 I/Tour    ( 3127): BAD typing in the list, home button: home looks different: 37%
+12-23 09:16:03.775 I/Tour    ( 3127): BAD typing in the list, home button again: home looks different: 38%
+12-23 09:16:20.979 I/Tour    ( 3127): BAD typing in the list, back: home looks different: 38%
+12-23 09:16:43.462 I/Tour    ( 3127): BAD typing in the list, recent apps and then home: home looks different: 38%
+12-23 09:16:57.115 I/Tour    ( 3127): good typing in the list, swipe home
+12-23 09:17:18.565 I/Tour    ( 3127): good typing in the list, swipe home twice
+12-23 09:17:26.029 E/TestRunner( 3127): failed: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 09:17:26.030 E/TestRunner( 3127): ----- begin exception -----
+12-23 09:17:26.030 E/TestRunner( 3127): java.lang.AssertionError: 
+12-23 09:17:26.030 E/TestRunner( 3127): typing in the list, home button: home looks different: 37%
+12-23 09:17:26.030 E/TestRunner( 3127): typing in the list, home button again: home looks different: 38%
+12-23 09:17:26.030 E/TestRunner( 3127): typing in the list, back: home looks different: 38%
+12-23 09:17:26.030 E/TestRunner( 3127): typing in the list, recent apps and then home: home looks different: 38%
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.Assert.fail(Assert.java:89)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at com.uruj.launcher.Walk.all(Walk.kt:61)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 09:17:26.030 E/TestRunner( 3127): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-23 09:17:26.030 E/TestRunner( 3127): ----- end exception -----
+12-23 09:17:26.031 I/TestRunner( 3127): finished: b_typingInTheList(com.uruj.launcher.DayTest)
+12-23 09:17:27.204 I/TestRunner( 3127): started: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 09:17:36.354 I/Tour    ( 3127): good dark mode on
+12-23 09:17:39.284 I/Tour    ( 3127): good dark mode off
+12-23 09:17:47.236 I/Tour    ( 3127): good dark mode while typing
+12-23 09:18:09.633 I/Tour    ( 3127): good text size back to normal
+12-23 09:18:24.485 I/Tour    ( 3127): good display size back to normal
+12-23 09:18:58.890 I/Tour    ( 3127): good language back
+12-23 09:18:58.998 I/TestRunner( 3127): finished: h_theirPhone(com.uruj.launcher.DayTest)
+12-23 09:19:00.145 I/TestRunner( 3127): run finished: 2 tests, 1 failed, 0 ignored
