@@ -4,7 +4,7 @@ name: Film
 on:
   push: { branches: [promo], paths: ["tools/promo/takes.json", ".github/workflows/promo.yml"] }
 permissions: { contents: write }
-concurrency: { group: film, cancel-in-progress: true }
+concurrency: { group: "film-${{ github.sha }}" }
 jobs:
   build:
     runs-on: ubuntu-latest
