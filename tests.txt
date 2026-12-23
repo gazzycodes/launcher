@@ -1,0 +1,21 @@
+
+com.uruj.launcher.OldKeys:
+Error in walk(com.uruj.launcher.OldKeys):
+java.lang.AssertionError: 
+34 swipe, first chat: KEYBOARD UP front=com.google.android.apps.nexuslauncher
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.OldKeys.walk(OldKeys.kt:29)
+
+
+Time: 260.709
+There was 1 failure:
+1) walk(com.uruj.launcher.OldKeys)
+java.lang.AssertionError: 
+34 swipe, first chat: KEYBOARD UP front=com.google.android.apps.nexuslauncher
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.OldKeys.walk(OldKeys.kt:29)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
