@@ -185,7 +185,7 @@ class TourTest {
     private fun back(why: String) { assertTrue(why, gone("app list")); assertTrue("$why, and home is there", has("Apps", 9000)); Thread.sleep(400) }
     @Test fun zzz() { ready(); val w = dev.displayWidth; val h = dev.displayHeight; look(ReadyLooks.ALL[1]); Thread.sleep(700); val nav = "com.android.internal.systemui.navbar"; sh("cmd overlay enable-exclusive --category $nav.gestural"); Thread.sleep(6000); home(); val bad = mutableListOf<String>()
         fun say(t: String) = android.util.Log.i("Tour", "=== $t")
-        for (kb in listOf(false, true)) for ((n, steps) in listOf(14, 14, 14, 40, 40, 40, 8, 8).withIndex()) { say("open $kb $n"); openList(); if (kb) { tag("App or command").click(); Thread.sleep(1200) }; say("swipe $steps"); dev.swipe(w / 2, h - 4, w / 2, (h * .45f).toInt(), steps); val ok = gone("app list", 4000); say("result $ok front ${dev.currentPackageName}"); if (!ok) { bad += "$kb $n $steps"; shot("zz-$kb-$n"); home() }; Thread.sleep(800) }
+        for (kb in listOf(false, true)) for ((n, steps) in listOf(14, 14, 14, 40, 40, 40, 8, 8).withIndex()) { say("open $kb $n"); openList(); if (kb) { tag("App or command").click(); Thread.sleep(1200) }; say("swipe $steps"); dev.swipe(w / 2, h - 4, w / 2, (h * .45f).toInt(), steps); val ok = gone("app list", 4000); say("result $ok front ${dev.currentPackageName}"); if (!ok) { bad += "$kb $n $steps"; shot("zz-$kb-$n") }; say("home"); home(); if (!has("Apps", 6000)) home(); if (has("app list", 300)) dev.pressBack(); Thread.sleep(800) }
         assertTrue("stuck: $bad", bad.isEmpty()) }
     @Test fun t_waysHome() {
         ready(); val w = dev.displayWidth.toFloat(); val h = dev.displayHeight.toFloat(); val x = w * .5f; look(ReadyLooks.ALL[1]); Thread.sleep(700)
