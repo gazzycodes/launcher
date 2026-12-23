@@ -1,0 +1,14 @@
+Unplain is a home screen that looks like nobody else's. Turn three dials, minimal to geek, calm to loud, soft to sharp, and the layout, colours, font, wallpaper, icons and clock change together. Then tap any piece to change only that piece. Everything can be undone.
+
+- Eleven kinds of home, each with its own list of apps
+- Finished sets that dress the whole phone in one press, and Shuffle for a surprise
+- Widgets that wear your look, next to the ones from your other apps
+- A ring round the camera that follows your look, moves during calls and opens a card with what is playing
+- Edge lights for notifications, calls and charging
+- An edge panel with up to 24 apps and tools, over every app
+- Scenes that change your home by time, day, place, charging or headphones
+- Share your look, or your whole setup, as a QR picture, a file or a code. It never holds your apps, places or habits
+
+Private by design: Unplain has no internet permission, no ads and no trackers. What it reads, like notifications for badges or usage for screen time, it asks for first, uses on the phone only, and works without.
+
+Some extras use Android's accessibility service, and only if you turn them on: locking the phone with a double tap, taking screenshots from the edge panel, and tapping right on the camera ring. The service never reads what is on the screen. If you use Shizuku, power tools can freeze apps and colour the whole phone. Nothing needs root.

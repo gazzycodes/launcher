@@ -67,6 +67,7 @@ Not a rejection, but it takes time: a new personal developer account first needs
 
 ## F-Droid
 - The licence is the GNU GPL, version 3 (`LICENSE`).
+- The listing's words and icon are in `fastlane/metadata/android/en-US`, where F-Droid looks for them. The pictures go into `images/phoneScreenshots` there.
 - Builds from source with `./gradlew :app:assembleOpenRelease`, with no secret: without the key it signs with a test key.
 - Libraries: AndroidX and Compose, Kotlin, kotlinx (all Apache 2.0), ZXing core (Apache 2.0), Shizuku API (MIT). The fonts are under the SIL Open Font License. No trackers, no ads, no Google Play services.
 - One of the download addresses in `settings.gradle.kts` is Google's copy of Maven Central. F-Droid may want only the original.
