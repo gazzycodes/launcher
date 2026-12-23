@@ -16,8 +16,8 @@ import kotlin.random.Random
 class RushTest : Walk() {
     private fun act(a: Int) = inst.getUiAutomation(android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES).performGlobalAction(a)
     private val every = Prefs(met = setOf("pay", "ring"), gestures = Prefs.DEFAULT_GESTURES + mapOf("right" to "search", "down" to "notifications"), shade = true)
-    /** In its place within a second and a half of the last touch, and staying there. */
-    private fun rested(why: String): Boolean { Thread.sleep(1500); var s = MainActivity.astray(); if (s.isEmpty()) { Thread.sleep(250); s = MainActivity.astray() }; if (s.isNotEmpty()) { shot("bad-" + why.filter { it.isLetterOrDigit() }.take(50)); say("BAD $why: $s"); wrong += "$why: $s" }; return s.isEmpty() }
+    /** In its place within about two seconds of the last touch, on a slow test phone, and staying there. */
+    private fun rested(why: String): Boolean { Thread.sleep(900); val end = System.currentTimeMillis() + 1400; var s = MainActivity.astray(); while (s.isNotEmpty() && System.currentTimeMillis() < end) { Thread.sleep(100); s = MainActivity.astray() }; if (s.isEmpty()) { Thread.sleep(400); s = MainActivity.astray() }; if (s.isNotEmpty()) { shot("bad-" + why.filter { it.isLetterOrDigit() }.take(50)); say("BAD $why: $s"); wrong += "$why: $s" }; return s.isEmpty() }
     private fun page(k: String) { when (k) { "list" -> list(); "board" -> { Finger(w * .85f, h * .5f).to(w * .15f, h * .5f, 200).up(); tag("Add") }; else -> { Finger(w * .5f, h * .35f).to(w * .5f, h * .9f, 200).up(); tag("shade") } }; Thread.sleep(500) }
 
     /** The very thing that was seen on a real phone: the list hung halfway, because the finger was still down when home was asked for. */

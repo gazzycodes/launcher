@@ -94,7 +94,7 @@ fun Modifier.homeSwipes(s: Swipes, blank: () -> Unit = {}) = pointerInput(s) { a
  * From a list it works once the list has no further to go. Upwards, unless it isn't [firm], that takes a new and longer swipe, so running to the end of the apps doesn't close them.
  */
 fun <P : Any> Modifier.pushBack(p: Pull<P>, never: String = "", firm: Boolean = true, close: () -> Unit) = composed { val nowNever by rememberUpdatedState(never); val nowFirm by rememberUpdatedState(firm); val done by rememberUpdatedState(close)
-    fun end(v: Float) { if (p.deaf) return p.settle(false); val open = p.opens(v, true); if (open) p.settle(true, v) else { p.settle(false, v); done() } }
+    fun end(v: Float) { if (p.deaf || !p.want()) return p.settle(false); val open = p.opens(v, true); if (open) p.settle(true, v) else { p.settle(false, v); done() } }
     val link = remember(p) { object : NestedScrollConnection {
         private var moved = false; private var ran = 0f
         private fun part(o: Offset) = if (p.sideways) o.x else o.y
