@@ -12,13 +12,14 @@ Everything here is optional, asked for when it's needed, and stays on your phone
 - Physical activity: the step count of the phone's own sensor. It saves today's count.
 - Rough location: only for a scene that waits for a place, only while home is on screen. The place you choose is saved on your phone, about as exact as a neighbourhood.
 - Display over other apps: to draw the camera ring, edge lights, edge panel and shade. It reads nothing.
+- Changing system settings: only for the brightness slider in Unplain's own shade.
 - Accessibility service: only to lock the phone, take a screenshot, open recent apps, split the screen or open the power menu when you ask for it, and to take touches on the ring. It asks Android for no screen content and no events, so it can't see what you do.
 - Shizuku, if you use it: to freeze apps, limit them, clear caches and change system colours, each only when you press it.
 - Whether the phone is ringing or in a call, for the ring and the edge lights. Not who is calling.
 - The camera: Unplain can't use it. "Scan with the camera" opens your camera app, reads the code in the one picture you take, and deletes it.
 
 ## What it saves
-Your setup, in one file in the app's own storage. If Android's own backup is on for your phone, Android puts that file in your Google account's backup, under Google's terms. A backup you save yourself goes where you choose.
+Your setup, in one file in the app's own storage, with a copy of a wallpaper picture if you chose one, and which power tools you switched on. If Android's own backup is on for your phone, Android puts that file in your Google account's backup, under Google's terms. A backup you save yourself goes where you choose.
 If the app stops unexpectedly, it writes down why, for you to send or not.
 
 ## What leaves the phone
