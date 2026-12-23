@@ -37,7 +37,7 @@ adb uninstall $D >/dev/null; adb uninstall $D.test >/dev/null
 exit $code
 fi
 
-echo "--- the release build ---"; adb logcat -c
+echo "--- the release build ---"; adb logcat -c; python3 tools/e2e/pages.py app/build/outputs/apk/release/app-release.apk | tee -a e2e-out/release.txt; [ "${PIPESTATUS[0]}" = 0 ] || code=1
 home() { for i in 1 2 3 4 5 6 7 8; do adb shell cmd package set-home-activity $P/.MainActivity 2>&1 | grep -q Success && return; sleep 4; done; } # right after starting, Android may refuse for a moment
 say() { echo "$*" | tee -a e2e-out/release.txt; }
 shot() { adb exec-out screencap -p > "e2e-out/release-$1.png"; }
