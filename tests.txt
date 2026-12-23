@@ -1,0 +1,23 @@
+
+com.uruj.launcher.DayTest:....
+Error in i_backEverywhere(com.uruj.launcher.DayTest):
+java.lang.AssertionError: 
+back swipe: Explore doesn't close
+back swipe: Explore doesn't lead back to settings but to Setting(page=explore, from=All(query=, keyboard=false), trai
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:62)
+
+
+Time: 486.109
+There was 1 failure:
+1) i_backEverywhere(com.uruj.launcher.DayTest)
+java.lang.AssertionError: 
+back swipe: Explore doesn't close
+back swipe: Explore doesn't lead back to settings but to Setting(page=explore, from=All(query=, keyboard=false), trai
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:62)
+
+FAILURES!!!
+Tests run: 5,  Failures: 1
+
+
