@@ -1,0 +1,70 @@
+--------- beginning of main
+12-23 22:45:06.196 I/TestRunner( 5004): run started: 3 tests
+12-23 22:45:06.197 I/TestRunner( 5004): started: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-23 22:45:21.587 I/Tour    ( 5004): good home after list, home, taken
+12-23 22:45:29.213 I/Tour    ( 5004): good home after list, back, taken
+12-23 22:45:36.597 I/Tour    ( 5004): good home after list, home, lifted
+12-23 22:45:43.804 I/Tour    ( 5004): good home after list, back, lifted
+12-23 22:45:51.203 I/Tour    ( 5004): good home after board, home, taken
+12-23 22:45:58.819 I/Tour    ( 5004): good home after board, back, taken
+12-23 22:46:06.223 I/Tour    ( 5004): good home after board, home, lifted
+12-23 22:46:13.071 I/Tour    ( 5004): good home after board, back, lifted
+12-23 22:46:20.019 I/Tour    ( 5004): good home after shade, home, taken
+12-23 22:46:26.700 I/Tour    ( 5004): good home after shade, back, taken
+12-23 22:46:34.633 I/Tour    ( 5004): good home after shade, home, lifted
+12-23 22:46:42.143 I/Tour    ( 5004): good home after shade, back, lifted
+12-23 22:46:47.504 I/Tour    ( 5004): good home after half a pull, taken
+12-23 22:46:53.081 I/Tour    ( 5004): good home after half a pull, lifted
+12-23 22:46:53.313 I/TestRunner( 5004): finished: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-23 22:46:54.255 I/TestRunner( 5004): started: aa_longScreenshots(com.uruj.launcher.RushTest)
+12-23 22:47:16.356 I/Tour    ( 5004): the list was closed again by a late Back press, so once more
+12-23 22:47:24.955 E/TestRunner( 5004): failed: aa_longScreenshots(com.uruj.launcher.RushTest)
+12-23 22:47:24.956 E/TestRunner( 5004): ----- begin exception -----
+12-23 22:47:24.956 E/TestRunner( 5004): java.lang.AssertionError: "app list" isn't on screen
+12-23 22:47:24.956 E/TestRunner( 5004): 	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at com.uruj.launcher.Walk.list(Walk.kt:82)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at com.uruj.launcher.RushTest.aa_longScreenshots(RushTest.kt:40)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-23 22:47:24.956 E/TestRunner( 5004): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+12-23 22:47:24.956 E/TestRunner( 5004): ----- end exception -----
+12-23 22:47:24.956 I/TestRunner( 5004): finished: aa_longScreenshots(com.uruj.launcher.RushTest)
+12-23 22:47:25.787 I/TestRunner( 5004): started: b_sheets(com.uruj.launcher.RushTest)
+12-23 22:47:41.798 I/Tour    ( 5004): good home after the sheet of a held app
+12-23 22:47:49.140 I/Tour    ( 5004): good home after the dials
+12-23 22:47:58.344 I/Tour    ( 5004): good home after a settings page
+12-23 22:47:58.550 I/TestRunner( 5004): finished: b_sheets(com.uruj.launcher.RushTest)
+12-23 22:47:59.211 I/TestRunner( 5004): run finished: 3 tests, 1 failed, 0 ignored
