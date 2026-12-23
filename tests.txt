@@ -1,0 +1,23 @@
+
+com.uruj.launcher.EdgeTest:
+Error in a_editor(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: "My own" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.EdgeTest.down(EdgeTest.kt:30)
+	at com.uruj.launcher.EdgeTest.a_editor(EdgeTest.kt:41)
+.
+
+Time: 226.217
+There was 1 failure:
+1) a_editor(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: "My own" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.EdgeTest.down(EdgeTest.kt:30)
+	at com.uruj.launcher.EdgeTest.a_editor(EdgeTest.kt:41)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
