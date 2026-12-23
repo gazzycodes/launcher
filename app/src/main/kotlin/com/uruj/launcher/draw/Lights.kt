@@ -21,13 +21,13 @@ class Lights(private val d: Float) {
     /** On a dark screen a colour close to black gets lighter. */
     private fun strong(c: Int): Int { var x = c and 0xffffff; var k = 0; while (Engine.lum(x) < .16 && k++ < 6) x = Engine.mix(x, 0xffffff, .25); return x }
     /** How deep the lights reach in from the edge. */
-    val depth get() = (if (kind == GLOW) 18f else 11f) * fat * d + 2 * d
+    val depth get() = (if (kind == GLOW) 22f else 15f) * fat * d + 2 * d
 
     /** Lays the band round a screen of [w] by [h] with corners of radius [r]: clockwise from the middle of the top. */
     fun fit(w: Float, h: Float, r: Float) { val key = "$w $h $r $fat $kind"; if (key == made || w <= 0 || h <= 0) return; made = key; this.w = w; this.h = h; quads.clear(); val c = max(r, depth).coerceAtMost(min(w, h) / 2 - 1)
         val path = Path().apply { moveTo(w / 2, 0f); lineTo(w - c, 0f); arcTo(w - 2 * c, 0f, w, 2 * c, -90f, 90f, false); lineTo(w, h - c); arcTo(w - 2 * c, h - 2 * c, w, h, 0f, 90f, false); lineTo(c, h); arcTo(0f, h - 2 * c, 2 * c, h, 90f, 90f, false); lineTo(0f, c); arcTo(0f, 0f, 2 * c, 2 * c, 180f, 90f, false); close() }
         // how far in each row lies, and how strong it is there: a soft fall for the glow, a crisp line with a little shine for the rest
-        val x = fat * d; if (kind == GLOW) { rows = floatArrayOf(0f, 1.6f * x, 4f * x, 9f * x, 18f * x); bright = floatArrayOf(.95f, .8f, .42f, .15f, 0f) } else { val px = .6f; rows = floatArrayOf(1.4f * d - px, 1.4f * d + px, 1.4f * d + 2.4f * x - px, 1.4f * d + 2.4f * x + px, 11f * x); bright = floatArrayOf(0f, 1f, 1f, .2f, 0f) }
+        val x = fat * d; if (kind == GLOW) { rows = floatArrayOf(0f, 2.2f * x, 5.5f * x, 11f * x, 22f * x); bright = floatArrayOf(1f, .9f, .5f, .18f, 0f) } else { val px = .6f; rows = floatArrayOf(1.4f * d - px, 1.4f * d + px, 1.4f * d + 2.8f * x - px, 1.4f * d + 2.8f * x + px, 7f * x, 15f * x); bright = floatArrayOf(0f, 1f, 1f, .4f, .14f, 0f) }
         val m = PathMeasure(path, false); n = (m.length / ((if (kind == DOTS) 11f else 6f) * d)).toInt().coerceIn(40, 700); if (kind == DASHES) n = n / 8 * 8; xs = FloatArray(n + 1); ys = FloatArray(n + 1); at = FloatArray((n + 1) * rows.size * 2); ink = IntArray(at.size) /* half would do, but Android 9 and older stop the app when there are fewer colours than numbers in [at] */; shade = IntArray(ink.size); power = FloatArray(n + 1); tones = IntArray(n + 1); val o = FloatArray(2); val g = FloatArray(2)
         for (k in 0..n) { m.getPosTan(m.length * k / n, o, g); xs[k] = o[0]; ys[k] = o[1]; for (i in rows.indices) { val v = (k * rows.size + i) * 2; at[v] = o[0] - g[1] * rows[i]; at[v + 1] = o[1] + g[0] * rows[i] } } }
 
@@ -45,7 +45,7 @@ class Lights(private val d: Float) {
     /** Draws what [light] worked out, or only what lies in [part]. */
     fun draw(cv: Canvas, part: RectF? = null) { if (n == 0) return; p.style = Paint.Style.FILL; p.shader = null
         if (kind == DOTS) { val y = 3.6f * d + fat * d; for (k in 0 until n) { val a = power[k]; if (a < .01f) continue; val v = k * rows.size * 2; val dx = (at[v + 2] - at[v]) / 1.2f; val dy = (at[v + 3] - at[v + 1]) / 1.2f; val x0 = xs[k] + dx * y; val y0 = ys[k] + dy * y; if (part != null && !part.contains(x0, y0)) { if (x0 < part.left - y || x0 > part.right + y || y0 < part.top - y || y0 > part.bottom + y) continue }
-            p.color = (255 * .2f * a).toInt() shl 24; cv.drawCircle(x0, y0, 2.6f * d * fat, p); p.color = ((255 * a).toInt() shl 24) or tones[k]; cv.drawCircle(x0, y0, 1.7f * d * fat, p) }; return }
+            p.color = (255 * .2f * a).toInt() shl 24; cv.drawCircle(x0, y0, 2.9f * d * fat, p); p.color = ((255 * .3f * a).toInt() shl 24) or tones[k]; cv.drawCircle(x0, y0, 4.2f * d * fat, p); p.color = ((255 * a).toInt() shl 24) or tones[k]; cv.drawCircle(x0, y0, 2.1f * d * fat, p) }; return }
         if (Build.VERSION.SDK_INT >= 29 || !cv.isHardwareAccelerated) { val q = quads.getOrPut(part?.toShortString() ?: "") { join(part) }; if (q.isEmpty()) return; p.color = Color.WHITE; if (kind != GLOW) cv.drawVertices(Canvas.VertexMode.TRIANGLES, at.size, at, 0, null, 0, shade, 0, q, 0, q.size, p); cv.drawVertices(Canvas.VertexMode.TRIANGLES, at.size, at, 0, null, 0, ink, 0, q, 0, q.size, p); return }
         // before Android 10 a screen canvas can't do that, so the band is made of short lines there
         p.style = Paint.Style.STROKE; p.isAntiAlias = false; val z = rows.size; for (i in 0 until z - 1) { p.strokeWidth = rows[i + 1] - rows[i]; for (k in 0 until n) { val a = power[k] * (bright[i] + bright[i + 1]) / 2; if (a < .01f) continue; val v = (k * z + i) * 2; val u = v + z * 2; p.color = ((255 * a).toInt() shl 24) or tones[k]; cv.drawLine((at[v] + at[v + 2]) / 2, (at[v + 1] + at[v + 3]) / 2, (at[u] + at[u + 2]) / 2, (at[u + 1] + at[u + 3]) / 2, p) } }; p.isAntiAlias = true }
@@ -58,7 +58,7 @@ class Lights(private val d: Float) {
         if (calm == 2) return if (act == RINGS) .35f + .65f * wave(t - .25f) else .9f
         return when (kind) {
             GLOW -> if (act == RINGS) .3f + .7f * wave(m * .8f - t - .1f) else .5f + .5f * wave(m * 1.2f - t * (if (slow) 1f else 2f))
-            COMETS -> { val turns = if (act == RINGS || slow) 1f else 2f; val back = (t * turns * 1.35f) % 1.35f - m; .1f + (if (back < 0) 0f else (1 - (back / .38f).coerceAtMost(1f)).pow(1.7f)) }
+            COMETS -> { val turns = if (act == RINGS || slow) 1f else 2f; val back = (t * turns * 1.35f) % 1.35f - m; .1f + (if (back < 0) 0f else soft(back, 0f, .02f) * (1 - (back / .38f).coerceAtMost(1f)).pow(1.7f)) }
             LINE -> if (act == RINGS) .25f + .75f * wave(m * .5f - t) else soft(soft(t, 0f, if (slow) .5f else .3f) * 1.1f - m, 0f, .1f) * (if (slow) 1f else .72f + .28f * wave(t * 3))
             else -> { val x = ((m * 2.5f - t * (if (act == RINGS || slow) 2f else 4f)) % 1f + 1f) % 1f; .28f + .72f * (1 - x).pow(2.2f) } } }
     companion object { const val AUTO = 0; const val GLOW = 1; const val LINE = 2; const val COMETS = 3; const val DASHES = 4; const val DOTS = 5; const val NOTE = 0; const val RINGS = 1; const val POWER = 2
