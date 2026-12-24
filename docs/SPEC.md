@@ -101,6 +101,19 @@ Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and S
 - A finished set is a look, one style for all pieces and a ring. It never switches anything on.
 - A whole setup is a code that starts with `UNPLAIN1.` (older ones start with `FACET1.` and still load): compressed JSON with the look, scenes, saved looks, ring, edge panel, shade, gestures and pieces. Apps, folders, hidden apps, places, Wi-Fi names and permissions are left out when it's made, and again when it's read. Short ones also show as a QR picture that camera apps open here. The app reads looks and setups from a picture or from a photo taken with the phone's own camera app, so it needs no camera permission.
 
+### Tidy grid and places
+Layout 12 is a grid that is only ever picked by hand: the dials and Shuffle don't land on it, and nobody's home changes to it by itself. Sizes are 4x6, 5x5, 5x7, 6x6, 6x8, 8x8 and 10x10, or any number of columns from 3 to 10 and rows from 3 to 12. Each size remembers its own arrangement. Apps, folders, the clock, the look's widgets, widgets from other apps: everything takes whole cells, can be dragged to a free one and resized by its edge. Arrange fills the grid from the top without holes.
+What leaves home leaves its place behind, in every layout: a box to add another app, an empty spot, or closed up as before, as chosen in Layout. A new app takes the first free place and moves nothing. When home is full, it asks who makes room.
+
+### Sizes and fonts of single pieces
+Every piece can have its own width and height, font and text size: each app (and the names of all apps together), each widget of the look, the clock, the date, and widgets that wear the look. Widgets drawn by other apps can be resized, but their fonts are up to those apps. All of it is part of a shared setup, apart from what belongs to single apps. Codes from older builds still load and leave these things as they are.
+
+### Clock
+All seven clocks can show seconds and the date. Only the clock is redrawn each second, and only while home is what you see: not behind another app or page, not with the screen off, not in battery saver.
+
+### Guide
+Six cards that try things out for real, shown once after the first setup, never to someone who had the app before. Skip and back work on every card, and Settings opens it again.
+
 ### Hints and Explore
 - Each place says one thing the first time someone is there. Leaving counts as having seen it. Explore can bring them all back.
 - In Explore only the two pictures nearest the middle move, three times each.

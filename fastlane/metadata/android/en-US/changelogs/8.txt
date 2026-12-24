@@ -1,0 +1,7 @@
+Tidy grid, from 4 by 6 to 10 by 10, with Arrange.
+Take an app off home and its place waits for another. New apps never move the others.
+Resize any app, widget or clock by its edge.
+Own font and text size for each widget and app name, dots included.
+Seconds and the date in the clock.
+A short guide in Settings.
+Fixed a stop during long scrolling screenshots.

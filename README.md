@@ -6,6 +6,11 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 
 - Every look sets the layout, colours, font, wallpaper, icons and clock together.
 - Tap any piece to change only that piece, or drag it anywhere. Everything can be undone.
+- **Tidy grid**, if you like things in rows: from 4 by 6 to 10 by 10, or any size between. Drag things to the spot you want, or press Arrange.
+- Places stay. Take an app off home and its spot waits with a box to add another one. A new app never moves the others.
+- Size and font for every single piece: each app and its name, each widget, the clock. Drag an edge or a corner, as with tiles.
+- Seven clocks, with seconds and the date inside if you want them. The seconds rest while home is out of sight.
+- A short guide for new users. It can be skipped, and opened again from Settings.
 - Pages follow your finger: swipe up for apps, left for widgets, and the other way to send them back. The buttons do the same.
 - The list of all apps is laid out by the look too: words, stripes, stones, tiles, a honeycomb, a console.
 - Widgets from any app, and a set that wears your look. Hold one to move or resize it, or to put it on home.

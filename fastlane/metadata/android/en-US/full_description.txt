@@ -1,6 +1,8 @@
 Unplain is a home screen that looks like nobody else's. Turn three dials, minimal to geek, calm to loud, soft to sharp, and the layout, colours, font, wallpaper, icons and clock change together. Then tap any piece to change only that piece. Everything can be undone.
 
-- Eleven kinds of home, each with its own list of apps
+- Twelve kinds of home, each with its own list of apps
+- A tidy grid if you like rows, from 4 by 6 to 10 by 10, with places that stay when an app comes or goes
+- Size and font for every single app, widget and clock
 - Finished sets that dress the whole phone in one press, and Shuffle for a surprise
 - Widgets that wear your look, next to the ones from your other apps
 - A ring round the camera that follows your look, moves during calls and opens a card with what is playing
