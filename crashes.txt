@@ -1,0 +1,60 @@
+E/ActivityManager(  521):    +0% 2879/pool-319-thread: 0% user + 0% kernel
+E/ActivityManager(  521):    +0% 2897/pool-308-thread: 0% user + 0% kernel
+E/ActivityManager(  521):   27% 1567/com.google.android.inputmethod.latin: 21% user + 5.4% kernel / faults: 918 minor
+E/ActivityManager(  521):     10% 1966/sp-download-1: 8.1% user + 2.7% kernel
+E/ActivityManager(  521):     8.1% 1671/Light-P0-2: 8.1% user + 0% kernel
+E/ActivityManager(  521):     2.7% 1598/Jit thread pool: 2.7% user + 0% kernel
+E/ActivityManager(  521):    +0% 2878/OkHttp Connecti: 0% user + 0% kernel
+E/ActivityManager(  521):   12% 54/kworker/1:2-kdmflush/254:40: 0% user + 12% kernel
+E/ActivityManager(  521):   10% 1077/com.google.android.apps.nexuslauncher: 10% user + 0% kernel / faults: 1033 minor 14 major
+E/ActivityManager(  521):     5.4% 1077/s.nexuslauncher: 2.7% user + 2.7% kernel
+E/ActivityManager(  521):     2.7% 1085/Signal Catcher: 2.7% user + 0% kernel
+E/ActivityManager(  521):    +0% 2899/file-logger: 0% user + 0% kernel
+E/ActivityManager(  521):   8.1% 1048/com.android.phone: 5.4% user + 2.7% kernel / faults: 216 minor
+E/ActivityManager(  521):     2.7% 1048/m.android.phone: 2.7% user + 0% kernel
+E/ActivityManager(  521):   5% 23/ksoftirqd/1: 0% user + 5% kernel
+E/ActivityManager(  521):   5.2% 457/logcat: 0% user + 5.2% kernel
+E/ActivityManager(  521):   5.3% 834/com.android.systemui: 2.6% user + 2.6% kernel / faults: 150 minor
+E/ActivityManager(  521):     2.6% 834/ndroid.systemui: 0% user + 2.6% kernel
+E/ActivityManager(  521):   5.4% 1427/com.google.android.gms.persistent: 2.7% user + 2.7% kernel / faults: 693 minor 3 major
+E/ActivityManager(  521):     2.7% 1434/Jit thread pool: 2.7% user + 0% kernel
+E/ActivityManager(  521):     2.7% 2053/lowpool[1]: 0% user + 2.7% kernel
+E/ActivityManager(  521):     2.7% 2065/lowpool[2]: 0% user + 2.7% kernel
+E/ActivityManager(  521):   5.4% 1480/com.google.android.gms: 2.7% user + 2.7% kernel / faults: 105 minor 3 major
+E/ActivityManager(  521):   5.4% 1667/com.google.android.as: 2.7% user + 2.7% kernel / faults: 452 minor 7 major
+E/ActivityManager(  521):     2.7% 2134/aiai-normal-sha: 2.7% user + 0% kernel
+E/ActivityManager(  521):   7.7% 1765/com.google.android.googlequicksearchbox:search: 3.8% user + 3.8% kernel / faults: 113 minor
+E/ActivityManager(  521):    +0% 2893/binder:1765_7: 0% user + 0% kernel
+E/ActivityManager(  521):   7.9% 1769/com.google.android.youtube: 7.9% user + 0% kernel / faults: 1660 minor
+E/ActivityManager(  521):     3.9% 1793/Jit thread pool: 3.9% user + 0% kernel
+E/ActivityManager(  521):    +0% 2896/MessengerIpcCli: 0% user + 0% kernel
+E/ActivityManager(  521):   9.3% 2232/com.google.android.contacts: 4.6% user + 4.6% kernel / faults: 883 minor
+E/ActivityManager(  521):    +0% 2902/binder:2232_3: 0% user + 0% kernel
+E/ActivityManager(  521):   2.5% 321/dhcpclient: 0% user + 2.5% kernel
+E/ActivityManager(  521):   2.6% 374/android.hardware.graphics.composer3-service.ranchu: 0% user + 2.6% kernel
+E/ActivityManager(  521):     2.6% 374/binder:374_2: 0% user + 2.6% kernel
+E/ActivityManager(  521):   2.6% 399/surfaceflinger: 0% user + 2.6% kernel / faults: 3 minor
+E/ActivityManager(  521):     2.6% 442/TimerDispatch: 0% user + 2.6% kernel
+E/ActivityManager(  521):   2.7% 1530/android.process.acore: 0% user + 2.7% kernel / faults: 41 minor
+E/ActivityManager(  521):   4.6% 2024/kworker/1:4H-kblockd: 0% user + 4.6% kernel
+E/ActivityManager(  521):   4.6% 2130/kworker/u4:4-ext4-rsv-conversion: 0% user + 4.6% kernel
+E/ActivityManager(  521):   4.6% 2218/com.google.android.as.oss: 0% user + 4.6% kernel / faults: 61 minor
+E/ActivityManager(  521):    +0% 2900/grpc-default-ex: 0% user + 0% kernel
+E/ActivityManager(  521): 100% TOTAL: 50% user + 45% kernel + 3.8% softirq
+E/ActivityManager(  521): Unable to freeze binder for 2568: -11
+E/ActivityManager(  521): Unable to freeze binder for 3978: -11
+--------- beginning of main
+E/ActivityManager(  521): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1065:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  521): java.lang.Throwable
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  521): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  521): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  521): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  521): Unable to freeze binder for 4123: -11
+E/ActivityManager(  521): Cancel pending or running compactions as system is awake
+E/ActivityManager(  521): Cancel pending or running compactions as system is awake
+E/ActivityManager(  521): Unable to freeze binder for 6027: -11
