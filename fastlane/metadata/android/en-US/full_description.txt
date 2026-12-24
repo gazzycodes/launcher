@@ -5,6 +5,9 @@ Unplain is a home screen that looks like nobody else's. Turn three dials, minima
 - Size and font for every single app, widget and clock
 - Large apps that show their latest message, song or event, with buttons to answer or pause
 - An easy start with rows and a dock, if that is what you are used to
+- Two apps that become one: hold a player over the clock and you have a sleep timer
+- A home with real weight: let it all fall, tilt and throw it, tidy up with one press
+- A day you can turn back, to see what was waiting at any hour. Off until you want it, and only on your phone
 - Finished sets that dress the whole phone in one press, and Shuffle for a surprise
 - Widgets that wear your look, next to the ones from your other apps
 - A ring round the camera that follows your look, moves during calls and opens a card with what is playing
