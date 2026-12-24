@@ -132,8 +132,14 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private fun ghost(c: Canvas, s: Snap) { val r = if (painter.held != null && grid) (trialCells ?: s.cells)[painter.held]?.let { cellBox(it) } else dragging?.let { g -> landing ?: slotOf(g.key)?.let { x -> (x.plate ?: Box(0.0, 0.0, x.w, x.h)).let { px(x.x + it.x, x.y + it.y, it.w, it.h) } } }
         if (r == null) return; val m = (if (grid) 4 else 0) * d
         val k = min(r.width(), r.height()) - 2 * m; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0x3a shl 24) or (s.q.ink and 0xffffff); val z = min(s.q.shape.r.toFloat(), .4f) * k; c.drawRoundRect(r.left + m, r.top + m, r.right - m, r.bottom - m, z, z, ep) }
+    /** Over the phone's own wallpaper: soft shade behind the clock and the dock, so they can be read on any picture. The middle stays as it is. */
+    private fun shade(c: Canvas, s: Snap) { if (s.q.wall != 11 || s.dim <= 0) { shadeKey = ""; return }; val key = "${s.q.bg} ${s.dim} $width $height"; if (key != shadeKey) { shadeKey = key; val rgb = s.q.bg and 0xffffff; fun a(k: Float) = ((s.dim * 2.55f * k).toInt().coerceIn(0, 255) shl 24) or rgb
+            shader.shader = android.graphics.LinearGradient(0f, 0f, 0f, height.toFloat(), intArrayOf(a(1f), a(.8f), a(0f), a(0f), a(.8f)), floatArrayOf(0f, .16f, .42f, .74f, 1f), android.graphics.Shader.TileMode.CLAMP) }
+        c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), shader) }
+    private val shader = Paint(); private var shadeKey = ""
     override fun onDraw(c: Canvas) {
         val s = snap ?: return; if (flat != 0) c.drawColor(flat); if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
+        shade(c, s)
         if (deep > 0) { val g = page; val b = g?.blur ?: 0; if (b > 0) wallNow?.let { soft(c, it, b * .45f * d) }; c.drawColor(((deep * veil(s.q) * (1 - (g?.clear ?: 0) * .0085f) * 255).toInt() shl 24) or (g?.back ?: s.q.bg)) }
         if (deep >= GONE) return; ghost(c, s)
         if (deep == 0f && tugX == 0f && tugY == 0f) { if (seconds && t >= 1f && !editing && dragging == null && Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated) { val n = (rest ?: RenderNode("rest").also { rest = it }); if (staler || !n.hasDisplayList() || n.width != width) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, 1f, HomePainter.Part.REST); n.endRecording(); staler = false }; c.drawRenderNode(n); painter.draw(c, d, 1f, HomePainter.Part.CLOCK) } else painter.draw(c, d, t); if (editing) outlines(c, s.q); bin(c, s.q); bubble(c, s.q); return }
