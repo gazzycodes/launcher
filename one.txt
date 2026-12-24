@@ -1,0 +1,8 @@
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 26.433
+
+OK (1 test)
+
+
