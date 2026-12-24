@@ -1,0 +1,10 @@
+--------- beginning of main
+12-24 17:29:12.581 I/TestRunner( 4970): run started: 2 tests
+12-24 17:29:12.582 I/TestRunner( 4970): started: a_everythingOpens(com.uruj.launcher.OpenTest)
+12-24 17:29:35.418 I/Tour    ( 4970): good after the player, page
+12-24 17:29:57.478 I/Tour    ( 4970): good after the player, note
+12-24 17:30:17.759 I/Tour    ( 4970): good after the player, none
+12-24 17:31:27.574 I/TestRunner( 4970): finished: a_everythingOpens(com.uruj.launcher.OpenTest)
+12-24 17:31:28.380 I/TestRunner( 4970): started: b_theRingsCard(com.uruj.launcher.OpenTest)
+12-24 17:32:11.463 I/TestRunner( 4970): finished: b_theRingsCard(com.uruj.launcher.OpenTest)
+12-24 17:32:12.215 I/TestRunner( 4970): run finished: 2 tests, 0 failed, 0 ignored
