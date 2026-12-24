@@ -1,0 +1,28 @@
+--------- beginning of system
+E/ActivityManager(  650): Unable to freeze binder for 1796: -11
+E/ActivityManager(  650): Unable to freeze binder for 3467: -11
+E/ActivityManager(  650): Unable to freeze binder for 3528: -11
+--------- beginning of main
+E/ActivityManager(  650): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_UNPLUGGING from system 1023:com.android.systemui/u0a186 pkg com.android.systemui
+E/ActivityManager(  650): java.lang.Throwable
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2141)
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.broadcastIntentWithFeature(BroadcastController.java:740)
+E/ActivityManager(  650): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:14408)
+E/ActivityManager(  650): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2888)
+E/ActivityManager(  650): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2735)
+E/ActivityManager(  650): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+E/ActivityManager(  650): 	at android.os.Binder.execTransact(Binder.java:1365)
+E/ActivityManager(  650): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_PLUGGING from system 1023:com.android.systemui/u0a186 pkg com.android.systemui
+E/ActivityManager(  650): java.lang.Throwable
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2141)
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  650): 	at com.android.server.am.BroadcastController.broadcastIntentWithFeature(BroadcastController.java:740)
+E/ActivityManager(  650): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:14408)
+E/ActivityManager(  650): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2888)
+E/ActivityManager(  650): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2735)
+E/ActivityManager(  650): 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+E/ActivityManager(  650): 	at android.os.Binder.execTransact(Binder.java:1365)
+E/ActivityManager(  650): Unable to freeze binder for 5062: -11
