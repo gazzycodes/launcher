@@ -1,0 +1,35 @@
+--------- beginning of main
+12-24 17:07:14.073 I/TestRunner( 6096): run started: 3 tests
+12-24 17:07:14.074 I/TestRunner( 6096): started: b_typingInTheList(com.uruj.launcher.DayTest)
+12-24 17:07:42.352 I/Tour    ( 6096): good typing in the list, home button
+12-24 17:07:45.396 I/Tour    ( 6096): good typing in the list, home button again
+12-24 17:07:53.919 I/Tour    ( 6096): good typing in the list, back
+12-24 17:08:09.743 I/Tour    ( 6096): good typing in the list, recent apps and then home
+12-24 17:08:31.762 I/Tour    ( 6096): good typing in the list, swipe home
+12-24 17:08:42.590 I/Tour    ( 6096): good typing in the list, swipe home twice
+12-24 17:08:52.897 I/TestRunner( 6096): finished: b_typingInTheList(com.uruj.launcher.DayTest)
+12-24 17:08:54.631 I/TestRunner( 6096): started: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-24 17:09:15.472 I/Tour    ( 6096): good button: home after a searched app
+12-24 17:09:18.627 I/Tour    ( 6096): good button: home again
+12-24 17:09:24.742 I/Tour    ( 6096): good button: home after an app without a keyboard
+12-24 17:09:32.274 I/Tour    ( 6096): good button: home after a chat
+12-24 17:09:39.755 I/Tour    ( 6096): good button: home after a chat whose keyboard was closed
+12-24 17:09:44.877 I/Tour    ( 6096): good button: screen off and on
+12-24 17:10:14.193 I/Tour    ( 6096): that swipe ended in the recent apps
+12-24 17:10:22.305 I/Tour    ( 6096): good swipe: home after a searched app
+12-24 17:10:26.278 I/Tour    ( 6096): good swipe: home again
+12-24 17:10:35.423 I/Tour    ( 6096): that swipe ended in the recent apps
+12-24 17:10:43.203 I/Tour    ( 6096): good swipe: home after an app without a keyboard
+12-24 17:10:53.805 I/Tour    ( 6096): good swipe: home after a chat
+12-24 17:11:04.311 I/Tour    ( 6096): good swipe: home after a chat whose keyboard was closed
+12-24 17:11:09.216 I/Tour    ( 6096): good swipe: screen off and on
+12-24 17:11:19.494 I/TestRunner( 6096): finished: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-24 17:11:20.834 I/TestRunner( 6096): started: h_theirPhone(com.uruj.launcher.DayTest)
+12-24 17:11:30.323 I/Tour    ( 6096): good dark mode on
+12-24 17:11:33.392 I/Tour    ( 6096): good dark mode off
+12-24 17:11:42.438 I/Tour    ( 6096): good dark mode while typing
+12-24 17:12:06.887 I/Tour    ( 6096): good text size back to normal
+12-24 17:12:21.988 I/Tour    ( 6096): good display size back to normal
+12-24 17:12:57.578 I/Tour    ( 6096): good language back
+12-24 17:12:57.730 I/TestRunner( 6096): finished: h_theirPhone(com.uruj.launcher.DayTest)
+12-24 17:12:58.805 I/TestRunner( 6096): run finished: 3 tests, 0 failed, 0 ignored

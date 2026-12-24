@@ -1,0 +1,60 @@
+E/ActivityManager(  518):    +0% 2986/Primes-1: 0% user + 0% kernel
+E/ActivityManager(  518):    +0% 2987/Primes-2: 0% user + 0% kernel
+E/ActivityManager(  518):    +0% 2988/Primes-nativecr: 0% user + 0% kernel
+E/ActivityManager(  518):    +0% 3011/ogle.android.gm: 0% user + 0% kernel
+E/ActivityManager(  518):   2% 333/statsd: 1% user + 1% kernel / faults: 4 minor
+E/ActivityManager(  518):   2.7% 458/logcat: 0% user + 2.7% kernel
+E/ActivityManager(  518):   2.8% 1052/com.android.phone: 1.4% user + 1.4% kernel / faults: 106 minor
+E/ActivityManager(  518):     1.4% 1052/m.android.phone: 0% user + 1.4% kernel
+E/ActivityManager(  518):     1.4% 1690/binder:1052_10: 1.4% user + 0% kernel
+E/ActivityManager(  518):   2.8% 1399/com.google.android.gms.persistent: 2.8% user + 0% kernel / faults: 196 minor 1 major
+E/ActivityManager(  518):     1.4% 1404/Jit thread pool: 0% user + 1.4% kernel
+E/ActivityManager(  518):     1.4% 2751/highpool[5]: 1.4% user + 0% kernel
+E/ActivityManager(  518):    +0% 2978/ModuleProviderH: 0% user + 0% kernel
+E/ActivityManager(  518):   2.8% 1644/com.google.android.as: 1.4% user + 1.4% kernel / faults: 236 minor 1 major
+E/ActivityManager(  518):     2.8% 1970/aiai-normal-sha: 1.4% user + 1.4% kernel
+E/ActivityManager(  518):     1.4% 1776/aiai-app-predic: 0% user + 1.4% kernel
+E/ActivityManager(  518):     1.4% 2882/aiai-echo-searc: 1.4% user + 0% kernel
+E/ActivityManager(  518):   2.9% 1726/com.google.android.apps.youtube.music: 1.4% user + 1.4% kernel / faults: 279 minor
+E/ActivityManager(  518):    +0% 2922/Network File Th: 0% user + 0% kernel
+E/ActivityManager(  518):   0.8% 71/kworker/1:2H-kblockd: 0% user + 0.8% kernel
+E/ActivityManager(  518):   0.9% 134/servicemanager: 0.9% user + 0% kernel
+E/ActivityManager(  518):   0.9% 188/jbd2/dm-40-8: 0% user + 0.9% kernel
+E/ActivityManager(  518):   1% 335/zygote64: 0% user + 1% kernel / faults: 94 minor
+E/ActivityManager(  518):   1.5% 833/com.android.systemui: 1.5% user + 0% kernel / faults: 24 minor
+E/ActivityManager(  518):     1.5% 833/ndroid.systemui: 1.5% user + 0% kernel
+E/ActivityManager(  518):     1.5% 856/binder:833_1: 1.5% user + 0% kernel
+E/ActivityManager(  518):   1.4% 845/com.google.android.permissioncontroller: 1.4% user + 0% kernel / faults: 73 minor
+E/ActivityManager(  518):   1.4% 1545/com.google.android.inputmethod.latin: 0% user + 1.4% kernel / faults: 1 minor
+E/ActivityManager(  518):   1.4% 1645/com.google.android.providers.media.module: 1.4% user + 0% kernel / faults: 32 minor
+E/ActivityManager(  518):   2.8% 2069/com.google.android.contacts: 2.8% user + 0% kernel / faults: 28 minor
+E/ActivityManager(  518):   2.9% 2737/com.google.android.gms.unstable: 2.9% user + 0% kernel / faults: 535 minor
+E/ActivityManager(  518):     2.9% 2737/id.gms.unstable: 2.9% user + 0% kernel
+E/ActivityManager(  518):    +0% 3003/id.gms.unstable: 0% user + 0% kernel
+E/ActivityManager(  518):    +0% 3008/id.gms.unstable: 0% user + 0% kernel
+E/ActivityManager(  518):   2.9% 2804/com.google.android.dialer: 2.9% user + 0% kernel / faults: 291 minor 1 major
+E/ActivityManager(  518):     2.9% 2804/.android.dialer: 2.9% user + 0% kernel
+E/ActivityManager(  518):   2.9% 2853/com.google.android.webview:webview_service: 0% user + 2.9% kernel / faults: 321 minor
+E/ActivityManager(  518):     2.9% 2853/webview_service: 0% user + 2.9% kernel
+E/ActivityManager(  518):    +0% 3005/CrAsyncTask #1: 0% user + 0% kernel
+E/ActivityManager(  518):  +0% 2925/<pre-initialized>: 0% user + 0% kernel
+E/ActivityManager(  518):  +0% 2932/com.android.chrome: 0% user + 0% kernel
+E/ActivityManager(  518):  +0% 2990/abb: 0% user + 0% kernel
+E/ActivityManager(  518): 100% TOTAL: 45% user + 53% kernel + 0.9% irq
+E/ActivityManager(  518): Unable to freeze binder for 2300: -11
+--------- beginning of main
+E/ActivityManager(  518): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1053:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  518): java.lang.Throwable
+E/ActivityManager(  518): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  518): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  518): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  518): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  518): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  518): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  518): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  518): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  518): Cannot find package for uid: 1013
+E/ActivityManager(  518): Unable to freeze binder for 4256: -11
+E/ActivityManager(  518): Cancel pending or running compactions as system is awake
+E/ActivityManager(  518): Cancel pending or running compactions as system is awake
+E/ActivityManager(  518): Unable to freeze binder for 6096: -11
