@@ -1,0 +1,8 @@
+
+com.uruj.launcher.TenTest:.
+
+Time: 55.499
+
+OK (1 test)
+
+
