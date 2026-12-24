@@ -21,6 +21,7 @@ import java.io.File
             store.update { it.copy(prefs = it.prefs.copy(gestures = it.prefs.gestures + mapOf("right" to "search", "double" to "shuffle"), edge = true, edgeLeft = true, edgeAt = 62, ring = true, ringSize = 44, ringDown = 58, badges = 1, clock24 = true, wallDim = 15)) }
             /*MORE*/
             /*GRID*/
+            /*NINE*/
         }
         // a slow phone takes its time to save, and a copy of a half finished setup would compare the wrong things
         val f = File(ctx.filesDir, "home.json"); var last = ""; val end = System.currentTimeMillis() + 40_000; while (System.currentTimeMillis() < end) { Thread.sleep(2500); val t = f.readText(); if (t == last && "Daily" in t) break; last = t }

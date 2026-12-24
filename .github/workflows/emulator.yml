@@ -28,7 +28,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false } # this branch never sees the signing key, so its downloads are safe to keep
       - run: ./gradlew :app:assembleOpenDebug :app:assembleOpenDebugAndroidTest :app:assembleOpenRelease :app:assemblePlayRelease
-      - run: tools/e2e/old/build.sh # builds 3, 7 and 8, to update from
+      - run: tools/e2e/old/build.sh # builds 3, 8 and 9, to update from
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: "app/build/outputs/apk/**/*.apk", retention-days: 2, compression-level: 0 }
   run:
