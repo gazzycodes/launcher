@@ -1,0 +1,21 @@
+--------- beginning of main
+12-24 16:58:49.271 I/TestRunner( 5069): run started: 2 tests
+12-24 16:58:49.271 I/TestRunner( 5069): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 16:59:02.217 I/Tour    ( 5069): lit 42 ms after the charger
+12-24 16:59:04.892 I/Tour    ( 5069): c0-charging 203:0/1 477:0/3 920:0/4 1754:0/9 2232:0/13 2675:0/16 
+12-24 16:59:06.505 I/Tour    ( 5069): sound mode 1
+12-24 16:59:11.148 I/Tour    ( 5069): c1-ringing 290:0/39 495:0/40 792:0/47 1121:0/54 1352:99/58 1561:100/62 1807:86/68 1957:61/71 2277:87/78 2626:93/85 2881:100/92 3120:100/96 3345:58/105 3628:92/112 3877:93/118 4117:96/124 4341:100/128 4643:94/136 
+12-24 16:59:14.709 I/Tour    ( 5069): asleep after 158 ms, gone 1753 ms later
+12-24 16:59:18.072 I/Tour    ( 5069): good after the screen went off
+12-24 16:59:18.226 I/TestRunner( 5069): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 16:59:19.094 I/TestRunner( 5069): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 16:59:49.788 I/Tour    ( 5069): locked true, secure true
+12-24 16:59:55.081 I/Tour    ( 5069): d0-dark 163:-1/188 496:-1/188 750:-1/188 1161:-1/188 1335:0/188 1543:0/188 1842:0/188 2025:0/188 2176:100/188 2333:100/188 2458:100/188 2571:100/188 2675:100/188 2838:100/188 3009:100/188 3138:100/188 3263:100/188 3425:100/188 3551:100/188 3707:100/188 3855:100/188 3985:100/188 4090:100/188 4233:100/188 4377:100/188 4520:70/188 4787:0/188 5023:off 0/188 
+12-24 17:00:00.072 I/Tour    ( 5069): dark again after 3 s: true
+12-24 17:00:15.924 I/Tour    ( 5069): battery saver true
+12-24 17:00:35.203 I/Tour    ( 5069): good after lights in the dark
+12-24 17:00:35.372 I/Tour    ( 5069): asleep: false
+12-24 17:00:43.694 I/Tour    ( 5069): gone 1476 ms after the first touch, by touch true
+12-24 17:00:57.347 I/Tour    ( 5069): good touched while they shine
+12-24 17:00:57.498 I/TestRunner( 5069): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 17:00:58.335 I/TestRunner( 5069): run finished: 2 tests, 0 failed, 0 ignored
