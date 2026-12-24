@@ -1,0 +1,60 @@
+E/ActivityManager(  519):   2.8% 50/kworker/1:1H-kblockd: 0% user + 2.8% kernel
+E/ActivityManager(  519):   2.8% 186/jbd2/dm-40-8: 0% user + 2.8% kernel
+E/ActivityManager(  519):   4.9% 457/logcat: 0% user + 4.9% kernel
+E/ActivityManager(  519):   5% 831/com.android.systemui: 2.5% user + 2.5% kernel / faults: 72 minor
+E/ActivityManager(  519):     2.5% 831/ndroid.systemui: 2.5% user + 0% kernel
+E/ActivityManager(  519):   5.8% 1038/com.android.phone: 2.9% user + 2.9% kernel / faults: 567 minor
+E/ActivityManager(  519):     2.9% 1064/Signal Catcher: 0% user + 2.9% kernel
+E/ActivityManager(  519):   6.8% 1678/com.google.android.apps.youtube.music: 6.8% user + 0% kernel / faults: 568 minor 1 major
+E/ActivityManager(  519):     3.4% 2449/BG Thread #6: 0% user + 3.4% kernel
+E/ActivityManager(  519):    +0% 3027/gads-1: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3028/gads-2: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3032/gads-3: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3033/Verification th: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3034/gads-4: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3039/gads-5: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3040/gads-6: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3041/gads-7: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3042/gads-8: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3043/gads-9: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3044/gads-10: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3045/gads-11: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3046/gads-12: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3047/gads-13: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3048/gads-14: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3049/gads-15: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3050/gads-16: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3051/gads-17: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3052/gads-18: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3053/gads-19: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3054/gads-20: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3055/gads-21: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3056/gads-22: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3057/gads-23: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3058/gads-24: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3059/gads-25: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3060/gads-26: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3061/gads-27: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3062/gads-28: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3063/gads-29: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3064/gads-30: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3067/GassClient: 0% user + 0% kernel
+E/ActivityManager(  519):    +0% 3081/Thread-28: 0% user + 0% kernel
+E/ActivityManager(  519):   1.4% 40/kworker/0:1H-kblockd: 0% user + 1.4% kernel
+E/ActivityManager(  519):   1.4% 41/kswapd0: 0% user + 1.4% kernel
+E/ActivityManager(  519):   1.4% 130/logd: 0% user + 1.4% kernel / faults: 15 minor
+E/ActivityManager(  519):     1.4% 460/logd.reader.per: 0% user + 1.4% kernel
+E/ActivityManager(  519):   1.4% 132/lmkd: 1.4% user + 0% kernel
+E/ActivityManager(  519):     1.4% 132/lmkd: 1.4% user + 0% kernel
+E/ActivityManager(  519):   1.4% 133/servicemanager: 1.4% user + 0% kernel
+E/ActivityManager(  519):   1.4% 241/kworker/u4:4-ext4-rsv-conversion: 0% user + 1.4% kernel
+E/ActivityManager(  519):   2.4% 337/zygote64: 0% user + 2.4% kernel / faults: 96 minor
+E/ActivityManager(  519):   2.4% 397/audioserver: 2.4% user + 0% kernel
+E/ActivityManager(  519):     2.4% 507/AudioOut_15: 2.4% user + 0% kernel
+E/ActivityManager(  519):   3.2% 1534/com.google.android.inputmethod.latin: 3.2% user + 0% kernel / faults: 8 minor
+E/ActivityManager(  519):   3.5% 2618/com.google.android.dialer: 0% user + 3.5% kernel / faults: 31 minor
+E/ActivityManager(  519):  +0% 3025/<pre-initialized>: 0% user + 0% kernel
+E/ActivityManager(  519):  +0% 3036/zygote64: 0% user + 0% kernel
+E/ActivityManager(  519): 97% TOTAL: 60% user + 33% kernel + 0.6% iowait + 2% softirq
+E/ActivityManager(  519): Unable to freeze binder for 4008: -11
+E/ActivityManager(  519): Unable to freeze binder for 6043: -11
