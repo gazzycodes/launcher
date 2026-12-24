@@ -1,0 +1,4 @@
+--------- beginning of system
+E/ActivityManager(  562): Unable to freeze binder for 2371: -11
+E/ActivityManager(  562): Unable to freeze binder for 3300: -11
+E/ActivityManager(  562): Unable to freeze binder for 4381: -11
