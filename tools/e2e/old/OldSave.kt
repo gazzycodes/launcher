@@ -22,6 +22,8 @@ import java.io.File
             /*MORE*/
             /*GRID*/
         }
-        Thread.sleep(2500); File(ctx.filesDir, "home.json").copyTo(File(ctx.getExternalFilesDir(null), "old.json"), overwrite = true)
+        // a slow phone takes its time to save, and a copy of a half finished setup would compare the wrong things
+        val f = File(ctx.filesDir, "home.json"); var last = ""; val end = System.currentTimeMillis() + 40_000; while (System.currentTimeMillis() < end) { Thread.sleep(2500); val t = f.readText(); if (t == last && "Daily" in t) break; last = t }
+        f.copyTo(File(ctx.getExternalFilesDir(null), "old.json"), overwrite = true)
     }
 }
