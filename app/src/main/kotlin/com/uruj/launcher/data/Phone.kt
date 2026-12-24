@@ -142,6 +142,8 @@ class Phone(private val ctx: Context) {
 
     // ---- usage: the slower ones, for a background thread ----
     fun today(): Long = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis
+    /** Which app came to the front when, today. */
+    fun opened(): List<Pair<String, Long>> { if (!canUsage()) return emptyList(); return runCatching { val e = us.queryEvents(today(), System.currentTimeMillis()); val x = UsageEvents.Event(); val l = ArrayList<Pair<String, Long>>(); while (e.hasNextEvent()) { e.getNextEvent(x); if (x.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) (x.packageName ?: continue).let { if (it != ctx.packageName && l.lastOrNull()?.first != it) l += it to x.timeStamp } }; l }.getOrDefault(emptyList()) }
     fun usage(): Usage? {
         if (!canUsage()) return null
         return runCatching {
@@ -173,7 +175,7 @@ class Phone(private val ctx: Context) {
         val x = o.getJSONObject(a.toString()); val y = o.getJSONObject(b.toString()); return (b - a).toInt() to y.keys().asSequence().filter { x.has(it) }.associateWith { y.getLong(it) - x.getLong(it) }.filterValues { it > 0 }
     }
 
-    private fun time(t: Long): String = DateFormat.getTimeFormat(ctx).format(t)
+    fun time(t: Long): String = DateFormat.getTimeFormat(ctx).format(t)
     private fun day(t: Long): String = when ((Calendar.getInstance().apply { timeInMillis = t }.apply { set(Calendar.HOUR_OF_DAY, 12) }.timeInMillis - today()) / DateUtils.DAY_IN_MILLIS) { 0L -> "Today"; 1L -> "Tomorrow"; in 2L..6L -> DateUtils.formatDateTime(ctx, t, DateUtils.FORMAT_SHOW_WEEKDAY); else -> DateUtils.formatDateTime(ctx, t, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH) }
 
     companion object {

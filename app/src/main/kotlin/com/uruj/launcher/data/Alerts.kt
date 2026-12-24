@@ -23,13 +23,16 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
 
 /** Knows which apps have a notification waiting, for the badges. What notifications say is only looked at while the launcher's own shade, Peek or news on large apps is switched on, and is never kept. */
 class Alerts : NotificationListenerService() {
-    override fun onListenerConnected() { me = this; read() }
+    override fun onListenerConnected() { me = this; read(); catchUp() }
+    /** After a pause, or when Rewind is switched on: what waits now is written down, and what went meanwhile is closed. */
+    private fun catchUp() { if (!Diary.on) return; val all = runCatching { activeNotifications?.filterNotNull() }.getOrNull() ?: return; Diary.sync(this, all.map { it.key }.toSet()); all.forEach { keep(it) } }
+    private fun keep(s: StatusBarNotification) { if (Diary.on && s.packageName != packageName && !s.sums && !quiet(s.key)) Diary.came(this, note(s), Diary.secret(s.notification)) }
     override fun onListenerDisconnected() { me = null; live.value = emptyMap(); notes.value = emptyList() }
     /** Something new that Android itself would sound or show: not a quiet one, not an update that asked not to alert again, and nothing Do not disturb holds back. */
-    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { read(); if (n == null || !rings || !n.isClearable || n.sums || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
+    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { read(); n?.let { keep(it) }; if (n == null || !rings || !n.isClearable || n.sums || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
         val loud = runCatching { val x = Ranking(); (r ?: currentRanking).getRanking(n.key, x) && x.matchesInterruptionFilter() && x.importance >= android.app.NotificationManager.IMPORTANCE_DEFAULT && !(Build.VERSION.SDK_INT >= 28 && x.isSuspended) }.getOrDefault(true); if (loud) arrived.tryEmit(n.notification.color and 0xffffff) }
     private val seen = HashMap<String, Long>()
-    override fun onNotificationRemoved(n: StatusBarNotification?) { n?.let { seen.remove(it.key) }; read() }; override fun onNotificationRankingUpdate(r: RankingMap?) { if (words) read() }
+    override fun onNotificationRemoved(n: StatusBarNotification?) { n?.let { seen.remove(it.key); Diary.went(this, it.key) }; read() }; override fun onNotificationRankingUpdate(r: RankingMap?) { if (words) read() }
     private fun read() {
         val all = runCatching { activeNotifications?.filterNotNull() }.getOrNull() ?: emptyList()
         live.value = all.filter { it.isClearable && !it.sums }.groupBy { it.packageName }.mapValues { (_, l) -> l.sumOf { it.notification.number.coerceIn(1, 999) } }
@@ -57,6 +60,7 @@ class Alerts : NotificationListenerService() {
         val arrived = kotlinx.coroutines.flow.MutableSharedFlow<Int>(extraBufferCapacity = 4, onBufferOverflow = kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST)
         @Volatile var rings = false
         fun words(on: Boolean) { if (words == on) return; words = on; me?.read() ?: run { notes.value = emptyList() } }
+        fun diary() { me?.catchUp() }
         fun dismiss(key: String) { runCatching { me?.cancelNotification(key) } }
         /** What the notification of the player [pkg] opens, and whose app it is. */
         fun player(pkg: String): Pair<PendingIntent?, android.os.UserHandle> = runCatching { me?.activeNotifications?.firstOrNull { it.packageName == pkg && it.notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true } }.getOrNull().let { it?.notification?.contentIntent to (it?.user ?: android.os.Process.myUserHandle()) }

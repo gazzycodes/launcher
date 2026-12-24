@@ -8,9 +8,9 @@ import com.uruj.launcher.core.Grid
 import kotlin.math.*
 
 /** [second] is null while seconds rest, as they do in battery saver. */
-class Now(val hour: Int, val minute: Int, val h24: Boolean, val date: String, val second: Int? = null) {
+class Now(val hour: Int, val minute: Int, val h24: Boolean, val date: String, val second: Int? = null, /** A moment that was, so nothing ticks. */ val past: Boolean = false) {
     val ss get() = second?.toString()?.padStart(2, '0')
-    fun at(second: Int?) = Now(hour, minute, h24, date, second)
+    fun at(second: Int?) = Now(hour, minute, h24, date, second, past)
     val hh get() = if (h24) hour.toString().padStart(2, '0') else ((hour + 11) % 12 + 1).toString().padStart(2, '0')
     val mm get() = minute.toString().padStart(2, '0')
 }

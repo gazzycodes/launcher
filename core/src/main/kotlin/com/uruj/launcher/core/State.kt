@@ -136,6 +136,8 @@ data class Prefs(
     val grow: Boolean = false,
     /** A shake lets the pieces of home go. Off until someone asks for it. */
     val loose: Boolean = false,
+    /** Remember what waited today, to turn back to. Off until someone asks for it. [rewindOut] are the packages it never remembers. */
+    val rewind: Boolean = false, val rewindOut: Set<String> = emptySet(),
 ) {
     /** These settings, with how things look and what they hold taken from [o]. For undo. */
     fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim, gaps = o.gaps, grow = o.grow, loose = o.loose)

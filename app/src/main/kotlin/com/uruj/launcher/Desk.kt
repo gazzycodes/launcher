@@ -74,6 +74,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         scope.launch { combine(store.state, moment, hand, focus) { s, _, _, _ -> s }.collect { settle(it) } }
         scope.launch { store.state.map { it.prefs.shade || it.prefs.peek || it.grows }.distinctUntilChanged().collect { Alerts.words(it) } }
         scope.launch { visible.collectLatest { on -> if (on) awake() } }
+        scope.launch { store.state.map { it.prefs.rewind to it.prefs.rewindOut }.distinctUntilChanged().collect { (on, out) -> val new = on && !Diary.on; withContext(Dispatchers.IO) { Diary.set(ctx, on, out) }; if (new) Alerts.diary() } }
     }
     /** Only a scene that waits for a place makes the phone look up where it is. */
     fun locate(force: Boolean = false) { if (force) phone.forgetSpot(); if (force || store.state.value.scenes.any { it.on && it.place != null }) phone.locate { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } } }
@@ -85,7 +86,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     private val changed = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { scope.launch { if (i?.action != Intent.ACTION_BATTERY_CHANGED) { minute.value++; locate() }; moment.value = withContext(Dispatchers.IO) { phone.moment() }; quick.value = withContext(Dispatchers.IO) { phone.quick() } } } }
     private suspend fun awake(): Unit = coroutineScope {
         val f = IntentFilter().apply { listOf(Intent.ACTION_TIME_TICK, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_BATTERY_CHANGED, Intent.ACTION_POWER_CONNECTED, Intent.ACTION_POWER_DISCONNECTED).forEach { addAction(it) } }
-        minute.value++; try {
+        minute.value++; if (Diary.on) Diary.fresh(ctx); try {
             launch(Dispatchers.IO) { phone.left(); moment.value = phone.moment() }; locate(); phone.listenPlugs(true) { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } }
             ctx.registerReceiver(changed, f); phone.listenSteps(true) { scope.launch(Dispatchers.IO) { quick.value = phone.quick() } }
             launch(Dispatchers.IO) { quick.value = phone.quick(); readUsage(); phone.noteSizes(apps.all.value?.map { it.pkg } ?: emptyList()); growth.value = phone.growth() }
@@ -105,7 +106,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     private fun hear(p: Playing?) { playing = p; song.value = p?.let { val id = "${it.pkg} ${it.title} ${it.by}"; if (cover?.first != id || cover?.second == null) cover = id to it.cover(); Song(it.pkg, News(Grow.SONG, listOf(News.Row(it.title, it.by)), listOf("Back", if (it.on) "Pause" else "Play", "Next"), cover?.second, it.on)) } }
     /** The notification that a large app shows first. */
     fun latest(a: App): List<Note> = Alerts.notes.value.filter { it.pkg == a.pkg && it.user == a.user && !it.media }.let { l -> l.filter { !it.stays }.ifEmpty { l } }.take(8)
-    private fun news(a: App): News? { val p = song.value; if (p != null && p.pkg == a.pkg && a.main) return p.news
+    private fun news(a: App): News? { past.value?.let { t -> val l = t.waited.filter { it.pkg == a.pkg && it.user == (if (a.main) 0L else a.serial) }.take(8); return if (l.isEmpty()) null else News(Grow.WORDS, l.map { News.Row(it.head, it.text) }, tail = l.size == 1 && '\n' in l[0].text) }; val p = song.value; if (p != null && p.pkg == a.pkg && a.main) return p.news
         val l = latest(a); if (l.isNotEmpty()) return News(Grow.WORDS, l.map { News.Row(it.title, it.text) }, if (l.size == 1) l[0].acts.map { it.label } else emptyList(), tail = l.size == 1 && l[0].talk, progress = if (l.size == 1) l[0].progress else null)
         return if (a.pkg in phone.calendars && a.main && plans.value.isNotEmpty()) News(Grow.EVENTS, plans.value) else null }
 
@@ -129,18 +130,23 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         val r = if (deg == 0f) b else Bitmap.createBitmap(b, 0, 0, b.width, b.height, android.graphics.Matrix().apply { postRotate(deg) }, true); photoFile.outputStream().use { r.compress(Bitmap.CompressFormat.JPEG, 92, it) }; photo.value = r; true
     }.getOrDefault(false) }
 
+    // ---- a moment that was ----
+    /** Home turned back to [at]. */
+    class Past(val at: Long, val day: Rewind, val opened: List<Pair<String, Long>>) { val waited = day.at(at) }
+    val past = MutableStateFlow<Past?>(null)
+
     // ---- the picture of home ----
     val picks = MutableStateFlow<Map<String, String>>(ctx.getSharedPreferences("picks", 0).all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap())
     fun choose(place: String, what: String?) { picks.value = if (what == null) picks.value - place else picks.value + (place to what); ctx.getSharedPreferences("picks", 0).edit().apply { if (what == null) remove(place) else putString(place, what) }.apply() }
 
-    fun now(s: HomeState = store.state.value): Now { val c = Calendar.getInstance(); return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString(), if (saving()) null else c.get(Calendar.SECOND)) }
+    fun now(s: HomeState = store.state.value): Now { val then = past.value; val c = Calendar.getInstance().apply { then?.let { timeInMillis = it.at } }; return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString(), if (saving() || then != null) null else c.get(Calendar.SECOND), then != null) }
     /** In battery saver the clock leaves its seconds out. */
     fun saving() = ctx.service(android.os.PowerManager::class.java).isPowerSaveMode
     fun seeShizuku() { shizuku.value = if (power.shell === ShizukuShell) ShizukuShell.state(ctx) else ShizukuShell.State.READY }
 
     /** With [places], for home itself, places without an app are in the list as well, so nothing else moves up while an app is away. */
     fun items(s: HomeState, keys: List<String> = s.home, sayWork: Boolean = false, places: Boolean = false): List<Item> {
-        val all = apps.all.value?.associateBy { it.key } ?: emptyMap(); val u = usage.value; val g = growth.value; val alerts = Alerts.live.value; val top = (u?.today?.filterKeys { it != ctx.packageName }?.values?.maxOrNull() ?: 0L).coerceAtLeast(600_000L); val now = System.currentTimeMillis()
+        val all = apps.all.value?.associateBy { it.key } ?: emptyMap(); val u = usage.value; val g = growth.value; val alerts = past.value?.waited?.groupingBy { it.pkg }?.eachCount() ?: Alerts.live.value; val top = (u?.today?.filterKeys { it != ctx.packageName }?.values?.maxOrNull() ?: 0L).coerceAtLeast(600_000L); val now = System.currentTimeMillis()
         val living = Engine.derive(s.look).living > .1; val names = s.trims[Trim.NAMES]
         fun face(k: String) = s.own[k]?.font ?: names?.font
         fun size(k: String) = s.own[k]?.text ?: names?.text
@@ -158,5 +164,5 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
 
     fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s, places = true); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome, s.nudges, s.stretch, s.trims, s.cells, s.prefs.gaps != Prefs.EMPTY) }
     /** A new picture of home whenever anything it shows has changed. The flag says whether to animate: looks fly, readings just update. */
-    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans, Sleep.until) { _, _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
+    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans, Sleep.until, past) { _, _, _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
 }

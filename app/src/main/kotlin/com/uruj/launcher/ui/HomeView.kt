@@ -84,7 +84,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private val seconds get() = snap?.q?.seconds == true && snap?.trims?.get("clock")?.off != true
     private val ticker = Runnable { ticking = false; beat() }; private var ticking = false; private var seen = false
     private fun beat() { val on = seconds && isAttachedToWindow && windowVisibility == VISIBLE && isShown && deep < GONE && seen; if (!on) { removeCallbacks(ticker); ticking = false; return }
-        val saver = (context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isPowerSaveMode; val now = System.currentTimeMillis(); val s = if (saver) null else ((now / 1000) % 60).toInt(); if (painter.second != s) { painter.second = s; invalidate() }
+        val saver = (context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isPowerSaveMode; val now = System.currentTimeMillis(); val s = if (saver || snap?.now?.past == true) null else ((now / 1000) % 60).toInt(); if (painter.second != s) { painter.second = s; invalidate() }
         if (!ticking) { ticking = true; postDelayed(ticker, if (saver) 30_000 else 1000 - now % 1000 + 4) } }
     /** Whether home is in front, so that nothing moves for nobody. */
     fun seen(on: Boolean) { if (seen != on) { seen = on; beat(); fall() } }
@@ -173,6 +173,8 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         val h = hits().find { idOf(it) == picked && sizable(it) } ?: return; val z = 1 / zoom; val l = min(34 * d * z, min(h.box.width(), h.box.height()) * .5f); val w = 6 * d * z; fun grip(x: Float, y: Float, a: Float, b: Float) { ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; val e = 2 * d * z; c.drawRoundRect(x - a / 2 - e, y - b / 2 - e, x + a / 2 + e, y + b / 2 + e, w, w, ep); ep.color = col; c.drawRoundRect(x - a / 2, y - b / 2, x + a / 2, y + b / 2, w, w, ep) }
         val r = h.box; if (sizable(h)) { grip(r.right, r.centerY(), w, l); grip(r.centerX(), r.bottom, l, w) }; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; c.drawCircle(r.right, r.bottom, 9 * d * z, ep); ep.color = col; c.drawCircle(r.right, r.bottom, 7 * d * z, ep)
     }
+    /** The middle of the clock on the real screen, also while home is drawn smaller. */
+    fun clockAt(): Pair<Float, Float> { val at = IntArray(2); getLocationOnScreen(at); val r = hits().firstOrNull { it is Hit.ClockHit }?.box ?: RectF(0f, 0f, width.toFloat(), height * .3f); return at[0] + r.centerX() * zoom to at[1] + r.centerY() * zoom }
     fun idOf(h: Hit) = when (h) { is Hit.AppHit -> h.key; is Hit.NewsHit -> h.key; is Hit.ClockHit -> "clock"; is Hit.WidgetHit -> h.slot.type + h.slot.kind; is Hit.BoardHit -> Grid.board(h.id); is Hit.Prompt -> "prompt"; is Hit.Empty -> "wall" }
 
     // ---- what is where ----
