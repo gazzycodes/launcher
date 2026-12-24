@@ -13,6 +13,8 @@ data class Tones(val ground: Int, val mark: Int, val at: Float, val up: Boolean,
 class Pen(val type: Type) {
     lateinit var c: Canvas
     var alpha = 1f
+    /** A soft glow of this colour behind words, so they can be read on a picture nobody knows beforehand. */
+    var halo: Int? = null
     private val p = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val path = Path(); private val oval = RectF()
 
@@ -39,7 +41,8 @@ class Pen(val type: Type) {
         if (t.isEmpty() || alpha <= 0 || (max > 0 && max < size * 1.3f && t.length > 2)) return // no room to say anything
         fill(rgb); p.typeface = face; p.textSize = size; p.textScaleX = sx; var s = t; var w = p.measureText(t)
         if (max > 0 && w > max) { p.textSize = size * (max / w).coerceAtLeast(.78f); w = p.measureText(t); if (w > max) { val n = p.breakText(t, true, max - p.measureText("…"), null).let { if (it > 0 && it < t.length && t[it].isLowSurrogate()) it - 1 else it }; s = t.substring(0, n.coerceAtLeast(0)).trimEnd() + "…"; w = p.measureText(s) } }
-        c.drawText(s, if (align == 'm') x - w / 2 else if (align == 'e') x - w else x, y, p); p.textScaleX = 1f
+        halo?.let { p.setShadowLayer((size * .3f).coerceIn(3f, 7f), 0f, .5f, col(it, .85f)) }
+        c.drawText(s, if (align == 'm') x - w / 2 else if (align == 'e') x - w else x, y, p); p.textScaleX = 1f; if (halo != null) p.clearShadowLayer()
     }
     /** Text centred in a line box that starts at [top] and is 1.2 sizes high, as a browser sets it. */
     fun label(t: String, x: Float, top: Float, size: Float, rgb: Int, align: Char, face: Typeface, max: Float = 0f) { p.typeface = face; p.textSize = size; val m = p.fontMetrics; text(t, x, top + size * .6f - (m.ascent + m.descent) / 2, size, rgb, align, face, max) }

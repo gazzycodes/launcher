@@ -128,14 +128,14 @@ class HomePainter(val pen: Pen) {
     private val z = Path(); private val z2 = Path()
     /** Draws home, everything on it but the clock, or only the clock: in looks with seconds, that one is drawn far more often than the rest. */
     fun draw(canvas: Canvas, density: Float, t: Float, part: Part = Part.ALL) {
-        val f = cur ?: return; val u = t.coerceIn(0f, 1f); pen.c = canvas; canvas.save(); canvas.scale(density, density)
-        if (part == Part.CLOCK) { clock(f, null, 1f); pen.alpha = 1f; canvas.restore(); return }
+        val f = cur ?: return; val u = t.coerceIn(0f, 1f); pen.c = canvas; canvas.save(); canvas.scale(density, density); pen.halo = if (f.q.wall == 11) f.q.bg else null
+        if (part == Part.CLOCK) { clock(f, null, 1f); pen.alpha = 1f; pen.halo = null; canvas.restore(); return }
         val o = old.takeIf { u < 1 }; val same = o != null && o.q.layout == f.q.layout
         if (o != null && !same) under(o, f, (1 - u * 2).coerceAtLeast(0f), 1f, null); under(f, f, if (o == null || same) 1f else (u * 2 - 1).coerceAtLeast(0f), u, if (same) o else null)
         for (pass in 0..1) for (v in vis.values) if (v.slot.band == (pass == 0) && v.item.key != lift && v.item.key != held) item(f.q, v, t, u)
         vis[held]?.let { if (it.item.key != lift) item(f.q, it, t, u) }
         vis[lift]?.let { item(f.q, it, t, u) }
-        if (part == Part.ALL) clock(f, o, u); pen.alpha = 1f; canvas.restore()
+        if (part == Part.ALL) clock(f, o, u); pen.alpha = 1f; pen.halo = null; canvas.restore()
     }
     enum class Part { ALL, REST, CLOCK }
     /** The second to show, for looks whose clock has them. */

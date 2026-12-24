@@ -25,7 +25,7 @@ object Widgets {
     fun choosable(type: String) = type in DEFAULTS
 
     fun draw(pen: Pen, q: Derived, b: WidgetSlot, now: Now, data: Readings, what: String, corner: Double = .34, /** The look's own text size, to tell how much larger this piece wants its big figure. */ plain: Double = q.textSize) {
-        val w = b.w.toFloat(); val h = b.h.toFloat(); val tx = pen.words(q); val mu = q.muted; val ts = q.textSize.toFloat(); val rd = q.roundCaps
+        val w = b.w.toFloat(); val h = b.h.toFloat(); val tx = pen.words(q); val mu = if (pen.halo != null) Engine.mix(q.ink, q.bg, .08) else q.muted; val ts = q.textSize.toFloat(); val rd = q.roundCaps
         when (b.type) {
             "date" -> { pen.text(if (q.layout == 10) now.date.lowercase() else now.date, if (b.align == 'e') w else if (b.align == 'm') w / 2 else 0f, 14f, 15 * ts, mu, b.align, tx, w); return }
             "radar" -> return radar(pen, q, w, data); "graph" -> return graph(pen, q, w, h, data, ts); "text" -> return lines(pen, q, w, data, ts)
