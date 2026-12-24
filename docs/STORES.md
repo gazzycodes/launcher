@@ -32,7 +32,7 @@ Draft from 24 December 2026, written from what the code does. Nothing has been s
 | Permission | Needed for | In the Console |
 |---|---|---|
 | Accessibility service | Lock, screenshot, split screen, recent apps, touches on the ring. No screen content, no events | Accessibility declaration, with a video. Not marked as an accessibility tool, because it isn't one |
-| Notification access | Badges, edge lights, own shade, Peek | Describe it in the listing |
+| Notification access | Badges, edge lights, own shade, Peek, news on large apps | Describe it in the listing |
 | Usage access | Screen time, most used, app sizes, the hour row | Describe it in the listing |
 | Display over other apps | Ring, edge lights, edge panel, shade | Describe it in the listing |
 | Rough location | Scenes that wait for a place | Data safety: not collected, it stays on the phone |

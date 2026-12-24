@@ -30,6 +30,9 @@ class Pen(val type: Type) {
     fun pathLine(z: Path, rgb: Int, w: Float, dash: DashPathEffect? = null) { line(rgb, w); p.pathEffect = dash; c.drawPath(z, p); p.pathEffect = null }
     fun shape(x: Float, y: Float, w: Float, h: Float, s: Shape, fill: Int?, stroke: Int? = null, sw: Float = 1.3f, maxR: Double = 1.0) { path.reset(); Outline.add(path, x, y, w, h, s, maxR); fill?.let { path(path, it) }; stroke?.let { pathLine(path, it, sw) } }
 
+    private val edge = Rect()
+    /** How far [t] reaches below its line. */
+    fun below(t: String, face: Typeface, size: Float): Float { p.typeface = face; p.textSize = size; p.getTextBounds(t, 0, t.length, edge); return edge.bottom.toFloat().coerceAtLeast(0f) }
     fun width(t: String, face: Typeface, size: Float): Float { p.typeface = face; p.textSize = size; return p.measureText(t) }
     /** Text on a baseline, shrunk a little and then cut with an ellipsis where it would pass [max]. */
     fun text(t: String, x: Float, y: Float, size: Float, rgb: Int, align: Char, face: Typeface, max: Float = 0f, sx: Float = 1f) {

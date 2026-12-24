@@ -30,18 +30,21 @@ object Clock {
         // a dial with room in it carries the date inside, as watches do
         if (q.clock == 3 && b.mid) { val low = time(pen, q, b, now, acc, ss); val R = min(w, h) / 2 * min(q.clockSize.toFloat(), 1.2f); val f = min(15f * q.textSize.toFloat(), R * .22f); val z = min(1f, R * 1.15f / pen.width(now.date, tx, f)); pen.text(now.date, w / 2, h / 2 + R * .52f, f * z, q.muted, 'm', tx); return low }
         val f = min(15f * q.textSize.toFloat(), max(9f, h * .22f)); val room = f * 1.75f; val x = if (b.align == 'e') w else if (b.align == 'm') w / 2 else 0f
-        if (b.mid || h < room * 2) { val low = time(pen, q, b, now, acc, ss); pen.text(now.date, x, low + f * 1.35f, f, q.muted, b.align, tx, w); return low + room }
-        val s = b.copy(h = (h - room).toDouble()); val at = b.fill && b.align == 'm'; if (!at) { val low = time(pen, q, s, now, acc, ss); pen.text(now.date, x, low + f * 1.35f, f, q.muted, b.align, tx, w); return low + room }
+        if (b.mid || h < room * 2) { val low = time(pen, q, b, now, acc, ss) + sunk(pen, q, now); pen.text(now.date, x, low + f * 1.35f, f, q.muted, b.align, tx, w); return low + room }
+        val s = b.copy(h = (h - room).toDouble()); val at = b.fill && b.align == 'm'; if (!at) { val low = time(pen, q, s, now, acc, ss) + sunk(pen, q, now); pen.text(now.date, x, low + f * 1.35f, f, q.muted, b.align, tx, w); return low + room }
         // on the grid, time and date stand together in the middle of their box
-        val c = pen.c; pen.c = nowhere; val low = time(pen, q, s, now, acc, ss); pen.c = c; val y = max(0f, (h - low - room) / 2); c.save(); c.translate(0f, y); time(pen, q, s, now, acc, ss); pen.text(now.date, x, low + f * 1.35f, f, q.muted, b.align, tx, w); c.restore(); return y + low + room }
+        val c = pen.c; pen.c = nowhere; val low = time(pen, q, s, now, acc, ss) + sunk(pen, q, now); pen.c = c; val y = max(0f, (h - low - room) / 2); c.save(); c.translate(0f, y); time(pen, q, s, now, acc, ss); pen.text(now.date, x, low + f * 1.35f, f, q.muted, b.align, tx, w); c.restore(); return y + low + room }
     private val nowhere by lazy { android.graphics.Canvas(android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ALPHA_8)) }
+    /** Some fonts have figures that hang below their line. How far these do, so the date stays clear of them. */
+    private fun sunk(pen: Pen, q: Derived, now: Now) = if (q.clock == 0) pen.below(now.hh + now.mm, pen.display(q), size).let { if (it > size * .04f) it else 0f } else 0f
+    private var size = 0f
     private fun time(pen: Pen, q: Derived, b: ClockSlot, now: Now, acc: Int, ss: String?): Float {
         val w = b.w.toFloat(); val h = b.h.toFloat(); val f = q.pair(); val face = pen.display(q); val k = q.clockSize.toFloat(); val a = b.align; val ax = if (a == 'e') w else if (a == 'm') w / 2 else 0f; val cap = min(k, 1.5f); val t = pen.type
         when (q.clock) {
             0 -> {
                 val d = t.widest(f.name, f.weight); val s = "${now.hh}:${now.mm}"; val e = t.edges("00:00", f.name, f.weight); val sw = if (ss != null) d.w * .42f + .1f else 0f; val ew = max(e.w, d.w * 2 + t.edges("00:00", f.name, f.weight).advance - 2 * t.edges("00", f.name, f.weight).advance) + sw
                 val fs = min(min(w / ew, h / d.up) * (if (b.fill || b.mid) 1f else .92f) * (if (b.mid) .84f else 1f) * cap, w * 1.02f / ew)
-                val body = pen.width(s, face, fs); val full = body + sw * fs; val colon = pen.width(":", face, fs); val left = pen.width(now.hh, face, fs); val x = if (a == 'e') w - full else if (a == 'm') w / 2 - full / 2 else -d.l * fs
+                size = fs; val body = pen.width(s, face, fs); val full = body + sw * fs; val colon = pen.width(":", face, fs); val left = pen.width(now.hh, face, fs); val x = if (a == 'e') w - full else if (a == 'm') w / 2 - full / 2 else -d.l * fs
                 val y = if (b.mid) h / 2 + d.up * fs / 2 - h * .05f else d.up * fs
                 pen.text(now.hh, x, y, fs, q.ink, 's', face); pen.text(":", x + left, y, fs, acc, 's', face); pen.text(now.mm, x + left + colon, y, fs, q.ink, 's', face); if (ss != null) pen.text(ss, x + body + .08f * fs, y, fs * .42f, acc, 's', face); return y
             }

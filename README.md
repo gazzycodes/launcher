@@ -9,6 +9,9 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 - **Tidy grid**, if you like things in rows: from 4 by 6 to 10 by 10, or any size between. Drag things to the spot you want, or press Arrange.
 - Places stay. Take an app off home and its spot waits with a box to add another one. A new app never moves the others.
 - Size and font for every single piece: each app and its name, each widget, the clock. Drag an edge or a corner, as with tiles.
+- **Large apps talk.** Pull an app wide or tall and it shows its latest message, the song that plays or your next events, with buttons to answer, pause or skip. Off until you say yes, for all apps or one by one.
+- Move and resize right on home: the piece follows your finger and the others make room while you drag, in every look.
+- **A familiar start** for anyone who is used to an ordinary home screen: rows, a dock, your own icons and wallpaper.
 - Seven clocks, with seconds and the date inside if you want them. The seconds rest while home is out of sight.
 - A short guide for new users. It can be skipped, and opened again from Settings.
 - Pages follow your finger: swipe up for apps, left for widgets, and the other way to send them back. The buttons do the same.
@@ -43,8 +46,8 @@ Everything is optional and can be left off.
 | Access | What it is for |
 |---|---|
 | Usage access | Most used apps, screen time, how big apps are |
-| Notifications | Badges on icons, what is playing, and the edge lights. If you switch on its own shade, it also shows what your notifications say. That stays in memory while they wait and is never saved |
-| Calendar | Your next event |
+| Notifications | Badges on icons, what is playing, and the edge lights. If you switch on its own shade, Peek or news on large apps, it also shows what your notifications say. That stays in memory while they wait and is never saved |
+| Calendar | Your next event, or the next few on a large calendar app |
 | Physical activity | Steps today |
 | Display over other apps | The camera ring, the edge lights, the edge panel and your own shade on top of other apps |
 | Accessibility service | Extras only: lock with a double tap, screenshots and split screen from the edge panel, and taps right on the ring. It asks for no screen content, so it can't read your screen. Google Pay and some other payment apps may refuse to pay while it is on, so leave it off if you pay by phone. One press turns it off |

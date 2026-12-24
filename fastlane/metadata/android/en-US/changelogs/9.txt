@@ -1,0 +1,5 @@
+Large apps talk: pull an app wide or tall and it shows its latest message, song or event, with buttons to answer, pause or skip.
+Move and resize right on home. The others make room while you drag.
+A familiar start: rows, a dock, your own icons and wallpaper.
+Drop an app at the top to take it off home.
+The date stays clear of every clock.

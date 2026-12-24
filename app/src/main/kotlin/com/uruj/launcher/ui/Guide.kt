@@ -37,9 +37,9 @@ class Step(val id: String, val title: String, val text: String)
 /** What someone new needs on the first day, and nothing more. The rest introduces itself where it is met, and is all in Explore. */
 val GUIDE = listOf(
     Step("swipe", "Everything is one swipe away", "Up opens your apps, left your widgets, down your notifications. Swipe back the way you came to go home."),
-    Step("hold", "Hold anything to change it", "An app, the clock, a widget. You can move it, make it larger by its edge, or give it its own font and colour."),
+    Step("hold", "Hold anything to change it", "An app, the clock, a widget. Move it, pull its edge to make it larger, or give it its own font. A large app shows its latest message or song."),
     Step("dials", "Style changes it all at once", "Turn a dial or press Shuffle until you like it. Undo is always there, so nothing can go wrong."),
-    Step("grid", "Free or tidy, as you like", "A free look arranges itself. On a tidy grid, everything sits in rows and stays exactly where you put it. You can switch at any time."),
+    Step("grid", "Free or tidy, as you like", "A free look arranges itself. On a tidy grid, everything sits in rows and stays exactly where you put it. With a dock, it is the home you may know from other phones."),
     Step("command", "Type instead of looking", "Open your apps and type a name, a sum or \"timer 10\". Or slide a thumb along the search bar to jump to a letter."),
     Step("ring", "More when you want it", "A ring around the camera, lights along the edges, a panel at the side, homes that change by themselves. They are off until you turn them on in Explore."),
 )

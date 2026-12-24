@@ -12,5 +12,5 @@ object Meet { class Word(val title: String, val text: String)
         "edge" to Word("There is a panel at the edge", "Pull the thin line inwards, slide to an app and let go. Hold the panel to choose what is in it."),
     )
     /** Once, on home, for someone whose launcher was updated to this. */
-    const val NEWS = "news8"; val news = Word("New, and nothing of yours has moved", "Pull a piece's edge to resize it, give any app or widget its own font, let the clock show seconds, or try a tidy grid.")
+    const val NEWS = "news9"; val news = Word("Large apps can talk now", "Hold an app, press Move and resize and pull its edge. A chat shows its latest message, a player its song. Nothing of yours has moved.")
     const val GUIDE = "guide" }

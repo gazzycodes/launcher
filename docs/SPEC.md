@@ -108,6 +108,16 @@ What leaves home leaves its place behind, in every layout: a box to add another 
 ### Sizes and fonts of single pieces
 Every piece can have its own width and height, font and text size: each app (and the names of all apps together), each widget of the look, the clock, the date, and widgets that wear the look. Widgets drawn by other apps can be resized, but their fonts are up to those apps. All of it is part of a shared setup, apart from what belongs to single apps. Codes from older builds still load and leave these things as they are.
 
+### Move and resize
+"Move and resize" shows home at its full size, with every piece ready to be taken. The picked piece has a frame and grips on its edge and corner. It follows the finger exactly while a soft shape shows where it will land, and the others slide aside at once, on the grid and in every free look. Nothing is kept before the finger lifts, and one drag is one undo. In a free look a piece grows only as far as the others can still step aside. A free icon that is pulled one way becomes a tile, and an icon again near its old size.
+An app that is dragged on home can be dropped at the top to take it off.
+
+### News on large apps
+An app with a tile of about 112 by 78 dp or more shows a small panel, and a flat one from 128 by 42 dp shows a line. What it shows, in this order: the song its player plays, with cover and buttons; what its notifications say, a conversation from its end, several of them one line each; for a calendar the next events. With nothing new it is a plain large icon. A tap on the words opens what the notification opens, buttons do what they say, and an answer is typed in a sheet. It is off until someone says yes, which is asked the first time an app gets large enough, and can be switched for all apps or for one. The words stay in memory only.
+
+### A familiar home
+The first question of all: something new, or what someone is used to. The second is the tidy grid of 5 by 7 with names, the lowest row as a dock without names, the apps' own icons and the phone's own wallpaper. On a first start the two buttons at the bottom are off then, and holding an empty spot opens Move and resize, with widgets and style right there. Explore, the guide and Layout offer the same later, as one step of undo.
+
 ### Clock
 All seven clocks can show seconds and the date. Only the clock is redrawn each second, and only while home is what you see: not behind another app or page, not with the screen off, not in battery saver.
 
