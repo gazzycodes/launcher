@@ -1,0 +1,21 @@
+
+com.uruj.launcher.EdgeTest:.
+Error in f_asksFirst(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: a no is fine
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.EdgeTest.f_asksFirst(EdgeTest.kt:87)
+
+
+Time: 317.726
+There was 1 failure:
+1) f_asksFirst(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: a no is fine
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.EdgeTest.f_asksFirst(EdgeTest.kt:87)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
