@@ -7,8 +7,8 @@ Unplain is a home screen for Android. It has no internet permission, so it can't
 Everything here is optional, asked for when it's needed, and stays on your phone.
 - The apps on your phone: their names and icons, to show and open them. This is what a home screen is for.
 - Usage access: when apps were opened and for how long, for screen time, "what you open around now", the moons on apps you leave alone, and app sizes. Android keeps this record. Unplain reads it and only keeps a daily note of app sizes, for 15 days.
-- Notifications: how many wait in each app, for badges, and the colour of a new one, for the edge lights. What they say is read only while you use Unplain's own shade or Peek, is held in memory while they wait, and is never saved.
-- Calendar: the title and time of your next event, to show it on home. Not saved.
+- Notifications: how many wait in each app, for badges, and the colour of a new one, for the edge lights. What they say is read only while you use Unplain's own shade, Peek or news on large apps, is held in memory while they wait, and is never saved.
+- Calendar: the title and time of your next events, to show them on home. Not saved.
 - Physical activity: the step count of the phone's own sensor. It saves today's count.
 - Rough location: only for a scene that waits for a place, only while home is on screen. The place you choose is saved on your phone, about as exact as a neighbourhood.
 - Display over other apps: to draw the camera ring, edge lights, edge panel and shade. It reads nothing.
