@@ -60,6 +60,6 @@ import java.util.regex.Pattern
         val e = (2..5).firstNotNullOf { y -> (0..4).map { Cell(it, y) }.firstOrNull { c -> s.cells.values.none { it.hits(c) } } }; val f = Finger(w * (e.x + .5f) / 5, was.values.minOf { it.top } - 30f); Thread.sleep(1000); f.up(); tag("arrange bar"); Thread.sleep(500); shot("d-held"); tag("Add a widget").click(); Thread.sleep(900); shot("d-widgets"); look(By.res(Pattern.compile("own .*")), 4000)!!.click(); Thread.sleep(1500); shot("d-widget"); assertEquals(1, s.board.size); button(); Thread.sleep(600); shot("d-with-widget"); stay("a widget came", was)
         Finger(w / 2, h * .8f).to(w / 2, h * .3f, 140).up(); assertTrue("up for all apps", has("app list")); button(); Thread.sleep(600); assertTrue("home again", atHome())
         // the same from Explore, for someone who has a home already
-        fresh(ReadyLooks.ALL[0], 9); val n0 = s.look; list(); tag("Settings").click(); reach("Explore").click(); tag("explore"); reach("open familiar").click(); Thread.sleep(900); shot("d-from-explore"); assertEquals(1, s.look.pins["dock"]); assertTrue(s.unseated.isEmpty()); ui { store.undo() }; assertEquals("undo brings it all back", n0, s.look)
+        fresh(ReadyLooks.ALL[0], 9); val n0 = s.look; list(); tag("Settings").click(); reach("Explore").click(); tag("explore"); reach("open familiar", far = true).click(); Thread.sleep(900); shot("d-from-explore"); assertEquals(1, s.look.pins["dock"]); assertTrue(s.unseated.isEmpty()); ui { store.undo() }; assertEquals("undo brings it all back", n0, s.look)
     }
 }
