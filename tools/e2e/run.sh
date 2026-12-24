@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs on the emulator. walk0 to walk4 are parts of the tests with their pictures; tidy0 to tidy2 are the tidy grid, sizes, fonts, seconds and the guide; day0 to day2 are an ordinary day of leaving and coming home; edge0 to edge2 are the edge lights, the pages that ask first and codes in pictures; rush0 to rush2 are someone in a hurry; update puts this build over older ones and restarts the phone; release is the real (shrunk) build with stops and a monkey.
 # nine0 and nine1 are sizing right on home, apps that show their news, and the familiar start.
+# ten0 and ten1 are two apps made into one, pieces that lie around, and a day turned back.
 # open0 is whether a tap in the shade, on the ring and in Peek opens the app.
 # run.sh <api> <part>
 set -u
@@ -30,7 +31,7 @@ fi
 if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/open/debug/app-open-debug.apk && adb install -r app/build/outputs/apk/androidTest/open/debug/app-open-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0
-case "$2" in day*) C=DayTest; N=3;; tidy*) C=TidyTest; N=3;; nine*) C=NineTest; N=2;; open*) C=OpenTest; N=1;; edge*) C=EdgeTest; N=3; for q in READ_CALENDAR ACCESS_COARSE_LOCATION; do adb shell pm revoke $D android.permission.$q; done;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#aa_longScreenshots,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
+case "$2" in day*) C=DayTest; N=3;; tidy*) C=TidyTest; N=3;; nine*) C=NineTest; N=2;; ten*) C=TenTest; N=2;; open*) C=OpenTest; N=1;; edge*) C=EdgeTest; N=3; for q in READ_CALENDAR ACCESS_COARSE_LOCATION; do adb shell pm revoke $D android.permission.$q; done;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#aa_longScreenshots,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
 # a phone that has just started is busy with itself, and Android 16's sometimes stops as a whole then: wait until it is calm
 S=$(( ${2//[a-z]/} % N )); for i in $(seq 37); do [ "$(adb shell cat /proc/loadavg | cut -d. -f1)" -lt 4 ] && break; sleep 5; done; echo "calm after $((i * 5 - 5)) s: $(adb shell cat /proc/loadavg)"
 ask() { timeout 840 adb shell am instrument -w -e class com.uruj.launcher.$C -e numShards $N -e shardIndex $S $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt; }

@@ -11,6 +11,9 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 - Size and font for every single piece: each app and its name, each widget, the clock. Drag an edge or a corner, as with tiles.
 - **Large apps talk.** Pull an app wide or tall and it shows its latest message, the song that plays or your next events, with buttons to answer, pause or skip. Off until you say yes, for all apps or one by one.
 - Move and resize right on home: the piece follows your finger and the others make room while you drag, in every look.
+- **Two become one.** Hold an app over another and it offers what the pair can do: music and a clock make a sleep timer, a phone and a chat a direct line to one person, a camera and a chat send your newest photo, a calendar and a map take you to your next event. Let go quickly and it's a folder, as always.
+- **Loose pieces.** Let everything on home fall, tilt the phone, throw things about, and tidy up with one press. At rest it uses no sensors and draws nothing.
+- **Turn back the day.** Hold the clock and turn it with a finger: home shows that minute of today, with what waited then, also what you cleared since, and what you had open. Only on your phone, only today, off until you want it.
 - **A familiar start** for anyone who is used to an ordinary home screen: rows, a dock, your own icons and wallpaper.
 - Seven clocks, with seconds and the date inside if you want them. The seconds rest while home is out of sight.
 - A short guide for new users. It can be skipped, and opened again from Settings.

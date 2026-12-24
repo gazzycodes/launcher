@@ -38,8 +38,8 @@ class Fusion(private val c: Context, private val desk: Desk) {
         if (Fuse.Is.CHAT in s && !(kind == ApplicationInfo.CATEGORY_SOCIAL || a.pkg == runCatching { android.provider.Telephony.Sms.getDefaultSmsPackage(c) }.getOrNull() || people(a).any { isPerson(it) })) s -= Fuse.Is.CHAT; return s }
     /** What would come out if [a] were dropped on [b]. Nothing where they can't be put together at all. */
     fun offers(a: String, b: String): List<Fuse.Offer> { val f = desk.seen.folders[b]; if (f != null) return if (f.fuse != null) emptyList() else listOf(Fuse.Offer(Fuse.FOLDER, f.name, "Goes in there too")); val x = desk.app(a) ?: return emptyList(); val y = desk.app(b) ?: return emptyList(); return Fuse.offers(of(x), x.name, of(y), y.name, pairs && x.main && y.main) }
-    /** Android puts two apps side by side for a home screen only from version 12L on. */
-    val pairs get() = Build.VERSION.SDK_INT >= 32
+    /** Android lets a home screen like ours open two apps side by side only on tablets and unfolded phones, from version 12L on. On ordinary phones it just opens one after the other, so there it is never offered. */
+    val pairs get() = Build.VERSION.SDK_INT >= 32 && c.resources.configuration.smallestScreenWidthDp >= 600
 
     // ---- people ----
     /** The conversations an app offers to a home screen. */

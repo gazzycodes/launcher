@@ -118,6 +118,21 @@ An app with a tile of about 112 by 78 dp or more shows a small panel, and a flat
 ### A familiar home
 The first question of all: something new, or what someone is used to. The second is the tidy grid of 5 by 7 with names, the lowest row as a dock without names, the apps' own icons and the phone's own wallpaper. On a first start the two buttons at the bottom are off then, and holding an empty spot opens Move and resize, with widgets and style right there. Explore, the guide and Layout offer the same later, as one step of undo.
 
+### Two apps made into one
+An app held over another for a moment shows what the two can become, before the finger lifts. A quick drop is a folder, as always, and dropping on a folder adds to it. Moving the finger a little to the side picks another offer. The pairs:
+- Something that plays and a clock: a sleep timer of 15, 30, 45 or 60 minutes. The minutes left count on home. A tap starts or stops it. It needs notification access, asked for when it is first used.
+- A phone or a contacts app and a chat: a direct line to one person, from the people that the chat app offers to home screens.
+- A camera and a chat: the newest photo, ready to send in that chat. It asks for access to photos when it is first pressed.
+- A calendar and a map: the way to the place of the next event.
+- Any two apps on a tablet or an unfolded phone from Android 12L on: both open side by side. On ordinary phones Android doesn't let a home screen do that, so it isn't offered.
+"Take apart" puts both back. All of it is one undo.
+
+### Loose pieces
+Off at first. A press in Explore, a gesture of choice, or a shake if that is switched on, lets go of everything on home: it falls, bumps, rolls and settles, tilts with the phone and can be thrown. Every piece still opens with a tap. Tidy up brings everything back, and Undo lets it lie again. The setup never changes. Nothing is drawn once it rests, the sensors listen for 15 seconds after the last movement at most, and leaving home stops both.
+
+### Turning back the day
+Off until switched on. Then holding the clock turns home back: a finger round the clock or along a line of the day goes to any minute of today. Badges, the news on large apps, the list of what waited and what was open are those of that minute. "Now", back and the home button return. It only knows what came after it was switched on. What it keeps, and what it never keeps, is in the privacy policy.
+
 ### Clock
 All seven clocks can show seconds and the date. Only the clock is redrawn each second, and only while home is what you see: not behind another app or page, not with the screen off, not in battery saver.
 
