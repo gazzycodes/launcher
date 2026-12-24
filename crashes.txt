@@ -1,0 +1,60 @@
+E/ActivityManager(  521):   9.6% 1389/com.google.android.gms.persistent: 7.4% user + 2.2% kernel / faults: 15690 minor 29 major
+E/ActivityManager(  521):   7.1% 1757/com.google.android.apps.youtube.music: 5.6% user + 1.4% kernel / faults: 5661 minor 4 major
+E/ActivityManager(  521):   6.6% 1427/com.google.android.gms: 5.6% user + 0.9% kernel / faults: 4768 minor 44 major
+E/ActivityManager(  521):   5.4% 390/android.hardware.graphics.composer3-service.ranchu: 0% user + 5.4% kernel / faults: 5 minor
+E/ActivityManager(  521):   5.1% 1616/com.google.android.as: 4.1% user + 0.9% kernel / faults: 10231 minor 208 major
+E/ActivityManager(  521): 99% TOTAL: 59% user + 39% kernel + 0.9% irq + 0.5% softirq
+E/ActivityManager(  521): CPU usage from 833ms to 1442ms later (2026-12-24 16:50:11.494 to 2026-12-24 16:50:12.102):
+E/ActivityManager(  521):   101% 521/system_server: 77% user + 23% kernel / faults: 2106 minor 3 major
+E/ActivityManager(  521):     27% 527/Signal Catcher: 23% user + 3.8% kernel
+E/ActivityManager(  521):     27% 570/PackageManagerB: 27% user + 0% kernel
+E/ActivityManager(  521):     11% 2815/AnrAuxiliaryTas: 0% user + 11% kernel
+E/ActivityManager(  521):     3.8% 530/HeapTaskDaemon: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 538/android.fg: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 541/android.display: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 542/android.anim: 0% user + 3.8% kernel
+E/ActivityManager(  521):     3.8% 558/bgres-controlle: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 761/ConnectivitySer: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 982/binder:521_9: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 1463/binder:521_B: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 1797/binder:521_F: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 1820/binder:521_12: 3.8% user + 0% kernel
+E/ActivityManager(  521):     3.8% 2076/binder:521_14: 3.8% user + 0% kernel
+E/ActivityManager(  521):    +0% 2954/binder:521_11: 0% user + 0% kernel
+E/ActivityManager(  521):   16% 1774/com.google.android.googlequicksearchbox:search: 12% user + 4.1% kernel / faults: 768 minor 5 major
+E/ActivityManager(  521):     4.1% 1774/earchbox:search: 4.1% user + 0% kernel
+E/ActivityManager(  521):     4.1% 2172/BG Thread #3: 4.1% user + 0% kernel
+E/ActivityManager(  521):     4.1% 2268/EventBus0: 4.1% user + 0% kernel
+E/ActivityManager(  521):    +0% 2952/ThreadPoolForeg: 0% user + 0% kernel
+E/ActivityManager(  521):    +0% 2953/ThreadPoolForeg: 0% user + 0% kernel
+E/ActivityManager(  521):   12% 2449/com.google.android.dialer: 12% user + 0% kernel / faults: 2763 minor
+E/ActivityManager(  521):     8.4% 2496/HeapTaskDaemon: 8.4% user + 0% kernel
+E/ActivityManager(  521):   7.6% 390/android.hardware.graphics.composer3-service.ranchu: 0% user + 7.6% kernel / faults: 3 minor
+E/ActivityManager(  521):     7.6% 390/binder:390_2: 0% user + 7.6% kernel
+E/ActivityManager(  521):   7.7% 402/surfaceflinger: 0% user + 7.7% kernel / faults: 2 minor
+E/ActivityManager(  521):     3.8% 419/RenderEngine: 0% user + 3.8% kernel
+E/ActivityManager(  521):     3.8% 442/RegionSampling: 3.8% user + 0% kernel
+E/ActivityManager(  521):   8.2% 1784/com.google.android.youtube: 0% user + 8.2% kernel / faults: 1073 minor 13 major
+E/ActivityManager(  521):     8.2% 2833/firebase-instal: 4.1% user + 4.1% kernel
+E/ActivityManager(  521):   1.8% 41/kswapd0: 0% user + 1.8% kernel
+E/ActivityManager(  521):   3.8% 335/statsd: 0% user + 3.8% kernel
+E/ActivityManager(  521):   3.9% 833/com.android.systemui: 3.9% user + 0% kernel / faults: 21 minor
+E/ActivityManager(  521):     3.9% 893/SysUiBg: 0% user + 3.9% kernel
+E/ActivityManager(  521):   3.9% 1389/com.google.android.gms.persistent: 3.9% user + 0% kernel / faults: 163 minor
+E/ActivityManager(  521):     3.9% 1389/.gms.persistent: 3.9% user + 0% kernel
+E/ActivityManager(  521):     3.9% 1395/Jit thread pool: 3.9% user + 0% kernel
+E/ActivityManager(  521): 99% TOTAL: 64% user + 33% kernel + 0.9% irq + 0.9% softirq
+E/ActivityManager(  521): Unable to freeze binder for 2144: -11
+--------- beginning of main
+E/ActivityManager(  521): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1046:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  521): java.lang.Throwable
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  521): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  521): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  521): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  521): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  521): Unable to freeze binder for 4177: -11
+E/ActivityManager(  521): Unable to freeze binder for 6034: -11
