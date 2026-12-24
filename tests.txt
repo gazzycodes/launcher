@@ -1,0 +1,43 @@
+
+com.uruj.launcher.TenTest:
+Error in c_rewind(com.uruj.launcher.TenTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.uruj.launcher.TenTest.tunes(TenTest.kt:82)
+	at com.uruj.launcher.TenTest.c_rewind(TenTest.kt:55)
+
+Error in a_fuse(com.uruj.launcher.TenTest):
+java.lang.AssertionError: held on, it is a sleep timer expected:<sleep> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TenTest.a_fuse(TenTest.kt:29)
+.
+Error in b_loose(com.uruj.launcher.TenTest):
+java.lang.AssertionError: "Undo tidying" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.TenTest.b_loose(TenTest.kt:45)
+
+
+Time: 158.379
+There were 3 failures:
+1) c_rewind(com.uruj.launcher.TenTest)
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.uruj.launcher.TenTest.tunes(TenTest.kt:82)
+	at com.uruj.launcher.TenTest.c_rewind(TenTest.kt:55)
+2) a_fuse(com.uruj.launcher.TenTest)
+java.lang.AssertionError: held on, it is a sleep timer expected:<sleep> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TenTest.a_fuse(TenTest.kt:29)
+3) b_loose(com.uruj.launcher.TenTest)
+java.lang.AssertionError: "Undo tidying" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.TenTest.b_loose(TenTest.kt:45)
+
+FAILURES!!!
+Tests run: 4,  Failures: 3
+
+
