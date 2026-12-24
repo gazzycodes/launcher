@@ -1,0 +1,6 @@
+--------- beginning of system
+E/ActivityManager(  555): Unable to freeze binder for 3067: -11
+E/ActivityManager(  555): Unable to freeze binder for 2184: -11
+E/ActivityManager(  555): Unable to freeze binder for 2752: -11
+E/ActivityManager(  555): Unable to freeze binder for 3193: -11
+E/ActivityManager(  555): Unable to freeze binder for 4238: -11
