@@ -1,0 +1,25 @@
+
+com.uruj.launcher.NineTest:
+Error in d_familiar(com.uruj.launcher.NineTest):
+java.lang.AssertionError: "open familiar" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Tidy.reach(TidyTest.kt:29)
+	at com.uruj.launcher.Tidy.reach$default(TidyTest.kt:28)
+	at com.uruj.launcher.NineTest.d_familiar(NineTest.kt:63)
+.
+
+Time: 144.91
+There was 1 failure:
+1) d_familiar(com.uruj.launcher.NineTest)
+java.lang.AssertionError: "open familiar" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Tidy.reach(TidyTest.kt:29)
+	at com.uruj.launcher.Tidy.reach$default(TidyTest.kt:28)
+	at com.uruj.launcher.NineTest.d_familiar(NineTest.kt:63)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
