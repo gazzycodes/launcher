@@ -54,11 +54,11 @@ object Layouts {
      * anything else slides away. [was] is the same home before those pieces grew: what overlapped there, on purpose, still may.
      */
     fun aside(was: Arrangement, now: Arrangement, keys: List<String>, grown: Set<String>, q: Derived, W: Double, H: Double, top: Double, bot: Double, sizes: Map<String, Double> = emptyMap()): Arrangement {
-        class P(val id: String, val a: Box, var b: Box, val still: Boolean, val cuts: Boolean) { val big = id in grown; val from = b }
+        class P(val id: String, val a: Box, var b: Box, val still: Boolean, val cuts: Boolean, val hex: Boolean = false) { val big = id in grown; val from = b }
         fun of(s: Slot) = s.plate?.let { Box(s.x + it.x, s.y + it.y, it.w, it.h) } ?: Box(s.x, s.y, s.w, s.h)
         fun of(w: WidgetSlot) = Box(w.x, w.y, w.w, w.h)
         fun of(c: ClockSlot) = c.panel ?: Box(c.x, c.y, c.w, c.h)
-        val all = now.apps.mapIndexed { i, s -> P(keys.getOrElse(i) { "?$i" }, of(was.apps[i]), of(s).let { b -> sizes[keys.getOrNull(i)]?.let { k -> Box(b.x - b.w * (k - 1) / 2, b.y - b.h * (k - 1) / 2, b.w * k, b.h * k) } ?: b }, s.band || s.plate == null, s.tile) } + now.widgets.mapIndexed { i, w -> P(w.type + w.kind, of(was.widgets[i]), of(w), w.panelText || w.type == "prompt", true) } + (if (now.clock.off) emptyList() else listOf(P("clock", of(was.clock), of(now.clock), false, false)))
+        val all = now.apps.mapIndexed { i, s -> P(keys.getOrElse(i) { "?$i" }, of(was.apps[i]), of(s).let { b -> sizes[keys.getOrNull(i)]?.let { k -> Box(b.x - b.w * (k - 1) / 2, b.y - b.h * (k - 1) / 2, b.w * k, b.h * k) } ?: b }, s.band || s.plate == null, s.tile, s.hex) } + now.widgets.mapIndexed { i, w -> P(w.type + w.kind, of(was.widgets[i]), of(w), w.panelText || w.type == "prompt", true) } + (if (now.clock.off) emptyList() else listOf(P("clock", of(was.clock), of(now.clock), false, false)))
         val inPanel = now.clock.panel != null
         // two that both grew don't lie on each other either: the later one steps aside. And whatever grew stays on the screen
         fun onto(b: Box, x: Double, y: Double) = Box(x.coerceIn(4.0, max(4.0, W - 4 - b.w)), y.coerceIn(min(top, b.y), max(min(top, b.y), H - bot - b.h)), b.w, b.h)
@@ -67,14 +67,17 @@ object Layouts {
             val g = 4.0; o.b = listOf(onto(o.b, f.b.x + f.b.w + g, o.b.y), onto(o.b, f.b.x - o.b.w - g, o.b.y), onto(o.b, o.b.x, f.b.y + f.b.h + g), onto(o.b, o.b.x, f.b.y - o.b.h - g)).filter { b -> min(min(b.x + b.w, f.b.x + f.b.w) - max(b.x, f.b.x), min(b.y + b.h, f.b.y + f.b.h) - max(b.y, f.b.y)) <= .5 }.minByOrNull { abs(it.x - o.b.x) + abs(it.y - o.b.y) } ?: o.b }
         fun deep(a: Box, b: Box) = min(min(a.x + a.w, b.x + b.w) - max(a.x, b.x), min(a.y + a.h, b.y + b.h) - max(a.y, b.y))
         fun may(o: P, f: P) = max(0.0, deep(o.a, f.a)) + .5
+        // sixfold shapes reach into each other above and below. Side by side they don't, so there they get no such leave
+        fun mayX(o: P, f: P) = if (o.hex && f.hex && min(o.a.x + o.a.w, f.a.x + f.a.w) - max(o.a.x, f.a.x) > min(o.a.y + o.a.h, f.a.y + f.a.h) - max(o.a.y, f.a.y)) .5 else may(o, f)
+        fun mayY(o: P, f: P) = if (o.hex && f.hex && min(o.a.x + o.a.w, f.a.x + f.a.w) - max(o.a.x, f.a.x) <= min(o.a.y + o.a.h, f.a.y + f.a.h) - max(o.a.y, f.a.y)) .5 else may(o, f)
         fun skip(o: P, f: P) = o === f || (inPanel && ((o.id == "clock" && f.still) || (f.id == "clock" && o.still)))
         for (o in all) if (!o.big && !o.still && o.cuts) for (f in all) if (f.big && !skip(o, f) && deep(o.b, f.b) > may(o, f)) { val g = 4.0; val b = o.b; val r = f.b
             val left = listOf(Box(r.x + r.w + g, b.y, b.x + b.w - r.x - r.w - g, b.h), Box(b.x, b.y, r.x - g - b.x, b.h), Box(b.x, r.y + r.h + g, b.w, b.y + b.h - r.y - r.h - g), Box(b.x, b.y, b.w, r.y - g - b.y)).filter { it.w >= 40 && it.h >= min(40.0, b.h) && it.w * it.h > b.w * b.h * .4 }.maxByOrNull { it.w * it.h }; if (left != null) o.b = left }
         for (round in 0 until 4) { var calm = true; for (n in 0 until 60) { calm = true
-            for (o in all) if (!o.big && !o.still) for (f in all) { if (skip(o, f)) continue; val x = deep(o.b, f.b) - may(o, f); if (x <= 0) continue; calm = false; val r = f.b; val b = o.b; val share = if (f.big || f.still) 1.0 else .5
+            for (o in all) if (!o.big && !o.still) for (f in all) { if (skip(o, f)) continue; val r = f.b; val b = o.b; if (min(b.x + b.w, r.x + r.w) - max(b.x, r.x) <= mayX(o, f) || min(b.y + b.h, r.y + r.h) - max(b.y, r.y) <= mayY(o, f)) continue; calm = false; val share = if (f.big || f.still) 1.0 else .5
                 val dx = min(b.x + b.w, r.x + r.w) - max(b.x, r.x); val dy = min(b.y + b.h, r.y + r.h) - max(b.y, r.y); val sx = if (b.x + b.w / 2 >= r.x + r.w / 2) 1 else -1; val sy = if (b.y + b.h / 2 >= r.y + r.h / 2) 1 else -1
                 fun to(ax: Double, ay: Double) = Box((b.x + ax).coerceIn(4.0, max(4.0, W - 4 - b.w)), (b.y + ay).coerceIn(top, max(top, H - bot - b.h)), b.w, b.h)
-                val e = min(may(o, f) - .5, min(dx, dy) - .1); val a1 = to(sx * (dx - e + 2) * share, 0.0); val a2 = to(0.0, sy * (dy - e + 2) * share); val m1 = abs(a1.x - b.x); val m2 = abs(a2.y - b.y); val go1 = m1 >= (dx - e) * share - .5; val go2 = m2 >= (dy - e) * share - .5
+                val ex = min(mayX(o, f) - .5, dx - .1); val ey = min(mayY(o, f) - .5, dy - .1); val a1 = to(sx * (dx - ex + 2) * share, 0.0); val a2 = to(0.0, sy * (dy - ey + 2) * share); val m1 = abs(a1.x - b.x); val m2 = abs(a2.y - b.y); val go1 = m1 >= (dx - ex) * share - .5; val go2 = m2 >= (dy - ey) * share - .5
                 o.b = if (go1 && (!go2 || dx <= dy)) a1 else if (go2) a2 else if (n % 2 == 0) to(-sx * (b.w + r.w - dx + 2), 0.0) else to(0.0, -sy * (b.h + r.h - dy + 2)) }
             if (calm) break }
             if (calm) break

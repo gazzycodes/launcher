@@ -14,7 +14,8 @@ import java.util.regex.Pattern
 /** Hands for moving, sizing and choosing single pieces of home. */
 abstract class Tidy : Walk() {
     /** No app on home lies on another. */
-    protected fun apart(why: String) { val a = spots(); for ((k, x) in a) for ((l, y) in a) if (k < l && Rect.intersects(Rect(x).apply { inset(12, 12) }, Rect(y).apply { inset(12, 12) })) wrong += "$why: ${name(k)} at $x lies on ${name(l)} at $y" }
+    /** Honeycomb cells reach into the row above and below them, so there a little of that is right. */
+    protected fun apart(why: String) { val hive = Engine.derive(store.state.value.look).layout == 8; val a = spots(); for ((k, x) in a) for ((l, y) in a) if (k < l && Rect.intersects(Rect(x).apply { inset(12, if (hive) height() / 7 else 12) }, Rect(y).apply { inset(12, if (hive) height() / 7 else 12) })) wrong += "$why: ${name(k)} at $x lies on ${name(l)} at $y" }
     protected val d get() = ctx.resources.displayMetrics.density
     protected fun name(k: String) = store.state.value.let { s -> s.folders[k]?.name ?: s.own[k]?.label ?: app.desk.app(k)!!.name }
     protected fun spot(k: String): Rect? = look(By.desc(Pattern.compile(Pattern.quote(name(k)) + "(, .*)?")).pkg(pkg), 2500)?.visibleBounds
@@ -25,8 +26,8 @@ abstract class Tidy : Walk() {
     protected fun tap(r: Rect) { dev.click(r.centerX(), r.centerY()); Thread.sleep(600) }
     protected fun holdOn(r: Rect) { val f = Finger(r.exactCenterX(), r.exactCenterY()); Thread.sleep(900); f.up() }
     /** Finds something in a sheet that may have to be scrolled, down or along the row that [near] is in. */
-    protected fun reach(t: String, near: String? = null): UiObject2 { val ok = { o: UiObject2 -> o.visibleBounds.let { it.width() > 40 && it.height() > 40 && it.bottom <= h } }; look(By.res(t), 700)?.let { if (ok(it)) return it }
-        repeat(9) { n -> val o = near?.let { look(By.res(it), 400) }; if (o != null) { val y = o.visibleBounds.exactCenterY(); Finger(w * .8f, y).to(w * .3f, y, 350).hold(80).up() } else { val y = h * .9f; Finger(w * .06f, y).to(w * .06f, y - 260, 350).hold(80).up() }; look(By.res(t), 500)?.let { if (ok(it)) return it } }; return tag(t) }
+    protected fun reach(t: String, near: String? = null, far: Boolean = false): UiObject2 { val ok = { o: UiObject2 -> o.visibleBounds.let { it.width() > 40 && it.height() > 40 && it.bottom <= h } }; look(By.res(t), 700)?.let { if (ok(it)) return it }
+        repeat(if (far) 24 else 9) { n -> val o = near?.let { look(By.res(it), 400) }; if (o != null) { val y = o.visibleBounds.exactCenterY(); Finger(w * .8f, y).to(w * .3f, y, 350).hold(80).up() } else { val y = h * .9f; Finger(w * .06f, y).to(w * .06f, if (far) h * .45f else y - 260, 350).hold(80).up() }; look(By.res(t), 500)?.let { if (ok(it)) return it } }; return tag(t) }
     protected fun row(t: String, start: String): UiObject2 { look(By.res(t), 500)?.let { if (it.visibleBounds.width() > 60) return it }; val y = tag(start).visibleBounds.exactCenterY(); repeat(12) { Finger(w * .8f, y).to(w * .4f, y, 350).hold(80).up(); look(By.res(t), 400)?.let { if (it.visibleBounds.width() > 60) return it } }; return tag(t) }
     protected fun fresh(k: Look, n: Int = 10) { ready(k); ui { store.update { s -> s.copy(home = s.home.filter { !it.startsWith(HomeState.GAP) && !it.startsWith(HomeState.FOLDER) }.take(n), folders = emptyMap(), grids = emptyMap(), nudges = emptyMap(), stretch = emptyMap(), trims = emptyMap(), own = emptyMap(), scenes = emptyList(), clockColor = null) } }; Thread.sleep(900); remember() }
     protected val s get() = store.state.value

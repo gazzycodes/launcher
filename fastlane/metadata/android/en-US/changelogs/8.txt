@@ -5,3 +5,4 @@ Own font and text size for each widget and app name, dots included.
 Seconds and the date in the clock.
 A short guide in Settings.
 Fixed a stop during long scrolling screenshots.
+A tap on what is playing, or on a notification, always opens its app.

@@ -215,7 +215,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     /** Moves only the piece under the finger; everything else goes on as it was. */
     private fun follow() { val f = painter.frame ?: return; val id = painter.held ?: return; val a = floated(laid ?: return, f.items); boxes = a.boxes; painter.follow(Frame(f.q, a, f.items, f.now, f.data, f.picks, f.clockColor, f.trims, f.boxes), id); stale = true; invalidate() }
     /** Keeps the phone's back swipe away from the grips while one is on screen. */
-    private fun reserve() { if (Build.VERSION.SDK_INT < 29) return; val h = if (editing && zoom > .99f) hits().find { idOf(it) == picked && sizable(it) } else null; systemGestureExclusionRects = if (h == null) emptyList() else { val g = (30 * d).toInt(); val b = h.box; listOf(Rect(b.right.toInt() - g, b.centerY().toInt() - g, b.right.toInt() + g, b.centerY().toInt() + g), Rect(b.right.toInt() - g, b.bottom.toInt() - g, b.right.toInt() + g, b.bottom.toInt() + g)) } }
+    private fun reserve() { if (Build.VERSION.SDK_INT < 29) return; val h = if (editing && zoom > .9f) hits().find { idOf(it) == picked && sizable(it) } else null; systemGestureExclusionRects = if (h == null) emptyList() else { val g = (30 * d).toInt(); val b = h.box; listOf(Rect(b.right.toInt() - g, b.centerY().toInt() - g, b.right.toInt() + g, b.centerY().toInt() + g), Rect(b.right.toInt() - g, b.bottom.toInt() - g, b.right.toInt() + g, b.bottom.toInt() + g)) } }
     private var trialCells: Map<String, Cell>? = null; private var landing: RectF? = null
     private fun cellBox(c: Cell): RectF { val (w, h) = room(); val q = snap!!.q; return Grid.box(c, w, h, topPad.toDouble(), botPad.toDouble(), q.cols, q.rows).let { px(it.x, it.y, it.w, it.h) } }
     /** Spots with nothing on them. */
@@ -301,6 +301,8 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     }
 
     // ---- screen readers and tests: every piece is a real, named, pressable thing ----
+    /** Whether a piece sits in the lower half, where a card at the bottom would cover it. */
+    fun low(id: String) = hits().find { idOf(it) == id }?.let { it.box.centerY() > height * .5f } == true
     private val zoom get() = (parent as? View)?.scaleX ?: 1f
     private var nodes: List<Hit> = emptyList(); private var focusNode = -1
     private fun rebuildNodes() { nodes = hits(); sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) }

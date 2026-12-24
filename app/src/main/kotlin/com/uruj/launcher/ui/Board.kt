@@ -166,13 +166,16 @@ fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: "Widget"
 
 /** For an app that is large enough: whether it shows its news, and what it asks for the first time. */
 class NewsAsk(val on: Boolean, val first: Boolean, val set: (Boolean) -> Unit, val answer: (Boolean) -> Unit)
+/** Asked once, when an app first gets large enough. It stands clear of that app. */
+@Composable fun NewsCard(news: NewsAsk, modifier: Modifier = Modifier) { val s = LocalSkin.current
+    Column(modifier.fillMaxWidth().padding(12.dp, 8.dp).clip(s.card).background(s.tray).border(s.stroke.coerceAtLeast(1f).dp, s.soft2, s.card).padding(16.dp).testTag("news ask"), Arrangement.spacedBy(10.dp)) { Text("Large enough to talk", size = 18.sp, face = s.display); Text("It can show its latest message, song or event right here. The words stay in memory only.", size = 15.sp, color = s.dim)
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { Pill("Show it", { news.answer(true) }, main = true); Pill("Just the icon", { news.answer(false) }) } } }
 /** What someone can do with the piece they picked, in the room where the buttons of home usually are, so that nothing of home is covered. */
 @Composable fun ArrangeBar(id: String?, can: Boolean, news: NewsAsk?, undo: () -> Unit, remove: () -> Unit, more: () -> Unit, widget: () -> Unit, done: () -> Unit) { val s = LocalSkin.current
     Column(Modifier.fillMaxWidth()) {
-        if (news?.first == true) Column(Modifier.fillMaxWidth().padding(12.dp, 8.dp).clip(s.card).background(s.tray).border(s.stroke.coerceAtLeast(1f).dp, s.soft2, s.card).padding(16.dp).testTag("news ask"), Arrangement.spacedBy(10.dp)) { Text("Large enough to talk", size = 18.sp, face = s.display); Text("It can show its latest message, song or event right here. The words stay in memory only.", size = 15.sp, color = s.dim)
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { Pill("Show it", { news.answer(true) }, main = true); Pill("Just the icon", { news.answer(false) }) } }
-        if (id == null) Text("Tap a piece and pull its edge, or drag it", Modifier.align(Alignment.CenterHorizontally).padding(8.dp).clip(s.button).background(s.tray).padding(14.dp, 7.dp), 14.sp, s.dim)
-        Row(Modifier.fillMaxWidth().background(s.tray, s.sheetTop).navigationBarsPadding().padding(16.dp, 8.dp).testTag("arrange bar"), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        var tip by remember { mutableStateOf(true) }; LaunchedEffect(Unit) { kotlinx.coroutines.delay(4000); tip = false }
+        androidx.compose.animation.AnimatedVisibility(tip && id == null, Modifier.align(Alignment.CenterHorizontally)) { Text("Tap a piece and pull its edge, or drag it", Modifier.padding(8.dp).clip(s.button).background(s.tray).padding(14.dp, 7.dp), 14.sp, s.dim) }
+        Row(Modifier.fillMaxWidth().background(s.tray, s.sheetTop).navigationBarsPadding().padding(16.dp, 6.dp).testTag("arrange bar"), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             Round(Glyphs.UNDO, "Undo", undo, can)
             if (id == null) Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Widget", widget, glyph = Glyphs.PLUS, tag = "Add a widget"); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") } else Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Remove", remove, glyph = Glyphs.CLOSE); if (news != null && !news.first) Pill("News", { news.set(!news.on) }, on = news.on, glyph = Glyphs.BELL, tag = "News on it"); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") }
             Pill("Done", done, main = true)

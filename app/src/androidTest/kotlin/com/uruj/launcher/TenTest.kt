@@ -54,7 +54,7 @@ import java.util.regex.Pattern
         val file = java.io.File(ctx.noBackupFilesDir, "today.jsonl")
         try { if (sdk >= 33) sh("pm grant $them android.permission.POST_NOTIFICATIONS"); sh("cmd notification allow_listener $listener"); tunes(); fresh(ReadyLooks.ALL[2], 8); post("--ez page true"); assertFalse("nothing is written while it is off", file.exists()); post("--ez clear true")
             // switched on from its own page
-            list(); tag("Settings").click(); reach("Explore").click(); tag("explore"); reach("open rewind").click(); tag("rewind page"); Thread.sleep(500); shot("c-page"); tag("Remember today").click(); Thread.sleep(700); assertTrue(s.prefs.rewind); shot("c-page-on"); button(); Thread.sleep(700)
+            list(); tag("Settings").click(); reach("Explore").click(); tag("explore"); reach("open rewind", far = true).click(); tag("rewind page"); Thread.sleep(500); shot("c-page"); tag("Remember today").click(); Thread.sleep(700); assertTrue(s.prefs.rewind); shot("c-page-on"); button(); Thread.sleep(700)
             // a morning, written by hand, and something that comes now
             val day = Diary.today(); val now = System.currentTimeMillis(); val at = { share: Double -> day + ((now - day) * share).toLong() }; val g = byPkg("com.google.android.gm", "com.google.android.calendar", "com.android.settings")!!.pkg
             java.io.FileWriter(file, true).use { w -> for (l in listOf(Rewind.Line("one", at(.2), g, 0, "Early bird", "Breakfast is ready"), Rewind.Line("one", at(.45), gone = true), Rewind.Line("two", at(.5), g, 0, "Asha", "Lunch at one?"), Rewind.Line("two", at(.8), gone = true))) w.write(Rewind.write(l) + "\n") }
