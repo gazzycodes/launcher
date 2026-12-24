@@ -1,0 +1,60 @@
+E/ActivityManager(  517):   40% 2569/com.google.android.tts: 31% user + 9% kernel / faults: 4059 minor 1 major
+E/ActivityManager(  517):     45% 2786/SynthThread: 31% user + 13% kernel
+E/ActivityManager(  517):    +0% 3017/binder:2569_3: 0% user + 0% kernel
+E/ActivityManager(  517):   8% 332/statsd: 5.3% user + 2.6% kernel / faults: 15 minor
+E/ActivityManager(  517):     5.3% 578/statsd.writer: 2.6% user + 2.6% kernel
+E/ActivityManager(  517):   10% 1046/com.android.phone: 6.6% user + 3.3% kernel / faults: 627 minor 2 major
+E/ActivityManager(  517):     3.3% 1063/Signal Catcher: 3.3% user + 0% kernel
+E/ActivityManager(  517):     3.3% 1261/binder:1046_4: 3.3% user + 0% kernel
+E/ActivityManager(  517):    +0% 3015/binder:1046_D: 0% user + 0% kernel
+E/ActivityManager(  517):   1.6% 71/kworker/1:2H-kblockd: 0% user + 1.6% kernel
+E/ActivityManager(  517):   6.7% 1400/com.google.android.gms.persistent: 6.7% user + 0% kernel / faults: 1361 minor 4 major
+E/ActivityManager(  517):     3.3% 1413/binder:1400_3: 3.3% user + 0% kernel
+E/ActivityManager(  517):    +0% 3007/highpool[2]: 0% user + 0% kernel
+E/ActivityManager(  517):    +0% 3008/highpool[2]: 0% user + 0% kernel
+E/ActivityManager(  517):    +0% 3009/highpool[2]: 0% user + 0% kernel
+E/ActivityManager(  517):   8.9% 1750/com.google.android.googlequicksearchbox:search: 4.4% user + 4.4% kernel / faults: 97 minor 7 major
+E/ActivityManager(  517):     4.4% 2663/Blocking Thread: 4.4% user + 0% kernel
+E/ActivityManager(  517):    +0% 3018/EventBus0: 0% user + 0% kernel
+E/ActivityManager(  517):   9% 2373/com.google.android.dialer: 9% user + 0% kernel / faults: 2780 minor
+E/ActivityManager(  517):     9% 2384/HeapTaskDaemon: 9% user + 0% kernel
+E/ActivityManager(  517):   9.1% 2868/com.google.android.documentsui: 4.5% user + 4.5% kernel / faults: 35 minor
+E/ActivityManager(  517):    +0% 3016/AsyncTask #1: 0% user + 0% kernel
+E/ActivityManager(  517):   0.8% 41/kswapd0: 0% user + 0.8% kernel
+E/ActivityManager(  517):   0.9% 131/logd: 0% user + 0.9% kernel / faults: 117 minor
+E/ActivityManager(  517):     0.9% 143/logd.writer: 0% user + 0.9% kernel
+E/ActivityManager(  517):   0.9% 133/lmkd: 0% user + 0.9% kernel
+E/ActivityManager(  517):   0.9% 187/jbd2/dm-40-8: 0% user + 0.9% kernel
+E/ActivityManager(  517):   3.2% 385/android.hardware.graphics.composer3-service.ranchu: 0% user + 3.2% kernel
+E/ActivityManager(  517):     3.2% 385/binder:385_2: 0% user + 3.2% kernel
+E/ActivityManager(  517):   3.2% 453/logcat: 0% user + 3.2% kernel
+E/ActivityManager(  517):   3.3% 1026/com.android.se: 3.3% user + 0% kernel / faults: 542 minor
+E/ActivityManager(  517):   3.3% 1090/com.google.android.apps.nexuslauncher: 0% user + 3.3% kernel / faults: 6 minor
+E/ActivityManager(  517):   3.3% 1449/com.google.android.gms: 3.3% user + 0% kernel / faults: 78 minor 543 major
+E/ActivityManager(  517):     3.3% 2823/highpool[1]: 3.3% user + 0% kernel
+E/ActivityManager(  517):   4.4% 1732/com.google.android.apps.youtube.music: 4.4% user + 0% kernel / faults: 76 minor
+E/ActivityManager(  517):    +0% 3004/binder:1732_4: 0% user + 0% kernel
+E/ActivityManager(  517):   4.4% 1759/com.google.android.youtube: 4.4% user + 0% kernel / faults: 8 minor
+E/ActivityManager(  517):   4.5% 2145/com.google.android.gm: 4.5% user + 0% kernel / faults: 105 minor
+E/ActivityManager(  517):     4.5% 2145/ogle.android.gm: 4.5% user + 0% kernel
+E/ActivityManager(  517):    +0% 3002/BG Thread #3: 0% user + 0% kernel
+E/ActivityManager(  517):    +0% 3003/Lite Thread #1: 0% user + 0% kernel
+E/ActivityManager(  517):    +0% 3012/ogle.android.gm: 0% user + 0% kernel
+E/ActivityManager(  517):   4.5% 2871/com.google.android.webview:webview_service: 0% user + 4.5% kernel / faults: 75 minor
+E/ActivityManager(  517):    +0% 3001/CrAsyncTask #1: 0% user + 0% kernel
+E/ActivityManager(  517):  +0% 2927/com.android.chrome: 0% user + 0% kernel
+E/ActivityManager(  517): 100% TOTAL: 73% user + 26% kernel + 0.4% irq
+E/ActivityManager(  517): Unable to freeze binder for 4063: -11
+--------- beginning of main
+E/ActivityManager(  517): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1047:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  517): java.lang.Throwable
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  517): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  517): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  517): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  517): Unable to freeze binder for 4159: -11
+E/ActivityManager(  517): Unable to freeze binder for 6068: -11
