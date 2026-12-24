@@ -1,0 +1,32 @@
+
+com.uruj.launcher.OpenTest:
+Error in a_everythingOpens(com.uruj.launcher.OpenTest):
+java.lang.AssertionError: 
+home shade, none: "page .*" didn't open, com.uruj.launcher.debug is in front
+over an app, none: "page .*" didn't open, com.uruj.launcher.debug is in front
+a notification : "page .*" didn't open, com.uruj.launcher.debug is in front
+a notification over an app : "page .*" didn't open, com.uruj.launcher.debug is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 165.965
+There were 2 failures:
+1) a_everythingOpens(com.uruj.launcher.OpenTest)
+java.lang.AssertionError: "app Some tunes" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.OpenTest.a_everythingOpens(OpenTest.kt:27)
+2) a_everythingOpens(com.uruj.launcher.OpenTest)
+java.lang.AssertionError: 
+home shade, none: "page .*" didn't open, com.uruj.launcher.debug is in front
+over an app, none: "page .*" didn't open, com.uruj.launcher.debug is in front
+a notification : "page .*" didn't open, com.uruj.launcher.debug is in front
+a notification over an app : "page .*" didn't open, com.uruj.launcher.debug is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
