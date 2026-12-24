@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TidyTest:
+Error in d_widgetsOnTheGrid(com.uruj.launcher.TidyTest):
+java.lang.AssertionError: 
+a widget on the grid: home looks different: 17%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 87.758
+There was 1 failure:
+1) d_widgetsOnTheGrid(com.uruj.launcher.TidyTest)
+java.lang.AssertionError: 
+a widget on the grid: home looks different: 17%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

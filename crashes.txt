@@ -1,0 +1,8 @@
+--------- beginning of system
+E/ActivityManager(  564): Unable to freeze binder for 2385: -11
+E/ActivityManager(  564): Unable to freeze binder for 2985: -11
+E/ActivityManager(  564): Unable to freeze binder for 2643: -11
+E/ActivityManager(  564): startProcessLocked processName:com.google.android.settings.intelligence with non-zero startSeq:59
+E/ActivityManager(  564): startProcessLocked processName:com.google.android.settings.intelligence with non-zero startSeq:60
+E/ActivityManager(  564): Unable to freeze binder for 3206: -11
+E/ActivityManager(  564): Unable to freeze binder for 3904: -11
