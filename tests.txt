@@ -1,0 +1,45 @@
+
+com.uruj.launcher.TidyTest:
+Error in b_grid(com.uruj.launcher.TidyTest):
+java.lang.AssertionError: undo brings the free look back expected:<Look(d=122, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})> but was:<Look(d=121, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TidyTest.b_grid(TidyTest.kt:50)
+
+Error in e_onePiece(com.uruj.launcher.TidyTest):
+java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 2.
+	at kotlin.collections.EmptyList.get(Collections.kt:37)
+	at kotlin.collections.EmptyList.get(Collections.kt:25)
+	at com.uruj.launcher.TidyTest.e_onePiece(TidyTest.kt:77)
+
+Error in c_gridByHand(com.uruj.launcher.TidyTest):
+java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+	at kotlin.collections.EmptyList.get(Collections.kt:37)
+	at kotlin.collections.EmptyList.get(Collections.kt:25)
+	at com.uruj.launcher.TidyTest.c_gridByHand(TidyTest.kt:55)
+
+
+Time: 95.377
+There were 3 failures:
+1) b_grid(com.uruj.launcher.TidyTest)
+java.lang.AssertionError: undo brings the free look back expected:<Look(d=122, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})> but was:<Look(d=121, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TidyTest.b_grid(TidyTest.kt:50)
+2) e_onePiece(com.uruj.launcher.TidyTest)
+java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 2.
+	at kotlin.collections.EmptyList.get(Collections.kt:37)
+	at kotlin.collections.EmptyList.get(Collections.kt:25)
+	at com.uruj.launcher.TidyTest.e_onePiece(TidyTest.kt:77)
+3) c_gridByHand(com.uruj.launcher.TidyTest)
+java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+	at kotlin.collections.EmptyList.get(Collections.kt:37)
+	at kotlin.collections.EmptyList.get(Collections.kt:25)
+	at com.uruj.launcher.TidyTest.c_gridByHand(TidyTest.kt:55)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+
+
