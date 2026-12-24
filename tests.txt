@@ -1,0 +1,42 @@
+
+com.uruj.launcher.OpenTest:
+Error in a_everythingOpens(com.uruj.launcher.OpenTest):
+java.lang.AssertionError: 
+home shade, page: "page opened" didn't open, com.uruj.launcher.debug is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+Error in b_theRingsCard(com.uruj.launcher.OpenTest):
+java.lang.AssertionError: 
+the ring's card, page: "page opened" didn't open, com.uruj.launcher.debug is in front
+the ring's card, note: "page opened" didn't open, com.uruj.launcher.debug is in front
+the ring's card, none: "page .*" didn't open, com.uruj.launcher.debug is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 100.011
+There were 3 failures:
+1) a_everythingOpens(com.uruj.launcher.OpenTest)
+java.lang.AssertionError: the shade is down
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.OpenTest.pullOver(OpenTest.kt:17)
+	at com.uruj.launcher.OpenTest.a_everythingOpens(OpenTest.kt:23)
+2) a_everythingOpens(com.uruj.launcher.OpenTest)
+java.lang.AssertionError: 
+home shade, page: "page opened" didn't open, com.uruj.launcher.debug is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+3) b_theRingsCard(com.uruj.launcher.OpenTest)
+java.lang.AssertionError: 
+the ring's card, page: "page opened" didn't open, com.uruj.launcher.debug is in front
+the ring's card, note: "page opened" didn't open, com.uruj.launcher.debug is in front
+the ring's card, none: "page .*" didn't open, com.uruj.launcher.debug is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 3
+
+
