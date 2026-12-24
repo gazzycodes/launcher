@@ -1,0 +1,8 @@
+
+com.uruj.launcher.NineTest:..
+
+Time: 118.326
+
+OK (2 tests)
+
+
