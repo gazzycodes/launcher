@@ -1,0 +1,17 @@
+--------- beginning of main
+12-24 14:09:57.652 I/TestRunner( 4336): run started: 7 tests
+12-24 14:09:57.652 I/TestRunner( 4336): started: a_firstRun(com.uruj.launcher.TourTest)
+12-24 14:10:20.936 I/TestRunner( 4336): finished: a_firstRun(com.uruj.launcher.TourTest)
+12-24 14:10:21.960 I/TestRunner( 4336): started: d_edit(com.uruj.launcher.TourTest)
+12-24 14:10:45.023 I/TestRunner( 4336): finished: d_edit(com.uruj.launcher.TourTest)
+12-24 14:10:46.105 I/TestRunner( 4336): started: m_overOtherApps(com.uruj.launcher.TourTest)
+12-24 14:11:54.044 I/TestRunner( 4336): finished: m_overOtherApps(com.uruj.launcher.TourTest)
+12-24 14:11:55.356 I/TestRunner( 4336): started: q_widgets(com.uruj.launcher.TourTest)
+12-24 14:12:39.434 I/TestRunner( 4336): finished: q_widgets(com.uruj.launcher.TourTest)
+12-24 14:12:40.183 I/TestRunner( 4336): started: r_badgesAndPages(com.uruj.launcher.TourTest)
+12-24 14:13:09.757 I/TestRunner( 4336): finished: r_badgesAndPages(com.uruj.launcher.TourTest)
+12-24 14:13:10.713 I/TestRunner( 4336): started: s_shade(com.uruj.launcher.TourTest)
+12-24 14:14:48.006 I/TestRunner( 4336): finished: s_shade(com.uruj.launcher.TourTest)
+12-24 14:14:48.639 I/TestRunner( 4336): started: z_pieces(com.uruj.launcher.TourTest)
+12-24 14:15:59.587 I/TestRunner( 4336): finished: z_pieces(com.uruj.launcher.TourTest)
+12-24 14:16:00.632 I/TestRunner( 4336): run finished: 7 tests, 0 failed, 0 ignored
