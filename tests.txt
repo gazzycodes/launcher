@@ -1,0 +1,8 @@
+
+com.uruj.launcher.DayTest:...
+
+Time: 331.947
+
+OK (3 tests)
+
+
