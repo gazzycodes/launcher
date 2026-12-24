@@ -1,0 +1,16 @@
+--------- beginning of system
+E/ActivityManager(  522): Unable to freeze binder for 2606: -11
+E/ActivityManager(  522): Unable to freeze binder for 3927: -11
+--------- beginning of main
+E/ActivityManager(  522): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1053:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  522): java.lang.Throwable
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  522): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  522): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  522): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  522): Unable to freeze binder for 4027: -11
+E/ActivityManager(  522): Unable to freeze binder for 5887: -11
