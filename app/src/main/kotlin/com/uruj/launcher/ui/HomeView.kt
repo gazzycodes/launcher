@@ -121,6 +121,8 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private fun bin(c: Canvas, q: Derived) { if (dragging == null) return; val b = binBox; val fill = if (over) q.accent else q.ink; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or fill; val z = min(q.shape.r.toFloat(), .5f) * b.height(); c.drawRoundRect(b, z, z, ep); ep.color = (0xff shl 24) or Engine.textOn(fill, q); ep.textSize = 16 * d; ep.typeface = Typeface.DEFAULT_BOLD; ep.textAlign = Paint.Align.CENTER; val m = ep.fontMetrics; c.drawText("Take off home", b.centerX(), b.centerY() - (m.ascent + m.descent) / 2, ep) }
     // one app held over another: what would come out, one after the other for as long as the finger stays
     private var over2: String? = null; private var choice: List<Fuse.Offer> = emptyList(); private var chosen = 0
+    /** What would come out if the finger lifted now. */
+    val offered: String? get() = if (over2 == null) null else choice.getOrNull(chosen)?.kind
     private val nextChoice: Runnable = Runnable { if (over2 != null && choice.size > 1) { chosen = (chosen + 1) % choice.size; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); announceForAccessibility(choice[chosen].name); invalidate(); again() } }
     private fun again() { postDelayed(nextChoice, 1100) }
     /** Says what [on] would become, or that it can't, and then it is only a place like any other. */
