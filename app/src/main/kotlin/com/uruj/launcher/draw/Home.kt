@@ -49,6 +49,11 @@ class HomePainter(val pen: Pen) {
     var lift: String? = null; var liftX = 0f; var liftY = 0f
     /** Pieces that lie around: how far each is from its place, and how far it has turned. */
     var loose: Map<String, FloatArray>? = null
+    /** What of an app would fall: its shape, or in a look of words the word itself with its symbol. Nothing for a stripe across the whole screen. */
+    fun solid(q: Derived, i: Item, s: Slot): android.graphics.RectF? { if (s.band) return null; s.plate?.let { return android.graphics.RectF(it.x.toFloat(), it.y.toFloat(), (it.x + it.w).toFloat(), (it.y + it.h).toFloat()) }; val n = s.name ?: return null; val f = n.size.toFloat() * (i.text ?: 32) / 32; val w = min(pen.width(called(q, i), face(q, i, n.big), f), n.w.toFloat()); val x = if (n.align == 'e') n.x.toFloat() - w else if (n.align == 'm') n.x.toFloat() - w / 2 else n.x.toFloat(); val y = n.y.toFloat() + f * .6f
+        val r = android.graphics.RectF(x, y - f * .5f, x + w, y + f * .5f); s.glyph?.let { g -> r.union(g.x.toFloat(), g.y.toFloat(), (g.x + g.w).toFloat(), (g.y + g.h).toFloat()) }; return r }
+    private fun called(q: Derived, i: Item) = if (q.layout == 10) i.name.lowercase() else i.name
+    private fun face(q: Derived, i: Item, big: Boolean): android.graphics.Typeface { val own = i.face?.let { Engine.FACES.getOrNull(it) }; return if (own != null) pen.type.face(own.name, if (big) own.weight else own.small) else if (big) pen.display(q) else pen.words(q) }
     /** The app under the dragged one, about to become a folder. */
     var over: String? = null
     private fun lerp(a: Float, b: Float, t: Float) = a + (b - a) * t
@@ -151,7 +156,7 @@ class HomePainter(val pen: Pen) {
     private fun item(q: Derived, v: Vis, t: Float, u: Float) {
         val a = ease(v, AL, u).coerceIn(0f, 1f); if (a <= .01f) return; val up = v.item.key == lift; val far = loose?.get(v.item.key); val x = ease(v, X, t) + (if (up) liftX else 0f) + (far?.get(0) ?: 0f); val y = ease(v, Y, t) + (if (up) liftY else 0f) + (far?.get(1) ?: 0f); val c = pen.c; c.save(); c.translate(x, y); if (up || v.item.key == over) c.scale(1.12f, 1.12f, v.b[W] / 2, v.b[H] / 2); pen.alpha = a; val i = v.item
         fun col(k: Int) = if (u >= 1) v.cb[k] else mix(v.ca[k], v.cb[k], u.toDouble())
-        val px = ease(v, PX, t); val py = ease(v, PY, t); val pw = max(1f, ease(v, PW, t)); val ph = max(1f, ease(v, PH, t)); if (far != null) c.rotate(Math.toDegrees(far[2].toDouble()).toFloat(), px + pw / 2, py + ph / 2)
+        val px = ease(v, PX, t); val py = ease(v, PY, t); val pw = max(1f, ease(v, PW, t)); val ph = max(1f, ease(v, PH, t)); if (far != null) { val r = if (v.slot.plate == null) solid(q, i, v.slot) else null; c.rotate(Math.toDegrees(far[2].toDouble()).toFloat(), r?.centerX() ?: (px + pw / 2), r?.centerY() ?: (py + ph / 2)) }
         val pa = ease(v, PA, u); val la = ease(v, LA, u); val full = ease(v, FULL, u); z.reset(); Outline.add(z, px, py, pw, ph, ease(v, RX, t).coerceIn(0f, pw / 2), ease(v, RY, t).coerceIn(0f, ph / 2), ease(v, RC, u), ease(v, RR, u))
         if (pa > 0) { pen.alpha = a * pa; pen.path(z, col(0)) }; if (la > 0 && pa + la > 0) { pen.alpha = a * la; pen.pathLine(z, col(1), 1.4f, if (i.gap || i.away) dashes else null) }
         val gs = ease(v, GS, t); val ga = ease(v, GA, u); pen.alpha = a * ga
@@ -175,10 +180,10 @@ class HomePainter(val pen: Pen) {
             badge(q, i.badge, dx, dy, rr, if (v.slot.band) null else q.bg, col(0))
         }
         if (i.resting && !i.frozen && onIcon && !v.slot.band) { pen.alpha = a; val r = (gs * .2f).coerceIn(5.5f, 8.5f); val dx = if (bare) ease(v, GX, t) + gs + r * .3f else if (v.slot.hex) px + pw * .82f else if (v.slot.tile) px + pw - 13f else px + pw - ease(v, RX, t) * .293f - r * .2f; val dy = if (bare) ease(v, GY, t) + gs else if (v.slot.hex) py + ph * .8f else if (v.slot.tile) (if (i.badge == null) py + 13f else py + 30f) else py + ph - ease(v, RY, t) * .293f - r * .2f; moon(q, dx, dy, r) }
-        val na = ease(v, NA, u) * (if (far == null || v.slot.name?.inside == true) 1f else (1 - hypot(far[0], far[1]) / 24f).coerceIn(0f, 1f)); if (na > 0) { pen.alpha = a * na; val s = v.slot.name; val big = s?.big == true; val name = if (q.layout == 10) i.name.lowercase() else i.name; val own = i.face?.let { Engine.FACES.getOrNull(it) }; val face = if (own != null) pen.type.face(own.name, if (big) own.weight else own.small) else if (big) pen.display(q) else pen.words(q); val max = s?.w?.toFloat() ?: 90f; val nx = ease(v, NX, t); val ny = ease(v, NY, t); val ns = ease(v, NS, t); pen.label(name, nx, ny, ns, col(3), s?.align ?: 'm', face, max)
+        val na = ease(v, NA, u) * (if (up && over != null) 0f else if (far == null || v.slot.name?.inside == true || v.slot.plate == null) 1f else (1 - hypot(far[0], far[1]) / 24f).coerceIn(0f, 1f)); if (na > 0) { pen.alpha = a * na; val s = v.slot.name; val big = s?.big == true; val name = called(q, i); val face = face(q, i, big); val max = s?.w?.toFloat() ?: 90f; val nx = ease(v, NX, t); val ny = ease(v, NY, t); val ns = ease(v, NS, t); pen.label(name, nx, ny, ns, col(3), s?.align ?: 'm', face, max)
             if (i.badge != null && !onIcon && s != null) { val tw = pen.width(name, face, ns).coerceAtMost(max); val r = if (i.badge.isEmpty()) 4f else 7.5f; badge(q, i.badge, if (s.align == 'e') nx - tw - r - 8 else nx + tw + r + 8, ny + ns * .6f, r, null, q.bg) } }
         if (i.news != null && v.slot.grow > 0 || v.was != null && u < .5f) { c.save(); if (u < 1f) c.clipPath(z); val w = v.was; if (w != null && u < .5f) say(q, w.first, w.second, i, a * (1 - u * 2), col(0), col(2)) else if (i.news != null && v.slot.grow > 0 && !v.going) say(q, i.news, v.slot, i, if (w != null || u < 1f && v.a[AL] < .5f) a * (u * 2 - 1).coerceAtLeast(0f) else a, col(0), col(2)); c.restore() }
-        val meta = v.slot.meta; if (meta != null && !v.going && i.meta.isNotEmpty()) { pen.alpha = a * u; pen.label(i.meta, meta.x.toFloat(), meta.y.toFloat(), meta.size.toFloat(), if ((i.used ?: 0f) > .6f) q.accent else q.muted, 'e', pen.words(q), meta.w.toFloat()) }
+        val meta = v.slot.meta; if (meta != null && far == null && !v.going && i.meta.isNotEmpty()) { pen.alpha = a * u; pen.label(i.meta, meta.x.toFloat(), meta.y.toFloat(), meta.size.toFloat(), if ((i.used ?: 0f) > .6f) q.accent else q.muted, 'e', pen.words(q), meta.w.toFloat()) }
         c.restore()
     }
     private fun say(q: Derived, n: News, s: Slot, i: Item, a: Float, back: Int, ink: Int) { val r = Grow.room(s.w, s.h, q.textSize * (i.text ?: 32) / 32, n.kind, n.acts.size, n.cover != null) ?: return; pen.alpha = a; val own = i.face?.let { Engine.FACES.getOrNull(it) }; val p = q.pair()

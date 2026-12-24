@@ -33,13 +33,11 @@ class Fusion(private val c: Context, private val desk: Desk) {
         val music = runCatching { pm.queryIntentServices(Intent("android.media.browse.MediaBrowserService"), 0).map { it.serviceInfo.packageName }.toSet() }.getOrDefault(emptySet()); val text = who(Intent(Intent.ACTION_SEND).setType("text/plain")); val sms = runCatching { android.provider.Telephony.Sms.getDefaultSmsPackage(c) }.getOrNull(); val cam = who(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
         return mapOf(Fuse.Is.MUSIC to music, Fuse.Is.CLOCK to who(Intent(AlarmClock.ACTION_SHOW_ALARMS)) + who(Intent(AlarmClock.ACTION_SET_TIMER)), Fuse.Is.CHAT to text, Fuse.Is.PHONE to who(Intent(Intent.ACTION_DIAL)) + who(Intent(Intent.ACTION_VIEW, Uri.parse("content://contacts/people"))), Fuse.Is.CAMERA to cam, Fuse.Is.CALENDAR to desk.phone.calendars, Fuse.Is.MAPS to who(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=home")))).also { known = Known(now, it) } }
     fun traits(a: App) = of(a)
-    private fun of(a: App): Set<Fuse.Is> { val k = known(); val s = k.filterValues { a.pkg in it }.keys.toMutableSet(); val kind = runCatching { pm.getApplicationInfo(a.pkg, 0).category }.getOrDefault(-1); if (kind == ApplicationInfo.CATEGORY_AUDIO || desk.playing?.pkg == a.pkg) s += Fuse.Is.MUSIC
+    private fun of(a: App): Set<Fuse.Is> { val k = known(); val s = k.filterValues { a.pkg in it }.keys.toMutableSet(); val kind = runCatching { pm.getApplicationInfo(a.pkg, 0).category }.getOrDefault(-1); if (kind == ApplicationInfo.CATEGORY_AUDIO || Playing.now(c)?.pkg == a.pkg) s += Fuse.Is.MUSIC
         // many apps take text. A chat is one that is about people, or that has people to write to
         if (Fuse.Is.CHAT in s && !(kind == ApplicationInfo.CATEGORY_SOCIAL || a.pkg == runCatching { android.provider.Telephony.Sms.getDefaultSmsPackage(c) }.getOrNull() || people(a).any { isPerson(it) })) s -= Fuse.Is.CHAT; return s }
     /** What would come out if [a] were dropped on [b]. Nothing where they can't be put together at all. */
-    fun offers(a: String, b: String): List<Fuse.Offer> { val f = desk.seen.folders[b]; if (f != null) return if (f.fuse != null) emptyList() else listOf(Fuse.Offer(Fuse.FOLDER, f.name, "Goes in there too")); val x = desk.app(a) ?: return emptyList(); val y = desk.app(b) ?: return emptyList(); return Fuse.offers(of(x), x.name, of(y), y.name, pairs && x.main && y.main) }
-    /** Android lets a home screen like ours open two apps side by side only on tablets and unfolded phones, from version 12L on. On ordinary phones it just opens one after the other, so there it is never offered. */
-    val pairs get() = Build.VERSION.SDK_INT >= 32 && c.resources.configuration.smallestScreenWidthDp >= 600
+    fun offers(a: String, b: String): List<Fuse.Offer> { val f = desk.seen.folders[b]; if (f != null) return if (f.fuse != null) emptyList() else listOf(Fuse.Offer(Fuse.FOLDER, f.name, "Goes in there too")); val x = desk.app(a) ?: return emptyList(); val y = desk.app(b) ?: return emptyList(); return Fuse.offers(of(x), x.name, of(y), y.name) }
 
     // ---- people ----
     /** The conversations an app offers to a home screen. */
@@ -50,9 +48,6 @@ class Fusion(private val c: Context, private val desk: Desk) {
     fun keep() { runCatching { val la = c.service(LauncherApps::class.java); if (!la.hasShortcutHostPermission()) return; val s = desk.store.state.value; for ((pkg, l) in s.folders.values.filter { it.fuse == Fuse.PERSON }.mapNotNull { f -> f.apps.mapNotNull { desk.app(it) }.firstOrNull { a -> people(a).any { it.id == f.with } }?.let { it to f.with!! } }.groupBy({ it.first }, { it.second })) la.pinShortcuts(pkg.pkg, l.distinct(), pkg.user) } }
 
     // ---- using them ----
-    fun pair(a: App, b: App, from: android.app.Activity): Boolean = runCatching {
-        fun go(x: App) = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(x.component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        from.startActivity(go(a)); from.startActivity(go(b).addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT), ActivityOptions.makeBasic().toBundle()); true }.getOrDefault(false)
     fun way(): Boolean? { val (t, at) = desk.phone.place() ?: return null; return desk.apps.start(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(at))).putExtra("title", t)) }
     fun hand(chat: App, photo: Uri): Boolean = runCatching { c.startActivity(Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, photo).setPackage(chat.pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = ClipData.newRawUri("", photo) }); true }.getOrDefault(false)
 }

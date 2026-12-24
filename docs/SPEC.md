@@ -124,7 +124,7 @@ An app held over another for a moment shows what the two can become, before the 
 - A phone or a contacts app and a chat: a direct line to one person, from the people that the chat app offers to home screens.
 - A camera and a chat: the camera app takes a photo, and it lands in that chat, ready to send. It needs no access to photos.
 - A calendar and a map: the way to the place of the next event.
-- Any two apps on a tablet or an unfolded phone from Android 12L on: both open side by side. On ordinary phones Android doesn't let a home screen do that, so it isn't offered.
+Two apps side by side is not among them: Android opened only one after the other when a home screen asked for that, on 12, 14, 15 and 16, on a large screen too.
 "Take apart" puts both back. All of it is one undo.
 
 ### Loose pieces

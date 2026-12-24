@@ -191,7 +191,6 @@ class MainActivity : ComponentActivity() {
     private fun use(key: String, f: Folder) { val l = f.apps.mapNotNull { desk.app(it) }; when (f.fuse) {
         Fuse.SLEEP -> if ("alerts" in missing()) allow("alerts") else if (Sleep.left() > 0) { Sleep.stop(); say("The sleep timer is off.") } else { val m = f.with?.toIntOrNull() ?: 30; Sleep.start(this, m); say("Music stops in $m minutes. Tap again to stop the timer.") }
         Fuse.PERSON -> { val p = l.firstNotNullOfOrNull { a -> desk.fusion.people(a).firstOrNull { it.id == f.with } }; if (p == null || !desk.apps.openShortcut(p, null)) { say("That conversation isn't there any more."); l.firstOrNull()?.let { open(it.key) } } }
-        Fuse.PAIR -> if (l.size < 2 || !desk.fusion.pair(l[0], l[1], this)) say("Android didn't open both.")
         Fuse.WAY -> if ("calendar" in missing()) allow("calendar") else if (desk.fusion.way() == null) say("No event in the next 7 days has a place.")
         Fuse.SNAP -> { snapFor = key; away = true; runCatching { getSnap.launch(FileProvider.getUriForFile(this, "$packageName.files", snapFile())) }.onFailure { away = false; say("No camera app answered.") } } } }
     private var snapFor: String? = null; private fun snapFile() = File(File(cacheDir, "share").apply { mkdirs() }, "snap.jpg")
