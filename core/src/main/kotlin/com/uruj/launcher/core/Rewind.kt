@@ -26,7 +26,7 @@ class Rewind(lines: List<Line>) {
         fun write(l: Line): String = json.encodeToString(l)
         /** Lines that were cut off when the phone stopped in the middle of writing are left out. */
         fun read(text: String, since: Long): Rewind = Rewind(text.lineSequence().filter { it.isNotBlank() }.mapNotNull { runCatching { json.decodeFromString<Line>(it) }.getOrNull() }.filter { it.t >= since }.toList())
-        private val DIGITS = Regex("(?<![\\d.,:/+-])(\\d[ -]?){3,7}\\d(?![\\d.,:/-]*\\d)"); private val ABOUT = Regex("(?i)\\b(code|otp|pin|password|passcode|verif\\w*|one[- ]time|2fa|cvv|kod|código|codice)\\b")
+        private val DIGITS = Regex("(?<![\\d.,/+-])(?<!\\d:)(\\d[ -]?){3,7}\\d(?![\\d.,:/-]*\\d)"); private val ABOUT = Regex("(?i)\\b(code|otp|pin|password|passcode|verif\\w*|one[- ]time|2fa|cvv|kod|código|codice)\\b")
         /** Sign-in codes are for one moment only and are never kept. */
         fun safe(t: String): String = if (ABOUT.containsMatchIn(t) && DIGITS.containsMatchIn(t)) DIGITS.replace(t, "••••") else t
         /** Which minute a finger that turned by [turn] rounds has reached: one round is one hour. */

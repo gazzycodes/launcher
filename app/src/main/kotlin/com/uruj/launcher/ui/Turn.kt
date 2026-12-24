@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -42,7 +43,7 @@ class Then(val clock: String, val ago: String, val waited: List<Row>, val apps: 
     Column(Modifier.fillMaxWidth().clip(s.sheetTop).background(s.tray).navigationBarsPadding().padding(bottom = 8.dp).testTag("rewind")) {
         Head(t.clock) { Text(t.ago, size = 15.sp, color = s.dim, lines = 1); Pill("Now", now, main = true); Round(Glyphs.GEAR, "Rewind settings", more) }
         // the whole day so far, taller where more came in
-        Canvas(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(54.dp).testTag("day line").semantics { contentDescription = "Today until now, showing ${t.clock}" }.pointerInput(Unit) { awaitEachGesture { val d = awaitFirstDown(); val at = { x: Float -> go((x / size.width * end).roundToInt().coerceIn(0, end)) }; at(d.position.x); d.consume(); while (true) { val e = awaitPointerEvent(); val c = e.changes.firstOrNull() ?: break; if (!c.pressed) break; at(c.position.x); c.consume() } } }) {
+        Canvas(Modifier.fillMaxWidth().systemGestureExclusion().padding(horizontal = 16.dp).height(54.dp).testTag("day line").semantics { contentDescription = "Today until now, showing ${t.clock}" }.pointerInput(Unit) { awaitEachGesture { val d = awaitFirstDown(); val at = { x: Float -> go((x / size.width * end).roundToInt().coerceIn(0, end)) }; at(d.position.x); d.consume(); while (true) { val e = awaitPointerEvent(); val c = e.changes.firstOrNull() ?: break; if (!c.pressed) break; at(c.position.x); c.consume() } } }) {
             val n = bars.size; val w = size.width / n; val top = bars.maxOrNull()?.coerceAtLeast(1) ?: 1; val x = size.width * minute / most.coerceAtLeast(1); bars.forEachIndexed { i, b -> val h = (.12f + .78f * b / top) * size.height; drawRoundRect(if ((i + .5f) * w <= x) s.pop else s.soft2, Offset(i * w + w * .16f, size.height - h), Size(w * .68f, h), CornerRadius(w * .3f)) }; drawRoundRect(s.ink, Offset((x - 1.5.dp.toPx()).coerceIn(0f, size.width - 3.dp.toPx()), 0f), Size(3.dp.toPx(), size.height), CornerRadius(2.dp.toPx())) }
         // always as tall, so home above it keeps its size while the clock turns
         Column(Modifier.fillMaxWidth().height(270.dp)) {
