@@ -1,0 +1,9 @@
+--------- beginning of main
+12-24 12:55:27.202 I/TestRunner( 5892): run started: 3 tests
+12-24 12:55:27.203 I/TestRunner( 5892): started: c_dialsUndoShuffle(com.uruj.launcher.TourTest)
+12-24 12:55:43.637 I/TestRunner( 5892): finished: c_dialsUndoShuffle(com.uruj.launcher.TourTest)
+12-24 12:55:45.682 I/TestRunner( 5892): started: i_settings(com.uruj.launcher.TourTest)
+12-24 12:56:16.695 I/TestRunner( 5892): finished: i_settings(com.uruj.launcher.TourTest)
+12-24 12:56:18.746 I/TestRunner( 5892): started: j_keepsItsSetup(com.uruj.launcher.TourTest)
+12-24 12:56:25.126 I/TestRunner( 5892): finished: j_keepsItsSetup(com.uruj.launcher.TourTest)
+12-24 12:56:27.170 I/TestRunner( 5892): run finished: 3 tests, 0 failed, 0 ignored
