@@ -1,0 +1,60 @@
+E/ActivityManager(  517):   1.5% 24/kworker/1:0-events: 0% user + 1.5% kernel
+E/ActivityManager(  517):   1.7% 423/adbd: 0% user + 1.7% kernel / faults: 1893 minor
+E/ActivityManager(  517):     0.8% 448/adbd: 0% user + 0.8% kernel
+E/ActivityManager(  517):   2.3% 1673/com.google.process.gservices: 1.1% user + 1.1% kernel / faults: 13 minor
+E/ActivityManager(  517):    +0% 3015/binder:1673_7: 0% user + 0% kernel
+E/ActivityManager(  517):   2.8% 1757/com.google.android.apps.youtube.music: 2.8% user + 0% kernel / faults: 733 minor
+E/ActivityManager(  517):     1.4% 1814/HeapTaskDaemon: 1.4% user + 0% kernel
+E/ActivityManager(  517):    +0% 3003/ThreadPoolForeg: 0% user + 0% kernel
+E/ActivityManager(  517):    +0% 3004/ThreadPoolForeg: 0% user + 0% kernel
+E/ActivityManager(  517):   7.2% 1860/com.google.android.googlequicksearchbox:search: 3.6% user + 3.6% kernel / faults: 277 minor
+E/ActivityManager(  517):     3.6% 1947/Jit thread pool: 0% user + 3.6% kernel
+E/ActivityManager(  517):   0.6% 1/init: 0% user + 0.6% kernel
+E/ActivityManager(  517):   0.7% 23/ksoftirqd/1: 0% user + 0.7% kernel
+E/ActivityManager(  517):   0.8% 186/jbd2/dm-40-8: 0% user + 0.8% kernel
+E/ActivityManager(  517):   0.8% 201/kworker/1:2H-kblockd: 0% user + 0.8% kernel
+E/ActivityManager(  517):   0.8% 374/android.hardware.sensors-service.multihal: 0% user + 0.8% kernel
+E/ActivityManager(  517):     0.8% 380/android.hardwar: 0% user + 0.8% kernel
+E/ActivityManager(  517):   0.8% 395/audioserver: 0% user + 0.8% kernel
+E/ActivityManager(  517):   0.9% 756/kworker/u4:3-phy1: 0% user + 0.9% kernel
+E/ActivityManager(  517):   0.9% 842/com.google.android.permissioncontroller: 0.9% user + 0% kernel / faults: 52 minor
+E/ActivityManager(  517):   1.1% 1582/com.google.android.inputmethod.latin: 1.1% user + 0% kernel / faults: 85 minor
+E/ActivityManager(  517):    +0% 2997/OkHttp Connecti: 0% user + 0% kernel
+E/ActivityManager(  517):   1.1% 1606/com.google.android.apps.wellbeing: 1.1% user + 0% kernel / faults: 91 minor
+E/ActivityManager(  517):  +0% 2959/abb: 0% user + 0% kernel
+E/ActivityManager(  517):  +0% 2981/zygote64: 0% user + 0% kernel
+E/ActivityManager(  517): 100% TOTAL: 46% user + 52% kernel + 1.4% irq + 0.3% softirq
+E/ActivityManager(  517): Unable to freeze binder for 2578: -11
+--------- beginning of main
+E/ActivityManager(  517): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1054:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  517): java.lang.Throwable
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  517): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  517): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  517): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  517): Unable to freeze binder for 4232: -11
+E/ActivityManager(  517): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 5670:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  517): java.lang.Throwable
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  517): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  517): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  517): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  517): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 5670:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  517): java.lang.Throwable
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  517): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  517): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  517): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  517): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  517): Unable to freeze binder for 6091: -11
