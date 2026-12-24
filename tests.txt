@@ -1,0 +1,23 @@
+
+com.uruj.launcher.TourTest:......
+Error in y_explore(com.uruj.launcher.TourTest):
+java.lang.AssertionError: "flip edge" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.down(TourTest.kt:250)
+	at com.uruj.launcher.TourTest.y_explore(TourTest.kt:254)
+
+
+Time: 370.087
+There was 1 failure:
+1) y_explore(com.uruj.launcher.TourTest)
+java.lang.AssertionError: "flip edge" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.down(TourTest.kt:250)
+	at com.uruj.launcher.TourTest.y_explore(TourTest.kt:254)
+
+FAILURES!!!
+Tests run: 7,  Failures: 1
+
+
