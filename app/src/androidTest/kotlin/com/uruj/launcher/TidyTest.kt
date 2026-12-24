@@ -66,11 +66,21 @@ import java.util.regex.Pattern
     }
     @Test fun d_widgetsOnTheGrid() {
         fresh(ReadyLooks.ALL[0].pin("layout", Grid.LAYOUT), 8); val was = spots(); edit(); reach("Add a widget to home").click(); row("own Battery", "own Clock").click(); Thread.sleep(1200); shot("d-added"); val id = s.board.single().id; val key = Grid.board(id); assertTrue("it has a spot", key in s.cells); assertTrue("ready to resize", has("Size")); val b = tag("widget Battery").visibleBounds; val c0 = s.cells.getValue(key); corner(b, b.width() * .5f, b.height() * 1.0f); shot("d-larger"); assertTrue("larger: $c0 to ${s.cells[key]}", s.cells.getValue(key).let { it.w > c0.w || it.h > c0.h })
-        tag("Text").click(); row("font Doto", "font auto").click(); Thread.sleep(500); shot("d-font"); assertEquals(11, s.trims[key]?.font); done(); stay("a widget came", was.filterKeys { s.cells[it] != null && !s.cells.getValue(it).hits(s.cells.getValue(key)) }.filterKeys { k -> true }); val r = tag("widget Battery").visibleBounds
+        tag("Text").click(); row("font Doto", "font auto").click(); Thread.sleep(500); shot("d-font"); assertEquals(11, s.trims[key]?.font); done(); stay("a widget came", was.filterKeys { s.cells[it] != null && !s.cells.getValue(it).hits(s.cells.getValue(key)) }.filterKeys { k -> true }); remember(); val r = tag("widget Battery").visibleBounds
         val f = Finger(r.exactCenterX(), r.exactCenterY()); Thread.sleep(900); f.up(); assertTrue("holding it opens its page", has("Size")); done(); Finger(r.exactCenterX(), r.exactCenterY()).to(r.exactCenterX(), r.exactCenterY() - h * .3f, 140).up(); assertTrue("a swipe that starts on it still opens the apps", has("app list")); button(); clean("a widget on the grid")
         // one that another app draws, taken away and brought back
         val host = com.uruj.launcher.ui.Host(app); val pick = host.choices().filter { it.info.configure == null && it.info.provider.packageName != pkg }.let { l -> l.firstOrNull { it.app == "Clock" || it.name.contains("clock", true) } ?: l.first() }; edit(); reach("Add a widget to home").click(); tag("Find a widget").text = pick.name; Thread.sleep(1500); tag(pick.name).click(); Thread.sleep(2500); shot("d-theirs"); assertEquals(2, s.board.size); val t = s.board.last().id; assertTrue(Grid.board(t) in s.cells); done(); shot("d-both")
         ui { store.change { x -> x.copy(board = x.board.filter { it.id != t }) } }; Thread.sleep(600); assertFalse(Grid.board(t) in s.cells); ui { store.undo() }; Thread.sleep(1200); shot("d-undone"); assertTrue("undo brings the widget back", Grid.board(t) in s.cells); assertNull(look(By.text("This widget's app is gone or updating"), 800)); look(ReadyLooks.ALL[6]); Thread.sleep(900); shot("d-free-again"); assertNull("widgets of the grid wait there", dev.findObject(By.res("widget Battery"))); look(ReadyLooks.ALL[0].pin("layout", Grid.LAYOUT)); assertTrue(has("widget Battery"))
+    }
+    /** The phone turned, with bigger text and after a new start: the grid keeps its order and comes back as it was. */
+    @Test fun h_otherWays() {
+        fresh(ReadyLooks.ALL[6].pin("layout", Grid.LAYOUT).pin("labels", 1), 10); ui { store.change { it.size(it.home[0], 2, 2).leave(it.home[3]) } }; val was = spots(); val cells = s.cells
+        try { dev.setOrientationLeft(); Thread.sleep(2500); shot("h-side") } finally { dev.setOrientationNatural(); Thread.sleep(2000); dev.unfreezeRotation() }
+        assertEquals("turning changes nothing", cells, s.cells); stay("back upright", was)
+        try { sh("settings put system font_scale 1.5"); Thread.sleep(3500); home(); shot("h-large"); edit("Layout"); Thread.sleep(600); shot("h-large-layout"); done(); edit(); tap(spot(s.home[1])!!); Thread.sleep(500); shot("h-large-app"); done() } finally { sh("settings put system font_scale 1.0"); Thread.sleep(3500); home() }
+        assertEquals(cells, s.cells); stay("text at its usual size again", was)
+        // Android can throw the launcher away and start it again: the same spots
+        ui { act().recreate() }; Thread.sleep(2500); home(); stay("after a new start", was); clean("the grid at the end")
     }
     /** Sizes and fonts on a look that isn't a grid. */
     @Test fun e_onePiece() {
@@ -82,9 +92,10 @@ import java.util.regex.Pattern
         // an icon that isn't a tile
         fresh(ReadyLooks.ALL[0], 10); edit(); val i = s.home[1]; tap(spot(i)!!); val o = spot(i)!!; corner(o, o.width() * .5f, o.height() * .5f); shot("e-icon"); assertTrue("larger: ${s.own[i]?.size}", (s.own[i]?.size ?: 0) in 50..90); val big = spot(i)!!; assertTrue("and all of it can be pressed", big.width() > o.width() * 1.4f); tag("Auto").click(); Thread.sleep(400); assertNull(s.own[i]); done()
         // everything that can be tapped while editing has a page that opens, in every look
-        for ((n, k) in ReadyLooks.ALL.withIndex()) { look(k); Thread.sleep(500); edit(); val all = ArrayList<Pair<String, Rect>>(); ui { val v = find((androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).first()).window.decorView)!!; val at = IntArray(2); v.getLocationOnScreen(at); val m = (v.parent as android.view.View).scaleX; for (x in v.hits()) { val c = Rect((x.box.left * m).toInt() + at[0], (x.box.top * m).toInt() + at[1], (x.box.right * m).toInt() + at[0], (x.box.bottom * m).toInt() + at[1]); all += v.idOf(x) to c } }
+        for ((n, k) in ReadyLooks.ALL.withIndex()) { look(k); Thread.sleep(500); edit(); val all = ArrayList<Pair<String, Rect>>(); ui { val v = find(act().window.decorView)!!; val at = IntArray(2); v.getLocationOnScreen(at); val m = (v.parent as android.view.View).scaleX; for (x in v.hits()) { val c = Rect((x.box.left * m).toInt() + at[0], (x.box.top * m).toInt() + at[1], (x.box.right * m).toInt() + at[0], (x.box.bottom * m).toInt() + at[1]); all += v.idOf(x) to c } }
             for ((id, c) in all.distinctBy { it.first.substringBefore('/') }.take(8)) { tap(c); if (!has("Undo", 2500)) wrong += "$n: nothing opens for $id" }; shot("e-look-%02d".format(n)); done() }
     }
+    private fun act() = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).first()
     private fun find(v: android.view.View): com.uruj.launcher.ui.HomeView? = v as? com.uruj.launcher.ui.HomeView ?: (v as? android.view.ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { find(g.getChildAt(it)) } }
     private fun frames(): Int = sh("dumpsys gfxinfo $pkg").lines().first { "Total frames rendered" in it }.filter { it.isDigit() }.toInt()
     private fun drawn(ms: Long): Int { sh("dumpsys gfxinfo $pkg reset"); Thread.sleep(ms); return frames() }
