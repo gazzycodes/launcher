@@ -20,6 +20,7 @@ import java.io.File
             store.update { it.copy(clockColor = 0x33ccaa, saved = listOf(ReadyLooks.ALL[1], ReadyLooks.ALL[5]), scenes = listOf(Scene("night", "Night", ReadyLooks.ALL[4], from = 1320, to = 360)), board = listOf(BoardItem(-3, 86, cols = 2, at = BoardItem.TOP, kind = "battery:battery:bar"), BoardItem(-4, 182, cols = 4, kind = "graph::"))) }
             store.update { it.copy(prefs = it.prefs.copy(gestures = it.prefs.gestures + mapOf("right" to "search", "double" to "shuffle"), edge = true, edgeLeft = true, edgeAt = 62, ring = true, ringSize = 44, ringDown = 58, badges = 1, clock24 = true, wallDim = 15)) }
             /*MORE*/
+            /*GRID*/
         }
         Thread.sleep(2500); File(ctx.filesDir, "home.json").copyTo(File(ctx.getExternalFilesDir(null), "old.json"), overwrite = true)
     }
