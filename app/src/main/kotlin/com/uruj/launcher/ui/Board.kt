@@ -64,6 +64,8 @@ class Host(val ctx: Context) {
     fun view(id: Int): AppWidgetHostView? = made[id] ?: make(id)?.also { made[id] = it }
     private fun make(id: Int): AppWidgetHostView? = runCatching { manager.getAppWidgetInfo(id)?.let { host.createView(ctx, id, it).apply { setPadding(0, 0, 0, 0) } } }.getOrNull()
     fun remove(id: Int) { made.remove(id); if (id >= 0) runCatching { host.deleteAppWidgetId(id) } }
+    /** Lets go of widgets that nothing shows any more. Only when the launcher starts, so that undo can bring one back until then. */
+    fun sweep(keep: Set<Int>) { runCatching { host.appWidgetIds.filter { it !in keep }.forEach { remove(it) } } }
     class Choice(val info: AppWidgetProviderInfo, val app: String, val name: String, val cols: Int, val height: Int)
     fun choices(): List<Choice> = runCatching { manager.installedProviders.map { i -> val (c, h) = first(i); Choice(i, runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(i.provider.packageName, 0)).toString() }.getOrDefault(i.provider.packageName), i.loadLabel(ctx.packageManager) ?: "", c, h) } }.getOrDefault(emptyList()).sortedWith(compareBy({ it.app.lowercase() }, { it.name.lowercase() }))
     /** The size a new widget starts at: what its maker asks for, and never the cramped smallest one when it can grow. */
@@ -73,7 +75,12 @@ class Host(val ctx: Context) {
 }
 
 /** What the launcher's own widgets need to draw themselves. */
-class Live(val pen: Pen, val now: Now, val data: Readings)
+class Live(val pen: Pen, val now: Now, val data: Readings, val trims: Map<String, com.uruj.launcher.core.Trim> = emptyMap()) {
+    fun q(q: com.uruj.launcher.core.Derived, id: Int) = com.uruj.launcher.core.Engine.trim(q, trims[com.uruj.launcher.core.Grid.board(id)])
+}
+/** The time for a clock with seconds, once a second while it is on screen. Null for everything else, which then never draws again by itself. */
+@Composable private fun second(kind: String): Int? { val s = LocalSkin.current; if (!s.q.seconds || !kind.startsWith("clock")) return null; val saver = androidx.compose.ui.platform.LocalView.current.context.getSystemService(android.os.PowerManager::class.java); val owner = androidx.compose.ui.platform.LocalView.current
+    val v by produceState<Int?>(null) { while (true) { val now = System.currentTimeMillis(); val on = saver?.isPowerSaveMode != true; if (owner.isShown && owner.hasWindowFocus()) value = if (on) ((now / 1000) % 60).toInt() else null; kotlinx.coroutines.delay(if (on) 1000 - now % 1000 + 4 else 30_000) } }; return v }
 /** What the widgets of one place can do. [sel] is the one being arranged, or null while they are simply in use. */
 class BoardActions(val change: ((List<BoardItem>) -> List<BoardItem>) -> Unit, val select: (Int?) -> Unit, val tap: (String) -> Unit, val tick: () -> Unit)
 
@@ -111,7 +118,7 @@ private enum class Grab { NONE, MOVE, WIDE, TALL }
         for (p in spots) key(p.item.id) { val w = p.item; val r = box(p); val mine = w.id == sel; val up = if (mine) lift else null; val still = up != null; val glide = if (still) snap<Float>() else spring(.85f, 500f)
             val x by animateFloatAsState(up?.x ?: r.left, glide, label = "x"); val y by animateFloatAsState(up?.y ?: r.top, glide, label = "y"); val z by animateFloatAsState(if (still) 1.04f else 1f, label = "z")
             Box(Modifier.zIndex(if (mine) 1f else 0f).offset { androidx.compose.ui.unit.IntOffset((x * density).roundToInt(), (y * density).roundToInt()) }.size(r.width.dp, r.height.dp).graphicsLayer { scaleX = z; scaleY = z; alpha = if (still) .9f else 1f }) {
-                if (w.kind.isNotEmpty()) Canvas(Modifier.fillMaxSize().then(if (sel == null) Modifier.clickable { act.tap(w.kind) } else Modifier).semantics { role = Role.Button; contentDescription = name(w.kind) }.testTag("widget ${name(w.kind)}")) { live?.let { l -> onPhone { k -> l.pen.c = k; k.save(); k.scale(density, density); Widgets.own(l.pen, s.q, w.kind, size.width / density, size.height / density, l.now, l.data); k.restore() } } }
+                if (w.kind.isNotEmpty()) Mine(w, live, if (sel == null) ({ act.tap(w.kind) }) else null)
                 else { val v = remember(w.id) { host.view(w.id) }; val set = all.firstOrNull { it.id == w.id }; LaunchedEffect(v, col, set?.cols, set?.height) { if (v != null && set != null) host.size(v, wide(set.cols).roundToInt(), set.height) }
                     Box(Modifier.fillMaxSize().clip(s.card)) { if (v == null) Box(Modifier.fillMaxSize().background(s.soft), Alignment.Center) { Text("This widget's app is gone or updating", Modifier.padding(8.dp), color = s.dim, size = 14.sp, align = androidx.compose.ui.text.style.TextAlign.Center) } else AndroidView({ (v.parent as? android.view.ViewGroup)?.removeView(v); v }, Modifier.fillMaxSize()) } }
                 if (sel != null) Canvas(Modifier.fillMaxSize()) { val c = if (mine) s.pop else s.dim; val k = CornerRadius(10.dp.toPx()); drawRoundRect(c, cornerRadius = k, style = Stroke((if (mine) 2.5.dp else 1.2.dp).toPx(), pathEffect = if (mine) null else PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx()))))
@@ -120,13 +127,24 @@ private enum class Grab { NONE, MOVE, WIDE, TALL }
             } }
     }
 }
-private fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: "Widget"
+/** One of our own widgets, drawn the way the look and its own font and colour say. */
+@Composable private fun Mine(w: BoardItem, live: Live?, tap: (() -> Unit)?) { val s = LocalSkin.current; val sec = second(w.kind); Canvas(Modifier.fillMaxSize().then(if (tap != null) Modifier.clickable { tap() } else Modifier).semantics { role = Role.Button; contentDescription = name(w.kind) }.testTag("widget ${name(w.kind)}")) { live?.let { l -> onPhone { k -> l.pen.c = k; k.save(); k.scale(density, density); Widgets.own(l.pen, l.q(s.q, w.id), w.kind, size.width / density, size.height / density, if (w.kind.startsWith("clock")) l.now.at(sec) else l.now, l.data); k.restore() } } } }
+
+/** Widgets on the tidy grid, each where home says. A press goes to the widget; holding one opens it for editing, as with every other piece. */
+@Composable fun OnGrid(all: List<BoardItem>, boxes: Map<String, com.uruj.launcher.core.Box>, host: Host, live: Live?, editing: Boolean, glide: Boolean, a: BoardActions) { val s = LocalSkin.current; val hold by rememberUpdatedState(a.select); val tick by rememberUpdatedState(a.tick)
+    for (w in all) key(w.id) { val b = boxes[com.uruj.launcher.core.Grid.board(w.id)] ?: return@key; val move = if (glide) spring<Float>(.85f, 500f) else snap(); val x by animateFloatAsState(b.x.toFloat(), move, label = "x"); val y by animateFloatAsState(b.y.toFloat(), move, label = "y")
+        Box(Modifier.offset { androidx.compose.ui.unit.IntOffset((x * density).roundToInt(), (y * density).roundToInt()) }.size(b.w.dp, b.h.dp).then(if (editing) Modifier else Modifier.pointerInput(w.id) { awaitEachGesture { val down = awaitFirstDown(false, PointerEventPass.Initial); val left = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) { while (true) { val e = awaitPointerEvent(PointerEventPass.Initial); val c = e.changes.first(); if (!c.pressed || e.changes.size > 1 || (c.position - down.position).getDistance() > viewConfiguration.touchSlop) break }; true }
+            if (left != null) return@awaitEachGesture; tick(); hold(w.id); while (true) { val c = awaitPointerEvent(PointerEventPass.Initial).changes; c.forEach { it.consume() }; if (c.none { it.pressed }) break } } })) {
+            if (w.kind.isNotEmpty()) Mine(w, live, { a.tap(w.kind) }) else { val v = remember(w.id) { host.view(w.id) }; LaunchedEffect(v, b.w, b.h) { if (v != null) { kotlinx.coroutines.delay(120); host.size(v, b.w.roundToInt(), b.h.roundToInt()) } }
+                Box(Modifier.fillMaxSize().clip(s.card)) { if (v == null) Box(Modifier.fillMaxSize().background(s.soft), Alignment.Center) { Text("This widget's app is gone or updating", Modifier.padding(8.dp), color = s.dim, size = 14.sp, align = androidx.compose.ui.text.style.TextAlign.Center) } else AndroidView({ (v.parent as? android.view.ViewGroup)?.removeView(v); v }, Modifier.fillMaxSize()) } } } }
+}
+fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: "Widget"
 
 /** The widgets page, one swipe from home. What can be done with a widget shows at the top, however long the page gets. */
-@Composable fun BoardPage(all: List<BoardItem>, sel: Int?, host: Host, live: Live?, a: BoardActions, add: () -> Unit, home: (Int) -> Unit, remove: (Int) -> Unit, style: () -> Unit, close: () -> Unit) { val s = LocalSkin.current; val scroll = rememberScrollState()
+@Composable fun BoardPage(all: List<BoardItem>, sel: Int?, host: Host, live: Live?, a: BoardActions, add: () -> Unit, home: (Int) -> Unit, remove: (Int) -> Unit, text: (Int) -> Unit, style: () -> Unit, close: () -> Unit) { val s = LocalSkin.current; val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         if (sel == null) { Head(if (s.q.layout == 10) "~/widgets" else "Widgets") { Round(Glyphs.STYLE, "Style", style); Round(Glyphs.CLOSE, "Close", close) }; if (all.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 8.dp), Arrangement.spacedBy(8.dp)) { Pill("Arrange", { a.select(all.first().id) }); Pill("Add", add, glyph = Glyphs.PLUS, main = true) } }
-        else Head("Edit") { Pill("To home", { home(sel) }, glyph = Glyphs.HOME, tag = "Put on home"); Round(Glyphs.TRASH, "Remove", { remove(sel) }); Pill("Done", { a.select(null) }, main = true) }
+        else Head("Edit", small = true) { Pill("To home", { home(sel) }, glyph = Glyphs.HOME, tag = "Put on home"); if (sel < 0) Round(Glyphs.EDIT, "Its font", { text(sel) }); Round(Glyphs.TRASH, "Remove", { remove(sel) }); Pill("Done", { a.select(null) }, main = true) }
         if (sel != null) Note("Drag a widget to move it. Drag its right or lower edge to resize it.")
         if (all.isEmpty()) Column(Modifier.fillMaxWidth().padding(16.dp, 24.dp), Arrangement.spacedBy(14.dp)) { Text("Nothing here yet", size = 21.sp, face = s.display); Text("Add widgets from your other apps, or the ones that wear your look. Any of them can also sit on home.", size = 16.sp, color = s.dim); Row { Pill("Add a widget", add, glyph = Glyphs.PLUS, main = true, tag = "Add") } }
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp, 8.dp, 16.dp, 20.dp).navigationBarsPadding()) { Board(all, sel, host, live, 100_000, a, scroll = scroll) }

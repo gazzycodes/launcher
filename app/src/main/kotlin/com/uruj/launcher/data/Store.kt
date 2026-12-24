@@ -30,10 +30,10 @@ class Store(ctx: Context, private val scope: CoroutineScope) {
         startedOver = true; return HomeState()
     }
     /** A change that undo doesn't cover, such as a setting. */
-    fun update(f: (HomeState) -> HomeState) { val s = f(_state.value); if (s == _state.value) return; _state.value = s; save() }
+    fun update(f: (HomeState) -> HomeState) { val s = f(_state.value).seated(); if (s == _state.value) return; _state.value = s; save() }
     /** A change to how home looks. Changes with the same [tag] close together, such as one drag of a slider, count as one step. */
     fun change(tag: String? = null, f: (HomeState) -> HomeState) {
-        val before = _state.value; val s = f(before); if (s == before) return
+        val before = _state.value; val s = f(before).seated(); if (s == before) return
         val now = System.nanoTime() / 1_000_000; if (tag == null || tag != lastTag || now - lastAt > 900) { undo.addLast(before.style); if (undo.size > 80) undo.removeFirst() }
         redo.clear(); lastTag = tag; lastAt = now; _state.value = s; count(); save()
     }

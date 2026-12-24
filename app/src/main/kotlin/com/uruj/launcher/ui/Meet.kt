@@ -10,4 +10,7 @@ object Meet { class Word(val title: String, val text: String)
         "dials" to Word("Three dials change everything", "Turn them, or press Shuffle. Then tap any piece of home to change only that. Undo is always there."),
         "shade" to Word("This is your own shade", "Swipe a card aside to clear it. Hold a switch to open its page. Android's own shade is one press away at the bottom."),
         "edge" to Word("There is a panel at the edge", "Pull the thin line inwards, slide to an app and let go. Hold the panel to choose what is in it."),
-    ) }
+    )
+    /** Once, on home, for someone whose launcher was updated to this. */
+    const val NEWS = "news8"; val news = Word("New, and nothing of yours has moved", "Pull a piece's edge to resize it, give any app or widget its own font, let the clock show seconds, or try a tidy grid.")
+    const val GUIDE = "guide" }

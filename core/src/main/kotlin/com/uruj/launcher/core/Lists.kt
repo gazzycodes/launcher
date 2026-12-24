@@ -15,7 +15,7 @@ object Lists {
     private fun initial(n: String): String { val t = n.trim(); if (t.isEmpty()) return "#"; val c = t.substring(0, t.offsetByCodePoints(0, 1)).uppercase(); return if (c[0].isLetter()) c else "#" }
     /** [names] in the order they show, [use] how much each app is used (any scale), [found] when it is an answer to a search rather than everything. */
     fun rows(q: Derived, W: Double, names: List<String>, use: List<Double>, found: Boolean = false): List<ListRow> {
-        val w = min(W, 560.0); val dx = (W - w) / 2; val r = R(q, w, names, use, found).run { when (q.layout) { 0 -> words(); 1 -> arcs(); 2 -> poster(); 3 -> bands(); 4 -> rail(); 5 -> wave(); 6 -> pebbles(); 7 -> bento(); 8 -> hive(); 9 -> cockpit(); else -> terminal() } }
+        val w = min(W, 560.0); val dx = (W - w) / 2; val r = R(q, w, names, use, found).run { when (q.layout) { 0 -> words(); 1 -> arcs(); 2 -> poster(); 3 -> bands(); 4 -> rail(); 5 -> wave(); 6 -> pebbles(); 7 -> bento(); 8 -> hive(); 9 -> cockpit(); Grid.LAYOUT -> tidy(); else -> terminal() } }
         return if (dx <= 0) r else r.map { o -> ListRow(o.h, o.apps.map { (i, s) -> i to s.copy(x = s.x + dx) }, o.tall, o.letter?.let { it.copy(x = it.x + dx) }, o.word, o.deco.map { it.copy(x = it.x + dx) }, o.wave.map { (x, y) -> x + dx to y }) }
     }
     private class R(val q: Derived, val W: Double, val names: List<String>, val use: List<Double>, val found: Boolean) {
@@ -32,6 +32,9 @@ object Lists {
         /** A grid whose rows bend like the horizon on home. */
         fun arcs(): List<ListRow> { val c = 4; val s = 54 * q.iconSize; val g = W - 40; val h = s + 52 * ts
             return (0 until n).chunked(c).map { r -> ListRow(h, r.mapIndexed { k, i -> val o = k - (c - 1) / 2.0; i to icon(20 + g / c * (k + .5), s / 2 + 8 + o * o * 4.5, s, 12.0 * ts, g / c - 8) }, wave = List(9) { t -> val o = (t - 4) / 2.0; W / 2 + o * g / c to s / 2 + 8 + o * o * 4.5 }) } }
+
+        /** Even rows, as on the tidy grid. */
+        fun tidy(): List<ListRow> { val c = q.cols.coerceIn(4, 6); val g = (W - 28) / c; val s = min(54 * q.iconSize, g - 12); val h = s + 34 * ts + 8; return (0 until n).chunked(c).map { r -> ListRow(h, r.mapIndexed { k, i -> i to icon(14 + g * (k + .5), s / 2 + 6, s, 11.5 * ts, g - 6) }) } }
 
         /** Letters as big as a poster's, with the names set beside them. */
         fun poster(): List<ListRow> { val f = lerp(21.0, 26.0, q.e) * ts; val h = max(52.0, f * 1.9); val big = 88.0; val x = if (found) 24.0 else 118.0; val s = 36.0

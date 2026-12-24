@@ -27,7 +27,7 @@ class Pen(val type: Type) {
     /** Share of a circle, clockwise from the top. */
     fun arc(x: Float, y: Float, r: Float, share: Float, rgb: Int, w: Float, round: Boolean = false, from: Float = 0f, a: Float = 1f) { if (share <= 0) return; line(rgb, w, round, a); oval.set(x - r, y - r, x + r, y + r); c.drawArc(oval, from * 360 - 90, share.coerceAtMost(1f) * 360, false, p) }
     fun path(z: Path, rgb: Int, a: Float = 1f) { fill(rgb, a); c.drawPath(z, p) }
-    fun pathLine(z: Path, rgb: Int, w: Float) { line(rgb, w); c.drawPath(z, p) }
+    fun pathLine(z: Path, rgb: Int, w: Float, dash: DashPathEffect? = null) { line(rgb, w); p.pathEffect = dash; c.drawPath(z, p); p.pathEffect = null }
     fun shape(x: Float, y: Float, w: Float, h: Float, s: Shape, fill: Int?, stroke: Int? = null, sw: Float = 1.3f, maxR: Double = 1.0) { path.reset(); Outline.add(path, x, y, w, h, s, maxR); fill?.let { path(path, it) }; stroke?.let { pathLine(path, it, sw) } }
 
     fun width(t: String, face: Typeface, size: Float): Float { p.typeface = face; p.textSize = size; return p.measureText(t) }
@@ -50,7 +50,7 @@ class Pen(val type: Type) {
     fun picture(b: Bitmap, x: Float, y: Float, w: Float, h: Float, clip: Path?, a: Float = 1f) { fill(0xffffff, a); tones?.let { p.colorFilter = duotone(it) }; oval.set(x, y, x + w, y + h); if (clip != null) { p.shader = BitmapShader(b, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply { setLocalMatrix(Matrix().apply { setScale(w / b.width, h / b.height); postTranslate(x, y) }) }; c.drawPath(clip, p); p.shader = null } else c.drawBitmap(b, null, oval, p); p.colorFilter = null }
 }
 
-fun Derived.pair(): FontPair = Engine.FONTS[font]
+fun Derived.pair(): FontPair = own ?: Engine.FONTS[font]
 fun Pen.display(q: Derived): Typeface = q.pair().let { type.face(it.name, it.weight) }
 fun Pen.words(q: Derived): Typeface = q.pair().let { type.face(it.text, it.textWeight) }
 fun ink(q: Derived, t: Double) = Engine.mix(q.bg, q.ink, t)

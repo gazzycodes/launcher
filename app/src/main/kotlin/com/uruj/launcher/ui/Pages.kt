@@ -21,6 +21,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.uruj.launcher.core.HomeState
+import com.uruj.launcher.core.Engine
+import com.uruj.launcher.core.Grid
 import com.uruj.launcher.core.Prefs
 import com.uruj.launcher.core.Pro
 import com.uruj.launcher.draw.Item
@@ -46,6 +48,7 @@ val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the ke
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 20.dp)) {
         if (!isHome) Card { Text("This isn't your home screen yet. Your old one opens when you press Home.", Modifier.padding(14.dp, 6.dp), 15.sp); Row(Modifier.padding(14.dp, 6.dp)) { Pill("Make it my home screen", a.chooseHome, main = true) } }
         Tiles { Tile("Explore", "Everything it can do, in small moving pictures", Glyphs.SEARCH, Modifier.weight(1f), true) { a.page("explore") }; Tile("Finished sets", "Home, ring, panel and pages together", Glyphs.HEART, Modifier.weight(1f)) { a.page("gallery") } }
+        Tiles { Tile("Layout", if (Grid.on(s.look)) Grid.size(s.look).let { "Tidy grid, ${it.first} × ${it.second}" } else Engine.LAYOUTS[Engine.derive(s.look).layout].name + ". Or a tidy grid", Glyphs.GRID, Modifier.weight(1f)) { a.page("layout") }; Tile("Guide", "Six cards for the first day", Glyphs.INFO, Modifier.weight(1f)) { a.page("guide") } }
         Tiles { Tile("Gestures", "Swipes, taps and holds", Glyphs.HAND, Modifier.weight(1f)) { a.page("gestures") }; Tile("Icons and badges", listOf("No badges", "Dots", "Numbers")[p.badges.coerceIn(0, 2)] + (pack?.let { ", $it" } ?: ""), Glyphs.BELL, Modifier.weight(1f)) { a.page("icons") } }
         Tiles { Tile("Scenes", s.scenes.size.let { if (it == 0) "Homes that switch by themselves" else if (it == 1) "1 scene" else "$it scenes" }, Glyphs.LAYERS, Modifier.weight(1f)) { a.page("scenes") }; Tile("Power tools", "Freeze apps, colour the phone. Needs Shizuku, no root", Glyphs.BOLT, Modifier.weight(1f)) { a.page("power") } }
         Tiles { Tile("Over other apps", "Camera ring, edge lights, edge panel, shade", Glyphs.SHOT, Modifier.weight(1f)) { a.page("over") }; Tile("Hidden apps", if (s.hidden.isEmpty()) "None" else "${s.hidden.size}", Glyphs.EYE, Modifier.weight(1f)) { a.page("hidden") } }

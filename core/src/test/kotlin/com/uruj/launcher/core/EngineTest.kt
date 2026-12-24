@@ -41,9 +41,9 @@ class EngineTest {
     }
 
     @Test fun `nothing leaves the screen or overlaps another app`() {
-        val r = Random(9)
+        val r = Random(9); val g = Random(5)
         for (layout in Engine.LAYOUTS.indices) repeat(120) {
-            val W = r.nextInt(320, 600).toDouble(); val H = r.nextInt(560, 1000).toDouble(); val q = Engine.derive(Look(r.nextInt(128), r.nextInt(128), r.nextInt(128), r.nextInt(65536), mapOf("layout" to layout)))
+            val W = r.nextInt(320, 600).toDouble(); val H = r.nextInt(560, 1000).toDouble(); val q = Engine.derive(Look(r.nextInt(128), r.nextInt(128), r.nextInt(128), r.nextInt(65536), mapOf("layout" to layout, "cols" to g.nextInt(3, 11), "rows" to g.nextInt(3, 13))))
             val n = r.nextInt(0, 30); val a = Layouts.arrange(q, W, H, n, 40.0, 40.0); val what = "${q.name} ${W}x$H n=$n"
             assertTrue(a.apps.size <= n)
             a.apps.forEach { s -> assertTrue("$what $s", s.x >= -1 && s.y >= -1 && s.x + s.w <= W + 1 && s.y + s.h <= H + 2 && s.w > 0 && s.h > 0) }

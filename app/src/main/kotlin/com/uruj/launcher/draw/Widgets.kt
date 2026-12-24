@@ -24,7 +24,7 @@ object Widgets {
     /** Places whose content can be chosen. */
     fun choosable(type: String) = type in DEFAULTS
 
-    fun draw(pen: Pen, q: Derived, b: WidgetSlot, now: Now, data: Readings, what: String, corner: Double = .34) {
+    fun draw(pen: Pen, q: Derived, b: WidgetSlot, now: Now, data: Readings, what: String, corner: Double = .34, /** The look's own text size, to tell how much larger this piece wants its big figure. */ plain: Double = q.textSize) {
         val w = b.w.toFloat(); val h = b.h.toFloat(); val tx = pen.words(q); val mu = q.muted; val ts = q.textSize.toFloat(); val rd = q.roundCaps
         when (b.type) {
             "date" -> { pen.text(if (q.layout == 10) now.date.lowercase() else now.date, if (b.align == 'e') w else if (b.align == 'm') w / 2 else 0f, 14f, 15 * ts, mu, b.align, tx, w); return }
@@ -51,7 +51,7 @@ object Widgets {
                 if (room) pen.text(r.label, p, y - 9, 13 * ts, mu, 's', tx, bw - vw - 8); pen.text(v, w - p, y - 9, 15 * ts, if (r.missing) q.accent else q.ink, 'e', tx, if (room) bw * .6f else bw); pen.rect(p, y, bw, bh, ink(q, .16), if (rd) bh / 2 else 0f); if (r.share != null && !r.missing) pen.rect(p, y, max(bw * share, if (share > 0) bh else 0f), bh, q.accent, if (rd) bh / 2 else 0f)
             }
             b.type == "weather" -> { // the big tile
-                val cr = min(w * .13f, h * .15f); val f = q.pair(); val dp = pen.display(q); val e = pen.type.edges(value, f.name, f.weight); val fs = min(h * .42f / e.up, (w - 2 * p - (if (w > h * 1.15f) 2 * cr + 12 else 0f)) / e.advance)
+                val cr = min(w * .13f, h * .15f); val f = q.pair(); val dp = pen.display(q); val e = pen.type.edges(value, f.name, f.weight); val z = (q.textSize / plain).toFloat().coerceIn(.5f, 1.6f); val fs = min(h * .42f * z / e.up, (w - 2 * p - (if (w > h * 1.15f) 2 * cr + 12 else 0f)) / e.advance * min(z, 1f))
                 if (r.share != null && !r.missing) { pen.ring(w - p - cr, p + cr, cr - 3, ink(q, .16), 5f); pen.arc(w - p - cr, p + cr, cr - 3, share, q.accent, 5f, rd) } else pen.dot(w - p - cr, p + cr, cr, q.accent)
                 pen.text(value, p - e.l * fs * .5f, h * .5f + e.up * fs * .45f, fs, if (r.missing) q.accent else q.ink, 's', dp); pen.text(listOf(r.label, r.sub).filter { it.isNotEmpty() }.joinToString(", "), p, h - p + 2, 13 * ts, mu, 's', tx, w - 2 * p)
             }

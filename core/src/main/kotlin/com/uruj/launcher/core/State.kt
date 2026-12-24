@@ -6,7 +6,7 @@ import kotlinx.serialization.json.Json
 
 /** Changes to one app's icon. Null means "as the look decides". */
 @Serializable
-data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = null, val shape: Int? = null, val label: String? = null, val art: String? = null) {
+data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = null, val shape: Int? = null, val label: String? = null, val art: String? = null, /** A font of its own for the name, out of [Engine.FACES], and how large it is (32 is normal). */ val font: Int? = null, val text: Int? = null) {
     val isEmpty get() = this == Own()
 }
 
@@ -17,7 +17,7 @@ data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = n
  * A widget. [height] is in dp and [cols] is how many of the page's four columns it takes. [at] says where it sits: 0 on the widgets page,
  * 1 at the top of home, 2 at the bottom. [kind] is only set for the launcher's own widgets ("type:what:kind"), whose ids are below zero.
  */
-@Serializable data class BoardItem(val id: Int, val height: Int, val half: Boolean = false, val cols: Int = 4, val at: Int = PAGE, val kind: String = "") { companion object { const val PAGE = 0; const val TOP = 1; const val BOTTOM = 2 } }
+@Serializable data class BoardItem(val id: Int, val height: Int, val half: Boolean = false, val cols: Int = 4, val at: Int = PAGE, val kind: String = "") { companion object { const val PAGE = 0; const val TOP = 1; const val BOTTOM = 2; /** Only on the tidy grid. */ const val GRID = 3 } }
 
 /** Fits widgets of different widths together, each as high up as it can go. */
 object Shelf {
@@ -129,12 +129,14 @@ data class Prefs(
     val moons: Boolean = true,
     /** The launcher's own notification shade, on home and over other apps. */
     val shade: Boolean = false,
+    /** What an app leaves behind on home: 0 a box to press for another app, 1 its empty place, 2 nothing, and the others move up. */
+    val gaps: Int = BOX,
 ) {
     /** These settings, with how things look and what they hold taken from [o]. For undo. */
-    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim)
+    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim, gaps = o.gaps)
     /** What is in the edge panel. With [extras], the tools that need the accessibility service are there from the start. */
-    fun edge(home: List<String>, extras: Boolean = false) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) }.take(6) + if (extras) listOf("tool:shot", "tool:quick", "tool:lock") else listOf("tool:quick", "tool:torch", "tool:sound"))
-    companion object { const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
+    fun edge(home: List<String>, extras: Boolean = false) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) && !it.startsWith(HomeState.GAP) }.take(6) + if (extras) listOf("tool:shot", "tool:quick", "tool:lock") else listOf("tool:quick", "tool:torch", "tool:sound"))
+    companion object { const val BOX = 0; const val EMPTY = 1; const val CLOSE = 2; const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
 }
 
 /** Everything the launcher remembers. Saved as one JSON file, which is also the backup file. */
@@ -153,6 +155,12 @@ data class HomeState(
     val scenes: List<Scene> = emptyList(),
     /** Moved pieces, by layout and piece: "9/clock". A layout keeps its own, so changing layouts and back loses nothing. */
     val nudges: Map<String, Nudge> = emptyMap(),
+    /** Resized pieces, named the same way. */
+    val stretch: Map<String, Stretch> = emptyMap(),
+    /** Fonts, text sizes and colours that single pieces have of their own, by piece: "clock", "date", "batterybar", "board:3". */
+    val trims: Map<String, Trim> = emptyMap(),
+    /** Where everything sits on the tidy grid, by the grid's size: "5x7". Each size keeps its own, and so does a scene with its own apps: "s1:5x7". */
+    val grids: Map<String, Map<String, Cell>> = emptyMap(),
     val prefs: Prefs = Prefs(),
     /** How pieces outside home look, where someone changed them. */
     val pieces: Map<String, Piece> = emptyMap(),
@@ -161,50 +169,102 @@ data class HomeState(
     val setupDone: Boolean = false,
 ) {
     /** What one step of undo brings back. */
-    val style get() = Style(look, own, clockColor, home, folders, scenes, nudges, pieces, prefs)
-    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes, nudges = s.nudges, pieces = s.pieces, prefs = s.prefs?.let { prefs.dressed(it) } ?: prefs)
+    val style get() = Style(look, own, clockColor, home, folders, scenes, nudges, pieces, prefs, stretch, trims, grids, board)
+    fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes, nudges = s.nudges, pieces = s.pieces, prefs = s.prefs?.let { prefs.dressed(it) } ?: prefs, stretch = s.stretch, trims = s.trims, grids = s.grids, board = s.board ?: board)
     /** Changes how one piece looks. One that is back to following the look is forgotten. */
     fun wear(piece: String, f: (Piece) -> Piece): HomeState { val n = f(pieces[piece] ?: Piece()).safe(); return copy(pieces = if (n.isPlain) pieces - piece else pieces + (piece to n)) }
     /** Home as it is while the scene [id] is on. */
-    fun seen(id: String?): HomeState { val c = scenes.find { it.id == id } ?: return this; return copy(look = c.look, home = c.home ?: home) }
+    fun seen(id: String?): HomeState { val c = scenes.find { it.id == id } ?: return this; return copy(look = c.look, home = c.home ?: home, grids = if (c.home == null) grids else grids.filterKeys { it.startsWith("$id:") }.mapKeys { it.key.substringAfter(':') }) }
     /** A change made while the scene [id] is on. Its look, and its own apps if it has any, change in the scene; the everyday home stays as it was. */
     fun edit(id: String?, f: (HomeState) -> HomeState): HomeState {
         val c = scenes.find { it.id == id } ?: return f(this); val a = f(seen(id))
-        return a.copy(look = look, home = if (c.home == null) a.home else home, scenes = a.scenes.map { if (it.id == id) it.copy(look = a.look, home = if (c.home == null) null else a.home) else it }).tidy()
+        return a.copy(look = look, home = if (c.home == null) a.home else home, scenes = a.scenes.map { if (it.id == id) it.copy(look = a.look, home = if (c.home == null) null else a.home) else it }, grids = if (c.home == null) a.grids else grids.filterKeys { !it.startsWith("$id:") } + a.grids.mapKeys { "$id:${it.key}" }).tidy()
     }
+
+    // ---- the tidy grid ----
+    private val gridKey get() = Grid.size(look).let { "${it.first}x${it.second}" }
+    /** Where everything sits, on the grid of the look that is on. */
+    val cells: Map<String, Cell> get() = grids[gridKey] ?: emptyMap()
+    /** Whether something is on home that the grid has no room for. */
+    val unseated: List<String> get() = if (!Grid.on(look)) emptyList() else cells.let { m -> things().map { it.key }.filter { it !in m } }
+    private fun things(size: Pair<Int, Int> = Grid.size(look)): List<Grid.Thing> { val (C, R) = size; val k = C / 4.0; val clock = if (trims[Grid.CLOCK]?.off == true) emptyList() else listOf(Grid.Thing(Grid.CLOCK, C, maxOf(1, R / 4)))
+        return clock + board.filter { it.at != BoardItem.PAGE }.map { Grid.Thing(Grid.board(it.id), Math.round(it.cols * k).toInt().coerceIn(1, C), Math.round((it.height + 10) / (680.0 / R)).toInt().coerceIn(1, R)) } + home.map { Grid.Thing(it) } }
+    fun at(m: Map<String, Cell>) = copy(grids = grids - gridKey + (gridKey to m))
+    /** Gives everything on the grid a spot that has none yet. A size used for the first time starts from the one before it, so things stay where they are on the screen. */
+    private fun seat(): HomeState { if (!Grid.on(look)) return this; val (C, R) = Grid.size(look); val t = things(); val old = grids[gridKey]
+        val m = if (old != null) Grid.seat(old, t, C, R) else { val last = grids.entries.lastOrNull { ':' !in it.key }?.takeIf { e -> size(e.key).let { (c, r) -> e.value != Grid.auto(things(c to r).filter { it.key in e.value }, c, r) } }; if (last == null) Grid.auto(t, C, R) else size(last.key).let { (c, r) -> Grid.seat(Grid.scale(last.value.filterKeys { k -> t.any { it.key == k } }, c, r, C, R), t, C, R) } }
+        return if (m == old) this else at(m) }
+    private fun size(key: String) = key.substringAfter(':').split('x').let { it[0].toInt() to it[1].toInt() }
+    /** The same, for the everyday home and for every scene. Called after each change, so that a spot is given once and then kept. */
+    fun seated(): HomeState { var s = seat(); for (c in scenes) if (Grid.on(c.look)) s = s.edit(c.id) { it.seat() }; val ids = s.scenes.map { it.id }; val g = s.grids.filterKeys { ':' !in it || it.substringBefore(':') in ids }; return if (g.size == s.grids.size) s else s.copy(grids = g) }
+    /** Puts everything side by side again: no gaps, nothing moved aside. Sizes stay. */
+    fun arranged(): HomeState { val n = if (Grid.on(look)) cells.let { m -> home.sortedBy { k -> m[k]?.let { it.y * 100 + it.x } ?: 100_000 } } else home; val l = Engine.derive(look).layout; val s = copy(home = n.filter { !it.startsWith(GAP) }, nudges = nudges.filterKeys { !it.startsWith("$l/") }); if (!Grid.on(look)) return s
+        val (C, R) = Grid.size(look); return s.at(Grid.auto(s.things().map { t -> cells[t.key]?.takeIf { !t.app }?.let { Grid.Thing(t.key, it.w, it.h) } ?: t }, C, R).let { m -> val big = cells.filter { (k, c) -> Grid.isApp(k) && c.w * c.h > 1 && k in m }; big.entries.fold(m) { a, (k, c) -> val from = a.getValue(k); Grid.put(a, k, Cell(minOf(from.x, C - c.w), maxOf(0, minOf(from.y, R - c.h)), c.w, c.h), C, R) ?: a } }) }
+    /** Moves a piece on the grid. A gap it lands on is filled by it. */
+    fun place(key: String, to: Cell): HomeState { val (C, R) = Grid.size(look); val m = Grid.put(cells, key, to, C, R) ?: return this; return copy(home = home.filter { !it.startsWith(GAP) || it in m }).at(m) }
+    fun size(key: String, w: Int, h: Int): HomeState { val (C, R) = Grid.size(look); val m = Grid.size(cells, key, w, h, C, R); return copy(home = home.filter { !it.startsWith(GAP) || it in m || it !in cells }).at(m) }
+    fun trim(id: String, f: (Trim) -> Trim): HomeState { val t = f(trims[id] ?: Trim()).safe(); return copy(trims = if (t.isPlain) trims - id else trims + (id to t)) }
+    fun stretch(layout: Int, id: String, z: Stretch?) = "$layout/$id".let { k -> copy(stretch = if (z == null || z.isPlain) stretch - k else stretch + (k to z.safe())) }
+
+    // ---- apps come and go, and the others stay where they are ----
+    private fun gap(used: Collection<String> = emptyList()): String { val all = (home + scenes.flatMap { it.home ?: emptyList() } + used).toSet(); return GAP + (1..9999).first { GAP + it !in all } }
+    /** [to] takes the exact place of [from]: in the order, on every grid, and where a layout was changed by hand. */
+    private fun instead(from: String, to: String): HomeState { fun <T> over(m: Map<String, T>) = m.filterKeys { it.substringAfter('/') != to } + m.filterKeys { it.substringAfter('/') == from }.mapKeys { it.key.substringBefore('/') + "/" + to }
+        return copy(home = home.map { if (it == from) to else it }, nudges = over(nudges), stretch = over(stretch), grids = grids.mapValues { (k, m) -> if (':' in k || from !in m) m else (m - from - to) + (to to m.getValue(from)) }) }
+    private fun forget(gone: String) = copy(home = home - gone, nudges = nudges.filterKeys { it.substringAfter('/') != gone }, stretch = stretch.filterKeys { it.substringAfter('/') != gone })
+    /** Takes something off home. What stays behind is up to the person: see [Prefs.gaps]. */
+    fun leave(key: String): HomeState = if (key !in home) this else if (key.startsWith(GAP)) forget(key) else if (prefs.gaps == Prefs.CLOSE) copy(home = home - key) else instead(key, gap())
+    /** Puts [key] into the gap [at]. From somewhere else on home, it leaves that place. */
+    fun fill(at: String, key: String): HomeState = if (at !in home || at == key) this else leave(key).let { s -> s.instead(at, key).forget(at).let { n -> n.copy(home = n.home.distinct()) } }
+    /** [new] takes the exact place of [old], which leaves home. */
+    fun trade(old: String, new: String): HomeState = if (new in home || old !in home) this else instead(old, new)
+    /** Puts [key] on home: into the first gap, or after the others. [room] is how many this look can show. Null when home is full. */
+    fun add(key: String, room: Int = Int.MAX_VALUE): HomeState? { if (key in home) return this; home.firstOrNull { it.startsWith(GAP) && (!Grid.on(look) || it in cells) && home.indexOf(it) < room }?.let { return fill(it, key) }
+        if (Grid.on(look)) { val (C, R) = Grid.size(look); val c = Grid.next(cells, C, R) ?: return null; return copy(home = home + key).at(cells + (key to c)) }; return if (home.size >= room) null else copy(home = home + key) }
+    /** Puts [key] into the free spot [c] of the grid. */
+    fun add(key: String, c: Cell): HomeState = leave(key).let { s -> s.copy(home = s.home + key).at(s.cells - key + (key to c)) }
+    /** Two things on home change places, and nothing else moves. */
+    fun swap(key: String, other: String): HomeState = if (key == other || key !in home || other !in home) this else copy(home = home.map { if (it == key) other else if (it == other) key else it })
     fun nudge(layout: Int, id: String, n: Nudge?) = "$layout/$id".let { k -> copy(nudges = if (n == null || (n.x == 0 && n.y == 0)) nudges - k else nudges + (k to n)) }
-    fun hide(key: String, on: Boolean) = if (!on) copy(hidden = hidden - key) else copy(hidden = hidden + key, home = home - key, scenes = scenes.map { if (it.home == null) it else it.copy(home = it.home - key) })
+    fun hide(key: String, on: Boolean): HomeState = if (!on) copy(hidden = hidden - key) else scenes.filter { it.home != null }.fold(copy(hidden = hidden + key).leave(key)) { s, c -> s.edit(c.id) { it.leave(key) } }
     /** A scene's own apps can use a folder that the everyday home doesn't show, so a folder goes only when no home has it. */
     private fun tidy(): HomeState { val used = (home + scenes.flatMap { it.home ?: emptyList() }).toSet(); return if (folders.keys.all { it in used }) this else copy(folders = folders.filterKeys { it in used }) }
     fun own(key: String, f: (Own) -> Own): HomeState { val o = f(own[key] ?: Own()); return copy(own = if (o.isEmpty) own - key else own + (key to o)) }
 
-    /** Drops apps that are gone and folders that emptied. [gone] is asked per app, so a phone that is still starting up loses nothing. */
+    /** Drops apps that are gone and folders that emptied. Their places stay, as with anything that leaves home. [gone] is asked per app, so a phone that is still starting up loses nothing. */
     fun without(gone: (String) -> Boolean): HomeState {
         val f = folders.mapValues { (_, v) -> v.copy(apps = v.apps.filterNot(gone)) }; val dead = f.filterValues { it.apps.isEmpty() }.keys
-        fun clean(l: List<String>) = l.filterNot { it in dead || (!it.startsWith(FOLDER) && gone(it)) }.flatMap { k -> val a = f[k]; if (a != null && a.apps.size == 1) a.apps else listOf(k) }.distinct()
-        val n = copy(home = clean(home), folders = f - dead, scenes = scenes.map { c -> if (c.home == null) c else c.copy(home = clean(c.home)) }).tidy(); return if (n == this) this else n
+        fun clean(s: HomeState): HomeState = s.home.fold(s) { n, k -> val a = f[k]; if (k.startsWith(GAP)) n else if (k in dead || (a == null && !k.startsWith(FOLDER) && gone(k))) n.leave(k) else if (a != null && a.apps.size == 1) (if (a.apps[0] in n.home) n.leave(k) else n.instead(k, a.apps[0])) else n }
+        val n = scenes.filter { it.home != null }.fold(clean(this)) { s, c -> s.edit(c.id) { clean(it) } }.let { it.copy(folders = f - dead) }.tidy(); return if (n == this) this else n
     }
     /** Puts [key] on [target]: joins its folder, or makes one of the two apps. */
     fun group(key: String, target: String, name: String): HomeState {
-        if (key == target || key.startsWith(FOLDER)) return this
-        val f = folders[target]; if (f != null) return copy(folders = folders + (target to f.copy(apps = (f.apps + key).distinct())), home = home - key)
+        if (key == target || key.startsWith(FOLDER) || target.startsWith(GAP) || key.startsWith(GAP)) return this
+        val f = folders[target]; if (f != null) return copy(folders = folders + (target to f.copy(apps = (f.apps + key).distinct()))).leave(key)
         val id = FOLDER + (1..9999).first { FOLDER + it !in folders }
-        return copy(folders = folders + (id to Folder(name, listOf(target, key))), home = home.map { if (it == target) id else it } - key)
+        return copy(folders = folders + (id to Folder(name, listOf(target, key)))).instead(target, id).leave(key)
     }
+    /** Undoes a folder: its first app takes its place, and the others come after everything else. */
+    fun unfold(id: String): HomeState { val f = folders[id] ?: return this; val here = f.apps.filter { it !in home }; val s = if (here.isEmpty()) leave(id) else instead(id, here[0]).let { n -> here.drop(1).fold(n) { a, k -> a.add(k) ?: a.copy(home = a.home + k) } }; return s.copy(folders = s.folders - id) }
     fun move(key: String, to: Int): HomeState { val l = (home - key).toMutableList(); l.add(to.coerceIn(0, l.size), key); return copy(home = l) }
 
     companion object {
         const val FOLDER = "folder:"
+        /** A place on home that is kept for an app to come. */
+        const val GAP = "gap:"
         val START = Look(121, 92, 88, 11, mapOf("palette" to 11, "layout" to 9, "font" to 9))
-        /** The format on disk. Files from before 2 were written while a double tap did nothing unless someone chose something for it. */
-        private const val SAVED = 2
+        /** The format on disk. Files from before 2 were written while a double tap did nothing unless someone chose something for it. Those from before 3 belong to someone who knows their way around, so the guide doesn't open by itself. */
+        private const val SAVED = 3
+        private val GRID = Regex("(?:[^:]*:)?\\d{1,2}x\\d{1,2}")
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false; coerceInputValues = true }
-        fun read(text: String): HomeState? = runCatching { json.decodeFromString<HomeState>(text).safe().let { s -> if (s.version >= SAVED) s.copy(version = 1) else s.copy(prefs = s.prefs.copy(gestures = s.prefs.gestures.let { g -> if (g["double"] == "none") g + ("double" to "lock") else g })) } }.getOrNull()
+        fun read(text: String): HomeState? = runCatching { json.decodeFromString<HomeState>(text).safe().let { s ->
+            val a = if (s.version >= 2) s else s.copy(prefs = s.prefs.copy(gestures = s.prefs.gestures.let { g -> if (g["double"] == "none") g + ("double" to "lock") else g }))
+            (if (s.version >= SAVED || !s.setupDone) a else a.copy(prefs = a.prefs.copy(met = a.prefs.met + "guide"))).copy(version = 1) } }.getOrNull()
         fun write(s: HomeState): String = json.encodeToString(s.copy(version = SAVED))
     }
-    private fun safe() = copy(look = look.safe(), pieces = pieces.mapValues { it.value.safe() }, saved = saved.map { it.safe() }, scenes = scenes.map { it.copy(look = it.look.safe()) })
+    private fun safe() = copy(look = look.safe(), pieces = pieces.mapValues { it.value.safe() }, stretch = stretch.mapValues { it.value.safe() }, trims = trims.mapValues { it.value.safe() }, grids = grids.filterKeys { GRID.matches(it) }, saved = saved.map { it.safe() }, scenes = scenes.map { it.copy(look = it.look.safe()) })
 }
-@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>, val scenes: List<Scene> = emptyList(), val nudges: Map<String, Nudge> = emptyMap(), val pieces: Map<String, Piece> = emptyMap(), val prefs: Prefs? = null)
+@Serializable data class Style(val look: Look, val own: Map<String, Own>, val clockColor: Int?, val home: List<String>, val folders: Map<String, Folder>, val scenes: List<Scene> = emptyList(), val nudges: Map<String, Nudge> = emptyMap(), val pieces: Map<String, Piece> = emptyMap(), val prefs: Prefs? = null, val stretch: Map<String, Stretch> = emptyMap(), val trims: Map<String, Trim> = emptyMap(), val grids: Map<String, Map<String, Cell>> = emptyMap(), val board: List<BoardItem>? = null)
 
 /** The looks to start from, chosen to sit far apart. */
 object ReadyLooks {

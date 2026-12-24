@@ -119,24 +119,30 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     val picks = MutableStateFlow<Map<String, String>>(ctx.getSharedPreferences("picks", 0).all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap())
     fun choose(place: String, what: String?) { picks.value = if (what == null) picks.value - place else picks.value + (place to what); ctx.getSharedPreferences("picks", 0).edit().apply { if (what == null) remove(place) else putString(place, what) }.apply() }
 
-    fun now(s: HomeState = store.state.value): Now { val c = Calendar.getInstance(); return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString()) }
+    fun now(s: HomeState = store.state.value): Now { val c = Calendar.getInstance(); return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString(), if (saving()) null else c.get(Calendar.SECOND)) }
+    /** In battery saver the clock leaves its seconds out. */
+    fun saving() = ctx.service(android.os.PowerManager::class.java).isPowerSaveMode
     fun seeShizuku() { shizuku.value = if (power.shell === ShizukuShell) ShizukuShell.state(ctx) else ShizukuShell.State.READY }
 
-    fun items(s: HomeState, keys: List<String> = s.home, sayWork: Boolean = false): List<Item> {
+    /** With [places], for home itself, places without an app are in the list as well, so nothing else moves up while an app is away. */
+    fun items(s: HomeState, keys: List<String> = s.home, sayWork: Boolean = false, places: Boolean = false): List<Item> {
         val all = apps.all.value?.associateBy { it.key } ?: emptyMap(); val u = usage.value; val g = growth.value; val alerts = Alerts.live.value; val top = (u?.today?.filterKeys { it != ctx.packageName }?.values?.maxOrNull() ?: 0L).coerceAtLeast(600_000L); val now = System.currentTimeMillis()
-        val living = Engine.derive(s.look).living > .1
+        val living = Engine.derive(s.look).living > .1; val names = s.trims[Trim.NAMES]
+        fun face(k: String) = s.own[k]?.font ?: names?.font
+        fun size(k: String) = s.own[k]?.text ?: names?.text
         fun item(key: String): Item? {
-            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; return Item(key, f.name, null, s.own[key], alerts = m.any { (alerts[it.pkg] ?: 0) > 0 }, members = m.map { icons.ready(it.key) }, badge = badge(s, m.distinctBy { it.pkg }.sumOf { alerts[it.pkg] ?: 0 })) }
-            val a = all[key] ?: return null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val rest = u?.idle(a); val idle = rest?.first; val grew = g?.second?.get(a.pkg)
+            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; return Item(key, f.name, null, s.own[key], alerts = m.any { (alerts[it.pkg] ?: 0) > 0 }, members = m.map { icons.ready(it.key) }, badge = badge(s, m.distinctBy { it.pkg }.sumOf { alerts[it.pkg] ?: 0 }), face = face(key), text = size(key)) }
+            if (key.startsWith(HomeState.GAP)) return if (places) Item(key, "Add", null, null, gap = true) else null
+            val a = all[key] ?: return if (places) Item(key, "", null, s.own[key], away = true) else null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val rest = u?.idle(a); val idle = rest?.first; val grew = g?.second?.get(a.pkg)
             return Item(key, (o?.label ?: a.name) + (if (sayWork && !a.main) " (work)" else ""), icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, grew?.let { Phone.grewShare(it) }?.takeIf { it > .02f && a.main }, idle, a.main && (alerts[a.pkg] ?: 0) > 0, a.frozen || (sayWork && a.quiet),
-                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "", badge = if (a.main) badge(s, alerts[a.pkg] ?: 0) else null, resting = s.prefs.moons && living && (idle ?: 0) > 14)
+                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "", badge = if (a.main) badge(s, alerts[a.pkg] ?: 0) else null, resting = s.prefs.moons && living && (idle ?: 0) > 14, face = face(key), text = size(key))
         }
         return keys.mapNotNull { item(it) }
     }
     private fun badge(s: HomeState, n: Int) = if (n <= 0 || s.prefs.badges == 0) null else if (s.prefs.badges == 1) "" else if (n > 99) "99+" else n.toString()
     fun readings(items: List<Item>): Readings = Readings(quick.value + slow.value + (net.value?.let { mapOf("net" to it) } ?: emptyMap()), usage.value?.hours, items.filter { (it.used ?: 0f) > 0 }.map { Readings.AppUse(it.used!!, it.alerts, it.key) }, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
 
-    fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome, s.nudges) }
+    fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s, places = true); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome, s.nudges, s.stretch, s.trims, s.cells, s.prefs.gaps != Prefs.EMPTY) }
     /** A new picture of home whenever anything it shows has changed. The flag says whether to animate: looks fly, readings just update. */
-    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges); emit(snap(s) to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
+    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps); emit(snap(s) to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
 }

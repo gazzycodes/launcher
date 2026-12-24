@@ -14,10 +14,11 @@ data class Slot(
     val x: Double, val y: Double, val w: Double, val h: Double, val plate: Box?, val glyph: Box?, val name: Label?, val meta: Label? = null,
     val band: Boolean = false, val tile: Boolean = false, val hex: Boolean = false,
 )
-data class ClockSlot(val x: Double, val y: Double, val w: Double, val h: Double, val align: Char, val fill: Boolean = false, val mid: Boolean = false, val panel: Box? = null)
+data class ClockSlot(val x: Double, val y: Double, val w: Double, val h: Double, val align: Char, val fill: Boolean = false, val mid: Boolean = false, val panel: Box? = null, val off: Boolean = false)
 data class WidgetSlot(val type: String, val x: Double, val y: Double, val w: Double, val h: Double, val kind: String = "", val align: Char = 's', val panel: Boolean = false, val panelText: Boolean = false)
 data class Deco(val type: String, val x: Double, val y: Double, val w: Double = 0.0, val h: Double = 0.0, val r: Double = 0.0, val faint: Boolean = false)
-class Arrangement(val clock: ClockSlot, val widgets: List<WidgetSlot>, val apps: List<Slot>, val deco: List<Deco> = emptyList())
+/** [boxes] is where widgets go that something else draws, by their names. */
+class Arrangement(val clock: ClockSlot, val widgets: List<WidgetSlot>, val apps: List<Slot>, val deco: List<Deco> = emptyList(), val boxes: Map<String, Box> = emptyMap())
 
 /** Where everything goes. A port of mockup/layouts.js, compared with it by golden tests. */
 object Layouts {
@@ -27,6 +28,7 @@ object Layouts {
     }
 
     fun arrange(q: Derived, W: Double, H: Double, n: Int, top: Double, bot: Double): Arrangement = L(q, W, H, n, top, bot).run {
+        if (q.layout == Grid.LAYOUT) { val m = Grid.auto(listOf(Grid.Thing(Grid.CLOCK, q.cols, max(1, q.rows / 4))) + List(n) { Grid.Thing("$it") }, q.cols, q.rows); return Grid.arrange(q, m, List(n) { "$it" }.filter { it in m }, W, H, top, bot, q.cols, q.rows) }
         when (q.layout) { 0 -> whisper(); 1 -> horizon(); 2 -> poster(); 3 -> strata(); 4 -> rail(); 5 -> orbit(); 6 -> pebbles(); 7 -> bento(); 8 -> hive(); 9 -> cockpit(); else -> terminal() }
     }
     /** The same on screens wider than a phone (unfolded, tablets): the look keeps a phone's proportions, in the middle. */
@@ -35,15 +37,21 @@ object Layouts {
         val dx = (W - w) / 2; val a = arrange(q, w, H, n, top, bot)
         return Arrangement(a.clock.copy(x = a.clock.x + dx, panel = a.clock.panel?.let { it.copy(x = it.x + dx) }), a.widgets.map { it.copy(x = it.x + dx) }, a.apps.map { it.copy(x = it.x + dx) }, a.deco.map { it.copy(x = it.x + dx) })
     }
-    /** Puts moved pieces where the person left them, and keeps every one of them on the screen. [keys] are the apps in slot order. */
-    fun moved(a: Arrangement, layout: Int, keys: List<String>, n: Map<String, Nudge>, W: Double, H: Double): Arrangement {
-        if (n.isEmpty()) return a
+    /** Puts moved and resized pieces the way the person left them, and keeps every one of them on the screen. [keys] are the apps in slot order. */
+    fun moved(a: Arrangement, layout: Int, keys: List<String>, n: Map<String, Nudge>, W: Double, H: Double, z: Map<String, Stretch> = emptyMap(), q: Derived? = null): Arrangement {
+        if (n.isEmpty() && z.isEmpty()) return a
         fun by(id: String, x: Double, y: Double, w: Double, h: Double): Pair<Double, Double>? { val k = n["$layout/$id"] ?: return null; val seen = 40.0
             return (x + k.x * W / 1000).coerceIn(min(x, seen - w), max(x, W - seen)) - x to (y + k.y * H / 1000).coerceIn(min(y, seen - h), max(y, H - seen)) - y }
-        val c = a.clock; val cm = by("clock", c.x, c.y, c.w, c.h)
+        fun big(id: String) = z["$layout/$id"]?.safe()?.takeIf { !it.isPlain }?.let { it.w / 100.0 to it.h / 100.0 }
+        var c = a.clock; var low = 0.0; big("clock")?.let { (kx, ky) -> val p = c.panel; c = if (p == null) c.copy(w = c.w * kx, h = c.h * ky, x = if (c.align == 'm') c.x + c.w * (1 - kx) / 2 else if (c.align == 'e') c.x + c.w * (1 - kx) else c.x) else c.copy(panel = p.copy(w = p.w * kx, h = p.h * ky), w = p.w * kx - (p.w - c.w), h = max(20.0, p.h * ky - (p.h - c.h))).also { low = p.h * (ky - 1) } }
+        val cm = by("clock", c.x, c.y, c.w, c.h)
         return Arrangement(if (cm == null) c else c.copy(x = c.x + cm.first, y = c.y + cm.second, panel = c.panel?.let { it.copy(x = it.x + cm.first, y = it.y + cm.second) }),
-            a.widgets.map { w -> by(w.type + w.kind, w.x, w.y, w.w, w.h)?.let { w.copy(x = w.x + it.first, y = w.y + it.second) } ?: w }, a.apps.mapIndexed { i, s -> keys.getOrNull(i)?.let { by(it, s.x, s.y, s.w, s.h) }?.let { s.copy(x = s.x + it.first, y = s.y + it.second) } ?: s }, a.deco)
+            a.widgets.map { w0 -> val id = w0.type + w0.kind; val w = (if (w0.panelText) w0.copy(y = w0.y + low) else w0).let { v -> big(id)?.let { (kx, ky) -> v.copy(w = v.w * kx, h = v.h * ky, x = if (v.align == 'e') v.x + v.w * (1 - kx) else if (v.align == 'm') v.x + v.w * (1 - kx) / 2 else v.x) } ?: v }; by(id, w.x, w.y, w.w, w.h)?.let { w.copy(x = w.x + it.first, y = w.y + it.second) } ?: w },
+            a.apps.mapIndexed { i, s0 -> val k = keys.getOrNull(i) ?: return@mapIndexed s0; val s = big(k)?.let { (kx, ky) -> resized(s0, kx, ky, q) } ?: s0; by(k, s.x, s.y, s.w, s.h)?.let { s.copy(x = s.x + it.first, y = s.y + it.second) } ?: s }, a.deco, a.boxes)
     }
+    /** An app's box in another size. A tile rearranges what is in it; anything else keeps its proportions. */
+    private fun resized(s: Slot, kx: Double, ky: Double, q: Derived?): Slot { if (s.tile && q != null) return Grid.tile(q, s.x, s.y, s.w * kx, s.h * ky); if (!s.hex) return s; val k = min(kx, ky); val w = s.w * kx; val h = s.h * ky
+        return s.copy(w = w, h = h, plate = Box(0.0, 0.0, w, h), glyph = s.glyph?.let { g -> val z = g.w * k; Box(w / 2 - z / 2, h / 2 - z / 2 - (if (s.name != null) 6 * k else 0.0), z, z) }, name = s.name?.copy(x = w / 2, y = h * .64, w = w * .9, size = s.name.size * min(k, 1.5).coerceAtLeast(.8))) }
     /** How many apps this look can show at once. */
     fun capacity(q: Derived, W: Double, H: Double, top: Double, bot: Double) = arrange(q, W, H, 60, top, bot).apps.size
 

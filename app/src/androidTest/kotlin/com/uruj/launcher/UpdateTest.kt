@@ -12,7 +12,7 @@ import java.io.File
 
 /** Runs right after this build was installed over an older one that had been set up and used. Skipped when there was no older one. */
 @RunWith(AndroidJUnit4::class) class UpdateTest : Walk() {
-    private fun same(at: String, a: Any?, b: Any?) { when (a) {
+    private fun same(at: String, a: Any?, b: Any?) { if (at == ".prefs.met") { val o = (b as JSONArray).toString(); for (i in 0 until (a as JSONArray).length()) if (a.getString(i) !in o) wrong += "$at lost ${a.get(i)}"; if ("guide" !in o) wrong += "the guide would open for someone who knows the app"; return }; when (a) {
         is JSONObject -> { val o = b as? JSONObject; if (o == null) wrong += "$at is gone" else for (k in a.keys()) same("$at.$k", a.get(k), o.opt(k)) }
         is JSONArray -> { val o = b as? JSONArray; if (o == null || o.length() != a.length()) wrong += "$at was $a and is $b" else for (i in 0 until a.length()) same("$at[$i]", a.get(i), o.get(i)) }
         else -> if (a.toString() != b.toString() && at != ".version") wrong += "$at was $a and is $b" } }
