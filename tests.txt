@@ -1,0 +1,83 @@
+
+com.uruj.launcher.OldSave:.
+
+Time: 16.112
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 3
+
+com.uruj.launcher.UpdateTest:
+Error in everythingIsStillThere(com.uruj.launcher.UpdateTest):
+java.lang.AssertionError: 
+.look.d was 122 and is 52
+.look.e was 92 and is 118
+.look.s was 88 and is 4
+.look.seed was 11 and is 21
+.look.pins.palette was 11 and is 7
+.look.pins.layout was 9 and is 6
+.look.pins.font was 9 and is 3
+.home was ["com.google.android.dialer\/com.google.android.dialer.extensions.GoogleDialtactsActivity#0","com.google.android.apps.messaging\/com.google.android.apps.messaging.ui.ConversationListActivity#0","com.android.camera2\/com.android.camera.CameraLauncher#0","com.android.chrome\/com.google.android.apps.chrome.Main#0","com.google.android.apps.maps\/com.google.android.maps.MapsActivity#0","com.google.android.gm\/com.google.android.gm.ConversationListActivityGmail#0","com.google.android.apps.photos\/com.google.android.apps.photos.home.HomeActivity#0","com.google.android.youtube\/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0","com.google.android.calendar\/com.android.calendar.AllInOneActivity#0","com.google.android.deskclock\/com.android.deskclock.DeskClock#0","com.android.settings\/com.android.settings.Settings#0","com.google.android.contacts\/com.android.contacts.activities.PeopleActivity#0","com.google.android.apps.docs\/com.google.android.apps.docs.app.NewMainProxyActivity#0","com.google.android.documentsui\/com.android.documentsui.LauncherActivity#0","com.google.android.googlequicksearchbox\/com.google.android.googlequicksearchbox.SearchActivity#0","com.google.android.apps.safetyhub\/com.google.android.apps.safetyhub.LauncherActivity#0","com.android.stk\/com.android.stk.StkMain#0","com.google.android.apps.youtube.music\/com.google.android.apps.youtube.music.activities.MusicActivity#0"] and is ["folder:1","com.android.chrome\/com.google.android.apps.chrome.Main#0","com.google.android.deskclock\/com.android.deskclock.DeskClock#0","com.google.android.contacts\/com.android.contacts.activities.PeopleActivity#0","com.google.android.apps.docs\/com.google.android.apps.docs.app.NewMainProxyActivity#0","com.google.android.documentsui\/com.android.documentsui.LauncherActivity#0","com.google.android.gm\/com.google.android.gm.ConversationListActivityGmail#0","com.google.android.googlequicksearchbox\/com.google.android.googlequicksearchbox.SearchActivity#0"]
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 33.758
+There was 1 failure:
+1) everythingIsStillThere(com.uruj.launcher.UpdateTest)
+java.lang.AssertionError: 
+.look.d was 122 and is 52
+.look.e was 92 and is 118
+.look.s was 88 and is 4
+.look.seed was 11 and is 21
+.look.pins.palette was 11 and is 7
+.look.pins.layout was 9 and is 6
+.look.pins.font was 9 and is 3
+.home was ["com.google.android.dialer\/com.google.android.dialer.extensions.GoogleDialtactsActivity#0","com.google.android.apps.messaging\/com.google.android.apps.messaging.ui.ConversationListActivity#0","com.android.camera2\/com.android.camera.CameraLauncher#0","com.android.chrome\/com.google.android.apps.chrome.Main#0","com.google.android.apps.maps\/com.google.android.maps.MapsActivity#0","com.google.android.gm\/com.google.android.gm.ConversationListActivityGmail#0","com.google.android.apps.photos\/com.google.android.apps.photos.home.HomeActivity#0","com.google.android.youtube\/com.google.android.youtube.app.honeycomb.Shell$HomeActivity#0","com.google.android.calendar\/com.android.calendar.AllInOneActivity#0","com.google.android.deskclock\/com.android.deskclock.DeskClock#0","com.android.settings\/com.android.settings.Settings#0","com.google.android.contacts\/com.android.contacts.activities.PeopleActivity#0","com.google.android.apps.docs\/com.google.android.apps.docs.app.NewMainProxyActivity#0","com.google.android.documentsui\/com.android.documentsui.LauncherActivity#0","com.google.android.googlequicksearchbox\/com.google.android.googlequicksearchbox.SearchActivity#0","com.google.android.apps.safetyhub\/com.google.android.apps.safetyhub.LauncherActivity#0","com.android.stk\/com.android.stk.StkMain#0","com.google.android.apps.youtube.music\/com.google.android.apps.youtube.music.activities.MusicActivity#0"] and is ["folder:1","com.android.chrome\/com.google.android.apps.chrome.Main#0","com.google.android.deskclock\/com.android.deskclock.DeskClock#0","com.google.android.contacts\/com.android.contacts.activities.PeopleActivity#0","com.google.android.apps.docs\/com.google.android.apps.docs.app.NewMainProxyActivity#0","com.google.android.documentsui\/com.android.documentsui.LauncherActivity#0","com.google.android.gm\/com.google.android.gm.ConversationListActivityGmail#0","com.google.android.googlequicksearchbox\/com.google.android.googlequicksearchbox.SearchActivity#0"]
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 11.347
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 7
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 25.369
+
+OK (1 test)
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 12.069
+
+OK (1 test)
+
+
+FAIL: home is back by itself after the update from build 8
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 25.476
+
+OK (1 test)
+
+
+it was stopped while away
+ok: home after Android stopped the launcher, from a chat
+ok: home after it crashed once
+ok: home after the phone restarted
+ok: and home again
