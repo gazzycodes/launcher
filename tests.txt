@@ -1,0 +1,8 @@
+
+com.uruj.launcher.OpenTest:..
+
+Time: 183.918
+
+OK (2 tests)
+
+
