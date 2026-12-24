@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TenTest:
+Error in c_rewind(com.uruj.launcher.TenTest):
+java.lang.AssertionError: what waited then, though it is gone now
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TenTest.c_rewind(TenTest.kt:57)
+.
+
+Time: 333.15
+There was 1 failure:
+1) c_rewind(com.uruj.launcher.TenTest)
+java.lang.AssertionError: what waited then, though it is gone now
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TenTest.c_rewind(TenTest.kt:57)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
