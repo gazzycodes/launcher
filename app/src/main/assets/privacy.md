@@ -9,7 +9,6 @@ Everything here is optional, asked for when it's needed, and stays on your phone
 - Usage access: when apps were opened and for how long, for screen time, "what you open around now", the moons on apps you leave alone, and app sizes. Android keeps this record. Unplain reads it and only keeps a daily note of app sizes, for 15 days.
 - Notifications: how many wait in each app, for badges, and the colour of a new one, for the edge lights. What they say is read only while you use Unplain's own shade, Peek or news on large apps, is held in memory while they wait, and isn't saved, unless you switch on Rewind.
 - Rewind, off until you switch it on: it writes down which notifications came today, from whom, their words and when they went, to show home as it was at an hour you pick. That stays on this phone, outside every backup and shared setup, and yesterday's is deleted when a new day starts. Codes for signing in, and anything an app marks as secret, are never written down. You can leave out apps and erase it at any time, and switching it off erases it.
-- Your newest photo, only if you make "send the newest photo" out of a camera and a chat app, and only when you press it.
 - The phone's motion sensor: only if you let the pieces of home lie loose, only while home is on screen, and never saved.
 - Calendar: the title and time of your next events, to show them on home. Not saved.
 - Physical activity: the step count of the phone's own sensor. It saves today's count.
@@ -19,7 +18,7 @@ Everything here is optional, asked for when it's needed, and stays on your phone
 - Accessibility service: only to lock the phone, take a screenshot, open recent apps, split the screen or open the power menu when you ask for it, and to take touches on the ring. It asks Android for no screen content and no events, so it can't see what you do.
 - Shizuku, if you use it: to freeze apps, limit them, clear caches and change system colours, each only when you press it.
 - Whether the phone is ringing or in a call, for the ring and the edge lights. Not who is calling.
-- The camera: Unplain can't use it. "Scan with the camera" opens your camera app, reads the code in the one picture you take, and deletes it.
+- The camera: Unplain can't use it. "Scan with the camera" opens your camera app, reads the code in the one picture you take, and deletes it. If you make a photo button for a chat, your camera app takes the picture and Unplain hands it to that chat. The next one takes its place.
 
 ## What it saves
 Your setup, in one file in the app's own storage, with a copy of a wallpaper picture if you chose one, and which power tools you switched on. If Android's own backup is on for your phone, Android puts that file in your Google account's backup, under Google's terms. A backup you save yourself goes where you choose.

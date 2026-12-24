@@ -122,7 +122,7 @@ The first question of all: something new, or what someone is used to. The second
 An app held over another for a moment shows what the two can become, before the finger lifts. A quick drop is a folder, as always, and dropping on a folder adds to it. Moving the finger a little to the side picks another offer. The pairs:
 - Something that plays and a clock: a sleep timer of 15, 30, 45 or 60 minutes. The minutes left count on home. A tap starts or stops it. It needs notification access, asked for when it is first used.
 - A phone or a contacts app and a chat: a direct line to one person, from the people that the chat app offers to home screens.
-- A camera and a chat: the newest photo, ready to send in that chat. It asks for access to photos when it is first pressed.
+- A camera and a chat: the camera app takes a photo, and it lands in that chat, ready to send. It needs no access to photos.
 - A calendar and a map: the way to the place of the next event.
 - Any two apps on a tablet or an unfolded phone from Android 12L on: both open side by side. On ordinary phones Android doesn't let a home screen do that, so it isn't offered.
 "Take apart" puts both back. All of it is one undo.
