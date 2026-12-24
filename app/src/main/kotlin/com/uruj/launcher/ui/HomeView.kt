@@ -52,10 +52,10 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private val d = resources.displayMetrics.density; private val painter = HomePainter(Pen(type)); private var snap: Snap? = null; private var t = 1f; private var run: ValueAnimator? = null
     private var topPad = 0f; private var botPad = 0f
     /** While editing, every piece gets an outline and a tap picks it. */
-    var editing = false; set(v) { if (field != v) { field = v; snap?.let { submit(it, false) }; invalidate() } }
+    var editing = false; set(v) { if (field != v) { field = v; if (v) tumble.tidy(true); fall(); snap?.let { submit(it, false) }; invalidate() } }
     var picked: String? = null; set(v) { if (field != v) { field = v; reserve(); invalidate() } }
     /** Off while the look is being tried out in the tray's small preview. */
-    var live = true; set(v) { if (field != v) { field = v; beat() } }
+    var live = true; set(v) { if (field != v) { field = v; beat(); fall() } }
     /** Where widgets go that are drawn above home, in dp: on the tidy grid home itself says where, elsewhere [bands] does. */
     var boxes by mutableStateOf<Map<String, Box>>(emptyMap()); private set
     var bands: Map<String, Box> = emptyMap(); set(v) { if (field != v) { field = v; if (editing) { rebuildNodes(); invalidate() } } }
@@ -73,7 +73,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         val (w, h) = room(); val now = trialSize?.let { (k, z) -> s.items.map { if (it.key == k) it.sized(z) else it } } ?: s.items
         val (arr, items) = painter.compose(s.q, now, s.now, s.trims, s.nudges + trial, s.stretch + trialStretch, trialCells ?: s.cells, w, h, topPad.toDouble(), botPad.toDouble()).let { (a, l) -> laid = a; floated(a, l) to l }; boxes = arr.boxes
         val at = if (run?.isRunning == true) t else 1f; run?.cancel(); stale = true; painter.show(Frame(s.q, arr, items, s.now, s.data, s.picks, s.clockColor, s.trims, s.boxes || editing), at); wall(s, animate); rebuildNodes(); beat()
-        painter.held?.let { painter.follow(painter.frame!!, it) }; reserve()
+        painter.held?.let { painter.follow(painter.frame!!, it) }; reserve(); tumble.loose?.let { l -> val now2 = pieces(); if (now2 == null || now2.all.map { Triple(it.key, it.x0, it.y0) } != l.all.map { Triple(it.key, it.x0, it.y0) }) { tumble.forget(); onLoose() } }
         if (animate && isShown) { t = 0f; run = ValueAnimator.ofFloat(0f, 1f).apply { duration = s.q.ms.toLong(); interpolator = Spring(s.q.bounce.toFloat()); addUpdateListener { t = it.animatedValue as Float; invalidate() }; start() } } else t = 1f
         invalidate()
     }
@@ -87,8 +87,16 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         val saver = (context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isPowerSaveMode; val now = System.currentTimeMillis(); val s = if (saver) null else ((now / 1000) % 60).toInt(); if (painter.second != s) { painter.second = s; invalidate() }
         if (!ticking) { ticking = true; postDelayed(ticker, if (saver) 30_000 else 1000 - now % 1000 + 4) } }
     /** Whether home is in front, so that nothing moves for nobody. */
-    fun seen(on: Boolean) { if (seen != on) { seen = on; beat() } }
-    override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); beat() }
+    fun seen(on: Boolean) { if (seen != on) { seen = on; beat(); fall() } }
+
+    // ---- pieces that lie around ----
+    /** Called when pieces were let go, have come to rest or are back in their places. */
+    var onLoose: () -> Unit = {}
+    val tumble = Tumble(ctx, ::pieces, { painter.loose = it; stale = true; invalidate() }) { rebuildNodes(); onLoose() }
+    private fun fall() { tumble.seen = seen && live && !editing && deep == 0f && isAttachedToWindow && windowVisibility == VISIBLE }
+    private fun pieces(): Loose? { val f = painter.frame ?: return null; val (w, h) = room(); return Loose(w.toFloat(), topPad / d - 8, (h - botPad / d - 4).toFloat(), f.arr.apps.mapIndexedNotNull { i, s -> val x = f.items.getOrNull(i) ?: return@mapIndexedNotNull null; val p = s.plate; if (p == null || s.band || x.gap || x.away) null else { val z = if (s.grow > 0) 1.0 else ((x.own?.size ?: 32) / 32.0).let { if (s.tile || s.hex) min(it, 1.44) else it }; Loose.Body(x.key, (s.x + p.x + p.w / 2).toFloat(), (s.y + p.y + p.h / 2).toFloat(), (p.w * z).toFloat(), (p.h * z).toFloat()) } }) }
+    private var grabbed: Loose.Body? = null; private var holdX = 0f; private var holdY = 0f
+    override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); beat(); fall() }
     /** Eases out, and for soft, lively looks goes a little past and comes back. */
     class Spring(private val b: Float) : Interpolator { private val calm = DecelerateInterpolator(2.2f); override fun getInterpolation(x: Float) = if (b < .12f) calm.getInterpolation(x) else 1 - exp(-6.2f * x) * cos(x * 7f * b.coerceAtMost(.6f) * 2) * (1 - x) }
 
@@ -147,7 +155,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     val sunk get() = deep
     private var deep = 0f; private var slideX = 0f; private var slideY = 0f; private var tugX = 0f; private var tugY = 0f; private var ease: ValueAnimator? = null
     /** How far a page has come over home, 0 to 1, and the side it comes from. The wallpaper stays and dims, so it is one surface all along. */
-    fun sink(at: Float, from: Char) { if (at == deep) return; deep = at; slideX = when (from) { 'l' -> -1f; 'r' -> 1f; else -> 0f }; slideY = when (from) { 'u' -> -1f; 'd' -> 1f; else -> 0f }; if (seconds) beat(); invalidate() }
+    fun sink(at: Float, from: Char) { if (at == deep) return; deep = at; slideX = when (from) { 'l' -> -1f; 'r' -> 1f; else -> 0f }; slideY = when (from) { 'u' -> -1f; 'd' -> 1f; else -> 0f }; if (seconds) beat(); fall(); invalidate() }
     /** How much of the wallpaper a page covers: less when it is plain anyway, most over a photo or the phone's own. */
     private fun veil(q: Derived) = if (q.wall >= 11) .8f else .84f
     /** Lets home give a little under a swipe that has no page to pull, then lets it go. */
@@ -170,10 +178,11 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     // ---- what is where ----
     private fun px(x: Double, y: Double, w: Double, h: Double) = RectF((x * d).toFloat(), (y * d).toFloat(), ((x + w) * d).toFloat(), ((y + h) * d).toFloat())
     /** An app's own size counts: a large icon can be pressed all over. */
-    private fun around(i: Item, s: Slot): RectF { val z = (i.own?.size ?: 32) / 32f; val p = s.plate; val b = px(s.x, s.y, s.w, s.h); if (z <= 1f || p == null || s.band) return b; val r = px(s.x + p.x, s.y + p.y, p.w, p.h); r.inset(-r.width() * (z - 1) / 2, -r.height() * (z - 1) / 2); r.union(b); return r }
+    private fun around(i: Item, s: Slot): RectF { val b = placed(i, s); val o = painter.loose?.get(i.key) ?: return b; val p = s.plate; val r = if (p == null) b else px(s.x + p.x, s.y + p.y, p.w, p.h); val z = (if (s.grow > 0) 1f else (i.own?.size ?: 32) / 32f); val k = abs(cos(o[2])); val m = abs(sin(o[2])); val w = (r.width() * k + r.height() * m) * z / 2; val h = (r.width() * m + r.height() * k) * z / 2; val x = r.centerX() + o[0] * d; val y = r.centerY() + o[1] * d; return RectF(x - w, y - h, x + w, y + h) }
+    private fun placed(i: Item, s: Slot): RectF { val z = (i.own?.size ?: 32) / 32f; val p = s.plate; val b = px(s.x, s.y, s.w, s.h); if (z <= 1f || p == null || s.band) return b; val r = px(s.x + p.x, s.y + p.y, p.w, p.h); r.inset(-r.width() * (z - 1) / 2, -r.height() * (z - 1) / 2); r.union(b); return r }
     fun hits(): List<Hit> { val f = painter.frame ?: return emptyList(); return f.arr.apps.mapIndexedNotNull { i, s -> f.items.getOrNull(i)?.takeIf { !it.gap || f.boxes }?.let { Hit.AppHit(it.key, it.name, around(it, s)) } } + (if (editing) emptyList() else f.arr.apps.flatMapIndexed { i, s -> f.items.getOrNull(i)?.let { told(f, it, s) } ?: emptyList() }) + (if (f.arr.clock.off) emptyList() else listOf(Hit.ClockHit(f.arr.clock.run { px(x, y, w, h) }))) + f.arr.widgets.map { w -> if (w.type == "prompt") Hit.Prompt(px(w.x, w.y, w.w, w.h)) else Hit.WidgetHit(w, f.shows(w), px(w.x, w.y, w.w, w.h)) } +
         if (!editing) emptyList() else (if (grid) f.arr.boxes else bands).map { (k, b) -> Hit.BoardHit(k.removePrefix(Grid.BOARD).toInt(), px(b.x, b.y, b.w, b.h)) } }
-    private fun told(f: Frame, i: Item, s: Slot): List<Hit> { val n = i.news; if (n == null || s.grow == Grow.NONE) return emptyList(); val r = i.room(f.q, s.w, s.h) ?: return emptyList(); val b = r.words.let { w -> val p = r.picture; if (p == null) w else Box(p.x, min(p.y, w.y), w.x + w.w - p.x, max(p.h, w.h)) }
+    private fun told(f: Frame, i: Item, s: Slot): List<Hit> { val n = i.news; if (n == null || s.grow == Grow.NONE || painter.loose?.containsKey(i.key) == true) return emptyList(); val r = i.room(f.q, s.w, s.h) ?: return emptyList(); val b = r.words.let { w -> val p = r.picture; if (p == null) w else Box(p.x, min(p.y, w.y), w.x + w.w - p.x, max(p.h, w.h)) }
         return listOf(Hit.NewsHit(i.key, i.name, -1, "${i.name}: ${n.said}", px(s.x + b.x, s.y + b.y, b.w, b.h))) + r.acts.mapIndexed { k, a -> val at = if (n.kind == Grow.SONG) songAct(k, r.acts.size) else k; Hit.NewsHit(i.key, i.name, at, "${n.acts.getOrElse(at) { "" }}, ${i.name}", px(s.x + a.x, s.y + a.y, a.w, a.h)) } }
     fun find(x: Float, y: Float): Hit {
         val all = hits(); val slop = 9 * d
@@ -253,28 +262,30 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         // a page opened under the finger: whatever it was doing here ends
         if (!live) { if (e.actionMasked != MotionEvent.ACTION_DOWN) cancelled(); return false }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(e)
         when (e.actionMasked) {
-            MotionEvent.ACTION_DOWN -> { x0 = e.x; y0 = e.y; moved = false; held = false; swiped = false; down = find(e.x, e.y); if (editing && startSizing(e.x, e.y)) return true; postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong()) }
+            MotionEvent.ACTION_DOWN -> { if (tumble.loose != null || tumble.shakes) tumble.near(); x0 = e.x; y0 = e.y; moved = false; held = false; swiped = false; down = find(e.x, e.y); if (editing && startSizing(e.x, e.y)) return true; postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong()) }
             MotionEvent.ACTION_POINTER_DOWN -> { unhold(); moved = true }
             MotionEvent.ACTION_MOVE -> {
                 val dx = e.x - x0; val dy = e.y - y0; val g = dragging
                 if (sizing != null) { if (moved || hypot(dx, dy) > slop / 2) { moved = true; sizeTo(dx, dy) }; return true }
                 if (moving != null) { moveTo(dx, dy); return true }
+                grabbed?.let { tumble.pull(it, holdX + dx / d, holdY + dy / d); return true }
                 if (g != null) { painter.liftX = dx / d; painter.liftY = dy / d; val on = inBin(e.x, e.y); if (on != over) { over = on; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }; val at = if (on) -1 to null else target(g, e.x, e.y); val key = aim(g.key, at.second); painter.over = key; landing = if (grid && !on && key == null) landAt(g, e.x, e.y)?.let { cellBox(it) } else null; invalidate(); return true }
                 if (swiped) { swipes?.move(dx, dy); return true }
                 if (hypot(dx, dy) > slop) {
                     val first = !moved; moved = true; unhold(); val h = down; if (editing && first && e.pointerCount == 1 && startMoving(h)) return true
-                    if (held && h is Hit.AppHit && !h.key.startsWith(HomeState.GAP) && snap?.lock != true) { dragging = h; painter.lift = h.key; onDragStart(); parent?.requestDisallowInterceptTouchEvent(true); invalidate() }
+                    val b = if (held && h is Hit.AppHit) tumble.body(h.key) else null; if (b != null) { grabbed = b; holdX = b.x; holdY = b.y; tumble.grab(b); onDragStart(); parent?.requestDisallowInterceptTouchEvent(true) }
+                    else if (held && h is Hit.AppHit && tumble.loose == null && !h.key.startsWith(HomeState.GAP) && snap?.lock != true) { dragging = h; painter.lift = h.key; onDragStart(); parent?.requestDisallowInterceptTouchEvent(true); invalidate() }
                     else if (!held && !swiped && !editing && e.pointerCount == 1) { swiped = true; swipes?.start(way(dx, dy)) }
                 }
             }
             MotionEvent.ACTION_UP -> { unhold(); val g = dragging; val h = down; down = null
-                if (sizing != null) { val still = !moved && h != null && h !is Hit.Empty && idOf(h) != picked; stopSizing(moved); if (still) onTap(h!!) } else if (moving != null) stopMoving(true) else if (g != null && inBin(e.x, e.y)) { endDrag(); onRemove(g.key) } else if (g != null) { val (i, _) = target(g, e.x, e.y); val on = over2; val pick = choice.getOrNull(chosen); val cell = if (grid) landAt(g, e.x, e.y) else null; val other = painter.frame?.items?.getOrNull(i)?.key; endDrag(); if (on != null && pick != null) onGroup(g.key, on, pick) else if (cell != null) onPlace(g.key, cell) else if (!grid && other != null && other != g.key) onMove(g.key, other, i) }
+                if (sizing != null) { val still = !moved && h != null && h !is Hit.Empty && idOf(h) != picked; stopSizing(moved); if (still) onTap(h!!) } else if (moving != null) stopMoving(true) else if (grabbed != null) { track.computeCurrentVelocity(1000); tumble.toss(grabbed!!, track.xVelocity / d, track.yVelocity / d); grabbed = null } else if (g != null && inBin(e.x, e.y)) { endDrag(); onRemove(g.key) } else if (g != null) { val (i, _) = target(g, e.x, e.y); val on = over2; val pick = choice.getOrNull(chosen); val cell = if (grid) landAt(g, e.x, e.y) else null; val other = painter.frame?.items?.getOrNull(i)?.key; endDrag(); if (on != null && pick != null) onGroup(g.key, on, pick) else if (cell != null) onPlace(g.key, cell) else if (!grid && other != null && other != g.key) onMove(g.key, other, i) }
                 else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; val open = !editing && (h is Hit.Empty || h is Hit.ClockHit); if (open && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; removeCallbacks(later); onDouble() } else { lastTap = if (open) now else 0; playSoundEffect(SoundEffectConstants.CLICK); if (open && h is Hit.ClockHit) { clockAt = h; removeCallbacks(later); postDelayed(later, ViewConfiguration.getDoubleTapTimeout().toLong()) } else onTap(h) } } }
             MotionEvent.ACTION_CANCEL -> cancelled()
         }
         return true
     }
-    private fun cancelled() { unhold(); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopSizing(false); stopMoving(false); if (dragging != null) endDrag() }
+    private fun cancelled() { unhold(); down = null; grabbed?.let { tumble.toss(it, 0f, 0f) }; grabbed = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopSizing(false); stopMoving(false); if (dragging != null) endDrag() }
     // the clock waits a moment for a second tap, because in some looks it covers nearly all of home
     private var clockAt: Hit? = null; private val later = Runnable { clockAt?.let { onTap(it) } }
     private fun endDrag() { dragging = null; over = false; aim("", null); landing = null; painter.lift = null; painter.over = null; painter.liftX = 0f; painter.liftY = 0f; invalidate() }
@@ -308,7 +319,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         private fun event(id: Int, type: Int) { @Suppress("DEPRECATION") val e = AccessibilityEvent.obtain(type); e.packageName = context.packageName; e.setSource(this@HomeView, id); parent?.requestSendAccessibilityEvent(this@HomeView, e) }
     }
     override fun getAccessibilityNodeProvider() = provider
-    override fun onDetachedFromWindow() { super.onDetachedFromWindow(); removeCallbacks(later); removeCallbacks(ticker); ticking = false; run?.cancel(); fader?.cancel(); unhold() }
+    override fun onDetachedFromWindow() { super.onDetachedFromWindow(); removeCallbacks(later); removeCallbacks(ticker); ticking = false; run?.cancel(); fader?.cancel(); unhold(); tumble.seen = false }
     companion object { /** How far a page has come when home has faded away behind it. */
         const val GONE = .3f
         /** How small and how large one icon can be; 32 is as the look has it. */
