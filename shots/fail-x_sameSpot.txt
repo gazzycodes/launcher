@@ -1,0 +1,34 @@
+java.lang.AssertionError: a tap moves the editor to another piece expected:<1> but was:<null>
+page Style(page=Piece(id=com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0), from=com.uruj.launcher.Panel$None@ad1b879, entry=Piece(id=com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity#0)) over null at 0.0
+service false
+  Window #0 Window{70a1ece u0 InputMethod}:
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS}
+    mFrame=[0,63][1080,2400] last=[0,63][1080,2400]
+  Window #1 Window{97609e3 u0 NavigationBar}:
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED FLAG_SLIPPERY}
+    mFrame=[0,2274][1080,2400] last=[0,2274][1080,2400]
+  Window #2 Window{4b18e6 u0 StatusBar}:
+      fl=NOT_FOCUSABLE TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS}
+    mFrame=[0,0][1080,63] last=[0,0][1080,63]
+  Window #3 Window{d00a862 u0 AssistPreviewPanel}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+    mFrame=[0,2400][1080,2400] last=[0,0][0,0]
+  Window #4 Window{ee0cf60 u0 DockedStackDivider}:
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED FLAG_SLIPPERY
+      pfl=NO_MOVE_ANIMATION
+    mFrame=[0,0][0,0] last=[0,0][0,0]
+  Window #5 Window{af5af08 u0 com.uruj.launcher.debug/com.uruj.launcher.MainActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=FORCE_DRAW_STATUS_BAR_BACKGROUND
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+  Window #6 Window{a062b1e u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=FORCE_DRAW_STATUS_BAR_BACKGROUND
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+  Window #7 Window{1967f7d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=FORCE_DRAW_STATUS_BAR_BACKGROUND
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+  Window #8 Window{d218df8 u0 com.android.systemui.ImageWallpaper}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS LAYOUT_INSET_DECOR}
+    mFrame=[0,0][1243,2400] last=[0,0][1243,2400]
