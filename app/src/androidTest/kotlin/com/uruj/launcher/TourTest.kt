@@ -247,7 +247,7 @@ class TourTest {
     /** Something further along a row that moves sideways. [near] is one in the same row that can be seen. */
     private fun along(t: String, near: String): UiObject2 { look(By.res(t), 600)?.let { if (it.visibleBounds.width() > 60) return it }; repeat(3) { val y = tag(near).visibleBounds.exactCenterY(); Finger(dev.displayWidth * .8f, y).to(dev.displayWidth * .35f, y, 400).rest(80).up(); look(By.res(t), 700)?.let { return it } }; return tag(t) }
     /** Something further down a page. */
-    private fun down(t: String): UiObject2 { repeat(9) { look(By.res(t), 500)?.let { if (it.visibleBounds.height() > 40 && it.visibleBounds.bottom < dev.displayHeight * .93f) return it }; Finger(dev.displayWidth * .5f, dev.displayHeight * .75f).to(dev.displayWidth * .5f, dev.displayHeight * .45f, 400).rest(80).up() }; return tag(t) }
+    private fun down(t: String): UiObject2 { repeat(26) { look(By.res(t), 500)?.let { if (it.visibleBounds.height() > 40 && it.visibleBounds.bottom < dev.displayHeight * .93f) return it }; Finger(dev.displayWidth * .5f, dev.displayHeight * .75f).to(dev.displayWidth * .5f, dev.displayHeight * .45f, 400).rest(80).up() }; return tag(t) }
     /** Every feature with its moving picture, the finished sets, and what each place says the first time. */
     @Test fun y_explore() {
         ready(); look(ReadyLooks.ALL[3]); ui { store.update { it.copy(prefs = Prefs(met = setOf("pay"))) } }; Thread.sleep(600); val w = dev.displayWidth.toFloat(); val h = dev.displayHeight.toFloat()
