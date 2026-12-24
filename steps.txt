@@ -1,0 +1,19 @@
+--------- beginning of main
+12-24 13:42:53.495 I/TestRunner( 6281): run started: 2 tests
+12-24 13:42:53.495 I/TestRunner( 6281): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 13:43:08.489 I/Tour    ( 6281): c0-charging 302:0/0 519:0/1 696:0/2 1093:0/5 1224:0/6 1466:0/12 1644:0/18 1848:0/24 2076:0/28 2308:29/32 2634:40/41 
+12-24 13:43:10.168 I/Tour    ( 6281): sound mode 1
+12-24 13:43:14.807 I/Tour    ( 6281): c1-ringing 172:0/92 429:0/98 729:97/106 857:100/108 1129:100/116 1294:60/121 1499:87/130 1654:94/135 1863:94/139 2107:98/145 2271:100/150 2484:99/158 2715:60/165 2939:83/174 3166:94/181 3328:95/185 3583:98/195 3798:100/200 3965:100/207 4160:58/214 4357:71/222 4639:93/236 
+12-24 13:43:19.013 I/Tour    ( 6281): asleep after 207 ms, gone 2401 ms later
+12-24 13:43:22.383 I/Tour    ( 6281): good after the screen went off
+12-24 13:43:22.453 I/TestRunner( 6281): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 13:43:22.797 I/TestRunner( 6281): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 13:43:54.374 I/Tour    ( 6281): locked true, secure true
+12-24 13:44:00.009 I/Tour    ( 6281): d0-dark 259:0/312 527:0/312 759:0/312 961:0/312 1326:0/312 1483:100/312 1651:100/312 1817:100/312 1987:100/312 2185:100/312 2314:100/312 2442:100/312 2603:100/312 2698:100/312 2802:100/312 2896:100/312 2985:100/312 3105:100/312 3252:100/312 3463:100/312 3683:100/312 3803:100/312 3909:100/312 4157:0/312 4310:off 0/312 4502:off -1/312 4680:off -1/312 4860:off -1/312 5046:off -1/312 
+12-24 13:44:04.970 I/Tour    ( 6281): dark again after 4 s: true
+12-24 13:44:20.658 I/Tour    ( 6281): battery saver true
+12-24 13:44:39.363 I/Tour    ( 6281): good after lights in the dark
+12-24 13:44:40.489 I/Tour    ( 6281): asleep: false
+12-24 13:45:04.840 I/Tour    ( 6281): good touched while they shine
+12-24 13:45:04.889 I/TestRunner( 6281): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 13:45:05.193 I/TestRunner( 6281): run finished: 2 tests, 0 failed, 0 ignored
