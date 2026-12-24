@@ -1,0 +1,60 @@
+E/ActivityManager(  560):     2.6% 1782/binder:560_12: 2.6% user + 0% kernel
+E/ActivityManager(  560):    +0% 2234/AsyncTask #2: 0% user + 0% kernel
+E/ActivityManager(  560):   17% 1152/com.google.android.apps.nexuslauncher: 7.5% user + 10% kernel / faults: 2308 minor
+E/ActivityManager(  560):     7.5% 1686/RenderThread: 0% user + 7.5% kernel
+E/ActivityManager(  560):     5% 1170/launcher-loader: 2.5% user + 2.5% kernel
+E/ActivityManager(  560):     2.5% 1152/s.nexuslauncher: 2.5% user + 0% kernel
+E/ActivityManager(  560):   12% 911/com.android.systemui: 10% user + 2.5% kernel / faults: 521 minor 1 major
+E/ActivityManager(  560):     5.1% 911/ndroid.systemui: 2.5% user + 2.5% kernel
+E/ActivityManager(  560):     5.1% 916/HeapTaskDaemon: 5.1% user + 0% kernel
+E/ActivityManager(  560):     2.5% 1013/RenderThread: 0% user + 2.5% kernel
+E/ActivityManager(  560):   13% 1470/com.google.android.gms: 5.5% user + 8.3% kernel / faults: 4584 minor
+E/ActivityManager(  560):     2.7% 1753/URATION_CHANGED: 0% user + 2.7% kernel
+E/ActivityManager(  560):     2.7% 1754/NTAINER_UPDATED: 0% user + 2.7% kernel
+E/ActivityManager(  560):   10% 1460/com.google.android.as: 2.6% user + 7.9% kernel / faults: 1756 minor 5 major
+E/ActivityManager(  560):     2.6% 1460/ogle.android.as: 0% user + 2.6% kernel
+E/ActivityManager(  560):     2.6% 1482/HeapTaskDaemon: 2.6% user + 0% kernel
+E/ActivityManager(  560):     2.6% 1669/arch_disk_io_1: 0% user + 2.6% kernel
+E/ActivityManager(  560):    +0% 2222/aiai-cc-datasha: 0% user + 0% kernel
+E/ActivityManager(  560):    +0% 2236/binder:1460_8: 0% user + 0% kernel
+E/ActivityManager(  560):   7.8% 414/android.hardware.graphics.composer3-service.ranchu: 0% user + 7.8% kernel / faults: 6 minor
+E/ActivityManager(  560):     7.8% 420/binder:414_1: 0% user + 7.8% kernel
+E/ActivityManager(  560):   8.2% 1530/com.google.android.googlequicksearchbox:search: 8.2% user + 0% kernel / faults: 283 minor 5 major
+E/ActivityManager(  560):     2.7% 1608/GoogleApiHandle: 2.7% user + 0% kernel
+E/ActivityManager(  560):     2.7% 1683/BG Thread #3: 2.7% user + 0% kernel
+E/ActivityManager(  560):     2.7% 1780/Lite Thread #1: 2.7% user + 0% kernel
+E/ActivityManager(  560):    +0% 2230/EventBus0: 0% user + 0% kernel
+E/ActivityManager(  560):    +0% 2253/android.bg: 0% user + 0% kernel
+E/ActivityManager(  560):   3.3% 43/kswapd0: 0% user + 3.3% kernel
+E/ActivityManager(  560):   5.2% 436/surfaceflinger: 0% user + 5.2% kernel / faults: 3 minor
+E/ActivityManager(  560):     2.6% 447/binder:436_1: 0% user + 2.6% kernel
+E/ActivityManager(  560):     2.6% 474/RegionSampling: 0% user + 2.6% kernel
+E/ActivityManager(  560):   5.3% 484/logcat: 0% user + 5.3% kernel
+E/ActivityManager(  560):   5.1% 1215/com.google.android.gms.persistent: 5.1% user + 0% kernel / faults: 248 minor 2 major
+E/ActivityManager(  560):     2.5% 1696/binder:1215_5: 2.5% user + 0% kernel
+E/ActivityManager(  560):     2.5% 1697/GoogleApiHandle: 2.5% user + 0% kernel
+E/ActivityManager(  560):    +0% 2218/lowpool[8]: 0% user + 0% kernel
+E/ActivityManager(  560):    +0% 2219/lowpool[9]: 0% user + 0% kernel
+E/ActivityManager(  560):    +0% 2227/lowpool[2]: 0% user + 0% kernel
+E/ActivityManager(  560):   6.4% 2117/com.google.android.cellbroadcastreceiver: 3.2% user + 3.2% kernel / faults: 6 minor
+E/ActivityManager(  560):   2.3% 85/kworker/1:12H-kblockd: 0% user + 2.3% kernel
+E/ActivityManager(  560):   2.3% 208/jbd2/dm-46-8: 0% user + 2.3% kernel
+E/ActivityManager(  560):   2.6% 365/zygote64: 0% user + 2.6% kernel / faults: 43 minor
+E/ActivityManager(  560):   2.4% 925/com.google.android.permissioncontroller: 2.4% user + 0% kernel / faults: 262 minor
+E/ActivityManager(  560):     2.4% 925/ssioncontroller: 2.4% user + 0% kernel
+E/ActivityManager(  560):    +0% 2235/binder:925_5: 0% user + 0% kernel
+E/ActivityManager(  560):   2.4% 1088/com.android.phone: 2.4% user + 0% kernel / faults: 97 minor
+E/ActivityManager(  560):   2.5% 1348/com.google.android.apps.wellbeing: 2.5% user + 0% kernel / faults: 71 minor
+E/ActivityManager(  560):     2.5% 1348/.apps.wellbeing: 2.5% user + 0% kernel
+E/ActivityManager(  560):    +0% 2225/BG Thread #0: 0% user + 0% kernel
+E/ActivityManager(  560):   2.6% 1448/com.google.android.googlequicksearchbox:interactor: 2.6% user + 0% kernel / faults: 63 minor 1 major
+E/ActivityManager(  560):   3.2% 2173/com.google.android.devicelockcontroller: 3.2% user + 0% kernel / faults: 178 minor
+E/ActivityManager(  560):     3.2% 2173/elockcontroller: 3.2% user + 0% kernel
+E/ActivityManager(  560):  +0% 2224/<pre-initialized>: 0% user + 0% kernel
+E/ActivityManager(  560):  +0% 2251/abb: 0% user + 0% kernel
+E/ActivityManager(  560): 100% TOTAL: 50% user + 47% kernel + 2% softirq
+E/ActivityManager(  560): Unable to freeze binder for 1333: -11
+E/ActivityManager(  560): Unable to freeze binder for 2173: -11
+E/ActivityManager(  560): Unable to freeze binder for 3211: -11
+E/ActivityManager(  560): Unable to freeze binder for 3238: -11
+E/ActivityManager(  560): Unable to freeze binder for 4403: -11
