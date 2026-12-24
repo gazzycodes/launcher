@@ -49,7 +49,7 @@ import java.util.regex.Pattern
         for ((c, r) in listOf(5 to 5, 6 to 6, 8 to 8, 10 to 10)) { row("grid $c x $r", "grid 4 x 6").click(); Thread.sleep(900); shot("b-$c-$r-edit"); assertEquals(c to r, Grid.size(s.look)); assertTrue("all fit on $c by $r", s.unseated.isEmpty()); done(); val a = spots(); shot("b-$c-$r"); assertEquals("each app is there once on $c by $r", 12, a.values.toSet().size); assertTrue("none lies on another", a.values.all { x -> a.values.count { Rect.intersects(Rect(it).apply { inset(2, 2) }, Rect(x).apply { inset(2, 2) }) } == 1 }); edit("Layout"); Thread.sleep(500) }
         done(); ui { repeat(app.desk.store.steps.value.first - n0) { store.undo() } }; assertEquals("undo brings the free look back", before.look, s.look); Thread.sleep(700)
         ReadyLooks.ALL.forEachIndexed { i, k -> val (c, r) = Grid.SIZES[i % Grid.SIZES.size]; look(k.pin("layout", Grid.LAYOUT).pin("cols", c).pin("rows", r).pin("seconds", i % 2)); Thread.sleep(900); shot("b-look-%02d".format(i)) }
-        look(ReadyLooks.ALL[4].pin("layout", Grid.LAYOUT)); list(); Thread.sleep(800); shot("b-list"); button(); clean("the list over a tidy grid")
+        look(ReadyLooks.ALL[4].pin("layout", Grid.LAYOUT)); remember(); list(); Thread.sleep(800); shot("b-list"); button(); clean("the list over a tidy grid")
     }
     @Test fun c_gridByHand() {
         fresh(ReadyLooks.ALL[6].pin("layout", Grid.LAYOUT).pin("labels", 1), 10); val was = spots(); val a = s.home[0]; val b = s.home[1]; val cell = s.cells.getValue(a)
