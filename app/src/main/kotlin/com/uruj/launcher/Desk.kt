@@ -24,6 +24,9 @@ import java.util.Locale
 /** Brings the look, the apps and the phone's readings together into one picture of home, and keeps it current. */
 class Desk(val ctx: Context, val scope: CoroutineScope) {
     val store = Store(ctx, scope); val apps = Apps(ctx, scope); val icons = Icons(ctx); val phone = Phone(ctx); val power = Power(ctx, ShizukuShell); val shizuku = MutableStateFlow(ShizukuShell.State.STOPPED)
+    val fusion = Fusion(ctx, this); private val faces = java.util.concurrent.ConcurrentHashMap<String, Bitmap>()
+    /** The picture of a person someone keeps on home. */
+    private fun face(f: Folder): Bitmap? = f.with?.let { id -> faces[id] ?: run { scope.launch(Dispatchers.IO) { val b = f.apps.mapNotNull { app(it) }.firstNotNullOfOrNull { a -> fusion.people(a).firstOrNull { it.id == id }?.let { fusion.face(it) } }; if (b != null && faces.put(id, b) == null) art.value++ }; null } }
     val type = Type { f, v -> runCatching { Typeface.Builder(ctx.assets, f).apply { v?.let { setFontVariationSettings(it) } }.build() }.getOrNull() }
     val usage = MutableStateFlow<Usage?>(null); val usageKnown = MutableStateFlow(false); val growth = MutableStateFlow<Pair<Int, Map<String, Long>>?>(null)
     /** The switches in the launcher's own shade. */
@@ -142,7 +145,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         fun face(k: String) = s.own[k]?.font ?: names?.font
         fun size(k: String) = s.own[k]?.text ?: names?.text
         fun item(key: String): Item? {
-            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; return Item(key, f.name, null, s.own[key], alerts = m.any { (alerts[it.pkg] ?: 0) > 0 }, members = m.map { icons.ready(it.key) }, badge = badge(s, m.distinctBy { it.pkg }.sumOf { alerts[it.pkg] ?: 0 }), face = face(key), text = size(key)) }
+            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; val left = if (f.fuse == Fuse.SLEEP) Sleep.left() else 0; return Item(key, if (left > 0) "$left min left" else f.name, null, s.own[key], alerts = m.any { (alerts[it.pkg] ?: 0) > 0 }, members = m.map { icons.ready(it.key) }, badge = badge(s, m.distinctBy { it.pkg }.sumOf { alerts[it.pkg] ?: 0 }), face = face(key), text = size(key), fused = f.fuse != null, photo = if (f.fuse == Fuse.PERSON) face(f) else null) }
             if (key.startsWith(HomeState.GAP)) return if (places) Item(key, "Add", null, null, gap = true) else null
             val a = all[key] ?: return if (places) Item(key, "", null, s.own[key], away = true) else null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val rest = u?.idle(a); val idle = rest?.first; val grew = g?.second?.get(a.pkg)
             return Item(key, (o?.label ?: a.name) + (if (sayWork && !a.main) " (work)" else ""), icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, grew?.let { Phone.grewShare(it) }?.takeIf { it > .02f && a.main }, idle, a.main && (alerts[a.pkg] ?: 0) > 0, a.frozen || (sayWork && a.quiet),
@@ -155,5 +158,5 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
 
     fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s, places = true); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome, s.nudges, s.stretch, s.trims, s.cells, s.prefs.gaps != Prefs.EMPTY) }
     /** A new picture of home whenever anything it shows has changed. The flag says whether to animate: looks fly, readings just update. */
-    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans) { _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
+    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans, Sleep.until) { _, _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
 }

@@ -124,6 +124,10 @@ class Waiting(val notes: List<com.uruj.launcher.data.Note>, val ask: (() -> Unit
     }
 }
 
+class Person(val id: String, val name: String, val app: String, val face: ImageBitmap?)
+/** The people an app offers to a home screen. Null while they are being asked for. */
+@Composable fun PeoplePanel(all: List<Person>?, pick: (Person) -> Unit, close: () -> Unit) = Sheet(close) { val s = LocalSkin.current; Head("Who should it reach?") { Round(Glyphs.DOWN, "Close", close) }
+    if (all == null) Note("Asking the app...") else if (all.isEmpty()) Note("This app hasn't offered anyone yet. Chat apps do that for the people you write to, so write to someone there first and try again.") else { Note("These are the conversations the app itself offers."); LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp)) { items(all, key = { it.app + it.id }) { p -> Row(Modifier.fillMaxWidth().clickable { pick(p) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag("person ${p.name}").padding(16.dp, 10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Box(Modifier.size(46.dp).clip(s.button).background(s.soft2)) { p.face?.let { Image(it, null, Modifier.fillMaxSize()) } }; Text(p.name, Modifier.weight(1f), 18.sp, lines = 1); Text(p.app, size = 14.sp, color = s.dim) } } } } }
 @Composable fun FolderPanel(name: String, apps: List<Item>, rename: (String) -> Unit, open: (String) -> Unit, takeOut: (String) -> Unit, close: () -> Unit) = Sheet(close) { var edit by remember { mutableStateOf(false) }; val s = LocalSkin.current
     Head(name) { Pill(if (edit) "Done" else "Change", { edit = !edit }, on = edit); Round(Glyphs.DOWN, "Close", close) }
     if (edit) { Field(name, { rename(it.take(30)) }, "Folder name", Modifier.fillMaxWidth().padding(horizontal = 16.dp)); Note("Press an app to take it out of the folder.") }

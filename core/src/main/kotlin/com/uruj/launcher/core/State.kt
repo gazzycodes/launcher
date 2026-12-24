@@ -12,7 +12,8 @@ data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = n
 
 /** How far a piece was moved from where its layout puts it, in thousandths of the screen. */
 @Serializable data class Nudge(val x: Int, val y: Int)
-@Serializable data class Folder(val name: String, val apps: List<String>)
+/** Several apps in one place, or with [fuse] a new piece made of two, see [Fuse]. [with] is what it needs to know: minutes, or a person's id in the app. */
+@Serializable data class Folder(val name: String, val apps: List<String>, val fuse: String? = null, val with: String? = null)
 /**
  * A widget. [height] is in dp and [cols] is how many of the page's four columns it takes. [at] says where it sits: 0 on the widgets page,
  * 1 at the top of home, 2 at the bottom. [kind] is only set for the launcher's own widgets ("type:what:kind"), whose ids are below zero.
@@ -249,11 +250,11 @@ data class HomeState(
         val n = scenes.filter { it.home != null }.fold(clean(this)) { s, c -> s.edit(c.id) { clean(it) } }.let { it.copy(folders = f - dead) }.tidy(); return if (n == this) this else n
     }
     /** Puts [key] on [target]: joins its folder, or makes one of the two apps. */
-    fun group(key: String, target: String, name: String): HomeState {
+    fun group(key: String, target: String, name: String, fuse: String? = null, with: String? = null): HomeState {
         if (key == target || key.startsWith(FOLDER) || target.startsWith(GAP) || key.startsWith(GAP)) return this
-        val f = folders[target]; if (f != null) return copy(folders = folders + (target to f.copy(apps = (f.apps + key).distinct()))).leave(key)
+        val f = folders[target]; if (f?.fuse != null) return this; if (f != null) return copy(folders = folders + (target to f.copy(apps = (f.apps + key).distinct()))).leave(key)
         val id = FOLDER + (1..9999).first { FOLDER + it !in folders }
-        return copy(folders = folders + (id to Folder(name, listOf(target, key)))).instead(target, id).leave(key)
+        return copy(folders = folders + (id to Folder(name, listOf(target, key), fuse, with))).instead(target, id).leave(key)
     }
     /** Undoes a folder: its first app takes its place, and the others come after everything else. */
     fun unfold(id: String): HomeState { val f = folders[id] ?: return this; val here = f.apps.filter { it !in home }; val s = if (here.isEmpty()) leave(id) else instead(id, here[0]).let { n -> here.drop(1).fold(n) { a, k -> a.add(k) ?: a.copy(home = a.home + k) } }; return s.copy(folders = s.folders - id) }
