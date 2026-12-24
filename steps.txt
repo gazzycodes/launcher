@@ -1,0 +1,14 @@
+--------- beginning of main
+12-24 15:43:52.063 I/TestRunner( 6291): run started: 2 tests
+12-24 15:43:52.064 I/TestRunner( 6291): started: c_grow(com.uruj.launcher.NineTest)
+12-24 15:44:22.103 I/Tour    ( 6291): good after a message was opened
+12-24 15:44:36.528 I/Tour    ( 6291): good after an answer
+12-24 15:44:49.618 I/Tour    ( 6291): tapping the song at Rect(280, 1650 - 800, 1970), playing A tune, home finds NewsHit-1
+12-24 15:44:51.704 I/Tour    ( 6291): in front: com.uruj.launcher.debug.test
+12-24 15:44:57.552 I/Tour    ( 6291): tapping the song at Rect(280, 1650 - 800, 1970), playing A tune, home finds NewsHit-1
+12-24 15:44:59.721 I/Tour    ( 6291): in front: com.uruj.launcher.debug.test
+12-24 15:45:07.416 I/Tour    ( 6291): good news off
+12-24 15:45:11.546 I/TestRunner( 6291): finished: c_grow(com.uruj.launcher.NineTest)
+12-24 15:45:12.050 I/TestRunner( 6291): started: b_sizingFree(com.uruj.launcher.NineTest)
+12-24 15:47:38.776 I/TestRunner( 6291): finished: b_sizingFree(com.uruj.launcher.NineTest)
+12-24 15:47:39.327 I/TestRunner( 6291): run finished: 2 tests, 0 failed, 0 ignored
