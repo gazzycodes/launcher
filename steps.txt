@@ -1,0 +1,12 @@
+--------- beginning of main
+--------- beginning of system
+12-24 15:05:41.596 I/TestRunner( 5826): run started: 3 tests
+12-24 15:05:41.618 I/TestRunner( 5826): started: b_grid(com.uruj.launcher.TidyTest)
+12-24 15:07:17.910 I/Tour    ( 5826): good the list over a tidy grid
+12-24 15:07:17.914 I/TestRunner( 5826): finished: b_grid(com.uruj.launcher.TidyTest)
+12-24 15:07:19.930 I/TestRunner( 5826): started: e_onePiece(com.uruj.launcher.TidyTest)
+12-24 15:11:17.194 I/TestRunner( 5826): finished: e_onePiece(com.uruj.launcher.TidyTest)
+12-24 15:11:19.210 I/TestRunner( 5826): started: c_gridByHand(com.uruj.launcher.TidyTest)
+12-24 15:12:10.271 I/Tour    ( 5826): good after editing the grid
+12-24 15:12:18.802 I/TestRunner( 5826): finished: c_gridByHand(com.uruj.launcher.TidyTest)
+12-24 15:12:20.850 I/TestRunner( 5826): run finished: 3 tests, 0 failed, 0 ignored
