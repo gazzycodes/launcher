@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TidyTest:
+Error in b_grid(com.uruj.launcher.TidyTest):
+java.lang.AssertionError: 
+the list over a tidy grid: home looks different: 97%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+..
+
+Time: 369.881
+There was 1 failure:
+1) b_grid(com.uruj.launcher.TidyTest)
+java.lang.AssertionError: 
+the list over a tidy grid: home looks different: 97%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
