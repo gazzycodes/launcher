@@ -14,7 +14,7 @@ import android.service.notification.StatusBarNotification
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** One notification as the launcher's own shade shows it. It lives in memory only, for as long as Android shows it. */
-class Note(val key: String, val pkg: String, val title: String, val text: String, val at: Long, val stays: Boolean, val open: PendingIntent?, val acts: List<Act>, val progress: Float?) {
+class Note(val key: String, val pkg: String, val title: String, val text: String, val at: Long, val stays: Boolean, val open: PendingIntent?, val acts: List<Act>, val progress: Float?, val user: android.os.UserHandle = android.os.Process.myUserHandle(), /** What a player shows about itself. */ val media: Boolean = false) {
     /** Something the notification offers to do. With [reply], it wants words first. */
     class Act(val label: String, val run: PendingIntent, val reply: RemoteInput?)
     override fun equals(other: Any?) = other is Note && other.key == key && other.title == title && other.text == text && other.at == at && other.progress == progress && other.acts.map { it.label } == acts.map { it.label }
@@ -33,7 +33,7 @@ class Alerts : NotificationListenerService() {
     private fun read() {
         val all = runCatching { activeNotifications?.filterNotNull() }.getOrNull() ?: emptyList()
         live.value = all.filter { it.isClearable && !it.sums }.groupBy { it.packageName }.mapValues { (_, l) -> l.sumOf { it.notification.number.coerceIn(1, 999) } }
-        notes.value = if (!words) emptyList() else runCatching { all.filter { s -> s.notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) != true && s.packageName != packageName && (!s.sums || all.none { it !== s && it.groupKey == s.groupKey }) && !quiet(s.key) }.map { note(it) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() }.sortedWith(compareBy({ it.stays }, { -it.at })) }.getOrDefault(emptyList())
+        notes.value = if (!words) emptyList() else runCatching { all.filter { s -> s.packageName != packageName && (!s.sums || all.none { it !== s && it.groupKey == s.groupKey }) && !quiet(s.key) }.map { note(it) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() }.sortedWith(compareBy({ it.stays }, { -it.at })) }.getOrDefault(emptyList())
     }
     private val StatusBarNotification.sums get() = notification.flags and Notification.FLAG_GROUP_SUMMARY != 0
     /** Android keeps these out of sight too. */
@@ -43,7 +43,8 @@ class Alerts : NotificationListenerService() {
         val talk = runCatching { @Suppress("DEPRECATION") e.getParcelableArray(Notification.EXTRA_MESSAGES)?.mapNotNull { m -> (m as? Bundle)?.let { b -> val who = b.getCharSequence("sender")?.toString() ?: ""; b.getCharSequence("text")?.toString()?.let { if (who.isEmpty()) it else "$who: $it" } } }?.takeLast(4)?.joinToString("\n") }.getOrNull() ?: ""
         val top = e.getInt(Notification.EXTRA_PROGRESS_MAX, 0); val now = e.getInt(Notification.EXTRA_PROGRESS, 0)
         return Note(s.key, s.packageName, t(Notification.EXTRA_CONVERSATION_TITLE).ifEmpty { t(Notification.EXTRA_TITLE) }.take(120), talk.ifEmpty { t(Notification.EXTRA_BIG_TEXT).ifEmpty { lines.ifEmpty { t(Notification.EXTRA_TEXT) } } }.take(1200), if (n.`when` > 0) n.`when` else s.postTime, !s.isClearable, n.contentIntent,
-            n.actions?.mapNotNull { a -> val run = a.actionIntent ?: return@mapNotNull null; val label = a.title?.toString()?.trim() ?: ""; if (label.isEmpty()) null else Note.Act(label.take(30), run, a.remoteInputs?.firstOrNull { it.allowFreeFormInput }) }?.take(3) ?: emptyList(), if (top > 0) (now / top.toFloat()).coerceIn(0f, 1f) else null) }
+            n.actions?.mapNotNull { a -> val run = a.actionIntent ?: return@mapNotNull null; val label = a.title?.toString()?.trim() ?: ""; if (label.isEmpty()) null else Note.Act(label.take(30), run, a.remoteInputs?.firstOrNull { it.allowFreeFormInput }) }?.take(3) ?: emptyList(), if (top > 0) (now / top.toFloat()).coerceIn(0f, 1f) else null, s.user, s.plays) }
+    private val StatusBarNotification.plays get() = notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true
 
     companion object {
         private var me: Alerts? = null
@@ -57,6 +58,8 @@ class Alerts : NotificationListenerService() {
         @Volatile var rings = false
         fun words(on: Boolean) { if (words == on) return; words = on; me?.read() ?: run { notes.value = emptyList() } }
         fun dismiss(key: String) { runCatching { me?.cancelNotification(key) } }
+        /** What the notification of the player [pkg] opens, and whose app it is. */
+        fun player(pkg: String): Pair<PendingIntent?, android.os.UserHandle> = runCatching { me?.activeNotifications?.firstOrNull { it.packageName == pkg && it.notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true } }.getOrNull().let { it?.notification?.contentIntent to (it?.user ?: android.os.Process.myUserHandle()) }
         fun clear() { runCatching { me?.cancelAllNotifications() } }
         /** Answers from the shade, the way Android's own does. */
         fun reply(c: Context, a: Note.Act, words: String): Boolean = runCatching { val r = a.reply!!; val i = Intent(); RemoteInput.addResultsToIntent(arrayOf(r), i, Bundle().apply { putCharSequence(r.resultKey, words) }); a.run.send(c, 0, i); true }.getOrDefault(false)

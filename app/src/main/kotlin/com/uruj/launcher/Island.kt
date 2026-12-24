@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.asAndroidPath
 import com.uruj.launcher.data.Alerts
 import com.uruj.launcher.draw.Reading
 import com.uruj.launcher.ui.Glyphs
+import com.uruj.launcher.ui.follow
 import com.uruj.launcher.ui.Skin
 import kotlin.math.*
 
@@ -27,7 +28,9 @@ class Playing private constructor(private val c: MediaController) {
     val title: String = (c.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: "").trim(); val by: String = (c.metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: "").trim()
     val on get() = c.playbackState?.state == PlaybackState.STATE_PLAYING
     fun toggle() { if (on) c.transportControls.pause() else c.transportControls.play() }; fun next() = c.transportControls.skipToNext(); fun back() = c.transportControls.skipToPrevious()
-    fun open() = runCatching { c.sessionActivity?.send() }.isSuccess
+    val pkg: String get() = c.packageName
+    /** Opens the player: the page its notification stands for, as Android's own shade does, or the one it names itself, or else simply the app. */
+    fun open(desk: Desk): Boolean { val (note, user) = Alerts.player(pkg); return desk.follow(listOfNotNull(note, c.sessionActivity).firstOrNull { android.os.Build.VERSION.SDK_INT < 31 || it.isActivity }, pkg, user) }
     companion object { fun now(x: Context): Playing? { if (!Alerts.allowed(x)) return null; return runCatching { x.service(MediaSessionManager::class.java).getActiveSessions(Alerts.name(x)).filter { !it.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE).isNullOrBlank() }.maxByOrNull { if (it.playbackState?.state == PlaybackState.STATE_PLAYING) 1 else 0 }?.let { Playing(it) } }.getOrNull() } }
 }
 
@@ -45,7 +48,7 @@ class Player(private val c: Context, private val changed: (Playing?) -> Unit) {
 
 /** The camera ring, opened: it grows out of the camera into a card with what is playing and what is next, and goes back on a tap anywhere. */
 @SuppressLint("ViewConstructor")
-class Island(c: Context, private val k: Skin, private val hole: RectF, face: Typeface?, private val gone: () -> Unit, private val shade: () -> Unit, private val change: () -> Unit = {}, private val sample: Boolean = false) : View(c) {
+class Island(c: Context, private val k: Skin, private val hole: RectF, face: Typeface?, private val gone: () -> Unit, private val shade: () -> Unit, private val change: () -> Unit = {}, private val sample: Boolean = false, private val open: (Playing) -> Unit = {}) : View(c) {
     private val real = resources.displayMetrics.density; private val d = real; private var out = 0f; private var anim: ValueAnimator? = null; private var play: Playing? = null; private var facts = emptyList<Reading>(); private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }; private val words = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face }
     private val away = Runnable { gone() }; private val buttons = ArrayList<Pair<RectF, () -> Unit>>(); private var y0 = 0f; private val way = Path()
     private fun c(x: androidx.compose.ui.graphics.Color) = Color.argb(x.alpha, x.red, x.green, x.blue)
@@ -60,7 +63,7 @@ class Island(c: Context, private val k: Skin, private val hole: RectF, face: Typ
     private fun go(to: Float, then: () -> Unit) { anim?.cancel(); anim = ValueAnimator.ofFloat(out, to).apply { duration = ((if (to > 0) 300 else 200) * k.slow).toLong(); interpolator = DecelerateInterpolator(2.2f); addUpdateListener { out = it.animatedValue as Float; invalidate() }; addListener(object : AnimatorListenerAdapter() { override fun onAnimationEnd(a: Animator) = then() }); start() } }
     fun leave(done: () -> Unit) { removeCallbacks(away); go(0f, done) }
     private fun card() = RectF(12 * d, 6 * d, width - 12 * d, max(hole.bottom + 8 * d, 40 * d) + (66 + 56 * tall) * d * k.scale)
-    @SuppressLint("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { if (sample) return false; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { y0 = e.y; held = false; if (card().contains(e.x, e.y)) postDelayed(long, 480) }; MotionEvent.ACTION_MOVE -> if (abs(e.y - y0) > 12 * d) removeCallbacks(long); MotionEvent.ACTION_CANCEL -> removeCallbacks(long); MotionEvent.ACTION_UP -> { removeCallbacks(long); if (held) Unit else if (e.y - y0 > 40 * d) { gone(); shade() } else { val b = buttons.firstOrNull { it.first.contains(e.x, e.y) }; if (b != null) { performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); b.second(); stay(); postDelayed({ invalidate() }, 250) } else { if (card().contains(e.x, e.y) && play?.open() == true) Unit; gone() } } } }; return true }
+    @SuppressLint("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { if (sample) return false; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { y0 = e.y; held = false; if (card().contains(e.x, e.y)) postDelayed(long, 480) }; MotionEvent.ACTION_MOVE -> if (abs(e.y - y0) > 12 * d) removeCallbacks(long); MotionEvent.ACTION_CANCEL -> removeCallbacks(long); MotionEvent.ACTION_UP -> { removeCallbacks(long); if (held) Unit else if (e.y - y0 > 40 * d) { gone(); shade() } else { val b = buttons.firstOrNull { it.first.contains(e.x, e.y) }; if (b != null) { performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); b.second(); stay(); postDelayed({ invalidate() }, 250) } else { if (card().contains(e.x, e.y)) play?.let(open); gone() } } } }; return true }
     private fun say(cv: Canvas, t: String, x: Float, y: Float, size: Float, color: Int, room: Float, a: Float = 1f) { if (t.isEmpty() || a <= 0f) return; words.textSize = size * d * k.size; words.color = color; words.alpha = (255 * a * ((out - .55f) / .45f).coerceIn(0f, 1f)).toInt(); val n = words.breakText(t, true, room, null); cv.drawText(if (n < t.length) t.take(max(0, n - 1)).trimEnd() + "…" else t, x, y, words) }
     override fun onDraw(cv: Canvas) {
         if (out <= 0) return; val to = card(); val from = RectF(hole).apply { inset(-5 * d, -5 * d) }; fun mix(a: Float, b: Float): Float { return a + (b - a) * out }

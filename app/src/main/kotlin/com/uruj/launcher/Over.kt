@@ -95,7 +95,7 @@ class Over(private val s: Context, private val hands: Hands?) {
     private fun bar(): Int { val id = s.resources.getIdentifier("status_bar_height", "dimen", "android"); return if (id > 0) s.resources.getDimensionPixelSize(id) else (28 * d).toInt() }
     /** Lets the launcher's own shade down by itself. */
     fun drop() { val e = MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, 0f, 0f, 0); reach(e, 1f, 0f); e.recycle(); shade?.fall() }
-    private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, skin(Piece.CARD), hole, face(), ::shut, ::shade, { MainActivity.edit(s, "wear card") }); island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.CARD) }) }.onFailure { island = null; return }
+    private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, skin(Piece.CARD), hole, face(), ::shut, ::shade, { MainActivity.edit(s, "wear card") }) { it.open(desk) }; island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.CARD) }) }.onFailure { island = null; return }
         val live = Player(s) { if (island === v) v.update(it) }; player = live; suspend fun facts(): List<Reading> { val f = withContext(Dispatchers.IO) { Island.pick(desk.phone.quick()) }; return listOfNotNull(if (calls.now == Calls.CALL) Reading("In a call", ((android.os.SystemClock.elapsedRealtime() - calls.since) / 60_000).let { if (it < 1) "Just started" else "$it min" }) else null) + f.take(if (calls.now == Calls.CALL) 2 else 3) }
         scope.launch { v.show(Playing.now(s), facts()); live.start(); while (island === v) { delay(2500); if (island === v) v.facts(facts()) } } }
     private var player: Player? = null
