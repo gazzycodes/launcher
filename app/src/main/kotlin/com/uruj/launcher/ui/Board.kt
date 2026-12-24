@@ -163,3 +163,12 @@ fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: "Widget"
                 Column(Modifier.weight(1f).fillMaxHeight().clip(s.card).background(s.soft).clickable { pick(c) }.semantics(mergeDescendants = true) { role = Role.Button }.testTag(c.name.ifEmpty { c.app }).padding(12.dp), Arrangement.spacedBy(8.dp)) { Box(Modifier.fillMaxWidth().height(96.dp), Alignment.Center) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }; Text(c.name.ifEmpty { c.app }, size = 15.sp, lines = 2); Text("${c.cols} wide, ${(c.height + 10) / 96} high", size = 13.sp, color = s.dim) } }; if (r.size == 1) Spacer(Modifier.weight(1f)) } } }
     }
 }
+
+/** What someone can do with the piece they picked, in the room where the buttons of home usually are, so that nothing of home is covered. */
+@Composable fun ArrangeBar(id: String?, can: Boolean, undo: () -> Unit, remove: () -> Unit, more: () -> Unit, done: () -> Unit) { val s = LocalSkin.current
+    Row(Modifier.fillMaxWidth().background(s.tray, s.sheetTop).navigationBarsPadding().padding(16.dp, 8.dp).testTag("arrange bar"), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Round(Glyphs.UNDO, "Undo", undo, can)
+        if (id == null) Text("Tap a piece. Drag it to move it.", Modifier.weight(1f), 14.sp, s.dim, lines = 2) else Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Remove", remove, glyph = Glyphs.CLOSE); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") }
+        Pill("Done", done, main = true)
+    }
+}

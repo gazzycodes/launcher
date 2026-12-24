@@ -10,7 +10,7 @@ import kotlin.math.*
     fun within(c: Int, r: Int) = x >= 0 && y >= 0 && w >= 1 && h >= 1 && right <= c && low <= r
 }
 /** How large a piece is in its own layout, in hundredths of what the look gives it. */
-@Serializable data class Stretch(val w: Int = 100, val h: Int = 100) { val isPlain get() = w == 100 && h == 100; fun safe() = Stretch(w.coerceIn(LEAST, MOST), h.coerceIn(LEAST, MOST)); companion object { const val LEAST = 35; const val MOST = 400 } }
+@Serializable data class Stretch(val w: Int = 100, val h: Int = 100, /** Whether its neighbours make room. Homes from before build 9 keep looking the way they were left. */ val push: Boolean = false) { val isPlain get() = w == 100 && h == 100; fun safe() = Stretch(w.coerceIn(LEAST, MOST), h.coerceIn(LEAST, MOST), push); companion object { const val LEAST = 35; const val MOST = 400 } }
 /** What one piece of home has of its own: a font out of [Engine.FACES], a text size (32 is normal), a colour of the look, or nothing at all when it is [off]. Null follows the look. */
 @Serializable data class Trim(val font: Int? = null, val text: Int? = null, val color: Int? = null, val off: Boolean = false) {
     val isPlain get() = this == PLAIN

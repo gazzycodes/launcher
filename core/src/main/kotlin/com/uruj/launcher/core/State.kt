@@ -6,7 +6,7 @@ import kotlinx.serialization.json.Json
 
 /** Changes to one app's icon. Null means "as the look decides". */
 @Serializable
-data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = null, val shape: Int? = null, val label: String? = null, val art: String? = null, /** A font of its own for the name, out of [Engine.FACES], and how large it is (32 is normal). */ val font: Int? = null, val text: Int? = null) {
+data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = null, val shape: Int? = null, val label: String? = null, val art: String? = null, /** A font of its own for the name, out of [Engine.FACES], and how large it is (32 is normal). */ val font: Int? = null, val text: Int? = null, /** Whether the others make room for a larger one, as with [Stretch.push]. */ val push: Boolean = false) {
     val isEmpty get() = this == Own()
 }
 

@@ -47,7 +47,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private var topPad = 0f; private var botPad = 0f
     /** While editing, every piece gets an outline and a tap picks it. */
     var editing = false; set(v) { if (field != v) { field = v; snap?.let { submit(it, false) }; invalidate() } }
-    var picked: String? = null; set(v) { if (field != v) { field = v; invalidate() } }
+    var picked: String? = null; set(v) { if (field != v) { field = v; reserve(); invalidate() } }
     /** Off while the look is being tried out in the tray's small preview. */
     var live = true; set(v) { if (field != v) { field = v; beat() } }
     /** Where widgets go that are drawn above home, in dp: on the tidy grid home itself says where, elsewhere [bands] does. */
@@ -65,8 +65,9 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     fun submit(s: Snap, animate: Boolean) {
         snap = s; if (width == 0 || height == 0) return
         val (w, h) = room(); val now = trialSize?.let { (k, z) -> s.items.map { if (it.key == k) it.sized(z) else it } } ?: s.items
-        val (arr, items) = painter.compose(s.q, now, s.now, s.trims, s.nudges + trial, s.stretch + trialStretch, trialCells ?: s.cells, w, h, topPad.toDouble(), botPad.toDouble()); boxes = arr.boxes
+        val (arr, items) = painter.compose(s.q, now, s.now, s.trims, s.nudges + trial, s.stretch + trialStretch, trialCells ?: s.cells, w, h, topPad.toDouble(), botPad.toDouble()).let { (a, l) -> laid = a; floated(a, l) to l }; boxes = arr.boxes
         val at = if (run?.isRunning == true) t else 1f; run?.cancel(); stale = true; painter.show(Frame(s.q, arr, items, s.now, s.data, s.picks, s.clockColor, s.trims, s.boxes || editing), at); wall(s, animate); rebuildNodes(); beat()
+        painter.held?.let { painter.follow(painter.frame!!, it) }; reserve()
         if (animate && isShown) { t = 0f; run = ValueAnimator.ofFloat(0f, 1f).apply { duration = s.q.ms.toLong(); interpolator = Spring(s.q.bounce.toFloat()); addUpdateListener { t = it.animatedValue as Float; invalidate() }; start() } } else t = 1f
         invalidate()
     }
@@ -100,11 +101,15 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private var flat = 0
     private fun swap(b: Bitmap?, animate: Boolean) { fader?.cancel(); wallOld = wallNow; wallNow = b; if (animate && isShown) { fade = 0f; fader = ValueAnimator.ofFloat(0f, 1f).apply { duration = 260; addUpdateListener { fade = it.animatedValue as Float; if (fade == 1f) wallOld = null; invalidate() }; start() } } else { fade = 1f; wallOld = null }; invalidate() }
 
+    /** Where something sat before it was picked up, or will land: a soft shape in its place. */
+    private fun ghost(c: Canvas, s: Snap) { val r = if (painter.held != null && grid) (trialCells ?: s.cells)[painter.held]?.let { cellBox(it) } else dragging?.let { g -> landing ?: slotOf(g.key)?.let { x -> (x.plate ?: Box(0.0, 0.0, x.w, x.h)).let { px(x.x + it.x, x.y + it.y, it.w, it.h) } } }
+        if (r == null) return; val m = (if (grid) 4 else 0) * d
+        val k = min(r.width(), r.height()) - 2 * m; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0x3a shl 24) or (s.q.ink and 0xffffff); val z = min(s.q.shape.r.toFloat(), .4f) * k; c.drawRoundRect(r.left + m, r.top + m, r.right - m, r.bottom - m, z, z, ep) }
     override fun onDraw(c: Canvas) {
         val s = snap ?: return; if (flat != 0) c.drawColor(flat); if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
         if (deep > 0) { val g = page; val b = g?.blur ?: 0; if (b > 0) wallNow?.let { soft(c, it, b * .45f * d) }; c.drawColor(((deep * veil(s.q) * (1 - (g?.clear ?: 0) * .0085f) * 255).toInt() shl 24) or (g?.back ?: s.q.bg)) }
-        if (deep >= GONE) return
-        if (deep == 0f && tugX == 0f && tugY == 0f) { if (seconds && t >= 1f && !editing && dragging == null && Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated) { val n = (rest ?: RenderNode("rest").also { rest = it }); if (staler || !n.hasDisplayList() || n.width != width) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, 1f, HomePainter.Part.REST); n.endRecording(); staler = false }; c.drawRenderNode(n); painter.draw(c, d, 1f, HomePainter.Part.CLOCK) } else painter.draw(c, d, t); if (editing) outlines(c, s.q); landing?.let { mark(c, s.q, it) }; return }
+        if (deep >= GONE) return; ghost(c, s)
+        if (deep == 0f && tugX == 0f && tugY == 0f) { if (seconds && t >= 1f && !editing && dragging == null && Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated) { val n = (rest ?: RenderNode("rest").also { rest = it }); if (staler || !n.hasDisplayList() || n.width != width) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, 1f, HomePainter.Part.REST); n.endRecording(); staler = false }; c.drawRenderNode(n); painter.draw(c, d, 1f, HomePainter.Part.CLOCK) } else painter.draw(c, d, t); if (editing) outlines(c, s.q); return }
         // while a page is being pulled over it, home sinks back. Its drawing is recorded once and only moved, so every frame is cheap
         val z = 1 - deep * .16f; val dx = tugX + slideX * deep * width * .3f; val dy = tugY + slideY * deep * height * .16f; val a = (1 - deep / GONE).coerceIn(0f, 1f)
         if (Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated && t >= 1f) {
@@ -141,7 +146,6 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         val h = hits().find { idOf(it) == picked && sizable(it) } ?: return; val z = 1 / zoom; val l = min(34 * d * z, min(h.box.width(), h.box.height()) * .5f); val w = 6 * d * z; fun grip(x: Float, y: Float, a: Float, b: Float) { ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; val e = 2 * d * z; c.drawRoundRect(x - a / 2 - e, y - b / 2 - e, x + a / 2 + e, y + b / 2 + e, w, w, ep); ep.color = col; c.drawRoundRect(x - a / 2, y - b / 2, x + a / 2, y + b / 2, w, w, ep) }
         val r = h.box; if (!uniform(h)) { grip(r.right, r.centerY(), w, l); grip(r.centerX(), r.bottom, l, w) }; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; c.drawCircle(r.right, r.bottom, 9 * d * z, ep); ep.color = col; c.drawCircle(r.right, r.bottom, 7 * d * z, ep)
     }
-    private fun mark(c: Canvas, q: Derived, b: RectF) { ep.color = (0xff shl 24) or (if (Engine.contrast(q.accent, q.bg) > 2) q.accent else q.ink); ep.style = Paint.Style.STROKE; ep.strokeWidth = 2 * d; ep.pathEffect = null; c.drawRoundRect(b.left + 3 * d, b.top + 3 * d, b.right - 3 * d, b.bottom - 3 * d, 10 * d, 10 * d, ep) }
     fun idOf(h: Hit) = when (h) { is Hit.AppHit -> h.key; is Hit.ClockHit -> "clock"; is Hit.WidgetHit -> h.slot.type + h.slot.kind; is Hit.BoardHit -> Grid.board(h.id); is Hit.Prompt -> "prompt"; is Hit.Empty -> "wall" }
 
     // ---- what is where ----
@@ -163,12 +167,23 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private fun nudgeKey(id: String) = "${snap?.q?.layout}/$id"
     private fun startMoving(h: Hit?): Boolean { if (h == null || h is Hit.Empty || (h is Hit.BoardHit && !grid)) return false; val id = idOf(h); moving = id; movingFrom = snap?.nudges?.get(nudgeKey(id)) ?: Nudge(0, 0); picked = id; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); parent?.requestDisallowInterceptTouchEvent(true); return true }
     private fun moveTo(dx: Float, dy: Float) { val id = moving ?: return; val s = snap ?: return
-        if (grid) { val c = s.cells[id] ?: return; val b = cellBox(c); val (w, h) = room(); val n = Grid.at(((b.left + dx) / d).toDouble(), ((b.top + dy) / d).toDouble(), w, h, topPad.toDouble(), botPad.toDouble(), s.q.cols, s.q.rows, c.w, c.h); if (n == (trialCells ?: s.cells)[id]) return; trialCells = Grid.put(s.cells, id, n, s.q.cols, s.q.rows) ?: return; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); submit(s, true); return }
+        if (grid) { val c = s.cells[id] ?: return; val b = cellBox(c); val (w, h) = room(); float = RectF(b).apply { offset(dx, dy) }; painter.held = id; val n = Grid.at(((b.left + dx) / d).toDouble(), ((b.top + dy) / d).toDouble(), w, h, topPad.toDouble(), botPad.toDouble(), s.q.cols, s.q.rows, c.w, c.h); if (n == (trialCells ?: s.cells)[id]) return follow(); trialCells = Grid.put(s.cells, id, n, s.q.cols, s.q.rows) ?: trialCells; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); submit(s, true); return }
         trial = mapOf(nudgeKey(id) to Nudge(movingFrom.x + (dx * 1000 / width).roundToInt(), movingFrom.y + (dy * 1000 / height).roundToInt())); submit(s, false) }
-    private fun stopMoving(keep: Boolean) { val id = moving ?: return; val n = trial[nudgeKey(id)]; val c = trialCells?.get(id); moving = null; trialCells = null; trial = emptyMap(); if (keep && c != null) onPlace(id, c) else if (keep && n != null) onNudge(id, n) else snap?.let { submit(it, !keep) } }
+    private fun stopMoving(keep: Boolean) { val id = moving ?: return; val n = trial[nudgeKey(id)]; val c = trialCells?.get(id); moving = null; float = null; painter.held = null; trialCells = null; trial = emptyMap(); if (keep && c != null) onPlace(id, c) else if (keep && n != null) onNudge(id, n) else snap?.let { submit(it, !keep) } }
 
     // ---- the tidy grid ----
     private val grid get() = snap?.q?.layout == Grid.LAYOUT
+    /** The piece under the finger on the grid, as large and as far as the finger says, whatever spots it will take in the end. */
+    private var float: RectF? = null; private var laid: Arrangement? = null
+    private fun floated(a: Arrangement, l: List<Item>): Arrangement { val f = float ?: return a; val id = painter.held ?: return a; val s = snap ?: return a; if (!grid) return a; val b = Box((f.left / d).toDouble(), (f.top / d).toDouble(), (f.width() / d).toDouble(), (f.height() / d).toDouble())
+        if (id == "clock") return Arrangement(a.clock.copy(x = b.x + 6, y = b.y + 6, w = b.w - 12, h = b.h - 12), a.widgets, a.apps, a.deco, a.boxes)
+        if (id.startsWith(Grid.BOARD)) return Arrangement(a.clock, a.widgets, a.apps, a.deco, a.boxes + (id to Box(b.x + 4, b.y + 4, max(20.0, b.w - 8), max(20.0, b.h - 8))))
+        val i = l.indexOfFirst { it.key == id }; val c = s.cells[id]; if (i < 0 || c == null) return a; val one = cellBox(Cell(c.x, c.y)); val (w, h) = room(); val big = f.width() > one.width() * 1.12f || f.height() > one.height() * 1.12f
+        val slot = if (big) Grid.tile(s.q, b.x + 4, b.y + 4, b.w - 8, b.h - 8) else Grid.slot(s.q, Cell(0, 0), w, h, topPad.toDouble(), botPad.toDouble(), s.q.cols, s.q.rows).copy(x = b.x, y = b.y); return Arrangement(a.clock, a.widgets, a.apps.toMutableList().also { it[i] = slot }, a.deco, a.boxes) }
+    /** Moves only the piece under the finger; everything else goes on as it was. */
+    private fun follow() { val f = painter.frame ?: return; val id = painter.held ?: return; val a = floated(laid ?: return, f.items); boxes = a.boxes; painter.follow(Frame(f.q, a, f.items, f.now, f.data, f.picks, f.clockColor, f.trims, f.boxes), id); stale = true; invalidate() }
+    /** Keeps the phone's back swipe away from the grips while one is on screen. */
+    private fun reserve() { if (Build.VERSION.SDK_INT < 29) return; val h = if (editing && zoom > .99f) hits().find { idOf(it) == picked && sizable(it) } else null; systemGestureExclusionRects = if (h == null) emptyList() else { val g = (30 * d).toInt(); val b = h.box; listOf(Rect(b.right.toInt() - g, b.centerY().toInt() - g, b.right.toInt() + g, b.centerY().toInt() + g), Rect(b.right.toInt() - g, b.bottom.toInt() - g, b.right.toInt() + g, b.bottom.toInt() + g)) } }
     private var trialCells: Map<String, Cell>? = null; private var landing: RectF? = null
     private fun cellBox(c: Cell): RectF { val (w, h) = room(); val q = snap!!.q; return Grid.box(c, w, h, topPad.toDouble(), botPad.toDouble(), q.cols, q.rows).let { px(it.x, it.y, it.w, it.h) } }
     /** Spots with nothing on them. */
@@ -191,11 +206,11 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         val inner = min(near, min(r.width(), r.height()) * .3f); if (!(right && x > r.right - inner) && !(low && y > r.bottom - inner)) return false; if (one && !(right && low)) return false
         sizing = idOf(h); wide = right && x > r.right - inner; tall = low && y > r.bottom - inner; if (one) { wide = true; tall = true }; from = RectF(r); parent?.requestDisallowInterceptTouchEvent(true); performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); return true }
     private fun sizeTo(dx: Float, dy: Float) { val id = sizing ?: return; val s = snap ?: return
-        if (grid) { val c = s.cells[id] ?: return; val b = cellBox(c); val w = if (wide) ((b.width() + dx) / (b.width() / c.w)).roundToInt().coerceAtLeast(1) else c.w; val h = if (tall) ((b.height() + dy) / (b.height() / c.h)).roundToInt().coerceAtLeast(1) else c.h; val n = Grid.size(s.cells, id, w, h, s.q.cols, s.q.rows); if (n[id] == (trialCells ?: s.cells)[id]) return; trialCells = n; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); submit(s, true); return }
-        val item = s.items.find { it.key == id }; if (item != null && slotOf(id)?.let { !it.tile && !it.hex } == true) { val z = item.own?.size ?: 32; val n = (z * (1 + max(dx, dy) * 2 / from.width())).roundToInt().coerceIn(ICON); if (n == trialSize?.second) return; trialSize = id to n; submit(s, false); return }
+        if (grid) { val c = s.cells[id] ?: return; val b = cellBox(c); val w = if (wide) ((b.width() + dx) / (b.width() / c.w)).roundToInt().coerceAtLeast(1) else c.w; val h = if (tall) ((b.height() + dy) / (b.height() / c.h)).roundToInt().coerceAtLeast(1) else c.h; val one = cellBox(Cell(c.x, c.y)); float = RectF(b.left, b.top, if (wide) (b.right + dx).coerceIn(b.left + one.width() * .8f, width - 6 * d) else b.right, if (tall) (b.bottom + dy).coerceIn(b.top + one.height() * .8f, height - botPad * .6f) else b.bottom); painter.held = id; val n = Grid.size(s.cells, id, w, h, s.q.cols, s.q.rows); if (n[id] == (trialCells ?: s.cells)[id]) return follow(); trialCells = n; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); submit(s, true); return }
+        val item = s.items.find { it.key == id }; if (item != null && slotOf(id)?.let { !it.tile && !it.hex } == true) { val z = item.own?.size ?: 32; val n = (z * (1 + max(dx, dy) * 2 / from.width())).roundToInt().coerceIn(ICON); if (n == trialSize?.second) return; trialSize = id to n; painter.held = id; submit(s, true); return }
         val was = s.stretch[nudgeKey(id)] ?: Stretch(); val f = painter.frame!!.arr; val mid = if (id == "clock") f.clock.align == 'm' && f.clock.panel == null else f.widgets.find { it.type + it.kind == id }?.align == 'm'; val kx = if (mid) 2f else 1f
-        trialStretch = mapOf(nudgeKey(id) to Stretch(if (wide) (was.w * (1 + dx * kx / from.width())).roundToInt() else was.w, if (tall) (was.h * (1 + dy / from.height())).roundToInt() else was.h).safe()); submit(s, false) }
-    private fun stopSizing(keep: Boolean) { val id = sizing ?: return; sizing = null; val c = trialCells?.get(id); val z = trialSize?.second; val st = trialStretch[nudgeKey(id)]; trialCells = null; trialSize = null; trialStretch = emptyMap(); if (keep && c != null) onSize(id, c.w, c.h) else if (keep && z != null) onIcon(id, z) else if (keep && st != null) onStretch(id, st) else snap?.let { submit(it, true) } }
+        trialStretch = mapOf(nudgeKey(id) to Stretch(if (wide) (was.w * (1 + dx * kx / from.width())).roundToInt() else was.w, if (tall) (was.h * (1 + dy / from.height())).roundToInt() else was.h, true).safe()); painter.held = id; submit(s, true) }
+    private fun stopSizing(keep: Boolean) { val id = sizing ?: return; sizing = null; float = null; painter.held = null; val c = trialCells?.get(id); val z = trialSize?.second; val st = trialStretch[nudgeKey(id)]; trialCells = null; trialSize = null; trialStretch = emptyMap(); if (keep && c != null) onSize(id, c.w, c.h) else if (keep && z != null) onIcon(id, z) else if (keep && st != null) onStretch(id, st) else snap?.let { submit(it, true) } }
 
     // ---- fingers ----
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop; private var x0 = 0f; private var y0 = 0f; private var down: Hit? = null; private var moved = false; private var held = false; private var dragging: Hit.AppHit? = null; private var lastTap = 0L; private var swiped = false; private var track: VelocityTracker = VelocityTracker.obtain()
