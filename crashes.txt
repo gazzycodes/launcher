@@ -1,0 +1,60 @@
+E/ActivityManager(  520):     30% 528/Signal Catcher: 22% user + 7.6% kernel
+E/ActivityManager(  520):     7.6% 765/ConnectivitySer: 3.8% user + 3.8% kernel
+E/ActivityManager(  520):     7.6% 2948/AnrAuxiliaryTas: 3.8% user + 3.8% kernel
+E/ActivityManager(  520):     3.8% 531/HeapTaskDaemon: 3.8% user + 0% kernel
+E/ActivityManager(  520):     3.8% 550/android.bg: 0% user + 3.8% kernel
+E/ActivityManager(  520):     3.8% 754/NetworkStats: 3.8% user + 0% kernel
+E/ActivityManager(  520):     3.8% 1612/binder:520_C: 0% user + 3.8% kernel
+E/ActivityManager(  520):   54% 2630/com.google.android.tts: 37% user + 16% kernel / faults: 438 minor
+E/ActivityManager(  520):     47% 2893/superpacks-task: 30% user + 16% kernel
+E/ActivityManager(  520):    +0% 2963/Blocking Thread: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2964/Blocking Thread: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2965/Blocking Thread: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2966/Blocking Thread: 0% user + 0% kernel
+E/ActivityManager(  520):   16% 1737/com.google.android.googlequicksearchbox:search: 13% user + 3.3% kernel / faults: 1992 minor 22 major
+E/ActivityManager(  520):     3.3% 1810/Jit thread pool: 3.3% user + 0% kernel
+E/ActivityManager(  520):     3.3% 1866/binder:1737_2: 3.3% user + 0% kernel
+E/ActivityManager(  520):     3.3% 1910/binder:1737_3: 3.3% user + 0% kernel
+E/ActivityManager(  520):     3.3% 2524/Lite Thread #0: 0% user + 3.3% kernel
+E/ActivityManager(  520):     3.3% 2552/EventBus0: 3.3% user + 0% kernel
+E/ActivityManager(  520):    +0% 2960/UserFacingBlock: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2971/ExoPlayer:Playb: 0% user + 0% kernel
+E/ActivityManager(  520):   17% 2170/com.google.android.gm: 13% user + 3.4% kernel / faults: 3759 minor
+E/ActivityManager(  520):     6.8% 2277/HeapTaskDaemon: 6.8% user + 0% kernel
+E/ActivityManager(  520):    +0% 2959/firebase-instal: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2961/Firebase Backgr: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2973/firebase-instal: 0% user + 0% kernel
+E/ActivityManager(  520):   7.6% 459/logcat: 0% user + 7.6% kernel
+E/ActivityManager(  520):   6.5% 1110/com.google.android.apps.nexuslauncher: 3.2% user + 3.2% kernel / faults: 233 minor 5 major
+E/ActivityManager(  520):   6.6% 1398/com.google.android.gms.persistent: 6.6% user + 0% kernel / faults: 561 minor 1 major
+E/ActivityManager(  520):     3.3% 1513/highpool[3]: 3.3% user + 0% kernel
+E/ActivityManager(  520):   3.7% 187/jbd2/dm-40-8: 0% user + 3.7% kernel
+E/ActivityManager(  520):   3.8% 397/surfaceflinger: 0% user + 3.8% kernel
+E/ActivityManager(  520):   3.2% 835/com.android.systemui: 3.2% user + 0% kernel / faults: 15 minor
+E/ActivityManager(  520):     3.2% 835/ndroid.systemui: 3.2% user + 0% kernel
+E/ActivityManager(  520):     3.2% 906/SysUiBg: 3.2% user + 0% kernel
+E/ActivityManager(  520):   3.2% 836/com.google.android.permissioncontroller: 3.2% user + 0% kernel / faults: 52 minor
+E/ActivityManager(  520):   3.2% 1000/com.android.networkstack.process: 3.2% user + 0% kernel / faults: 26 minor
+E/ActivityManager(  520):    +0% 2955/Thread-6: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2957/Thread-7: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 2958/Thread-8: 0% user + 0% kernel
+E/ActivityManager(  520):   3.3% 1455/com.google.android.gms: 3.3% user + 0% kernel / faults: 507 minor
+E/ActivityManager(  520):   3.3% 1475/android.process.acore: 0% user + 3.3% kernel / faults: 8 minor
+E/ActivityManager(  520):   3.3% 1720/com.google.android.googlequicksearchbox:interactor: 0% user + 3.3% kernel / faults: 17 minor
+E/ActivityManager(  520):   3.3% 2440/com.google.android.dialer: 3.3% user + 0% kernel / faults: 91 minor
+E/ActivityManager(  520):     3.3% 2625/BG Thread #3: 3.3% user + 0% kernel
+E/ActivityManager(  520): 100% TOTAL: 66% user + 33% kernel
+--------- beginning of main
+E/ActivityManager(  520): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1055:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  520): java.lang.Throwable
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  520): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  520): Unable to freeze binder for 4180: -11
+E/ActivityManager(  520): Unable to freeze binder for 4224: -11
+E/ActivityManager(  520): Unable to freeze binder for 6013: -11
