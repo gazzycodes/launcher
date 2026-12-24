@@ -1,0 +1,7 @@
+--------- beginning of main
+--------- beginning of system
+12-24 16:07:39.371 I/TestRunner( 5520): run started: 1 tests
+12-24 16:07:39.410 I/TestRunner( 5520): started: d_widgetsOnTheGrid(com.uruj.launcher.TidyTest)
+12-24 16:08:35.860 I/Tour    ( 5520): good a widget on the grid
+12-24 16:08:52.555 I/TestRunner( 5520): finished: d_widgetsOnTheGrid(com.uruj.launcher.TidyTest)
+12-24 16:08:54.590 I/TestRunner( 5520): run finished: 1 tests, 0 failed, 0 ignored
