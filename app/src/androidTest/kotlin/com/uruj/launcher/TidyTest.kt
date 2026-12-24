@@ -14,7 +14,8 @@ import java.util.regex.Pattern
 /** Hands for moving, sizing and choosing single pieces of home. */
 abstract class Tidy : Walk() {
     /** No app on home lies on another. */
-    protected fun apart(why: String) { val a = spots(); for ((k, x) in a) for ((l, y) in a) if (k < l && Rect.intersects(Rect(x).apply { inset(12, 12) }, Rect(y).apply { inset(12, 12) })) wrong += "$why: ${name(k)} at $x lies on ${name(l)} at $y" }
+    /** Honeycomb cells reach into the row above and below them, so there a little of that is right. */
+    protected fun apart(why: String) { val hive = Engine.derive(store.state.value.look).layout == 8; val a = spots(); for ((k, x) in a) for ((l, y) in a) if (k < l && Rect.intersects(Rect(x).apply { inset(12, if (hive) height() / 7 else 12) }, Rect(y).apply { inset(12, if (hive) height() / 7 else 12) })) wrong += "$why: ${name(k)} at $x lies on ${name(l)} at $y" }
     protected val d get() = ctx.resources.displayMetrics.density
     protected fun name(k: String) = store.state.value.let { s -> s.folders[k]?.name ?: s.own[k]?.label ?: app.desk.app(k)!!.name }
     protected fun spot(k: String): Rect? = look(By.desc(Pattern.compile(Pattern.quote(name(k)) + "(, .*)?")).pkg(pkg), 2500)?.visibleBounds

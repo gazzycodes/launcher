@@ -60,9 +60,9 @@ object Grid {
     /** Puts [key] at [to], also when that is a new size. An app of the same size there changes places with it; anything else in the way steps to the nearest free spot. Null when there isn't enough room. */
     fun put(m: Map<String, Cell>, key: String, to: Cell, C: Int, R: Int): Map<String, Cell>? { if (!to.within(C, R)) return null; val was = m[key]; val n = LinkedHashMap(m); n.remove(key); val inWay = n.filter { it.value.hits(to) }; inWay.keys.forEach { n.remove(it) }; n[key] = to
         for ((k, c) in inWay) { if (k.startsWith(HomeState.GAP)) continue; val back = if (inWay.size == 1 && was != null && was.w == c.w && was.h == c.h && free(n, was, C, R)) was else null; n[k] = back ?: near(n, c, C, R)?.takeIf { it.w == c.w && it.h == c.h } ?: return null }; return n }
-    /** The largest size up to [w] by [h] that [key] can take from its corner. */
-    fun size(m: Map<String, Cell>, key: String, w: Int, h: Int, C: Int, R: Int): Map<String, Cell> { val c = m[key] ?: return m; val W = w.coerceIn(1, C - c.x); val H = h.coerceIn(1, R - c.y)
-        return (1..W).flatMap { a -> (1..H).map { b -> c.copy(w = a, h = b) } }.sortedBy { (W - it.w) + (H - it.h) }.firstNotNullOfOrNull { put(m, key, it, C, R) } ?: m }
+    /** The largest size up to [w] by [h] that [key] can take from its corner. At the edge of home it grows the other way instead. */
+    fun size(m: Map<String, Cell>, key: String, w: Int, h: Int, C: Int, R: Int): Map<String, Cell> { val c = m[key] ?: return m; val W = w.coerceIn(1, C); val H = h.coerceIn(1, R)
+        return (1..W).flatMap { a -> (1..H).map { b -> Cell(min(c.x, C - a), min(c.y, R - b), a, b) } }.sortedBy { (W - it.w) + (H - it.h) }.firstNotNullOfOrNull { put(m, key, it, C, R) } ?: m }
 
     // ---- how it is drawn ----
     const val EDGE = 14.0
