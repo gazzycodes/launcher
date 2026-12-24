@@ -166,11 +166,11 @@ object Glyphs {
     }
 }
 
-@Composable fun Slide(label: String, value: Int, range: IntRange, words: androidx.compose.ui.unit.Dp = 92.dp, onChange: (Int) -> Unit) {
+@Composable fun Slide(label: String, value: Int, range: IntRange, words: androidx.compose.ui.unit.Dp = 92.dp, tag: String = label, onChange: (Int) -> Unit) {
     val s = LocalSkin.current; val change by rememberUpdatedState(onChange)
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(52.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.width(words * s.size.coerceIn(1f, 1.4f)), 15.sp, lines = 1)
-        Canvas(Modifier.weight(1f).height(48.dp).testTag("slider $label").semantics { contentDescription = label; progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), range.first.toFloat()..range.last.toFloat()); setProgress { change(it.roundToInt().coerceIn(range)); true } }
+        Canvas(Modifier.weight(1f).height(48.dp).testTag("slider $tag").semantics { contentDescription = tag; progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), range.first.toFloat()..range.last.toFloat()); setProgress { change(it.roundToInt().coerceIn(range)); true } }
             .pointerInput(range) { fun at(x: Float) { val r = 13.dp.toPx(); change((range.first + ((x - r) / (size.width - 2 * r)).coerceIn(0f, 1f) * (range.last - range.first)).roundToInt()) }; detectHorizontalDragGestures(onDragStart = { at(it.x) }) { ch, _ -> ch.consume(); at(ch.position.x) } }
             .pointerInput(range) { detectTapGestures { val r = 13.dp.toPx(); change((range.first + ((it.x - r) / (size.width - 2 * r)).coerceIn(0f, 1f) * (range.last - range.first)).roundToInt()) } }) {
             val r = 13.dp.toPx(); val y = size.height / 2; val f = (value - range.first) / (range.last - range.first).toFloat(); val x = r + f.coerceIn(0f, 1f) * (size.width - 2 * r); val t = 3.dp.toPx(); drawRoundRect(s.soft2, Offset(0f, y - t), Size(size.width, 2 * t), CornerRadius(t)); drawRoundRect(s.pop, Offset(0f, y - t), Size(x, 2 * t), CornerRadius(t)); drawCircle(s.pop, r, Offset(x, y))

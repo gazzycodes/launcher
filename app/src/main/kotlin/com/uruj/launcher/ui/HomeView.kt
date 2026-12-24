@@ -185,6 +185,8 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private fun uniform(h: Hit) = h is Hit.AppHit && !grid && slotOf(h.key).let { it != null && !it.tile && !it.hex }
     fun sizable(h: Hit) = h !is Hit.Empty && (grid || (h !is Hit.BoardHit && (h !is Hit.AppHit || slotOf(h.key).let { it?.plate != null && !it.band && painter.frame?.items?.find { i -> i.key == h.key }?.gap != true })))
     private fun startSizing(x: Float, y: Float): Boolean { val h = hits().find { idOf(it) == picked && sizable(it) } ?: return false; val r = h.box; val near = 24 * d / zoom; if (x < r.left - near || y < r.top - near || x > r.right + near || y > r.bottom + near) return false; val right = abs(x - r.right) < near; val low = abs(y - r.bottom) < near; val one = uniform(h)
+        // over a neighbour only its nearest rim belongs to the grip
+        val other = down?.takeIf { it !is Hit.Empty && idOf(it) != picked }; if (other != null && max(x - r.right, y - r.bottom) > near * .4f) return false
         // a small piece still has a middle to take hold of for moving
         val inner = min(near, min(r.width(), r.height()) * .3f); if (!(right && x > r.right - inner) && !(low && y > r.bottom - inner)) return false; if (one && !(right && low)) return false
         sizing = idOf(h); wide = right && x > r.right - inner; tall = low && y > r.bottom - inner; if (one) { wide = true; tall = true }; from = RectF(r); parent?.requestDisallowInterceptTouchEvent(true); performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); return true }
@@ -220,7 +222,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
                 }
             }
             MotionEvent.ACTION_UP -> { unhold(); val g = dragging; val h = down; down = null
-                if (sizing != null) stopSizing(moved) else if (moving != null) stopMoving(true) else if (g != null) { val (i, on) = target(g, e.x, e.y); val cell = if (grid) landAt(g, e.x, e.y) else null; val other = painter.frame?.items?.getOrNull(i)?.key; endDrag(); if (on != null) onGroup(g.key, on) else if (cell != null) onPlace(g.key, cell) else if (!grid && other != null && other != g.key) onMove(g.key, other, i) }
+                if (sizing != null) { val still = !moved && h != null && h !is Hit.Empty && idOf(h) != picked; stopSizing(moved); if (still) onTap(h!!) } else if (moving != null) stopMoving(true) else if (g != null) { val (i, on) = target(g, e.x, e.y); val cell = if (grid) landAt(g, e.x, e.y) else null; val other = painter.frame?.items?.getOrNull(i)?.key; endDrag(); if (on != null) onGroup(g.key, on) else if (cell != null) onPlace(g.key, cell) else if (!grid && other != null && other != g.key) onMove(g.key, other, i) }
                 else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; val open = !editing && (h is Hit.Empty || h is Hit.ClockHit); if (open && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; removeCallbacks(later); onDouble() } else { lastTap = if (open) now else 0; playSoundEffect(SoundEffectConstants.CLICK); if (open && h is Hit.ClockHit) { clockAt = h; removeCallbacks(later); postDelayed(later, ViewConfiguration.getDoubleTapTimeout().toLong()) } else onTap(h) } } }
             MotionEvent.ACTION_CANCEL -> cancelled()
         }
