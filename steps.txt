@@ -1,0 +1,66 @@
+--------- beginning of main
+12-24 13:39:02.782 I/TestRunner( 6340): run started: 5 tests
+12-24 13:39:02.783 I/TestRunner( 6340): started: b2_nothingHiddenTakesTheKeys(com.uruj.launcher.DayTest)
+12-24 13:39:17.581 I/Tour    ( 6340): good typed, then home
+12-24 13:39:20.495 I/Tour    ( 6340): good the Tab key on home
+12-24 13:39:22.770 I/Tour    ( 6340): good a letter from a real keyboard on home
+12-24 13:39:26.651 I/Tour    ( 6340): good home from an app that was used with keys
+12-24 13:39:29.851 I/TestRunner( 6340): finished: b2_nothingHiddenTakesTheKeys(com.uruj.launcher.DayTest)
+12-24 13:39:30.542 I/TestRunner( 6340): started: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-24 13:39:48.002 I/Tour    ( 6340): good opened from search, home button
+12-24 13:39:58.223 I/Tour    ( 6340): good opened from search, back
+12-24 13:40:22.766 I/Tour    ( 6340): good opened from search, swipe home
+12-24 13:40:42.234 I/Tour    ( 6340): good opened with the keyboard's own button
+12-24 13:40:42.353 I/TestRunner( 6340): finished: c_openedFromSearch(com.uruj.launcher.DayTest)
+12-24 13:40:42.684 I/TestRunner( 6340): started: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-24 13:40:53.525 I/Tour    ( 6340): good opened from the list
+12-24 13:41:00.606 I/Tour    ( 6340): good opened from home
+12-24 13:41:08.480 I/Tour    ( 6340): good opened from a folder
+12-24 13:41:20.805 I/Tour    ( 6340): good home with the edge panel open
+12-24 13:42:19.502 I/Tour    ( 6340): that swipe ended in the recent apps
+12-24 13:42:27.481 I/Tour    ( 6340): good swipe home with the edge panel open
+12-24 13:42:33.317 I/Tour    ( 6340): good home with the shade open
+12-24 13:42:40.596 I/Tour    ( 6340): good swipe home with the shade open
+12-24 13:42:49.178 I/Tour    ( 6340): good home while answering in the shade
+12-24 13:42:58.132 I/Tour    ( 6340): good opened from a notification
+12-24 13:43:02.166 I/Tour    ( 6340): good home on home with the shade open
+12-24 13:43:12.749 I/Tour    ( 6340): good a widget on home
+12-24 13:43:12.840 I/TestRunner( 6340): finished: f_everyWayToOpen(com.uruj.launcher.DayTest)
+12-24 13:43:13.167 I/TestRunner( 6340): started: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-24 13:43:35.471 I/Tour    ( 6340): updating com.google.android.calendar: Success
+12-24 13:43:40.339 I/Tour    ( 6340): good after an app was updated
+12-24 13:43:51.993 I/Tour    ( 6340): good after an app was off and on
+12-24 13:43:52.087 I/TestRunner( 6340): finished: g_appsComeAndGo(com.uruj.launcher.DayTest)
+12-24 13:43:52.447 I/TestRunner( 6340): started: i_backEverywhere(com.uruj.launcher.DayTest)
+12-24 13:44:19.429 I/Tour    ( 6340): good back button from Explore
+12-24 13:44:28.957 I/Tour    ( 6340): good back button from Finished sets
+12-24 13:44:38.087 I/Tour    ( 6340): good back button from Gestures
+12-24 13:44:47.072 I/Tour    ( 6340): good back button from Icons and badges
+12-24 13:44:55.917 I/Tour    ( 6340): good back button from Scenes
+12-24 13:45:04.113 I/Tour    ( 6340): good back button from Power tools
+12-24 13:45:13.158 I/Tour    ( 6340): good back button from Over other apps
+12-24 13:45:22.235 I/Tour    ( 6340): good back button from Hidden apps
+12-24 13:45:30.068 I/Tour    ( 6340): good back button from Apps on home
+12-24 13:45:34.210 I/Tour    ( 6340): good back button from the list
+12-24 13:45:37.233 I/Tour    ( 6340): good back button from the dials
+12-24 13:45:40.824 I/Tour    ( 6340): good back button from a held app
+12-24 13:45:44.792 I/Tour    ( 6340): good back button from the widgets page
+12-24 13:45:47.892 I/Tour    ( 6340): good back button on home itself
+12-24 13:46:07.011 I/Tour    ( 6340): Android let that back swipe pass, so once more
+12-24 13:46:13.041 I/Tour    ( 6340): good back swipe from Explore
+12-24 13:46:22.087 I/Tour    ( 6340): good back swipe from Finished sets
+12-24 13:46:30.105 I/Tour    ( 6340): good back swipe from Gestures
+12-24 13:46:38.634 I/Tour    ( 6340): good back swipe from Icons and badges
+12-24 13:46:45.012 I/Tour    ( 6340): Android let that back swipe pass, so once more
+12-24 13:46:51.252 I/Tour    ( 6340): good back swipe from Scenes
+12-24 13:47:01.864 I/Tour    ( 6340): good back swipe from Power tools
+12-24 13:47:11.323 I/Tour    ( 6340): good back swipe from Over other apps
+12-24 13:47:20.171 I/Tour    ( 6340): good back swipe from Hidden apps
+12-24 13:47:27.030 I/Tour    ( 6340): good back swipe from Apps on home
+12-24 13:47:31.797 I/Tour    ( 6340): good back swipe from the list
+12-24 13:47:34.907 I/Tour    ( 6340): good back swipe from the dials
+12-24 13:47:39.013 I/Tour    ( 6340): good back swipe from a held app
+12-24 13:47:44.254 I/Tour    ( 6340): good back swipe from the widgets page
+12-24 13:47:48.244 I/Tour    ( 6340): good back swipe on home itself
+12-24 13:47:58.477 I/TestRunner( 6340): finished: i_backEverywhere(com.uruj.launcher.DayTest)
+12-24 13:47:58.731 I/TestRunner( 6340): run finished: 5 tests, 0 failed, 0 ignored
