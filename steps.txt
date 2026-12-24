@@ -1,0 +1,53 @@
+--------- beginning of main
+12-24 15:10:19.341 I/TestRunner( 6232): run started: 2 tests
+12-24 15:10:19.343 I/TestRunner( 6232): started: a_everythingOpens(com.uruj.launcher.OpenTest)
+12-24 15:10:38.401 I/Tour    ( 6232): good after the player, page
+12-24 15:10:55.161 I/Tour    ( 6232): good after the player, note
+12-24 15:11:11.458 I/Tour    ( 6232): good after the player, none
+12-24 15:12:11.934 I/TestRunner( 6232): finished: a_everythingOpens(com.uruj.launcher.OpenTest)
+12-24 15:12:12.509 I/TestRunner( 6232): started: b_theRingsCard(com.uruj.launcher.OpenTest)
+12-24 15:12:23.304 E/TestRunner( 6232): assumption failed: b_theRingsCard(com.uruj.launcher.OpenTest)
+12-24 15:12:23.307 E/TestRunner( 6232): ----- begin exception -----
+12-24 15:12:23.307 E/TestRunner( 6232): org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.Assume.assumeThat(Assume.java:106)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.Assume.assumeTrue(Assume.java:50)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at com.uruj.launcher.OpenTest.b_theRingsCard(OpenTest.kt:29)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-24 15:12:23.307 E/TestRunner( 6232): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-24 15:12:23.312 E/TestRunner( 6232): ----- end exception -----
+12-24 15:12:23.312 I/TestRunner( 6232): finished: b_theRingsCard(com.uruj.launcher.OpenTest)
+12-24 15:12:23.753 I/TestRunner( 6232): run finished: 2 tests, 0 failed, 0 ignored
