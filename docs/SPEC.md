@@ -120,7 +120,7 @@ The first question of all: something new, or what someone is used to. The second
 
 ### Two apps made into one
 An app held over another for a moment shows what the two can become, before the finger lifts. A quick drop is a folder, as always, and dropping on a folder adds to it. Moving the finger a little to the side picks another offer. The pairs:
-- Something that plays and a clock: a sleep timer of 15, 30, 45 or 60 minutes. The minutes left count on home. A tap starts or stops it. It needs notification access, asked for when it is first used.
+- Something that plays and a clock: a sleep timer of 15 to 90 minutes. The minutes left count on home. A tap starts or stops it. It needs notification access, asked for when it is first used.
 - A phone or a contacts app and a chat: a direct line to one person, from the people that the chat app offers to home screens.
 - A camera and a chat: the camera app takes a photo, and it lands in that chat, ready to send. It needs no access to photos.
 - A calendar and a map: the way to the place of the next event.
