@@ -1,0 +1,21 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2005): applyOptionsLocked: Unknown animationType=0
