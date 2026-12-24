@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TidyTest:.
+Error in f_seconds(com.uruj.launcher.TidyTest):
+java.lang.AssertionError: none under the list: 3
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TidyTest.f_seconds(TidyTest.kt:94)
+.
+
+Time: 287.885
+There was 1 failure:
+1) f_seconds(com.uruj.launcher.TidyTest)
+java.lang.AssertionError: none under the list: 3
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TidyTest.f_seconds(TidyTest.kt:94)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
