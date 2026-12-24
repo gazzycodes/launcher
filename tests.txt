@@ -1,0 +1,23 @@
+
+com.uruj.launcher.TidyTest:
+Error in b_grid(com.uruj.launcher.TidyTest):
+java.lang.AssertionError: undo brings the free look back expected:<Look(d=122, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})> but was:<Look(d=121, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TidyTest.b_grid(TidyTest.kt:50)
+..
+
+Time: 330.494
+There was 1 failure:
+1) b_grid(com.uruj.launcher.TidyTest)
+java.lang.AssertionError: undo brings the free look back expected:<Look(d=122, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})> but was:<Look(d=121, e=92, s=88, seed=11, pins={palette=11, layout=9, font=9})>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TidyTest.b_grid(TidyTest.kt:50)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
