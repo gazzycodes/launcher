@@ -1,0 +1,50 @@
+
+com.uruj.launcher.NineTest:
+Error in c_grow(com.uruj.launcher.NineTest):
+java.lang.AssertionError: a button to answer
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.uruj.launcher.NineTest.c_grow(NineTest.kt:44)
+
+Error in b_sizingFree(com.uruj.launcher.NineTest):
+java.lang.AssertionError: 
+look 8, one pulled wide: Maps at Rect(292, 1018 - 532, 1295) lies on Messages at Rect(292, 796 - 656, 1072)
+look 8, pulled as far as it goes: Camera at Rect(403, 514 - 643, 791) lies on Gmail at Rect(589, 514 - 829, 791)
+look 8, pulled as far as it goes: Maps at Rect(144, 645 - 298, 823) lies on Messages at Rect(113, 796 - 1070, 1801)
+look 7 after undo: Phone was at Rect(42, 99 - 274, 364) and is at Rect(35, 796 - 275, 1072)
+look 7 after undo: Messages was at Rect(42, 386 - 274, 651) and is at Rect(292, 796 - 532, 1072)
+look 7 after undo: Camera was at Rect(42, 673 - 529, 938) and is at Rect(548, 796 - 788, 1072)
+look 7 after undo: Chrome was at Rect(42, 960 - 274, 1225) and is at Rect(805, 796 - 1045, 1072)
+look 7 after undo: Maps was at Rect(296, 960 - 529, 1225) and is at Rect(292, 1018 - 532, 1295)
+look 7 after undo: Gmail was at Rect(806, 1247 - 1038, 1512) and is at Rect(548, 1018 - 788, 1295)
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 181.22
+There were 2 failures:
+1) c_grow(com.uruj.launcher.NineTest)
+java.lang.AssertionError: a button to answer
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.uruj.launcher.NineTest.c_grow(NineTest.kt:44)
+2) b_sizingFree(com.uruj.launcher.NineTest)
+java.lang.AssertionError: 
+look 8, one pulled wide: Maps at Rect(292, 1018 - 532, 1295) lies on Messages at Rect(292, 796 - 656, 1072)
+look 8, pulled as far as it goes: Camera at Rect(403, 514 - 643, 791) lies on Gmail at Rect(589, 514 - 829, 791)
+look 8, pulled as far as it goes: Maps at Rect(144, 645 - 298, 823) lies on Messages at Rect(113, 796 - 1070, 1801)
+look 7 after undo: Phone was at Rect(42, 99 - 274, 364) and is at Rect(35, 796 - 275, 1072)
+look 7 after undo: Messages was at Rect(42, 386 - 274, 651) and is at Rect(292, 796 - 532, 1072)
+look 7 after undo: Camera was at Rect(42, 673 - 529, 938) and is at Rect(548, 796 - 788, 1072)
+look 7 after undo: Chrome was at Rect(42, 960 - 274, 1225) and is at Rect(805, 796 - 1045, 1072)
+look 7 after undo: Maps was at Rect(296, 960 - 529, 1225) and is at Rect(292, 1018 - 532, 1295)
+look 7 after undo: Gmail was at Rect(806, 1247 - 1038, 1512) and is at Rect(548, 1018 - 788, 1295)
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
