@@ -1,0 +1,23 @@
+
+com.uruj.launcher.TourTest:..
+Error in x_sameSpot(com.uruj.launcher.TourTest):
+java.lang.AssertionError: a tap moves the editor to another piece expected:<1> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TourTest.x_sameSpot(TourTest.kt:295)
+
+
+Time: 165.225
+There was 1 failure:
+1) x_sameSpot(com.uruj.launcher.TourTest)
+java.lang.AssertionError: a tap moves the editor to another piece expected:<1> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.uruj.launcher.TourTest.x_sameSpot(TourTest.kt:295)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
