@@ -1,0 +1,20 @@
+--------- beginning of main
+--------- beginning of system
+12-24 16:19:21.630 I/TestRunner( 5737): run started: 2 tests
+12-24 16:19:21.631 I/TestRunner( 5737): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 16:19:36.039 I/Tour    ( 5737): c0-charging 349:0/0 514:0/4 705:0/9 943:0/12 1138:0/19 1353:0/28 1549:0/32 1693:3/37 1863:30/41 2016:43/48 2211:62/55 2434:70/62 
+12-24 16:19:38.155 I/Tour    ( 5737): sound mode 1
+12-24 16:19:42.744 I/Tour    ( 5737): c1-ringing 149:100/156 349:100/161 520:66/168 665:60/172 857:63/179 1104:91/187 1246:95/193 1461:99/201 1580:100/206 1765:100/215 2010:63/225 2172:74/230 2338:88/238 2473:94/244 2597:94/248 2758:96/256 2918:98/262 3044:99/267 3196:100/271 3323:93/274 3453:85/277 3578:59/281 3718:67/286 3896:84/290 4025:93/293 4169:94/297 4280:95/301 4422:99/305 4589:99/309 
+12-24 16:19:46.510 I/Tour    ( 5737): asleep after 222 ms, gone 1872 ms later
+12-24 16:19:49.645 I/Tour    ( 5737): good after the screen went off
+12-24 16:19:49.649 I/TestRunner( 5737): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 16:19:51.680 I/TestRunner( 5737): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 16:20:23.463 I/Tour    ( 5737): locked true, secure true
+12-24 16:20:28.708 I/Tour    ( 5737): d0-dark 227:0/396 550:0/396 791:0/396 973:0/396 1165:100/396 1393:100/396 1590:100/396 1739:100/396 1932:100/396 2111:100/396 2277:100/396 2405:100/396 2524:100/396 2713:100/396 2900:100/396 3041:100/396 3257:100/396 3498:100/396 3716:45/396 3876:off 0/396 4101:off 0/396 4312:off -1/396 4620:off -1/396 5057:off -1/396 
+12-24 16:20:33.627 I/Tour    ( 5737): dark again after 4 s: true
+12-24 16:20:49.202 I/Tour    ( 5737): battery saver true
+12-24 16:21:07.483 I/Tour    ( 5737): good after lights in the dark
+12-24 16:21:07.741 I/Tour    ( 5737): asleep: false
+12-24 16:21:31.249 I/Tour    ( 5737): good touched while they shine
+12-24 16:21:31.270 I/TestRunner( 5737): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 16:21:33.330 I/TestRunner( 5737): run finished: 2 tests, 0 failed, 0 ignored
