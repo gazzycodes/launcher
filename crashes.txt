@@ -1,0 +1,60 @@
+E/ActivityManager(  524):   4.7% 403/surfaceflinger: 2.3% user + 2.3% kernel / faults: 21 minor
+E/ActivityManager(  524):     2.3% 453/RegionSampling: 0% user + 2.3% kernel
+E/ActivityManager(  524):   5.1% 832/com.android.systemui: 5.1% user + 0% kernel / faults: 245 minor
+E/ActivityManager(  524):   5.4% 1711/com.google.android.apps.youtube.music: 5.4% user + 0% kernel / faults: 322 minor 16 major
+E/ActivityManager(  524):     2.7% 1711/s.youtube.music: 2.7% user + 0% kernel
+E/ActivityManager(  524):   2.2% 1/init: 2.2% user + 0% kernel
+E/ActivityManager(  524):   2.1% 13/ksoftirqd/0: 2.1% user + 0% kernel
+E/ActivityManager(  524):   2.2% 136/servicemanager: 0% user + 2.2% kernel
+E/ActivityManager(  524):   2.2% 189/jbd2/dm-40-8: 0% user + 2.2% kernel
+E/ActivityManager(  524):   2.2% 337/netd: 2.2% user + 0% kernel / faults: 39 minor 1 major
+E/ActivityManager(  524):   2.3% 444/logcat: 0% user + 2.3% kernel
+E/ActivityManager(  524):   2.5% 995/com.android.networkstack.process: 2.5% user + 0% kernel / faults: 60 minor
+E/ActivityManager(  524):   2.6% 1504/com.google.android.inputmethod.latin: 2.6% user + 0% kernel / faults: 8 minor
+E/ActivityManager(  524):   2.6% 1514/com.google.android.apps.wellbeing: 2.6% user + 0% kernel / faults: 2 minor
+E/ActivityManager(  524):   2.6% 1584/com.google.process.gservices: 0% user + 2.6% kernel / faults: 3 minor
+E/ActivityManager(  524):   2.7% 1614/com.google.android.providers.media.module: 2.7% user + 0% kernel / faults: 176 minor
+E/ActivityManager(  524):   2.9% 1815/android.process.acore: 2.9% user + 0% kernel / faults: 6 minor
+E/ActivityManager(  524):   2.9% 1826/com.google.android.youtube: 2.9% user + 0% kernel / faults: 44 minor
+E/ActivityManager(  524):   2.9% 2534/com.google.android.gm: 2.9% user + 0% kernel / faults: 307 minor
+E/ActivityManager(  524):    +0% 3020/firebase-instal: 0% user + 0% kernel
+E/ActivityManager(  524):    +0% 3024/Firebase Backgr: 0% user + 0% kernel
+E/ActivityManager(  524):   3.1% 2805/com.google.android.dialer: 3.1% user + 0% kernel / faults: 199 minor
+E/ActivityManager(  524):    +0% 3026/Blocking Thread: 0% user + 0% kernel
+E/ActivityManager(  524):    +0% 3032/binder:2805_4: 0% user + 0% kernel
+E/ActivityManager(  524): 98% TOTAL: 45% user + 49% kernel + 2.4% iowait + 1.2% softirq
+E/ActivityManager(  524): Unable to freeze binder for 4113: -11
+--------- beginning of main
+E/ActivityManager(  524): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1042:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  524): java.lang.Throwable
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  524): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  524): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  524): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  524): Cannot find package for uid: 1013
+E/ActivityManager(  524): Unable to freeze binder for 4151: -11
+E/ActivityManager(  524): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_UNPLUGGING from system 832:com.android.systemui/u0a168 pkg com.android.systemui
+E/ActivityManager(  524): java.lang.Throwable
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  524): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  524): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+E/ActivityManager(  524): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  524): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_PLUGGING from system 832:com.android.systemui/u0a168 pkg com.android.systemui
+E/ActivityManager(  524): java.lang.Throwable
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  524): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  524): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  524): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+E/ActivityManager(  524): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  524): Unable to freeze binder for 6056: -11

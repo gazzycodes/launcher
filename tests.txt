@@ -1,0 +1,8 @@
+
+com.uruj.launcher.TidyTest:....
+
+Time: 421.83
+
+OK (4 tests)
+
+

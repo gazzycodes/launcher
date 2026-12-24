@@ -1,0 +1,17 @@
+--------- beginning of main
+12-24 12:57:59.647 I/TestRunner( 6056): run started: 4 tests
+12-24 12:57:59.648 I/TestRunner( 6056): started: h_otherWays(com.uruj.launcher.TidyTest)
+12-24 12:58:54.439 I/Tour    ( 6056): good the grid at the end
+12-24 12:58:54.578 I/TestRunner( 6056): finished: h_otherWays(com.uruj.launcher.TidyTest)
+12-24 12:58:55.412 I/TestRunner( 6056): started: g_guide(com.uruj.launcher.TidyTest)
+12-24 12:59:30.063 I/Tour    ( 6056): good after the guide
+12-24 12:59:46.812 I/TestRunner( 6056): finished: g_guide(com.uruj.launcher.TidyTest)
+12-24 12:59:47.479 I/TestRunner( 6056): started: f_seconds(com.uruj.launcher.TidyTest)
+12-24 13:01:16.500 I/Tour    ( 6056): this phone has no battery saver to try
+12-24 13:02:03.555 I/TestRunner( 6056): finished: f_seconds(com.uruj.launcher.TidyTest)
+12-24 13:02:04.347 I/TestRunner( 6056): started: a_placesStay(com.uruj.launcher.TidyTest)
+12-24 13:02:23.041 I/Tour    ( 6056): good after a place was filled
+12-24 13:02:41.509 I/Tour    ( 6056): good after a place was filled
+12-24 13:03:00.603 I/Tour    ( 6056): good after a place was filled
+12-24 13:05:00.644 I/TestRunner( 6056): finished: a_placesStay(com.uruj.launcher.TidyTest)
+12-24 13:05:01.477 I/TestRunner( 6056): run finished: 4 tests, 0 failed, 0 ignored
