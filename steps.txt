@@ -1,0 +1,21 @@
+--------- beginning of main
+12-24 16:38:11.244 I/TestRunner( 4758): run started: 2 tests
+12-24 16:38:11.244 I/TestRunner( 4758): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 16:38:24.827 I/Tour    ( 4758): lit 56 ms after the charger
+12-24 16:38:27.465 I/Tour    ( 4758): c0-charging 249:0/1 510:0/3 915:0/4 1092:0/6 1696:0/8 1983:0/15 2638:1/16 
+12-24 16:38:29.175 I/Tour    ( 4758): sound mode 1
+12-24 16:38:33.726 I/Tour    ( 4758): c1-ringing 268:0/52 547:0/58 835:87/65 1106:100/74 1236:59/77 1460:60/81 1618:88/84 1863:88/91 2245:97/98 2456:100/103 2762:100/110 3001:59/113 3105:87/116 3324:87/122 3523:94/124 3772:97/129 4089:100/135 4314:100/137 4512:67/141 
+12-24 16:38:37.460 I/Tour    ( 4758): asleep after 200 ms, gone 1491 ms later
+12-24 16:38:40.942 I/Tour    ( 4758): good after the screen went off
+12-24 16:38:41.114 I/TestRunner( 4758): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 16:38:41.885 I/TestRunner( 4758): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 16:39:12.404 I/Tour    ( 4758): locked true, secure true
+12-24 16:39:17.808 I/Tour    ( 4758): d0-dark 430:-1/200 725:-1/200 868:-1/200 1115:-1/200 1373:0/200 1499:0/200 1685:0/200 1953:0/200 2141:100/200 2318:100/200 2514:100/200 2635:100/200 2759:100/200 2896:100/200 3064:100/200 3143:100/200 3255:100/200 3369:100/200 3489:100/200 3627:100/200 3772:100/200 3892:100/200 4044:100/200 4170:100/200 4291:100/200 4459:100/200 4634:0/200 4875:off 0/200 5127:off 0/200 
+12-24 16:39:22.705 I/Tour    ( 4758): dark again after 3 s: true
+12-24 16:39:38.771 I/Tour    ( 4758): battery saver true
+12-24 16:39:58.151 I/Tour    ( 4758): good after lights in the dark
+12-24 16:39:58.319 I/Tour    ( 4758): asleep: false
+12-24 16:40:06.911 I/Tour    ( 4758): gone 1779 ms after the first touch
+12-24 16:40:21.332 I/Tour    ( 4758): good touched while they shine
+12-24 16:40:21.507 I/TestRunner( 4758): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 16:40:22.166 I/TestRunner( 4758): run finished: 2 tests, 0 failed, 0 ignored
