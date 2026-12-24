@@ -1,0 +1,8 @@
+one:       1     mResumedActivity: ActivityRecord{50eac93 u0 com.android.settings/.Settings t12}
+one:       1   ResumedActivity: ActivityRecord{50eac93 u0 com.android.settings/.Settings t12}
+adjacent:       1     mResumedActivity: ActivityRecord{50eac93 u0 com.android.settings/.Settings t12}
+adjacent:       1   ResumedActivity: ActivityRecord{50eac93 u0 com.android.settings/.Settings t12}
+adjacentmulti:       1     mResumedActivity: ActivityRecord{91bd13b u0 com.google.android.calendar/.launch.oobe.WhatsNewFullScreen t15}
+adjacentmulti:       1   ResumedActivity: ActivityRecord{91bd13b u0 com.google.android.calendar/.launch.oobe.WhatsNewFullScreen t15}
+mode6:       1     mResumedActivity: ActivityRecord{91bd13b u0 com.google.android.calendar/.launch.oobe.WhatsNewFullScreen t15}
+mode6:       1   ResumedActivity: ActivityRecord{91bd13b u0 com.google.android.calendar/.launch.oobe.WhatsNewFullScreen t15}
