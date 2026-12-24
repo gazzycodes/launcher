@@ -23,6 +23,8 @@ import kotlin.math.*
 /** What is under a finger. [box] is in pixels of the view. */
 sealed class Hit { abstract val box: RectF
     class AppHit(val key: String, val name: String, override val box: RectF) : Hit()
+    /** A part of an app that shows its news: the words themselves (-1), or one of its buttons. */
+    class NewsHit(val key: String, val name: String, val act: Int, val label: String, override val box: RectF) : Hit()
     class ClockHit(override val box: RectF) : Hit()
     class WidgetHit(val slot: WidgetSlot, val what: String, override val box: RectF) : Hit()
     /** A widget that is drawn above home, by its number. */
@@ -144,16 +146,18 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         for (h in hits()) { val id = idOf(h); val on = id == picked; val app = h is Hit.AppHit; ep.color = col; ep.style = Paint.Style.STROKE; ep.strokeWidth = (if (on) 3f else 1.3f) * d; ep.pathEffect = if (on) null else dash; val o = (if (grid) -1f else if (app) 2f else 5f) * d; val r = RectF(h.box).apply { inset(-o, -o); intersect(2f, 2f, width() + left, this@HomeView.height - 2f) }; c.drawRoundRect(r, 8 * d, 8 * d, ep); if (!on) { ep.style = Paint.Style.FILL; ep.pathEffect = null; c.drawCircle(r.right - 2 * d, r.top + 2 * d, (if (app) 4f else 6f) * d, ep) } }
         // the picked piece has grips on its right and lower edge, and one in the corner for both
         val h = hits().find { idOf(it) == picked && sizable(it) } ?: return; val z = 1 / zoom; val l = min(34 * d * z, min(h.box.width(), h.box.height()) * .5f); val w = 6 * d * z; fun grip(x: Float, y: Float, a: Float, b: Float) { ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; val e = 2 * d * z; c.drawRoundRect(x - a / 2 - e, y - b / 2 - e, x + a / 2 + e, y + b / 2 + e, w, w, ep); ep.color = col; c.drawRoundRect(x - a / 2, y - b / 2, x + a / 2, y + b / 2, w, w, ep) }
-        val r = h.box; if (!uniform(h)) { grip(r.right, r.centerY(), w, l); grip(r.centerX(), r.bottom, l, w) }; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; c.drawCircle(r.right, r.bottom, 9 * d * z, ep); ep.color = col; c.drawCircle(r.right, r.bottom, 7 * d * z, ep)
+        val r = h.box; if (sizable(h)) { grip(r.right, r.centerY(), w, l); grip(r.centerX(), r.bottom, l, w) }; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; c.drawCircle(r.right, r.bottom, 9 * d * z, ep); ep.color = col; c.drawCircle(r.right, r.bottom, 7 * d * z, ep)
     }
-    fun idOf(h: Hit) = when (h) { is Hit.AppHit -> h.key; is Hit.ClockHit -> "clock"; is Hit.WidgetHit -> h.slot.type + h.slot.kind; is Hit.BoardHit -> Grid.board(h.id); is Hit.Prompt -> "prompt"; is Hit.Empty -> "wall" }
+    fun idOf(h: Hit) = when (h) { is Hit.AppHit -> h.key; is Hit.NewsHit -> h.key; is Hit.ClockHit -> "clock"; is Hit.WidgetHit -> h.slot.type + h.slot.kind; is Hit.BoardHit -> Grid.board(h.id); is Hit.Prompt -> "prompt"; is Hit.Empty -> "wall" }
 
     // ---- what is where ----
     private fun px(x: Double, y: Double, w: Double, h: Double) = RectF((x * d).toFloat(), (y * d).toFloat(), ((x + w) * d).toFloat(), ((y + h) * d).toFloat())
     /** An app's own size counts: a large icon can be pressed all over. */
     private fun around(i: Item, s: Slot): RectF { val z = (i.own?.size ?: 32) / 32f; val p = s.plate; val b = px(s.x, s.y, s.w, s.h); if (z <= 1f || p == null || s.band) return b; val r = px(s.x + p.x, s.y + p.y, p.w, p.h); r.inset(-r.width() * (z - 1) / 2, -r.height() * (z - 1) / 2); r.union(b); return r }
-    fun hits(): List<Hit> { val f = painter.frame ?: return emptyList(); return f.arr.apps.mapIndexedNotNull { i, s -> f.items.getOrNull(i)?.takeIf { !it.gap || f.boxes }?.let { Hit.AppHit(it.key, it.name, around(it, s)) } } + (if (f.arr.clock.off) emptyList() else listOf(Hit.ClockHit(f.arr.clock.run { px(x, y, w, h) }))) + f.arr.widgets.map { w -> if (w.type == "prompt") Hit.Prompt(px(w.x, w.y, w.w, w.h)) else Hit.WidgetHit(w, f.shows(w), px(w.x, w.y, w.w, w.h)) } +
+    fun hits(): List<Hit> { val f = painter.frame ?: return emptyList(); return f.arr.apps.mapIndexedNotNull { i, s -> f.items.getOrNull(i)?.takeIf { !it.gap || f.boxes }?.let { Hit.AppHit(it.key, it.name, around(it, s)) } } + (if (editing) emptyList() else f.arr.apps.flatMapIndexed { i, s -> f.items.getOrNull(i)?.let { told(f, it, s) } ?: emptyList() }) + (if (f.arr.clock.off) emptyList() else listOf(Hit.ClockHit(f.arr.clock.run { px(x, y, w, h) }))) + f.arr.widgets.map { w -> if (w.type == "prompt") Hit.Prompt(px(w.x, w.y, w.w, w.h)) else Hit.WidgetHit(w, f.shows(w), px(w.x, w.y, w.w, w.h)) } +
         if (!editing) emptyList() else (if (grid) f.arr.boxes else bands).map { (k, b) -> Hit.BoardHit(k.removePrefix(Grid.BOARD).toInt(), px(b.x, b.y, b.w, b.h)) } }
+    private fun told(f: Frame, i: Item, s: Slot): List<Hit> { val n = i.news; if (n == null || s.grow == Grow.NONE) return emptyList(); val r = i.room(f.q, s.w, s.h) ?: return emptyList(); val b = r.words.let { w -> val p = r.picture; if (p == null) w else Box(p.x, min(p.y, w.y), w.x + w.w - p.x, max(p.h, w.h)) }
+        return listOf(Hit.NewsHit(i.key, i.name, -1, "${i.name}: ${n.said}", px(s.x + b.x, s.y + b.y, b.w, b.h))) + r.acts.mapIndexed { k, a -> val at = if (n.kind == Grow.SONG) songAct(k, r.acts.size) else k; Hit.NewsHit(i.key, i.name, at, "${n.acts.getOrElse(at) { "" }}, ${i.name}", px(s.x + a.x, s.y + a.y, a.w, a.h)) } }
     fun find(x: Float, y: Float): Hit {
         val all = hits(); val slop = 9 * d
         all.filter { it.box.contains(x, y) }.minByOrNull { it.box.width() * it.box.height() }?.let { return it }
@@ -194,29 +198,39 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     // ---- making pieces larger and smaller by their edges ----
     /** A piece has a new size: in spots on the grid, for a round or square icon in hundredths of its look's size, for anything else in hundredths of its width and height. */
     var onSize: (String, Int, Int) -> Unit = { _, _, _ -> }; var onStretch: (String, Stretch) -> Unit = { _, _ -> }; var onIcon: (String, Int) -> Unit = { _, _ -> }
-    private var sizing: String? = null; private var wide = false; private var tall = false; private var trialStretch: Map<String, Stretch> = emptyMap(); private var trialSize: Pair<String, Int>? = null; private var from = RectF()
+    private var sizing: String? = null; private var wide = false; private var tall = false; private var trialStretch: Map<String, Stretch> = emptyMap(); private var trialSize: Pair<String, Int>? = null; private var from = RectF(); private var whole = false; private var base: Slot? = null
+    /** The free icon that a piece is in this look, if it is one, however it was pulled. */
+    private fun plain(id: String): Slot? { val s = snap ?: return null; val i = painter.frame?.items?.indexOfFirst { it.key == id } ?: return null; val (w, h) = room(); return Layouts.arrangeWide(s.q, w, h, s.items.size, topPad.toDouble(), botPad.toDouble()).apps.getOrNull(i)?.takeIf { !it.tile && !it.hex && !it.band && it.plate != null } }
     private fun slotOf(id: String): Slot? = painter.frame?.let { f -> f.items.indexOfFirst { it.key == id }.takeIf { it >= 0 }?.let { f.arr.apps.getOrNull(it) } }
     /** An icon on its own keeps its proportions; tiles, widgets and the clock don't have to. */
     private fun uniform(h: Hit) = h is Hit.AppHit && !grid && slotOf(h.key).let { it != null && !it.tile && !it.hex }
+    /** Whether an app is a tile with room for its news. */
+    fun roomy(id: String): Boolean = slotOf(id)?.let { it.tile && Grow.level(it.w, it.h) > 0 } == true
     fun sizable(h: Hit) = h !is Hit.Empty && (grid || (h !is Hit.BoardHit && (h !is Hit.AppHit || slotOf(h.key).let { it?.plate != null && !it.band && painter.frame?.items?.find { i -> i.key == h.key }?.gap != true })))
     private fun startSizing(x: Float, y: Float): Boolean { val h = hits().find { idOf(it) == picked && sizable(it) } ?: return false; val r = h.box; val near = 24 * d / zoom; if (x < r.left - near || y < r.top - near || x > r.right + near || y > r.bottom + near) return false; val right = abs(x - r.right) < near; val low = abs(y - r.bottom) < near; val one = uniform(h)
         // over a neighbour only its nearest rim belongs to the grip
         val other = down?.takeIf { it !is Hit.Empty && idOf(it) != picked }; if (other != null && max(x - r.right, y - r.bottom) > near * .4f) return false
         // a small piece still has a middle to take hold of for moving
-        val inner = min(near, min(r.width(), r.height()) * .3f); if (!(right && x > r.right - inner) && !(low && y > r.bottom - inner)) return false; if (one && !(right && low)) return false
-        sizing = idOf(h); wide = right && x > r.right - inner; tall = low && y > r.bottom - inner; if (one) { wide = true; tall = true }; from = RectF(r); parent?.requestDisallowInterceptTouchEvent(true); performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); return true }
+        val inner = min(near, min(r.width(), r.height()) * .3f); if (!(right && x > r.right - inner) && !(low && y > r.bottom - inner)) return false; whole = one && right && low; base = if (h is Hit.AppHit && !grid) plain(h.key) else null
+        sizing = idOf(h); wide = right && x > r.right - inner; tall = low && y > r.bottom - inner; if (whole) { wide = true; tall = true }; from = RectF(r); parent?.requestDisallowInterceptTouchEvent(true); performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); return true }
     private fun sizeTo(dx: Float, dy: Float) { val id = sizing ?: return; val s = snap ?: return
         if (grid) { val c = s.cells[id] ?: return; val b = cellBox(c); val w = if (wide) ((b.width() + dx) / (b.width() / c.w)).roundToInt().coerceAtLeast(1) else c.w; val h = if (tall) ((b.height() + dy) / (b.height() / c.h)).roundToInt().coerceAtLeast(1) else c.h; val one = cellBox(Cell(c.x, c.y)); float = RectF(b.left, b.top, if (wide) (b.right + dx).coerceIn(b.left + one.width() * .8f, width - 6 * d) else b.right, if (tall) (b.bottom + dy).coerceIn(b.top + one.height() * .8f, height - botPad * .6f) else b.bottom); painter.held = id; val n = Grid.size(s.cells, id, w, h, s.q.cols, s.q.rows); if (n[id] == (trialCells ?: s.cells)[id]) return follow(); trialCells = n; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); submit(s, true); return }
-        val item = s.items.find { it.key == id }; if (item != null && slotOf(id)?.let { !it.tile && !it.hex } == true) { val z = item.own?.size ?: 32; val n = (z * (1 + max(dx, dy) * 2 / from.width())).roundToInt().coerceIn(ICON); if (n == trialSize?.second) return; trialSize = id to n; painter.held = id; submit(s, true); return }
+        val item = s.items.find { it.key == id }; if (item != null && whole) { val z = item.own?.size ?: 32; val n = (z * (1 + max(dx, dy) * 2 / from.width())).roundToInt().coerceIn(ICON); if (n == trialSize?.second) return; trialSize = id to n; painter.held = id; submit(s, true); return }
+        // a free icon that is pulled one way turns into a tile. It grows from its middle, and near its old size it is an icon again
+        base?.let { b -> val p = b.plate!!; val z = Stretch(((from.width() + (if (wide) 2 * dx else 0f)) / d / p.w * 100).roundToInt(), ((from.height() + (if (tall) 2 * dy else 0f)) / d / p.h * 100).roundToInt(), true).safe(); trialStretch = mapOf(nudgeKey(id) to if (z.w in 80..125 && z.h in 80..125) Stretch() else roomFor(id, z)); painter.held = id; submit(s, true); return }
         val was = s.stretch[nudgeKey(id)] ?: Stretch(); val f = painter.frame!!.arr; val mid = if (id == "clock") f.clock.align == 'm' && f.clock.panel == null else f.widgets.find { it.type + it.kind == id }?.align == 'm'; val kx = if (mid) 2f else 1f
-        trialStretch = mapOf(nudgeKey(id) to Stretch(if (wide) (was.w * (1 + dx * kx / from.width())).roundToInt() else was.w, if (tall) (was.h * (1 + dy / from.height())).roundToInt() else was.h, true).safe()); painter.held = id; submit(s, true) }
+        trialStretch = mapOf(nudgeKey(id) to roomFor(id, Stretch(if (wide) (was.w * (1 + dx * kx / from.width())).roundToInt() else was.w, if (tall) (was.h * (1 + dy / from.height())).roundToInt() else was.h, true).safe())); painter.held = id; submit(s, true) }
+    /** As large as [want], or as large as the others leave room for. */
+    private fun roomFor(id: String, want: Stretch): Stretch { val s = snap ?: return want; val (w, h) = room(); val k = nudgeKey(id); val last = trialStretch[k] ?: s.stretch[k] ?: Stretch(push = true)
+        fun full(z: Stretch) = painter.compose(s.q, s.items, s.now, s.trims, s.nudges, s.stretch + (k to z), s.cells, w, h, topPad.toDouble(), botPad.toDouble()).first.crowded
+        if (!full(want) || full(last)) return want; var best = last; var lo = 0f; var hi = 1f; repeat(5) { val m = (lo + hi) / 2; val z = Stretch((last.w + (want.w - last.w) * m).roundToInt(), (last.h + (want.h - last.h) * m).roundToInt(), true); if (full(z)) hi = m else { lo = m; best = z } }; return best }
     private fun stopSizing(keep: Boolean) { val id = sizing ?: return; sizing = null; float = null; painter.held = null; val c = trialCells?.get(id); val z = trialSize?.second; val st = trialStretch[nudgeKey(id)]; trialCells = null; trialSize = null; trialStretch = emptyMap(); if (keep && c != null) onSize(id, c.w, c.h) else if (keep && z != null) onIcon(id, z) else if (keep && st != null) onStretch(id, st) else snap?.let { submit(it, true) } }
 
     // ---- fingers ----
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop; private var x0 = 0f; private var y0 = 0f; private var down: Hit? = null; private var moved = false; private var held = false; private var dragging: Hit.AppHit? = null; private var lastTap = 0L; private var swiped = false; private var track: VelocityTracker = VelocityTracker.obtain()
     // when the phone was busy, touches may still be waiting behind this. They get a moment to arrive, so a quick swipe never turns into a long press
     private val hold = Runnable { postDelayed(sure, 32) }; private fun unhold() { removeCallbacks(hold); removeCallbacks(sure) }
-    private val sure = Runnable { val h = down ?: return@Runnable; if (moved || editing) return@Runnable; held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); onHold(h) }
+    private val sure = Runnable { val h = (down ?: return@Runnable).let { if (it is Hit.NewsHit) Hit.AppHit(it.key, it.name, it.box) else it }; down = h; if (moved || editing) return@Runnable; held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); onHold(h) }
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
         // a page opened under the finger: whatever it was doing here ends
@@ -260,7 +274,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private val zoom get() = (parent as? View)?.scaleX ?: 1f
     private var nodes: List<Hit> = emptyList(); private var focusNode = -1
     private fun rebuildNodes() { nodes = hits(); sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) }
-    private fun say(h: Hit): String { val f = painter.frame ?: return ""; return when (h) { is Hit.BoardHit -> "Widget"; is Hit.AppHit -> { val i = f.items.find { it.key == h.key }; if (i?.gap == true) return "Add an app here"; if (i?.away == true) return "An app that is away right now"; h.name + (if (i?.badge != null) ", " + Item.waiting(i.badge) else "") + (if (i?.resting == true) ", not used lately" else "") + (if (i?.frozen == true) ", frozen" else "") }; is Hit.ClockHit -> "${f.now.hour}:${f.now.mm}"; is Hit.Prompt -> "Type an app or a command"; is Hit.Empty -> ""
+    private fun say(h: Hit): String { val f = painter.frame ?: return ""; return when (h) { is Hit.BoardHit -> "Widget"; is Hit.NewsHit -> h.label; is Hit.AppHit -> { val i = f.items.find { it.key == h.key }; if (i?.gap == true) return "Add an app here"; if (i?.away == true) return "An app that is away right now"; h.name + (if (i?.badge != null) ", " + Item.waiting(i.badge) else "") + (if (i?.resting == true) ", not used lately" else "") + (if (i?.frozen == true) ", frozen" else "") }; is Hit.ClockHit -> "${f.now.hour}:${f.now.mm}"; is Hit.Prompt -> "Type an app or a command"; is Hit.Empty -> ""
         is Hit.WidgetHit -> when (h.slot.type) { "date" -> f.now.date; "radar" -> "Most used apps"; "graph" -> "Screen time by hour"; "text" -> listOf("battery", "storage", "memory").mapNotNull { k -> f.data.of[k]?.let { "${it.label} ${it.value}${it.unit}" } }.joinToString(); else -> f.data.of[h.what]?.let { if (it.missing) "${it.label}, tap to allow" else "${it.label} ${it.value} ${it.unit} ${it.sub}".trim() } ?: h.what } } }
     private val provider = object : AccessibilityNodeProvider() {
         override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {
@@ -271,7 +285,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         }
         override fun performAction(id: Int, action: Int, args: Bundle?): Boolean {
             val h = nodes.getOrNull(id) ?: return if (id == HOST_VIEW_ID) performAccessibilityAction(action, args) else false
-            when (action) { AccessibilityNodeInfo.ACTION_CLICK -> onTap(h); AccessibilityNodeInfo.ACTION_LONG_CLICK -> onHold(h); AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS -> { focusNode = id; event(id, AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) }; AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS -> { focusNode = -1; event(id, AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED) }; else -> return false }
+            when (action) { AccessibilityNodeInfo.ACTION_CLICK -> onTap(h); AccessibilityNodeInfo.ACTION_LONG_CLICK -> onHold(if (h is Hit.NewsHit) Hit.AppHit(h.key, h.name, h.box) else h); AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS -> { focusNode = id; event(id, AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) }; AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS -> { focusNode = -1; event(id, AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED) }; else -> return false }
             return true
         }
         private fun event(id: Int, type: Int) { @Suppress("DEPRECATION") val e = AccessibilityEvent.obtain(type); e.packageName = context.packageName; e.setSource(this@HomeView, id); parent?.requestSendAccessibilityEvent(this@HomeView, e) }

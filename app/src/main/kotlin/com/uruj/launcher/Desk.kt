@@ -69,7 +69,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         scope.launch { store.state.map { s -> needFull(s) to homes(s) }.distinctUntilChanged().collect { loadArt() } }
         scope.launch { Alerts.live.collect { quick.value = withContext(Dispatchers.IO) { phone.quick() } } }
         scope.launch { combine(store.state, moment, hand, focus) { s, _, _, _ -> s }.collect { settle(it) } }
-        scope.launch { store.state.map { it.prefs.shade || it.prefs.peek }.distinctUntilChanged().collect { Alerts.words(it) } }
+        scope.launch { store.state.map { it.prefs.shade || it.prefs.peek || it.grows }.distinctUntilChanged().collect { Alerts.words(it) } }
         scope.launch { visible.collectLatest { on -> if (on) awake() } }
     }
     /** Only a scene that waits for a place makes the phone look up where it is. */
@@ -86,6 +86,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
             launch(Dispatchers.IO) { phone.left(); moment.value = phone.moment() }; locate(); phone.listenPlugs(true) { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } }
             ctx.registerReceiver(changed, f); phone.listenSteps(true) { scope.launch(Dispatchers.IO) { quick.value = phone.quick() } }
             launch(Dispatchers.IO) { quick.value = phone.quick(); readUsage(); phone.noteSizes(apps.all.value?.map { it.pkg } ?: emptyList()); growth.value = phone.growth() }
+            launch { store.state.map { it.grows }.distinctUntilChanged().collectLatest { on -> if (!on) { song.value = null; plans.value = emptyList(); return@collectLatest }; hear(Playing.now(ctx)); val p = Player(ctx) { hear(it) }; p.start(); try { minute.collect { plans.value = withContext(Dispatchers.IO) { phone.events().map { (a, b) -> News.Row(a, b) } } } } finally { p.stop() } } }
             launch { store.state.combine(worn) { s, w -> shows(Engine.derive(s.seen(w).look), "net") }.distinctUntilChanged().collectLatest { on -> phone.speedReset(); if (!on) net.value = null else while (true) { net.value = withContext(Dispatchers.IO) { phone.speed() }; delay(5000) } } }
             awaitCancellation()
         } finally { runCatching { ctx.unregisterReceiver(changed) }; phone.listenSteps(false) {}; phone.listenPlugs(false) {}; store.flush() }
@@ -94,6 +95,16 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     private fun shows(q: Derived, what: String): Boolean = Layouts.arrange(q, 400.0, 850.0, 20, 40.0, 40.0).widgets.any { (picks.value[it.type + it.kind] ?: Widgets.DEFAULTS[it.type]) == what }
     fun readUsage() { val u = phone.usage(); usage.value = u; usageKnown.value = true; slow.value = phone.usageReadings(u) }
     fun refresh() { scope.launch(Dispatchers.IO) { quick.value = phone.quick(); readUsage() } }
+
+    // ---- what large apps have to say ----
+    private class Song(val pkg: String, val news: News); private val song = MutableStateFlow<Song?>(null); private val plans = MutableStateFlow<List<News.Row>>(emptyList()); private var cover: Pair<String, Bitmap?>? = null
+    var playing: Playing? = null; private set
+    private fun hear(p: Playing?) { playing = p; song.value = p?.let { val id = "${it.pkg} ${it.title} ${it.by}"; if (cover?.first != id || cover?.second == null) cover = id to it.cover(); Song(it.pkg, News(Grow.SONG, listOf(News.Row(it.title, it.by)), listOf("Back", if (it.on) "Pause" else "Play", "Next"), cover?.second, it.on)) } }
+    /** The notification that a large app shows first. */
+    fun latest(a: App): List<Note> = Alerts.notes.value.filter { it.pkg == a.pkg && it.user == a.user && !it.media }.let { l -> l.filter { !it.stays }.ifEmpty { l } }.take(8)
+    private fun news(a: App): News? { val p = song.value; if (p != null && p.pkg == a.pkg && a.main) return p.news
+        val l = latest(a); if (l.isNotEmpty()) return News(Grow.WORDS, l.map { News.Row(it.title, it.text) }, if (l.size == 1) l[0].acts.map { it.label } else emptyList(), tail = l.size == 1 && l[0].talk, progress = if (l.size == 1) l[0].progress else null)
+        return if (a.pkg in phone.calendars && a.main && plans.value.isNotEmpty()) News(Grow.EVENTS, plans.value) else null }
 
     // ---- art ----
     private var artJob: Job? = null
@@ -135,7 +146,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
             if (key.startsWith(HomeState.GAP)) return if (places) Item(key, "Add", null, null, gap = true) else null
             val a = all[key] ?: return if (places) Item(key, "", null, s.own[key], away = true) else null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val rest = u?.idle(a); val idle = rest?.first; val grew = g?.second?.get(a.pkg)
             return Item(key, (o?.label ?: a.name) + (if (sayWork && !a.main) " (work)" else ""), icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, grew?.let { Phone.grewShare(it) }?.takeIf { it > .02f && a.main }, idle, a.main && (alerts[a.pkg] ?: 0) > 0, a.frozen || (sayWork && a.quiet),
-                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "", badge = if (a.main) badge(s, alerts[a.pkg] ?: 0) else null, resting = s.prefs.moons && living && (idle ?: 0) > 14, face = face(key), text = size(key))
+                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "", badge = if (a.main) badge(s, alerts[a.pkg] ?: 0) else null, resting = s.prefs.moons && living && (idle ?: 0) > 14, face = face(key), text = size(key), news = if (places && (o?.live ?: s.prefs.grow) && !a.frozen) news(a) else null)
         }
         return keys.mapNotNull { item(it) }
     }
@@ -144,5 +155,5 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
 
     fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s, places = true); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome, s.nudges, s.stretch, s.trims, s.cells, s.prefs.gaps != Prefs.EMPTY) }
     /** A new picture of home whenever anything it shows has changed. The flag says whether to animate: looks fly, readings just update. */
-    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps); emit(snap(s) to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
+    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans) { _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
 }

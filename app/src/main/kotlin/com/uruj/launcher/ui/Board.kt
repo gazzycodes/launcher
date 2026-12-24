@@ -164,11 +164,17 @@ fun name(kind: String) = Widgets.MINE.find { it.kind == kind }?.name ?: "Widget"
     }
 }
 
+/** For an app that is large enough: whether it shows its news, and what it asks for the first time. */
+class NewsAsk(val on: Boolean, val first: Boolean, val set: (Boolean) -> Unit, val answer: (Boolean) -> Unit)
 /** What someone can do with the piece they picked, in the room where the buttons of home usually are, so that nothing of home is covered. */
-@Composable fun ArrangeBar(id: String?, can: Boolean, undo: () -> Unit, remove: () -> Unit, more: () -> Unit, done: () -> Unit) { val s = LocalSkin.current
-    Row(Modifier.fillMaxWidth().background(s.tray, s.sheetTop).navigationBarsPadding().padding(16.dp, 8.dp).testTag("arrange bar"), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        Round(Glyphs.UNDO, "Undo", undo, can)
-        if (id == null) Text("Tap a piece. Drag it to move it.", Modifier.weight(1f), 14.sp, s.dim, lines = 2) else Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Remove", remove, glyph = Glyphs.CLOSE); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") }
-        Pill("Done", done, main = true)
+@Composable fun ArrangeBar(id: String?, can: Boolean, news: NewsAsk?, undo: () -> Unit, remove: () -> Unit, more: () -> Unit, done: () -> Unit) { val s = LocalSkin.current
+    Column(Modifier.fillMaxWidth()) {
+        if (news?.first == true) Column(Modifier.fillMaxWidth().padding(12.dp, 8.dp).clip(s.card).background(s.tray).border(s.stroke.coerceAtLeast(1f).dp, s.soft2, s.card).padding(16.dp).testTag("news ask"), Arrangement.spacedBy(10.dp)) { Text("Large enough to talk", size = 18.sp, face = s.display); Text("It can show its latest message, song or event right here. The words stay in memory only.", size = 15.sp, color = s.dim)
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { Pill("Show it", { news.answer(true) }, main = true); Pill("Just the icon", { news.answer(false) }) } }
+        Row(Modifier.fillMaxWidth().background(s.tray, s.sheetTop).navigationBarsPadding().padding(16.dp, 8.dp).testTag("arrange bar"), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            Round(Glyphs.UNDO, "Undo", undo, can)
+            if (id == null) Text("Tap a piece. Drag it to move it.", Modifier.weight(1f), 14.sp, s.dim, lines = 2) else Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Remove", remove, glyph = Glyphs.CLOSE); if (news != null && !news.first) Pill("News", { news.set(!news.on) }, on = news.on, glyph = Glyphs.BELL, tag = "News on it"); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") }
+            Pill("Done", done, main = true)
+        }
     }
 }

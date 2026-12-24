@@ -84,6 +84,13 @@ class Phone(private val ctx: Context) {
         put("alerts", if (!Alerts.allowed(ctx)) Reading("Notifications", "", missing = true) else Alerts.count.let { Reading(if (it == 1) "Notification" else "Notifications", it.toString()) })
         put("event", event()); steps()?.let { put("steps", it) }
     }
+    /** The next few events, for a calendar that was made large on home. */
+    fun events(): List<Pair<String, String>> { if (!can(Manifest.permission.READ_CALENDAR)) return emptyList(); val now = System.currentTimeMillis(); val l = ArrayList<Pair<String, String>>(); runCatching {
+        val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().apply { appendPath(now.toString()); appendPath((now + 7 * DateUtils.DAY_IN_MILLIS).toString()) }.build()
+        ctx.contentResolver.query(uri, arrayOf(CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END), "${CalendarContract.Instances.ALL_DAY}=0 AND ${CalendarContract.Instances.VISIBLE}=1 AND ${CalendarContract.Instances.SELF_ATTENDEE_STATUS}!=${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}", null, "${CalendarContract.Instances.BEGIN} ASC")?.use { c ->
+            while (c.moveToNext() && l.size < 4) { val at = c.getLong(1); if (c.getLong(2) <= now) continue; l += (c.getString(0)?.ifBlank { null } ?: "Untitled") to (if (at <= now) "Now, until ${time(c.getLong(2))}" else "${day(at)} ${time(at)}".trim()) } } }; return l }
+    /** The apps that are calendars. */
+    val calendars: Set<String> by lazy { runCatching { ctx.packageManager.queryIntentActivities(android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_APP_CALENDAR), 0).map { it.activityInfo.packageName }.toSet() }.getOrDefault(emptySet()) }
     private fun event(): Reading {
         if (!can(Manifest.permission.READ_CALENDAR)) return Reading("Next event", "", missing = true)
         val now = System.currentTimeMillis(); val none = Reading("Nothing in the next 7 days", "No events")

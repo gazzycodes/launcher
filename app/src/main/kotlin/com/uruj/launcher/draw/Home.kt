@@ -18,9 +18,11 @@ class Art(val mono: Bitmap?, val full: Bitmap?) {
 }
 /** One thing on the home screen, with what the phone said about it. Shares are 0..1; null = not known. [badge] is null for none, empty for a dot, else a number. */
 class Item(val key: String, val name: String, val art: Art?, val own: Own?, val used: Float? = null, val grew: Float? = null, val idleDays: Int? = null, val alerts: Boolean = false, val frozen: Boolean = false, val members: List<Art?> = emptyList(), val meta: String = "", val badge: String? = null, val resting: Boolean = false,
-    /** The font and size of the name, where it has its own. */ val face: Int? = null, val text: Int? = null, /** A place without an app: it may be waiting for one, or its app is away for a moment. */ val gap: Boolean = false, val away: Boolean = false) {
+    /** The font and size of the name, where it has its own. */ val face: Int? = null, val text: Int? = null, /** A place without an app: it may be waiting for one, or its app is away for a moment. */ val gap: Boolean = false, val away: Boolean = false, /** What it has to show where it is large enough. */ val news: News? = null) {
     /** The same with another size, while someone drags its edge. */
-    fun sized(n: Int) = Item(key, name, art, (own ?: Own()).copy(size = n, push = true), used, grew, idleDays, alerts, frozen, members, meta, badge, resting, face, text, gap, away)
+    fun sized(n: Int) = Item(key, name, art, (own ?: Own()).copy(size = n, push = true), used, grew, idleDays, alerts, frozen, members, meta, badge, resting, face, text, gap, away, news)
+    /** What fits into a tile of that size, or null when it has nothing to say or no room for it. */
+    fun room(q: Derived, w: Double, h: Double): Grow.Room? = news?.let { Grow.room(w, h, q.textSize * (text ?: 32) / 32, it.kind, it.acts.size, it.cover != null) }
     companion object { fun waiting(b: String) = if (b.isEmpty()) "new notification" else if (b == "1") "1 notification" else "$b notifications" }
 }
 
@@ -39,7 +41,7 @@ class Frame(val q: Derived, val arr: Arrangement, val items: List<Item>, val now
  * Nothing here runs a clock of its own: [t] goes from 0 to 1 while something changes and then stays put.
  */
 class HomePainter(val pen: Pen) {
-    private class Vis(var item: Item) { lateinit var slot: Slot; val a = FloatArray(N); val b = FloatArray(N); val ca = IntArray(4); val cb = IntArray(4); var going = false }
+    private class Vis(var item: Item) { lateinit var slot: Slot; /** What it said before. */ var was: Pair<News, Slot>? = null; val a = FloatArray(N); val b = FloatArray(N); val ca = IntArray(4); val cb = IntArray(4); var going = false }
     private companion object { const val N = 25; const val X = 0; const val Y = 1; const val W = 2; const val H = 3; const val PX = 4; const val PY = 5; const val PW = 6; const val PH = 7; const val GX = 8; const val GY = 9; const val GS = 10; const val NX = 11; const val NY = 12; const val NS = 13; const val AL = 14; const val PA = 15; const val GA = 16; const val NA = 17; const val RX = 18; const val RY = 19; const val RC = 20; const val RR = 21; const val LA = 22; const val LIVE = 23; const val FULL = 24 }
     private val vis = LinkedHashMap<String, Vis>(); private var cur: Frame? = null; private var old: Frame? = null
     val frame get() = cur
@@ -53,9 +55,12 @@ class HomePainter(val pen: Pen) {
     private val nowhere by lazy { Canvas(Bitmap.createBitmap(1, 1, Bitmap.Config.ALPHA_8)) }
     /** Where everything on home goes, with whatever was moved, resized or taken away, and the items in the order of their slots. */
     fun compose(q: Derived, items: List<Item>, now: Now, trims: Map<String, Trim>, nudges: Map<String, Nudge>, stretch: Map<String, Stretch>, cells: Map<String, Cell>, w: Double, h: Double, top: Double, bot: Double): Pair<Arrangement, List<Item>> {
-        if (q.layout == Grid.LAYOUT) { val l = items.filter { it.key in cells }; return settle(q, Grid.arrange(q, cells, l.map { it.key }, w, h, top, bot, q.cols, q.rows), now, trims) to l }
-        return Layouts.moved(settle(q, Layouts.arrangeWide(q, w, h, items.size, top, bot), now, trims), q.layout, items.map { it.key }, nudges, w, h, stretch, q, top, bot, items.filter { it.own?.push == true && (it.own.size ?: 32) > 32 }.associate { it.key to it.own!!.size!! / 32.0 }) to items
+        if (q.layout == Grid.LAYOUT) { val l = items.filter { it.key in cells }; return grown(q, settle(q, Grid.arrange(q, cells, l.map { it.key }, w, h, top, bot, q.cols, q.rows), now, trims), l) to l }
+        return grown(q, Layouts.moved(settle(q, Layouts.arrangeWide(q, w, h, items.size, top, bot), now, trims), q.layout, items.map { it.key }, nudges, w, h, stretch, q, top, bot, items.filter { it.own?.push == true && (it.own.size ?: 32) > 32 }.associate { it.key to it.own!!.size!! / 32.0 }), items) to items
     }
+    /** Lets every tile that is large enough, and whose app has something new, make room for it. */
+    private fun grown(q: Derived, a: Arrangement, items: List<Item>): Arrangement = if (items.none { it.news != null }) a else Arrangement(a.clock, a.widgets, a.apps.mapIndexed { i, s -> items.getOrNull(i)?.let { dress(q, it, s) } ?: s }, a.deco, a.boxes, a.crowded)
+    fun dress(q: Derived, i: Item, s: Slot): Slot { if (i.news == null || !s.tile) return s; val z = ((i.own?.size ?: 32) / 32.0).coerceAtMost(1.44); val t = if (z <= 1) s else s.copy(x = s.x - s.w * (z - 1) / 2, y = s.y - s.h * (z - 1) / 2, w = s.w * z, h = s.h * z, plate = Box(0.0, 0.0, s.w * z, s.h * z)); val r = i.room(q, t.w, t.h) ?: return s; val d = Grow.dress(t, r); return if (i.badge.isNullOrEmpty() || d.name == null) d else d.copy(name = d.name!!.let { it.copy(w = it.w - 20) }) }
     /** Tucks the date up under the clock where the clock came out smaller than its box, and leaves out what someone took away. */
     fun settle(q: Derived, arr: Arrangement, now: Now, trims: Map<String, Trim> = emptyMap()): Arrangement {
         val gone = Clock.dated(q) || q.dateAt == 0; val off = trims["clock"]?.off == true
@@ -69,7 +74,7 @@ class HomePainter(val pen: Pen) {
     fun show(f: Frame, t: Float = 1f) {
         val u = t.coerceIn(0f, 1f); for (v in vis.values) { for (i in 0 until N) v.a[i] = ease(v, i, t); for (i in 0..3) v.ca[i] = mix(v.ca[i], v.cb[i], u.toDouble()) }
         vis.values.removeAll { it.going }; vis.values.forEach { it.going = true }
-        f.arr.apps.forEachIndexed { i, s -> val it = f.items.getOrNull(i) ?: return@forEachIndexed; val fresh = it.key !in vis; val v = vis.getOrPut(it.key) { Vis(it) }; v.item = it; v.slot = s; v.going = false; aim(v, f.q, it, i, s); if (it.gap && !f.boxes) v.b[AL] = 0f; if (fresh) { v.b.copyInto(v.a); v.cb.copyInto(v.ca); v.a[AL] = 0f; v.a[Y] += 26f } }
+        f.arr.apps.forEachIndexed { i, s -> val it = f.items.getOrNull(i) ?: return@forEachIndexed; val fresh = it.key !in vis; val v = vis.getOrPut(it.key) { Vis(it) }; v.was = if (!fresh && v.item.news != it.news && v.slot.grow > 0) v.item.news?.let { n -> n to v.slot } else null; v.item = it; v.slot = s; v.going = false; aim(v, f.q, it, i, s); if (it.gap && !f.boxes) v.b[AL] = 0f; if (fresh) { v.b.copyInto(v.a); v.cb.copyInto(v.ca); v.a[AL] = 0f; v.a[Y] += 26f } }
         vis.values.forEach { if (it.going) { it.a.copyInto(it.b); it.ca.copyInto(it.cb); it.b[AL] = 0f; it.b[Y] += 14f } }
         old = cur; cur = f
     }
@@ -80,7 +85,7 @@ class HomePainter(val pen: Pen) {
 
     /** Where a piece belongs. [most] is how big someone's own size may make it. In a list the neighbours are close, so there it can only grow a little. */
     private fun aim(v: Vis, q: Derived, item: Item, i: Int, s: Slot, most: Float = 9f) {
-        val b = v.b; val o = item.own ?: Own(); val z = if (s.band || s.plate == null) 1f else min((o.size ?: 32) / 32f, if (s.tile || s.hex) min(most, 1.44f) else most); val w = s.w.toFloat(); val h = s.h.toFloat()
+        val b = v.b; val o = item.own ?: Own(); val z = if (s.band || s.plate == null || s.grow > 0) 1f else min((o.size ?: 32) / 32f, if (s.tile || s.hex) min(most, 1.44f) else most); val w = s.w.toFloat(); val h = s.h.toFloat()
         b[X] = s.x.toFloat(); b[Y] = s.y.toFloat(); b[W] = w; b[H] = h; val p = s.plate ?: Box(0.0, 0.0, s.w, s.h)
         val pw = p.w.toFloat() * z; val ph = p.h.toFloat() * z; val mx = if (s.plate == null) w / 2 else (p.x + p.w / 2).toFloat(); val my = if (s.plate == null) h / 2 else (p.y + p.h / 2).toFloat(); b[PX] = p.x.toFloat() + (p.w.toFloat() - pw) / 2; b[PY] = p.y.toFloat() + (p.h.toFloat() - ph) / 2; b[PW] = pw; b[PH] = ph
         val g = s.glyph ?: Box(s.w / 2, s.h / 2, 0.0, 0.0); b[GS] = g.w.toFloat() * z; b[GX] = mx + (g.x.toFloat() - mx) * z; b[GY] = my + (g.y.toFloat() - my) * z
@@ -88,7 +93,7 @@ class HomePainter(val pen: Pen) {
             // a much larger icon pushes its name down, and a larger name grows from its middle, or upwards at the foot of a tile
             b[NY] = n.y.toFloat() + (if (n.inside || s.plate == null) 0f else max(0f, (ph - p.h.toFloat()) / 2 - 3) * (((o.size ?: 32) - 46) / 6f).coerceIn(0f, 1f)) - (if (n.align != 'm') more * .6f else if (n.inside) more else 0f); b[NS] = n.size.toFloat() + more } else { b[NX] = w / 2; b[NY] = h; b[NS] = 11f }
         b[AL] = if (item.away) .3f else if (item.gap) .62f else if (item.frozen) .38f else 1f; b[PA] = if (s.plate != null) 1f else 0f; b[GA] = if (s.glyph != null) 1f else 0f; b[NA] = if (n != null) 1f else 0f
-        val shape = if (s.band) Shape(0.0, 0.0, 0.0) else o.shape?.let { Engine.shape(it / 127.0) } ?: q.shape; val m = min(pw, ph); val r = min(shape.r, if (s.tile) .4 else 1.0).toFloat() * m
+        val shape = if (s.band) Shape(0.0, 0.0, 0.0) else o.shape?.let { Engine.shape(it / 127.0) } ?: q.shape; val m = min(pw, ph); val r = min(min(shape.r, if (s.tile) .4 else 1.0).toFloat() * m, if (s.grow > 0) 26f else m)
         if (s.hex) { b[RX] = pw / 2; b[RY] = ph / 4; b[RC] = shape.c.toFloat(); b[RR] = 0f } else { b[RX] = min(pw / 2, r); b[RY] = min(ph / 2, r); b[RC] = shape.c.toFloat(); b[RR] = shape.round.toFloat() }
         b[LIVE] = if (q.living > .05 && s.plate != null && !s.band && !s.tile && !s.hex && !item.gap && !item.away && q.layout != 6 && (q.layout != Grid.LAYOUT || s.w >= 56)) min(1f, (q.living * 1.3).toFloat()) else 0f
         val full = (o.icon ?: q.icon) == 7 || (item.art?.mono == null && item.art?.full != null && item.members.isEmpty()); b[FULL] = if (full && item.members.isEmpty() && item.art?.full != null) 1f else 0f
@@ -148,7 +153,7 @@ class HomePainter(val pen: Pen) {
         val pa = ease(v, PA, u); val la = ease(v, LA, u); val full = ease(v, FULL, u); z.reset(); Outline.add(z, px, py, pw, ph, ease(v, RX, t).coerceIn(0f, pw / 2), ease(v, RY, t).coerceIn(0f, ph / 2), ease(v, RC, u), ease(v, RR, u))
         if (pa > 0) { pen.alpha = a * pa; pen.path(z, col(0)) }; if (la > 0 && pa + la > 0) { pen.alpha = a * la; pen.pathLine(z, col(1), 1.4f, if (i.gap || i.away) dashes else null) }
         val gs = ease(v, GS, t); val ga = ease(v, GA, u); pen.alpha = a * ga
-        if (ga > 0 && gs > 1) {
+        if (ga > 0 && gs > 1 && !(v.slot.grow == Grow.LINE && i.news?.cover != null && u >= 1f)) {
             val gx = ease(v, GX, t); val gy = ease(v, GY, t)
             if (i.gap) { val r = min(gs, 30f) * .3f; val x0 = gx + gs / 2; val y0 = gy + gs / 2; pen.stroke(x0 - r, y0, x0 + r, y0, col(2), 1.8f, q.roundCaps); pen.stroke(x0, y0 - r, x0, y0 + r, col(2), 1.8f, q.roundCaps) } else if (i.away) Unit
             else if (i.members.isNotEmpty()) { val n = if (gs > 58 && i.members.size > 4) 3 else 2; val s = gs * (if (n == 3) .28f else .46f); val step = (gs - s) / (n - 1); i.members.take(n * n).forEachIndexed { k, m -> val mx = gx + (k % n) * step; val my = gy + (k / n) * step; m?.mono?.let { pen.symbol(it, mx, my, s, col(2)) } ?: m?.full?.let { pen.picture(it, mx, my, s, s, null) } ?: pen.dot(mx + s / 2, my + s / 2, s * .3f, col(2)) } }
@@ -168,9 +173,12 @@ class HomePainter(val pen: Pen) {
         if (i.resting && !i.frozen && onIcon && !v.slot.band) { pen.alpha = a; val r = (gs * .2f).coerceIn(5.5f, 8.5f); val dx = if (bare) ease(v, GX, t) + gs + r * .3f else if (v.slot.hex) px + pw * .82f else if (v.slot.tile) px + pw - 13f else px + pw - ease(v, RX, t) * .293f - r * .2f; val dy = if (bare) ease(v, GY, t) + gs else if (v.slot.hex) py + ph * .8f else if (v.slot.tile) (if (i.badge == null) py + 13f else py + 30f) else py + ph - ease(v, RY, t) * .293f - r * .2f; moon(q, dx, dy, r) }
         val na = ease(v, NA, u); if (na > 0) { pen.alpha = a * na; val s = v.slot.name; val big = s?.big == true; val name = if (q.layout == 10) i.name.lowercase() else i.name; val own = i.face?.let { Engine.FACES.getOrNull(it) }; val face = if (own != null) pen.type.face(own.name, if (big) own.weight else own.small) else if (big) pen.display(q) else pen.words(q); val max = s?.w?.toFloat() ?: 90f; val nx = ease(v, NX, t); val ny = ease(v, NY, t); val ns = ease(v, NS, t); pen.label(name, nx, ny, ns, col(3), s?.align ?: 'm', face, max)
             if (i.badge != null && !onIcon && s != null) { val tw = pen.width(name, face, ns).coerceAtMost(max); val r = if (i.badge.isEmpty()) 4f else 7.5f; badge(q, i.badge, if (s.align == 'e') nx - tw - r - 8 else nx + tw + r + 8, ny + ns * .6f, r, null, q.bg) } }
+        if (i.news != null && v.slot.grow > 0 || v.was != null && u < .5f) { c.save(); if (u < 1f) c.clipPath(z); val w = v.was; if (w != null && u < .5f) say(q, w.first, w.second, i, a * (1 - u * 2), col(0), col(2)) else if (i.news != null && v.slot.grow > 0 && !v.going) say(q, i.news, v.slot, i, if (w != null || u < 1f && v.a[AL] < .5f) a * (u * 2 - 1).coerceAtLeast(0f) else a, col(0), col(2)); c.restore() }
         val meta = v.slot.meta; if (meta != null && !v.going && i.meta.isNotEmpty()) { pen.alpha = a * u; pen.label(i.meta, meta.x.toFloat(), meta.y.toFloat(), meta.size.toFloat(), if ((i.used ?: 0f) > .6f) q.accent else q.muted, 'e', pen.words(q), meta.w.toFloat()) }
         c.restore()
     }
+    private fun say(q: Derived, n: News, s: Slot, i: Item, a: Float, back: Int, ink: Int) { val r = Grow.room(s.w, s.h, q.textSize * (i.text ?: 32) / 32, n.kind, n.acts.size, n.cover != null) ?: return; pen.alpha = a; val own = i.face?.let { Engine.FACES.getOrNull(it) }; val p = q.pair()
+        pen.news(q, n, r, i.name, back, ink, if (own != null) pen.type.face(own.name, own.small) else pen.words(q), if (own != null) pen.type.face(own.name, own.weight) else pen.type.face(p.text, max(p.textWeight, 650))) }
     /** One app's icon on its own, as this look draws it: for lists, menus and pictures. */
     fun icon(canvas: Canvas, scale: Float, q: Derived, i: Item, n: Int, size: Double) {
         val v = Vis(i); v.slot = Slot(0.0, 0.0, size, size, Box(0.0, 0.0, size, size), Box(size * .24, size * .24, size * .52, size * .52), null); aim(v, q, i, n, v.slot); v.b[LIVE] = 0f; v.b[AL] = 1f; v.b.copyInto(v.a); v.cb.copyInto(v.ca)

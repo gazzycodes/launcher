@@ -12,13 +12,13 @@ data class Label(val x: Double, val y: Double, val size: Double, val align: Char
 /** One app on the home screen. Every slot has the same parts, so any layout can fly into any other. Parts are relative to the slot. */
 data class Slot(
     val x: Double, val y: Double, val w: Double, val h: Double, val plate: Box?, val glyph: Box?, val name: Label?, val meta: Label? = null,
-    val band: Boolean = false, val tile: Boolean = false, val hex: Boolean = false,
+    val band: Boolean = false, val tile: Boolean = false, val hex: Boolean = false, /** How much of its news it shows, see [Grow]. */ val grow: Int = Grow.NONE,
 )
 data class ClockSlot(val x: Double, val y: Double, val w: Double, val h: Double, val align: Char, val fill: Boolean = false, val mid: Boolean = false, val panel: Box? = null, val off: Boolean = false)
 data class WidgetSlot(val type: String, val x: Double, val y: Double, val w: Double, val h: Double, val kind: String = "", val align: Char = 's', val panel: Boolean = false, val panelText: Boolean = false)
 data class Deco(val type: String, val x: Double, val y: Double, val w: Double = 0.0, val h: Double = 0.0, val r: Double = 0.0, val faint: Boolean = false)
 /** [boxes] is where widgets go that something else draws, by their names. */
-class Arrangement(val clock: ClockSlot, val widgets: List<WidgetSlot>, val apps: List<Slot>, val deco: List<Deco> = emptyList(), val boxes: Map<String, Box> = emptyMap())
+class Arrangement(val clock: ClockSlot, val widgets: List<WidgetSlot>, val apps: List<Slot>, val deco: List<Deco> = emptyList(), val boxes: Map<String, Box> = emptyMap(), /** Whether something grew so large that others had no room left to step aside. */ val crowded: Boolean = false)
 
 /** Where everything goes. A port of mockup/layouts.js, compared with it by golden tests. */
 object Layouts {
@@ -47,7 +47,7 @@ object Layouts {
         val cm = by("clock", c.x, c.y, c.w, c.h)
         return Arrangement(if (cm == null) c else c.copy(x = c.x + cm.first, y = c.y + cm.second, panel = c.panel?.let { it.copy(x = it.x + cm.first, y = it.y + cm.second) }),
             a.widgets.map { w0 -> val id = w0.type + w0.kind; val w = (if (w0.panelText) w0.copy(y = w0.y + low) else w0).let { v -> big(id)?.let { (kx, ky) -> v.copy(w = v.w * kx, h = v.h * ky, x = if (v.align == 'e') v.x + v.w * (1 - kx) else if (v.align == 'm') v.x + v.w * (1 - kx) / 2 else v.x) } ?: v }; by(id, w.x, w.y, w.w, w.h)?.let { w.copy(x = w.x + it.first, y = w.y + it.second) } ?: w },
-            a.apps.mapIndexed { i, s0 -> val k = keys.getOrNull(i) ?: return@mapIndexed s0; val s = big(k)?.let { (kx, ky) -> resized(s0, kx, ky, q) } ?: s0; by(k, s.x, s.y, s.w, s.h)?.let { s.copy(x = s.x + it.first, y = s.y + it.second) } ?: s }, a.deco, a.boxes).let { r -> val out = if (q == null) emptySet() else z.filter { (k, v) -> v.push && !v.isPlain && k.startsWith("$layout/") }.keys.map { it.substringAfter('/') }.toSet() + sizes.keys; if (out.isEmpty()) r else aside(moved(a, layout, keys, n, W, H, z - out.map { "$layout/$it" }.toSet(), q), r, keys, out, q!!, W, H, top, bot, sizes) }
+            a.apps.mapIndexed { i, s0 -> val k = keys.getOrNull(i) ?: return@mapIndexed s0; val s = big(k)?.let { (kx, ky) -> resized(s0, kx, ky, q, z["$layout/$k"]?.push == true) } ?: s0; by(k, s.x, s.y, s.w, s.h)?.let { s.copy(x = s.x + it.first, y = s.y + it.second) } ?: s }, a.deco, a.boxes).let { r -> val out = if (q == null) emptySet() else z.filter { (k, v) -> v.push && !v.isPlain && k.startsWith("$layout/") }.keys.map { it.substringAfter('/') }.toSet() + sizes.keys; if (out.isEmpty()) r else aside(moved(a, layout, keys, n, W, H, z - out.map { "$layout/$it" }.toSet(), q), r, keys, out, q!!, W, H, top, bot, sizes) }
     }
     /**
      * Makes room for pieces that were made larger. What is under them gives up that part of itself, as long as enough is left of it;
@@ -60,6 +60,11 @@ object Layouts {
         fun of(c: ClockSlot) = c.panel ?: Box(c.x, c.y, c.w, c.h)
         val all = now.apps.mapIndexed { i, s -> P(keys.getOrElse(i) { "?$i" }, of(was.apps[i]), of(s).let { b -> sizes[keys.getOrNull(i)]?.let { k -> Box(b.x - b.w * (k - 1) / 2, b.y - b.h * (k - 1) / 2, b.w * k, b.h * k) } ?: b }, s.band || s.plate == null, s.tile) } + now.widgets.mapIndexed { i, w -> P(w.type + w.kind, of(was.widgets[i]), of(w), w.panelText || w.type == "prompt", true) } + (if (now.clock.off) emptyList() else listOf(P("clock", of(was.clock), of(now.clock), false, false)))
         val inPanel = now.clock.panel != null
+        // two that both grew don't lie on each other either: the later one steps aside. And whatever grew stays on the screen
+        fun onto(b: Box, x: Double, y: Double) = Box(x.coerceIn(4.0, max(4.0, W - 4 - b.w)), y.coerceIn(min(top, b.y), max(min(top, b.y), H - bot - b.h)), b.w, b.h)
+        val grew = all.filter { it.big && !it.still }; for (o in grew) if (o.cuts || o.id.contains('/')) o.b = onto(o.b, o.b.x, o.b.y)
+        for (n in 0 until 6) for ((i, o) in grew.withIndex()) for (f in grew.take(i)) { val dx = min(o.b.x + o.b.w, f.b.x + f.b.w) - max(o.b.x, f.b.x); val dy = min(o.b.y + o.b.h, f.b.y + f.b.h) - max(o.b.y, f.b.y); val ok = max(0.0, min(min(o.a.x + o.a.w, f.a.x + f.a.w) - max(o.a.x, f.a.x), min(o.a.y + o.a.h, f.a.y + f.a.h) - max(o.a.y, f.a.y))) + .5; if (min(dx, dy) <= ok) continue
+            val g = 4.0; o.b = listOf(onto(o.b, f.b.x + f.b.w + g, o.b.y), onto(o.b, f.b.x - o.b.w - g, o.b.y), onto(o.b, o.b.x, f.b.y + f.b.h + g), onto(o.b, o.b.x, f.b.y - o.b.h - g)).filter { b -> min(min(b.x + b.w, f.b.x + f.b.w) - max(b.x, f.b.x), min(b.y + b.h, f.b.y + f.b.h) - max(b.y, f.b.y)) <= .5 }.minByOrNull { abs(it.x - o.b.x) + abs(it.y - o.b.y) } ?: o.b }
         fun deep(a: Box, b: Box) = min(min(a.x + a.w, b.x + b.w) - max(a.x, b.x), min(a.y + a.h, b.y + b.h) - max(a.y, b.y))
         fun may(o: P, f: P) = max(0.0, deep(o.a, f.a)) + .5
         fun skip(o: P, f: P) = o === f || (inPanel && ((o.id == "clock" && f.still) || (f.id == "clock" && o.still)))
@@ -75,15 +80,15 @@ object Layouts {
             if (calm) break
             // not enough room for everyone: the ones in the way get a little smaller, and try again
             for (o in all) if (!o.big && !o.still && !o.cuts && o.id != "clock" && all.any { f -> !skip(o, f) && deep(o.b, f.b) - may(o, f) > 0 }) o.b = o.b.let { Box(it.x + it.w * .1, it.y + it.h * .1, it.w * .8, it.h * .8) } }
-        val by = all.associateBy { it.id }; fun moved(p: P?) = p != null && !p.big && p.b != p.from
+        val by = all.associateBy { it.id }; fun moved(p: P?) = p != null && p.b != p.from
         return Arrangement(by["clock"].let { p -> if (!moved(p)) now.clock else { val x = p!!.b.x - p.from.x; val y = p.b.y - p.from.y; now.clock.copy(x = now.clock.x + x, y = now.clock.y + y, panel = now.clock.panel?.let { it.copy(x = it.x + x, y = it.y + y) }) } },
             now.widgets.map { w -> val p = by[w.type + w.kind]; if (!moved(p)) (if (w.panelText && moved(by["clock"])) by["clock"]!!.let { c -> w.copy(x = w.x + c.b.x - c.from.x, y = w.y + c.b.y - c.from.y) } else w) else w.copy(x = p!!.b.x, y = p.b.y, w = p.b.w, h = p.b.h) },
-            now.apps.mapIndexed { i, s -> val p = by[keys.getOrElse(i) { "?$i" }]; if (!moved(p)) s else if (!p!!.cuts && p.b.w != p.from.w) smaller(s, p.b.w / p.from.w).let { v -> val b = of(v); v.copy(x = v.x + p.b.x - b.x, y = v.y + p.b.y - b.y) } else if (p.b.w != p.from.w || p.b.h != p.from.h) Grid.tile(q, p.b.x, p.b.y, p.b.w, p.b.h) else s.copy(x = s.x + p.b.x - p.from.x, y = s.y + p.b.y - p.from.y) }, now.deco, now.boxes)
+            now.apps.mapIndexed { i, s -> val p = by[keys.getOrElse(i) { "?$i" }]; if (!moved(p)) s else if (!p!!.cuts && p.b.w != p.from.w) smaller(s, p.b.w / p.from.w).let { v -> val b = of(v); v.copy(x = v.x + p.b.x - b.x, y = v.y + p.b.y - b.y) } else if (p.b.w != p.from.w || p.b.h != p.from.h) Grid.tile(q, p.b.x, p.b.y, p.b.w, p.b.h) else s.copy(x = s.x + p.b.x - p.from.x, y = s.y + p.b.y - p.from.y) }, now.deco, now.boxes, all.any { o -> all.any { f -> !(o.still && f.still) && !skip(o, f) && deep(o.b, f.b) - may(o, f) > 2 } })
     }
     private fun smaller(s: Slot, k: Double): Slot { fun b(x: Box?) = x?.let { Box(it.x * k, it.y * k, it.w * k, it.h * k) }
         return s.copy(w = s.w * k, h = s.h * k, plate = b(s.plate), glyph = b(s.glyph), name = s.name?.let { it.copy(x = it.x * k, y = it.y * k, size = max(it.size * k, 9.0), w = it.w * k) }) }
     /** An app's box in another size. A tile rearranges what is in it; anything else keeps its proportions. */
-    private fun resized(s: Slot, kx: Double, ky: Double, q: Derived?): Slot { if (s.tile && q != null) return Grid.tile(q, s.x, s.y, s.w * kx, s.h * ky); if (!s.hex) return s; val k = min(kx, ky); val w = s.w * kx; val h = s.h * ky
+    private fun resized(s: Slot, kx: Double, ky: Double, q: Derived?, free: Boolean): Slot { if (s.tile && q != null) return Grid.tile(q, s.x, s.y, s.w * kx, s.h * ky); if (!s.hex) return if (q != null && free) Grow.freed(s, kx, ky, q) else s; val k = min(kx, ky); val w = s.w * kx; val h = s.h * ky
         return s.copy(w = w, h = h, plate = Box(0.0, 0.0, w, h), glyph = s.glyph?.let { g -> val z = g.w * k; Box(w / 2 - z / 2, h / 2 - z / 2 - (if (s.name != null) 6 * k else 0.0), z, z) }, name = s.name?.copy(x = w / 2, y = h * .64, w = w * .9, size = s.name.size * min(k, 1.5).coerceAtLeast(.8))) }
     /** How many apps this look can show at once. */
     fun capacity(q: Derived, W: Double, H: Double, top: Double, bot: Double) = arrange(q, W, H, 60, top, bot).apps.size

@@ -6,7 +6,7 @@ import kotlinx.serialization.json.Json
 
 /** Changes to one app's icon. Null means "as the look decides". */
 @Serializable
-data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = null, val shape: Int? = null, val label: String? = null, val art: String? = null, /** A font of its own for the name, out of [Engine.FACES], and how large it is (32 is normal). */ val font: Int? = null, val text: Int? = null, /** Whether the others make room for a larger one, as with [Stretch.push]. */ val push: Boolean = false) {
+data class Own(val icon: Int? = null, val color: Int? = null, val size: Int? = null, val shape: Int? = null, val label: String? = null, val art: String? = null, /** A font of its own for the name, out of [Engine.FACES], and how large it is (32 is normal). */ val font: Int? = null, val text: Int? = null, /** Whether the others make room for a larger one, as with [Stretch.push]. */ val push: Boolean = false, /** Whether it shows its news where it is large enough. Null is as [Prefs.grow] says. */ val live: Boolean? = null) {
     val isEmpty get() = this == Own()
 }
 
@@ -131,9 +131,11 @@ data class Prefs(
     val shade: Boolean = false,
     /** What an app leaves behind on home: 0 a box to press for another app, 1 its empty place, 2 nothing, and the others move up. */
     val gaps: Int = BOX,
+    /** Apps that were made large show their latest message, song or event. Off until someone asks for it. */
+    val grow: Boolean = false,
 ) {
     /** These settings, with how things look and what they hold taken from [o]. For undo. */
-    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim, gaps = o.gaps)
+    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim, gaps = o.gaps, grow = o.grow)
     /** What is in the edge panel. With [extras], the tools that need the accessibility service are there from the start. */
     fun edge(home: List<String>, extras: Boolean = false) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) && !it.startsWith(HomeState.GAP) }.take(6) + if (extras) listOf("tool:shot", "tool:quick", "tool:lock") else listOf("tool:quick", "tool:torch", "tool:sound"))
     companion object { const val BOX = 0; const val EMPTY = 1; const val CLOSE = 2; const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
@@ -169,6 +171,8 @@ data class HomeState(
     val setupDone: Boolean = false,
 ) {
     /** What one step of undo brings back. */
+    /** Whether any app may show its news. */
+    val grows get() = prefs.grow || own.values.any { it.live == true }
     val style get() = Style(look, own, clockColor, home, folders, scenes, nudges, pieces, prefs, stretch, trims, grids, board)
     fun with(s: Style) = copy(look = s.look, own = s.own, clockColor = s.clockColor, home = s.home, folders = s.folders, scenes = s.scenes, nudges = s.nudges, pieces = s.pieces, prefs = s.prefs?.let { prefs.dressed(it) } ?: prefs, stretch = s.stretch, trims = s.trims, grids = s.grids, board = s.board ?: board)
     /** Changes how one piece looks. One that is back to following the look is forgotten. */

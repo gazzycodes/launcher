@@ -26,6 +26,8 @@ import kotlin.math.*
 /** What is playing, as the player itself tells Android. Needs the same access as the notification dots. */
 class Playing private constructor(private val c: MediaController) {
     val title: String = (c.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: "").trim(); val by: String = (c.metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: "").trim()
+    /** The cover, small enough to keep. */
+    fun cover(): Bitmap? = runCatching { c.metadata?.let { m -> m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART) ?: m.getBitmap(MediaMetadata.METADATA_KEY_ART) ?: m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON) }?.let { b -> val s = min(b.width, b.height); Bitmap.createScaledBitmap(Bitmap.createBitmap(b, (b.width - s) / 2, (b.height - s) / 2, s, s), min(s, 320), min(s, 320), true).let { if (it.config == Bitmap.Config.HARDWARE) it.copy(Bitmap.Config.ARGB_8888, false) else it } } }.getOrNull()
     val on get() = c.playbackState?.state == PlaybackState.STATE_PLAYING
     fun toggle() { if (on) c.transportControls.pause() else c.transportControls.play() }; fun next() = c.transportControls.skipToNext(); fun back() = c.transportControls.skipToPrevious()
     val pkg: String get() = c.packageName
