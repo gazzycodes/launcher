@@ -1,0 +1,20 @@
+--------- beginning of main
+--------- beginning of system
+12-24 13:47:07.308 I/TestRunner( 5515): run started: 2 tests
+12-24 13:47:07.331 I/TestRunner( 5515): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 13:47:21.995 I/Tour    ( 5515): c0-charging 247:0/0 434:0/0 679:0/0 854:0/4 1184:0/8 1316:0/10 1469:0/12 1600:0/17 1752:0/20 1909:0/24 2139:10/30 2346:41/33 2450:57/35 
+12-24 13:47:24.381 I/Tour    ( 5515): sound mode 1
+12-24 13:47:28.972 I/Tour    ( 5515): c1-ringing 210:97/110 402:100/115 565:100/121 792:61/128 934:66/130 1207:72/138 1463:93/144 1576:95/147 1701:99/151 1807:100/154 2003:100/159 2144:92/162 2300:59/165 2497:60/173 2672:93/176 2813:89/181 2984:92/184 3210:98/189 3361:100/191 3508:100/197 3676:100/202 3808:58/204 3990:58/208 4162:85/214 4292:94/219 4399:94/220 4589:97/228 
+12-24 13:47:33.072 I/Tour    ( 5515): asleep after 472 ms, gone 1595 ms later
+12-24 13:47:36.307 I/Tour    ( 5515): good after the screen went off
+12-24 13:47:36.314 I/TestRunner( 5515): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-24 13:47:38.366 I/TestRunner( 5515): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 13:48:10.698 I/Tour    ( 5515): locked true, secure true
+12-24 13:48:16.135 I/Tour    ( 5515): d0-dark 192:0/304 485:0/304 668:-1/304 877:0/304 1117:0/304 1316:0/304 1695:0/304 1811:100/304 1991:100/304 2131:100/304 2260:100/304 2453:100/304 2582:100/304 2828:100/304 2945:100/304 3182:100/304 3291:100/304 3519:100/304 3667:100/304 3833:100/304 4015:100/304 4240:100/304 4496:off 0/304 4743:off 0/304 4927:off -1/304 5252:off -1/304 
+12-24 13:48:20.897 I/Tour    ( 5515): dark again after 3 s: true
+12-24 13:48:36.907 I/Tour    ( 5515): battery saver true
+12-24 13:48:55.599 I/Tour    ( 5515): good after lights in the dark
+12-24 13:48:55.863 I/Tour    ( 5515): asleep: false
+12-24 13:49:16.885 I/Tour    ( 5515): good touched while they shine
+12-24 13:49:16.888 I/TestRunner( 5515): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-24 13:49:18.895 I/TestRunner( 5515): run finished: 2 tests, 0 failed, 0 ignored
