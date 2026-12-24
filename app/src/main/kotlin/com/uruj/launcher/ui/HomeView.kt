@@ -45,6 +45,8 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     var swipes: Swipes? = null
     /** An app was dropped on the place of another one, or on a free spot of the grid. */
     var onMove: (String, String, Int) -> Unit = { _, _, _ -> }; var onPlace: (String, Cell) -> Unit = { _, _ -> }; var onGroup: (String, String) -> Unit = { _, _ -> }; var onDragStart: () -> Unit = {}
+    /** An app was dropped at the top, to take it off home. */
+    var onRemove: (String) -> Unit = {}
     private val d = resources.displayMetrics.density; private val painter = HomePainter(Pen(type)); private var snap: Snap? = null; private var t = 1f; private var run: ValueAnimator? = null
     private var topPad = 0f; private var botPad = 0f
     /** While editing, every piece gets an outline and a tap picks it. */
@@ -103,6 +105,10 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private var flat = 0
     private fun swap(b: Bitmap?, animate: Boolean) { fader?.cancel(); wallOld = wallNow; wallNow = b; if (animate && isShown) { fade = 0f; fader = ValueAnimator.ofFloat(0f, 1f).apply { duration = 260; addUpdateListener { fade = it.animatedValue as Float; if (fade == 1f) wallOld = null; invalidate() }; start() } } else { fade = 1f; wallOld = null }; invalidate() }
 
+    // while an app is dragged, the top of home takes it off
+    private var over = false; private val binBox get() = RectF(width / 2f - 84 * d, topPad + 2 * d, width / 2f + 84 * d, topPad + 54 * d)
+    private fun inBin(x: Float, y: Float) = y < topPad + 60 * d && abs(x - width / 2f) < 130 * d
+    private fun bin(c: Canvas, q: Derived) { if (dragging == null) return; val b = binBox; val fill = if (over) q.accent else q.ink; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or fill; val z = min(q.shape.r.toFloat(), .5f) * b.height(); c.drawRoundRect(b, z, z, ep); ep.color = (0xff shl 24) or Engine.textOn(fill, q); ep.textSize = 16 * d; ep.typeface = Typeface.DEFAULT_BOLD; ep.textAlign = Paint.Align.CENTER; val m = ep.fontMetrics; c.drawText("Take off home", b.centerX(), b.centerY() - (m.ascent + m.descent) / 2, ep) }
     /** Where something sat before it was picked up, or will land: a soft shape in its place. */
     private fun ghost(c: Canvas, s: Snap) { val r = if (painter.held != null && grid) (trialCells ?: s.cells)[painter.held]?.let { cellBox(it) } else dragging?.let { g -> landing ?: slotOf(g.key)?.let { x -> (x.plate ?: Box(0.0, 0.0, x.w, x.h)).let { px(x.x + it.x, x.y + it.y, it.w, it.h) } } }
         if (r == null) return; val m = (if (grid) 4 else 0) * d
@@ -111,7 +117,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         val s = snap ?: return; if (flat != 0) c.drawColor(flat); if (fade < 1) { wallOld?.let { paint.alpha = 255; c.drawBitmap(it, 0f, 0f, paint) } }; wallNow?.let { paint.alpha = (fade * 255).toInt(); c.drawBitmap(it, 0f, 0f, paint) }
         if (deep > 0) { val g = page; val b = g?.blur ?: 0; if (b > 0) wallNow?.let { soft(c, it, b * .45f * d) }; c.drawColor(((deep * veil(s.q) * (1 - (g?.clear ?: 0) * .0085f) * 255).toInt() shl 24) or (g?.back ?: s.q.bg)) }
         if (deep >= GONE) return; ghost(c, s)
-        if (deep == 0f && tugX == 0f && tugY == 0f) { if (seconds && t >= 1f && !editing && dragging == null && Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated) { val n = (rest ?: RenderNode("rest").also { rest = it }); if (staler || !n.hasDisplayList() || n.width != width) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, 1f, HomePainter.Part.REST); n.endRecording(); staler = false }; c.drawRenderNode(n); painter.draw(c, d, 1f, HomePainter.Part.CLOCK) } else painter.draw(c, d, t); if (editing) outlines(c, s.q); return }
+        if (deep == 0f && tugX == 0f && tugY == 0f) { if (seconds && t >= 1f && !editing && dragging == null && Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated) { val n = (rest ?: RenderNode("rest").also { rest = it }); if (staler || !n.hasDisplayList() || n.width != width) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, 1f, HomePainter.Part.REST); n.endRecording(); staler = false }; c.drawRenderNode(n); painter.draw(c, d, 1f, HomePainter.Part.CLOCK) } else painter.draw(c, d, t); if (editing) outlines(c, s.q); bin(c, s.q); return }
         // while a page is being pulled over it, home sinks back. Its drawing is recorded once and only moved, so every frame is cheap
         val z = 1 - deep * .16f; val dx = tugX + slideX * deep * width * .3f; val dy = tugY + slideY * deep * height * .16f; val a = (1 - deep / GONE).coerceIn(0f, 1f)
         if (Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated && t >= 1f) {
@@ -242,7 +248,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
                 val dx = e.x - x0; val dy = e.y - y0; val g = dragging
                 if (sizing != null) { if (moved || hypot(dx, dy) > slop / 2) { moved = true; sizeTo(dx, dy) }; return true }
                 if (moving != null) { moveTo(dx, dy); return true }
-                if (g != null) { painter.liftX = dx / d; painter.liftY = dy / d; val at = target(g, e.x, e.y); painter.over = at.second; landing = if (grid && at.second == null) landAt(g, e.x, e.y)?.let { cellBox(it) } else null; invalidate(); return true }
+                if (g != null) { painter.liftX = dx / d; painter.liftY = dy / d; val on = inBin(e.x, e.y); if (on != over) { over = on; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }; val at = if (on) -1 to null else target(g, e.x, e.y); painter.over = at.second; landing = if (grid && !on && at.second == null) landAt(g, e.x, e.y)?.let { cellBox(it) } else null; invalidate(); return true }
                 if (swiped) { swipes?.move(dx, dy); return true }
                 if (hypot(dx, dy) > slop) {
                     val first = !moved; moved = true; unhold(); val h = down; if (editing && first && e.pointerCount == 1 && startMoving(h)) return true
@@ -251,7 +257,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
                 }
             }
             MotionEvent.ACTION_UP -> { unhold(); val g = dragging; val h = down; down = null
-                if (sizing != null) { val still = !moved && h != null && h !is Hit.Empty && idOf(h) != picked; stopSizing(moved); if (still) onTap(h!!) } else if (moving != null) stopMoving(true) else if (g != null) { val (i, on) = target(g, e.x, e.y); val cell = if (grid) landAt(g, e.x, e.y) else null; val other = painter.frame?.items?.getOrNull(i)?.key; endDrag(); if (on != null) onGroup(g.key, on) else if (cell != null) onPlace(g.key, cell) else if (!grid && other != null && other != g.key) onMove(g.key, other, i) }
+                if (sizing != null) { val still = !moved && h != null && h !is Hit.Empty && idOf(h) != picked; stopSizing(moved); if (still) onTap(h!!) } else if (moving != null) stopMoving(true) else if (g != null && inBin(e.x, e.y)) { endDrag(); onRemove(g.key) } else if (g != null) { val (i, on) = target(g, e.x, e.y); val cell = if (grid) landAt(g, e.x, e.y) else null; val other = painter.frame?.items?.getOrNull(i)?.key; endDrag(); if (on != null) onGroup(g.key, on) else if (cell != null) onPlace(g.key, cell) else if (!grid && other != null && other != g.key) onMove(g.key, other, i) }
                 else if (swiped) { track.computeCurrentVelocity(1000); swipes?.end(track.xVelocity, track.yVelocity) } else if (!moved && !held && h != null) { val now = e.eventTime; val open = !editing && (h is Hit.Empty || h is Hit.ClockHit); if (open && now - lastTap < ViewConfiguration.getDoubleTapTimeout()) { lastTap = 0; removeCallbacks(later); onDouble() } else { lastTap = if (open) now else 0; playSoundEffect(SoundEffectConstants.CLICK); if (open && h is Hit.ClockHit) { clockAt = h; removeCallbacks(later); postDelayed(later, ViewConfiguration.getDoubleTapTimeout().toLong()) } else onTap(h) } } }
             MotionEvent.ACTION_CANCEL -> cancelled()
         }
@@ -260,7 +266,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private fun cancelled() { unhold(); down = null; if (swiped) { swiped = false; swipes?.end(0f, 0f) }; stopSizing(false); stopMoving(false); if (dragging != null) endDrag() }
     // the clock waits a moment for a second tap, because in some looks it covers nearly all of home
     private var clockAt: Hit? = null; private val later = Runnable { clockAt?.let { onTap(it) } }
-    private fun endDrag() { dragging = null; landing = null; painter.lift = null; painter.over = null; painter.liftX = 0f; painter.liftY = 0f; invalidate() }
+    private fun endDrag() { dragging = null; over = false; landing = null; painter.lift = null; painter.over = null; painter.liftX = 0f; painter.liftY = 0f; invalidate() }
     /** The spot of the grid that a dragged app is over. */
     private fun landAt(g: Hit.AppHit, x: Float, y: Float): Cell? { val s = snap ?: return null; val c = s.cells[g.key] ?: return null; val b = cellBox(c); val (w, h) = room(); return Grid.at(((b.left + x - x0) / d).toDouble(), ((b.top + y - y0) / d).toDouble(), w, h, topPad.toDouble(), botPad.toDouble(), s.q.cols, s.q.rows, c.w, c.h) }
     /** Where a dragged app would land: a place in the order, or the app it would join. */

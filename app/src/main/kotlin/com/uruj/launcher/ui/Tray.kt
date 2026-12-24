@@ -69,7 +69,7 @@ private val PIECES = listOf("layout" to "Layout", "palette" to "Colours", "font"
 
 /** The sizes of the tidy grid, what happens when an app leaves, and putting everything side by side again. */
 @Composable private fun Places(d: TrayData, a: TrayActions, pin: (String, Int?) -> Unit) { val q = d.q; val s = d.s; val on = q.layout == Grid.LAYOUT
-    if (on) { Scroller(Modifier.padding(top = 8.dp)) { Grid.SIZES.forEach { (c, r) -> Pill("$c × $r", { a.change(null) { it.copy(look = it.look.pin("cols", c).pin("rows", r)) } }, on = q.cols == c && q.rows == r, tag = "grid $c x $r") } }
+    if (on) { Scroller(Modifier.padding(top = 8.dp)) { Pill("Dock", { a.change(null) { it.copy(look = it.look.pin("dock", if (q.dock) null else 1)) } }, on = q.dock); Grid.SIZES.forEach { (c, r) -> Pill("$c × $r", { a.change(null) { it.copy(look = it.look.pin("cols", c).pin("rows", r)) } }, on = q.cols == c && q.rows == r, tag = "grid $c x $r") } }
         val wide = @Composable { Slide("${q.cols} wide", q.cols, Grid.COLS, 78.dp, "Columns") { pin("cols", it) } }; val high = @Composable { Slide("${q.rows} high", q.rows, Grid.ROWS, 78.dp, "Rows") { pin("rows", it) } }
         // beside each other, as long as the words have room
         if (LocalSkin.current.size > 1.15f) { wide(); high() } else Row { Box(Modifier.weight(1f)) { wide() }; Box(Modifier.weight(1f)) { high() } }; val out = s.unseated.count { !it.startsWith(HomeState.GAP) }

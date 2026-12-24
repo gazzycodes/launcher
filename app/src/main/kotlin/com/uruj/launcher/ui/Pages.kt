@@ -18,6 +18,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.uruj.launcher.core.HomeState
@@ -42,7 +43,7 @@ class Access(val id: String, val label: String, val why: String, val on: Boolean
 class SettingsActions(val prefs: ((Prefs) -> Prefs) -> Unit, val allow: (String) -> Unit, val page: (String) -> Unit, val chooseHome: () -> Unit, val export: () -> Unit, val import: () -> Unit, val back: () -> Unit)
 val GESTURES = listOf("up" to "Swipe up", "down" to "Swipe down", "left" to "Swipe left", "right" to "Swipe right", "double" to "Double tap", "hold" to "Hold an empty spot", "clock" to "Tap the clock")
 val WAYS = mapOf("up" to Glyphs.UPP, "down" to Glyphs.DOWNN, "left" to Glyphs.LEFT, "right" to Glyphs.RIGHT, "double" to Glyphs.HAND, "hold" to Glyphs.HAND, "clock" to Glyphs.CLOCKG)
-val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the keyboard", "notifications" to "Notifications", "quick" to "Quick settings", "board" to "Widgets page", "style" to "Style", "shuffle" to "Shuffle the look", "alarms" to "Alarms", "calendar" to "Calendar", "settings" to "Phone settings", "lock" to "Lock the phone", "none" to "Nothing")
+val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the keyboard", "notifications" to "Notifications", "quick" to "Quick settings", "board" to "Widgets page", "style" to "Style", "arrange" to "Move and resize", "shuffle" to "Shuffle the look", "alarms" to "Alarms", "calendar" to "Calendar", "settings" to "Phone settings", "lock" to "Lock the phone", "none" to "Nothing")
 
 @Composable fun SettingsPage(s: HomeState, isHome: Boolean, access: List<Access>, pack: String?, version: String, a: SettingsActions) = FullPage("Settings", a.back, { Round(Glyphs.STYLE, "Style", { a.page("style") }) }) { val p = s.prefs; val yes = "On"; val no = "Off"
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 20.dp)) {
@@ -73,7 +74,7 @@ val ACTIONS = linkedMapOf("apps" to "All apps", "search" to "Search, with the ke
             Card { listOf("double", "hold", "clock").forEach { k -> Go(GESTURES.first { it.first == k }.second, end = ACTIONS[does(k)]) { open = k } } } } }
     else FullPage(GESTURES.first { it.first == g }.second, { open = null }) { Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) { ACTIONS.entries.chunked(2).forEach { r -> Tiles { r.forEach { (k, n) -> val on = does(g) == k; Tile(n, if (k == "lock" && !canLock) "Needs one permission" else null, PICTURES.getValue(k), Modifier.weight(1f), on) { a.prefs { it.copy(gestures = it.gestures + (g to k)) }; if (k == "lock" && !canLock) a.allow("lock"); open = null } } } } } }
 }
-private val PICTURES = mapOf("apps" to Glyphs.GRID, "search" to Glyphs.SEARCH, "notifications" to Glyphs.BELL, "quick" to Glyphs.STYLE, "board" to Glyphs.LAYERS, "style" to Glyphs.EDIT, "shuffle" to Glyphs.MIX, "alarms" to Glyphs.CLOCKG, "calendar" to Glyphs.BAR, "settings" to Glyphs.GEAR, "lock" to Glyphs.LOCK, "none" to Glyphs.CLOSE)
+private val PICTURES = mapOf("apps" to Glyphs.GRID, "search" to Glyphs.SEARCH, "notifications" to Glyphs.BELL, "quick" to Glyphs.STYLE, "board" to Glyphs.LAYERS, "style" to Glyphs.EDIT, "arrange" to Glyphs.LAYERS, "shuffle" to Glyphs.MIX, "alarms" to Glyphs.CLOCKG, "calendar" to Glyphs.BAR, "settings" to Glyphs.GEAR, "lock" to Glyphs.LOCK, "none" to Glyphs.CLOSE)
 
 /** How icons look and what they tell. */
 @Composable fun IconsPage(p: Prefs, alerts: Boolean, pack: String?, apps: List<Item>, a: SettingsActions, back: () -> Unit) = FullPage("Icons and badges", back) { val s = LocalSkin.current; val painter = LocalPainter.current; Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
@@ -142,6 +143,11 @@ class OverActions(val allow: (String) -> Unit, val page: (String) -> Unit, val l
 @Composable fun Ask(title: String, text: String, yes: String, no: String, onYes: () -> Unit, onNo: () -> Unit, close: () -> Unit = onNo) = Sheet(close) { Head(title); Text(text, Modifier.padding(horizontal = 16.dp), 16.sp, LocalSkin.current.dim); Row(Modifier.fillMaxWidth().padding(16.dp, 14.dp, 16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { Pill(no, onNo, Modifier.weight(1f)); Pill(yes, onYes, Modifier.weight(1f), main = true) } }
 
 /** First run, step one: keep or pass on finished looks. The home behind it is the real one, with the person's own apps. */
+/** The very first question: something new, or a home like the one they know. The home behind it shows each answer. */
+@Composable fun StartPanel(same: Boolean, pick: (Boolean) -> Unit, go: () -> Unit) { val s = LocalSkin.current
+    Column(Modifier.fillMaxWidth().clip(s.sheetTop).background(s.tray).navigationBarsPadding().padding(bottom = 10.dp).testTag("start")) { Head("How would you like to start?")
+        for ((v, t, x) in listOf(Triple(false, "Something new", "Pick from looks that no other phone has"), Triple(true, "What I'm used to", "Rows of apps, a dock, your own icons and wallpaper"))) Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp).clip(s.card).background(if (same == v) s.ink else s.soft).clickable { pick(v) }.semantics(mergeDescendants = true) { role = Role.RadioButton; this.selected = same == v }.testTag(t).padding(16.dp, 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(t, size = 18.sp, color = if (same == v) s.onInk else s.say); Text(x, size = 14.5.sp, color = if (same == v) s.onInk.copy(alpha = .75f) else s.dim) }; if (same == v) Glyph(Glyphs.CHECK, 24.dp, s.onInk) }
+        Note("You can change everything later, and mix both."); Row(Modifier.padding(16.dp, 6.dp)) { Pill("Go on", go, Modifier.fillMaxWidth().height(56.dp), main = true) } } }
 @Composable fun DeckPanel(at: Int, of: Int, keep: () -> Unit, pass: () -> Unit, skip: () -> Unit) { val s = LocalSkin.current
     Column(Modifier.fillMaxWidth().clip(s.sheetTop).background(s.tray).navigationBarsPadding().padding(bottom = 10.dp)) { Head("Keep the looks that pull you in") { Text("${at + 1} of $of", size = 15.sp, color = s.dim) }; Note("These are your own apps. What you keep sets where you start, and you can change everything later.")
         Row(Modifier.fillMaxWidth().padding(16.dp, 10.dp), Arrangement.spacedBy(10.dp)) { Pill("Not me", pass, Modifier.weight(1f).height(58.dp)); Pill("Keep it", keep, Modifier.weight(1f).height(58.dp), main = true) }; Box(Modifier.fillMaxWidth(), Alignment.Center) { Pill("Skip to the dials", skip) } } }

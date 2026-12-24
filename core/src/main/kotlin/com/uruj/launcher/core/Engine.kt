@@ -32,7 +32,7 @@ class Derived(
     val clockSize: Double, val iconSize: Double, val textSize: Double, val labels: Boolean,
     val living: Double, val ms: Int, val bounce: Double,
     /** The size of the tidy grid, whether the clock shows seconds, and where the date goes: null as the look has it, 1 with the clock, 0 nowhere. */
-    val cols: Int = 5, val rows: Int = 7, val seconds: Boolean = false, val dateAt: Int? = null,
+    val cols: Int = 5, val rows: Int = 7, val seconds: Boolean = false, val dateAt: Int? = null, /** On the tidy grid: whether the lowest row is a dock. */ val dock: Boolean = false,
     /** A font that only one piece wears, in place of the look's two. */
     val own: FontPair? = null,
 ) {
@@ -100,7 +100,7 @@ object Engine {
     val FACES = FONTS.map { Face(it.name, it.weight, if (it.name == it.text) it.textWeight else it.weight.coerceIn(400, 900)) } + listOf(Face("Instrument Sans", 500, 500), Face("Archivo", 600, 600), Face("Space Mono", 400, 400))
     /** The look as one piece of home wears it. */
     fun trim(q: Derived, t: Trim?): Derived { if (t == null || (t.font == null && t.text == null && t.color == null)) return q; val f = t.font?.let { FACES.getOrNull(it) }?.let { FontPair(it.name, it.weight, it.name, it.small, 0.0, 0.0, 0.0) }; val a = t.color?.let { q.spectrum.getOrNull(it) } ?: q.accent
-        return Derived(q.d, q.e, q.s, q.seed, q.layout, q.palette, q.font, q.wall, q.icon, q.clock, q.bg, q.ink, a, q.second, q.muted, q.surface, q.wash, q.spectrum, q.dark, on(a, q.bg, q.ink), q.shape, q.stroke, q.roundCaps, q.clockSize, q.iconSize, t.text?.let { it / 32.0 } ?: q.textSize, q.labels, q.living, q.ms, q.bounce, q.cols, q.rows, q.seconds, q.dateAt, f ?: q.own) }
+        return Derived(q.d, q.e, q.s, q.seed, q.layout, q.palette, q.font, q.wall, q.icon, q.clock, q.bg, q.ink, a, q.second, q.muted, q.surface, q.wash, q.spectrum, q.dark, on(a, q.bg, q.ink), q.shape, q.stroke, q.roundCaps, q.clockSize, q.iconSize, t.text?.let { it / 32.0 } ?: q.textSize, q.labels, q.living, q.ms, q.bounce, q.cols, q.rows, q.seconds, q.dateAt, q.dock, f ?: q.own) }
     val CLOCKS = listOf("Line", "Stacked", "Words", "Ring", "Segments", "Dots", "Bars")
     val ICONS = listOf(
         Choice("Bare", .10, .15, .60), Choice("Line", .55, .18, .80), Choice("Tint", .40, .30, .15), Choice("Invert", .35, .62, .75),
@@ -201,7 +201,7 @@ object Engine {
         val bg = p.back ?: q.bg; var ink = if (p.back == null) q.ink else if (contrast(q.ink, bg) >= 5.5) q.ink else on(bg, 0xffffff, 0x0b0b0b); if (contrast(ink, bg) < 5.5) ink = on(bg, 0xffffff, 0x0b0b0b)
         var accent = p.color ?: q.accent; for (i in 0 until 10) { if (contrast(accent, bg) >= 2.0) break; accent = mix(accent, ink, .18) }; var second = q.second; for (i in 0 until 10) { if (contrast(second, bg) >= 1.8) break; second = mix(second, ink, .15) }
         var muted = mix(ink, bg, .38); for (i in 0 until 8) { if (contrast(muted, bg) >= 4.5) break; muted = mix(muted, ink, .25) }
-        val s = p.shape?.let { it.coerceIn(0, 127) / 127.0 }; return Derived(q.d, q.e, q.s, q.seed, q.layout, q.palette, q.font, q.wall, q.icon, q.clock, bg, ink, accent, second, muted, safeMix(bg, ink, .1, ink, 5.0), safeMix(bg, accent, .15, ink, 4.5), q.spectrum, lum(bg) < .2, on(accent, bg, ink), if (s == null) q.shape else shape(s), q.stroke, if (s == null) q.roundCaps else s < .62, q.clockSize, q.iconSize, q.textSize, q.labels, q.living, q.ms, q.bounce, q.cols, q.rows, q.seconds, q.dateAt, q.own) }
+        val s = p.shape?.let { it.coerceIn(0, 127) / 127.0 }; return Derived(q.d, q.e, q.s, q.seed, q.layout, q.palette, q.font, q.wall, q.icon, q.clock, bg, ink, accent, second, muted, safeMix(bg, ink, .1, ink, 5.0), safeMix(bg, accent, .15, ink, 4.5), q.spectrum, lum(bg) < .2, on(accent, bg, ink), if (s == null) q.shape else shape(s), q.stroke, if (s == null) q.roundCaps else s < .62, q.clockSize, q.iconSize, q.textSize, q.labels, q.living, q.ms, q.bounce, q.cols, q.rows, q.seconds, q.dateAt, q.dock, q.own) }
 
     fun derive(k: Look): Derived {
         val d = k.d / 127.0; val e = k.e / 127.0; val s = k.s / 127.0; val seed = k.seed; val p = k.pins
@@ -227,7 +227,7 @@ object Engine {
             shape(s), lerp(1.5, 2.3, e) * lerp(1.0, .85, d), s < .62,
             (p["clockSize"] ?: 32) / 32.0, (p["iconSize"] ?: 32) / 32.0, (p["textSize"] ?: 32) / 32.0, (p["labels"] ?: if (d > .28 && d < .9) 1 else 0) != 0,
             clamp((d - .5) * 2.4), jsRound(lerp(520.0, 300.0, s) * lerp(1.15, .9, e)).toInt(), (1 - s) * lerp(.1, .5, e),
-            (p["cols"] ?: 5).coerceIn(Grid.COLS), (p["rows"] ?: 7).coerceIn(Grid.ROWS), p["seconds"] == 1, p["date"]?.takeIf { it in 0..1 },
+            (p["cols"] ?: 5).coerceIn(Grid.COLS), (p["rows"] ?: 7).coerceIn(Grid.ROWS), p["seconds"] == 1, p["date"]?.takeIf { it in 0..1 }, p["dock"] == 1,
         )
     }
 }
@@ -235,8 +235,8 @@ object Engine {
 /** version(3) d(7) e(7) s(7) seed(16) = 40 bits = 8 letters, then 10 bits a pin: key(4) value(6). */
 object ShareCode {
     private const val ABC = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-    val PINS = listOf("layout", "palette", "font", "clock", "wall", "icon", "clockSize", "iconSize", "textSize", "labels", "cols", "rows", "seconds", "date")
-    private val MAX = mapOf("layout" to Engine.LAYOUTS.size, "palette" to Engine.PALETTES.size, "font" to Engine.FONTS.size, "clock" to Engine.CLOCKS.size, "wall" to Engine.WALLS.size, "icon" to Engine.ICONS.size, "labels" to 2, "seconds" to 2, "date" to 2)
+    val PINS = listOf("layout", "palette", "font", "clock", "wall", "icon", "clockSize", "iconSize", "textSize", "labels", "cols", "rows", "seconds", "date", "dock")
+    private val MAX = mapOf("layout" to Engine.LAYOUTS.size, "palette" to Engine.PALETTES.size, "font" to Engine.FONTS.size, "clock" to Engine.CLOCKS.size, "wall" to Engine.WALLS.size, "icon" to Engine.ICONS.size, "labels" to 2, "seconds" to 2, "date" to 2, "dock" to 2)
 
     fun encode(k: Look): String {
         val bits = StringBuilder(); fun put(v: Int, n: Int) { for (i in n - 1 downTo 0) bits.append((v shr i) and 1) }

@@ -201,6 +201,13 @@ data class HomeState(
     private fun size(key: String) = key.substringAfter(':').split('x').let { it[0].toInt() to it[1].toInt() }
     /** The same, for the everyday home and for every scene. Called after each change, so that a spot is given once and then kept. */
     fun seated(): HomeState { var s = seat(); for (c in scenes) if (Grid.on(c.look)) s = s.edit(c.id) { it.seat() }; val ids = s.scenes.map { it.id }; val g = s.grids.filterKeys { ':' !in it || it.substringBefore(':') in ids }; return if (g.size == s.grids.size) s else s.copy(grids = g) }
+    /**
+     * A home for someone who is used to an ordinary one: rows of apps in their own colours, a dock, the clock on top and the phone's own wallpaper.
+     * Everything that was on home is still there. With [fresh], for a first start, the buttons at the bottom make way too, and holding an empty spot moves things, as people expect.
+     */
+    fun familiar(fresh: Boolean = false): HomeState { val C = 5; val R = 7; val k = Look(look.d, look.e, look.s, look.seed).pin("layout", Grid.LAYOUT).pin("cols", C).pin("rows", R).pin("dock", 1).pin("labels", 1).pin("icon", 7).pin("wall", 11).pin("palette", look.pins["palette"])
+        val m = LinkedHashMap<String, Cell>(); if (trims[Grid.CLOCK]?.off != true) m[Grid.CLOCK] = Cell(0, 0, C, 2); val l = home.filter { !it.startsWith(GAP) }; l.take(C).forEachIndexed { i, a -> m[a] = Cell(i, R - 1) }; val rest = l.drop(C).take(C * (R - 3)); val from = R - 1 - (rest.size + C - 1) / C; rest.forEachIndexed { i, a -> m[a] = Cell(i % C, from + i / C) }
+        val s = copy(look = k, home = l, grids = grids - "${C}x$R" + ("${C}x$R" to m)); return (if (fresh) s.copy(prefs = s.prefs.copy(navButtons = false, gestures = s.prefs.gestures + ("hold" to "arrange"))) else s).seated() }
     /** Puts everything side by side again: no gaps, nothing moved aside. Sizes stay. */
     fun arranged(): HomeState { val n = if (Grid.on(look)) cells.let { m -> home.sortedBy { k -> m[k]?.let { it.y * 100 + it.x } ?: 100_000 } } else home; val l = Engine.derive(look).layout; val s = copy(home = n.filter { !it.startsWith(GAP) }, nudges = nudges.filterKeys { !it.startsWith("$l/") }); if (!Grid.on(look)) return s
         val (C, R) = Grid.size(look); return s.at(Grid.auto(s.things().map { t -> cells[t.key]?.takeIf { !t.app }?.let { Grid.Thing(t.key, it.w, it.h) } ?: t }, C, R).let { m -> val big = cells.filter { (k, c) -> Grid.isApp(k) && c.w * c.h > 1 && k in m }; big.entries.fold(m) { a, (k, c) -> val from = a.getValue(k); Grid.put(a, k, Cell(minOf(from.x, C - c.w), maxOf(0, minOf(from.y, R - c.h)), c.w, c.h), C, R) ?: a } }) }

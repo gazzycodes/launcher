@@ -11,28 +11,35 @@ import org.junit.Assert.*
 import org.junit.runner.RunWith
 import java.util.regex.Pattern
 
-/** Places that stay, the tidy grid, sizes and fonts of single pieces, seconds, and the guide: all by finger, as someone would. */
-@RunWith(AndroidJUnit4::class) class TidyTest : Walk() {
-    private val d get() = ctx.resources.displayMetrics.density
-    private fun name(k: String) = store.state.value.let { s -> s.folders[k]?.name ?: s.own[k]?.label ?: app.desk.app(k)!!.name }
-    private fun spot(k: String): Rect? = look(By.desc(Pattern.compile(Pattern.quote(name(k)) + "(, .*)?")).pkg(pkg), 2500)?.visibleBounds
+/** Hands for moving, sizing and choosing single pieces of home. */
+abstract class Tidy : Walk() {
+    /** No app on home lies on another. */
+    protected fun apart(why: String) { val a = spots(); for ((k, x) in a) for ((l, y) in a) if (k < l && Rect.intersects(Rect(x).apply { inset(12, 12) }, Rect(y).apply { inset(12, 12) })) wrong += "$why: ${name(k)} at $x lies on ${name(l)} at $y" }
+    protected val d get() = ctx.resources.displayMetrics.density
+    protected fun name(k: String) = store.state.value.let { s -> s.folders[k]?.name ?: s.own[k]?.label ?: app.desk.app(k)!!.name }
+    protected fun spot(k: String): Rect? = look(By.desc(Pattern.compile(Pattern.quote(name(k)) + "(, .*)?")).pkg(pkg), 2500)?.visibleBounds
     /** Where every app on home is right now. */
-    private fun spots(): Map<String, Rect> { Thread.sleep(900); return store.state.value.home.filter { !it.startsWith(HomeState.GAP) }.mapNotNull { k -> spot(k)?.let { k to it } }.toMap() }
-    private fun stay(why: String, a: Map<String, Rect>, but: Set<String> = emptySet()) { val b = spots(); for ((k, r) in a) if (k !in but) { val n = b[k]; if (n == null || kotlin.math.abs(n.left - r.left) > 3 || kotlin.math.abs(n.top - r.top) > 3) wrong += "$why: ${name(k)} was at $r and is at $n" } }
-    private fun box() = look(By.desc("Add an app here"), 2500)
-    private fun tap(r: Rect) { dev.click(r.centerX(), r.centerY()); Thread.sleep(600) }
-    private fun holdOn(r: Rect) { val f = Finger(r.exactCenterX(), r.exactCenterY()); Thread.sleep(900); f.up() }
+    protected fun spots(): Map<String, Rect> { Thread.sleep(900); return store.state.value.home.filter { !it.startsWith(HomeState.GAP) }.mapNotNull { k -> spot(k)?.let { k to it } }.toMap() }
+    protected fun stay(why: String, a: Map<String, Rect>, but: Set<String> = emptySet()) { val b = spots(); for ((k, r) in a) if (k !in but) { val n = b[k]; if (n == null || kotlin.math.abs(n.left - r.left) > 3 || kotlin.math.abs(n.top - r.top) > 3) wrong += "$why: ${name(k)} was at $r and is at $n" } }
+    protected fun box() = look(By.desc("Add an app here"), 2500)
+    protected fun tap(r: Rect) { dev.click(r.centerX(), r.centerY()); Thread.sleep(600) }
+    protected fun holdOn(r: Rect) { val f = Finger(r.exactCenterX(), r.exactCenterY()); Thread.sleep(900); f.up() }
     /** Finds something in a sheet that may have to be scrolled, down or along the row that [near] is in. */
-    private fun reach(t: String, near: String? = null): UiObject2 { val ok = { o: UiObject2 -> o.visibleBounds.let { it.width() > 40 && it.height() > 40 && it.bottom <= h } }; look(By.res(t), 700)?.let { if (ok(it)) return it }
+    protected fun reach(t: String, near: String? = null): UiObject2 { val ok = { o: UiObject2 -> o.visibleBounds.let { it.width() > 40 && it.height() > 40 && it.bottom <= h } }; look(By.res(t), 700)?.let { if (ok(it)) return it }
         repeat(9) { n -> val o = near?.let { look(By.res(it), 400) }; if (o != null) { val y = o.visibleBounds.exactCenterY(); Finger(w * .8f, y).to(w * .3f, y, 350).hold(80).up() } else { val y = h * .9f; Finger(w * .06f, y).to(w * .06f, y - 260, 350).hold(80).up() }; look(By.res(t), 500)?.let { if (ok(it)) return it } }; return tag(t) }
-    private fun row(t: String, start: String): UiObject2 { look(By.res(t), 500)?.let { if (it.visibleBounds.width() > 60) return it }; val y = tag(start).visibleBounds.exactCenterY(); repeat(12) { Finger(w * .8f, y).to(w * .4f, y, 350).hold(80).up(); look(By.res(t), 400)?.let { if (it.visibleBounds.width() > 60) return it } }; return tag(t) }
-    private fun fresh(k: Look, n: Int = 10) { ready(k); ui { store.update { s -> s.copy(home = s.home.filter { !it.startsWith(HomeState.GAP) && !it.startsWith(HomeState.FOLDER) }.take(n), folders = emptyMap(), grids = emptyMap(), nudges = emptyMap(), stretch = emptyMap(), trims = emptyMap(), own = emptyMap(), scenes = emptyList(), clockColor = null) } }; Thread.sleep(900); remember() }
-    private val s get() = store.state.value
-    private fun edit(page: String? = null) { tag("Style").click(); tag("Edit").click(); Thread.sleep(700); if (page != null) { tag(page).click(); Thread.sleep(600) } }
-    private fun done() { repeat(4) { if (!atHome()) { dev.pressBack(); Thread.sleep(500) } }; home() }
+    protected fun row(t: String, start: String): UiObject2 { look(By.res(t), 500)?.let { if (it.visibleBounds.width() > 60) return it }; val y = tag(start).visibleBounds.exactCenterY(); repeat(12) { Finger(w * .8f, y).to(w * .4f, y, 350).hold(80).up(); look(By.res(t), 400)?.let { if (it.visibleBounds.width() > 60) return it } }; return tag(t) }
+    protected fun fresh(k: Look, n: Int = 10) { ready(k); ui { store.update { s -> s.copy(home = s.home.filter { !it.startsWith(HomeState.GAP) && !it.startsWith(HomeState.FOLDER) }.take(n), folders = emptyMap(), grids = emptyMap(), nudges = emptyMap(), stretch = emptyMap(), trims = emptyMap(), own = emptyMap(), scenes = emptyList(), clockColor = null) } }; Thread.sleep(900); remember() }
+    protected val s get() = store.state.value
+    protected fun edit(page: String? = null) { tag("Style").click(); tag("Edit").click(); Thread.sleep(700); if (page != null) { tag(page).click(); Thread.sleep(600) } }
+    protected fun done() { repeat(4) { if (!atHome()) { dev.pressBack(); Thread.sleep(500) } }; home() }
     /** Drags the grip on the right lower corner of the piece that is picked. The preview is smaller than the screen, and so are the steps. */
-    private fun corner(r: Rect, dx: Float, dy: Float) { Finger(r.right.toFloat() - 3, r.bottom.toFloat() - 3).to(r.right + dx, r.bottom + dy, 700).hold(120).up(); Thread.sleep(500) }
+    protected fun corner(r: Rect, dx: Float, dy: Float) { Finger(r.right.toFloat() - 3, r.bottom.toFloat() - 3).to(r.right + dx, r.bottom + dy, 700).hold(120).up(); Thread.sleep(500) }
+    protected fun act() = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).first()
+    protected fun find(v: android.view.View): com.uruj.launcher.ui.HomeView? = v as? com.uruj.launcher.ui.HomeView ?: (v as? android.view.ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { find(g.getChildAt(it)) } }
+}
 
+/** Places that stay, the tidy grid, sizes and fonts of single pieces, seconds, and the guide: all by finger, as someone would. */
+@RunWith(AndroidJUnit4::class) class TidyTest : Tidy() {
     /** What the messy looks do now: an app that goes leaves its place, and one that comes takes it. Nothing else moves. */
     @Test fun a_placesStay() {
         for (l in listOf(6, 5, 0)) { val k = ReadyLooks.ALL[l]; fresh(k); val was = spots(); assertTrue("all of them are there: ${was.size}", was.size >= 5); val key = s.home[1]; holdOn(was.getValue(key)); tag("Take off home").click(); Thread.sleep(900); shot("a-$l-gone"); stay("${k.pins["layout"]}: one taken off", was, setOf(key)); val b = box(); assertNotNull("a box is there instead", b)
@@ -85,7 +92,7 @@ import java.util.regex.Pattern
     /** Sizes and fonts on a look that isn't a grid. */
     @Test fun e_onePiece() {
         fresh(ReadyLooks.ALL[6].pin("labels", 1), 10); val was = spots(); edit(); val a = s.home[2]; tap(spot(a)!!); val z = spot(a)!!; corner(z, z.width() * .4f, z.height() * .3f); shot("e-tile"); val st = s.stretch.values.singleOrNull(); assertTrue("wider and taller: $st", st != null && st.w in 120..175 && st.h in 110..160); val y = spot(a)!!; assertTrue("on screen, too: $z to $y", y.width() > z.width() * 1.15f)
-        reach("Name").click(); Thread.sleep(400); row("font Doto", "font auto").click(); Thread.sleep(400); shot("e-name-dots"); assertEquals("the dots font for one name", 11, s.own[a]?.font); reach("Font for all names").click(); row("font Anton", "font auto").click(); Thread.sleep(400); shot("e-all-names"); assertEquals(5, s.trims[Trim.NAMES]?.font); dev.pressBack(); Thread.sleep(300); done(); stay("one tile was resized", was, setOf(a))
+        reach("Name").click(); Thread.sleep(400); row("font Doto", "font auto").click(); Thread.sleep(400); shot("e-name-dots"); assertEquals("the dots font for one name", 11, s.own[a]?.font); reach("Font for all names").click(); row("font Anton", "font auto").click(); Thread.sleep(400); shot("e-all-names"); assertEquals(5, s.trims[Trim.NAMES]?.font); dev.pressBack(); Thread.sleep(300); done(); apart("one tile was resized")
         // a widget of the look
         edit(); val w0 = look(By.desc(Pattern.compile("(Battery|Storage|Screen time).*")).pkg(pkg), 3000)!!; tap(w0.visibleBounds); assertTrue(has("Shows")); reach("Text").click(); Thread.sleep(300); val global = s.look; row("font Unbounded", "font auto").click(); val bar = reach("slider Text size").visibleBounds; Finger(bar.exactCenterX(), bar.exactCenterY()).to(bar.right - 30f, bar.exactCenterY(), 300).up(); Thread.sleep(500); shot("e-widget-text"); val t = s.trims.filterKeys { it != Trim.NAMES }.values.single(); assertEquals(4, t.font); assertTrue("large: ${t.text}", (t.text ?: 0) > 50); assertEquals("and nothing but that widget", global, s.look)
         val q = look(By.desc(Pattern.compile("(Battery|Storage|Screen time).*")).pkg(pkg), 3000)!!.visibleBounds; val n0 = s.stretch.size; corner(q, q.width() * .3f, q.height() * .3f); shot("e-widget-size"); assertEquals("its box has a size of its own", n0 + 1, s.stretch.size); reach("Take off home").click(); Thread.sleep(600); shot("e-widget-off"); assertTrue(s.trims.values.any { it.off }); row("Show what you took away", "Add a widget to home").click(); Thread.sleep(400); assertFalse(s.trims.values.any { it.off }); done()
@@ -95,8 +102,6 @@ import java.util.regex.Pattern
         for ((n, k) in ReadyLooks.ALL.withIndex()) { look(k); Thread.sleep(500); edit(); val all = ArrayList<Pair<String, Rect>>(); ui { val v = find(act().window.decorView)!!; val at = IntArray(2); v.getLocationOnScreen(at); val m = (v.parent as android.view.View).scaleX; for (x in v.hits()) { val c = Rect((x.box.left * m).toInt() + at[0], (x.box.top * m).toInt() + at[1], (x.box.right * m).toInt() + at[0], (x.box.bottom * m).toInt() + at[1]); all += v.idOf(x) to c } }
             for ((id, c) in all.distinctBy { it.first.substringBefore('/') }.take(8)) { tap(c); if (!has("Undo", 2500)) wrong += "$n: nothing opens for $id" }; shot("e-look-%02d".format(n)); done() }
     }
-    private fun act() = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).first()
-    private fun find(v: android.view.View): com.uruj.launcher.ui.HomeView? = v as? com.uruj.launcher.ui.HomeView ?: (v as? android.view.ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { find(g.getChildAt(it)) } }
     private fun frames(): Int = sh("dumpsys gfxinfo $pkg").lines().first { "Total frames rendered" in it }.filter { it.isDigit() }.toInt()
     private fun drawn(ms: Long): Int { sh("dumpsys gfxinfo $pkg reset"); Thread.sleep(ms); return frames() }
     @Test fun f_seconds() {

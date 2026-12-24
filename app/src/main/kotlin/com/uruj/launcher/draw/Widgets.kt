@@ -98,6 +98,7 @@ object Widgets {
         when (d.type) {
             "arc" -> pen.ring(x, y, r, c)
             "orbit" -> if (d.faint) pen.ring(x, y, r, ink(q, .14), 1f, dash) else { pen.ring(x, y, r, c); pen.arc(x, y, r, battery, q.accent, 2.5f) } // the ring is the battery
+            "dock" -> pen.rect(x, y, w, h, if (q.wall >= 11) Engine.mix(q.bg, q.ink, .12) else q.ink, min(q.shape.r.toFloat() * h, 30f), if (q.wall >= 11) .5f else .09f)
             "line" -> pen.rect(x, y, 1f, h, c)
             "ticks" -> for (i in 0..40) pen.rect(x + i * w / 40, y, 1f, if (i % 5 == 0) 7f else 3f, c)
             "corners" -> { val a = q.accent; val s = 14f; for ((cx, sx) in listOf(x to 1f, x + w to -1f)) for ((cy, sy) in listOf(y to 1f, y + h to -1f)) { pen.stroke(cx, cy, cx + s * sx, cy, a, 1.5f); pen.stroke(cx, cy, cx, cy + s * sy, a, 1.5f) } }

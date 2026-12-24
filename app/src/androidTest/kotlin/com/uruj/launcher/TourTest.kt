@@ -35,7 +35,7 @@ class TourTest {
 
     @Test fun a_firstRun() {
         dev.executeShellCommand("cmd package set-home-activity $pkg/com.uruj.launcher.MainActivity"); ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        tag("Keep it", 15000); Thread.sleep(2500); shot("01-deck"); assertTrue("home has apps", store.state.value.home.size >= 5)
+        tag("What I'm used to", 15000).click(); Thread.sleep(1500); shot("00-familiar"); assertEquals(1, store.state.value.look.pins["dock"]); tag("Something new").click(); Thread.sleep(900); shot("00-new"); assertNull(store.state.value.look.pins["dock"]); tag("Go on").click(); tag("Keep it"); Thread.sleep(2500); shot("01-deck"); assertTrue("home has apps", store.state.value.home.size >= 5)
         tag("Not me").click(); Thread.sleep(700); shot("02-deck"); repeat(7) { i -> val was = MainActivity.where; val end = System.currentTimeMillis() + 9000; while (MainActivity.where == was && System.currentTimeMillis() < end) { tag(if (i % 2 == 0) "Keep it" else "Not me").click(); for (n in 1..20) if (MainActivity.where == was) Thread.sleep(200) }; Thread.sleep(300) }
         tag("Done"); shot("03-setup"); assertEquals(4, store.state.value.taste.n); tag("Done").click(); tag("guide"); Thread.sleep(700); shot("03-guide"); tag("Skip").click(); tag("Shuffle"); shot("04-dials"); assertTrue(store.state.value.setupDone)
     }
