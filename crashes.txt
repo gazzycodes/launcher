@@ -1,0 +1,59 @@
+--------- beginning of main
+E/ActivityManager(  631): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager(  631): java.lang.Throwable
+E/ActivityManager(  631): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager(  631): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  631): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  631): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  631): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  631): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  631): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  631): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  631): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  631): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  631): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  631): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  631): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  631): Timeout waiting for provider com.google.android.gms/10147 for provider com.google.android.gms.auth.accounts caller=ProcessRecord{a12b0be 1570:com.google.android.apps.wellbeing/u0a141}
+E/ActivityManager(  631): Timeout waiting for provider com.google.android.gms/10147 for provider com.google.android.gms.auth.accounts caller=ProcessRecord{e8c478f 1835:com.google.android.googlequicksearchbox:search/u0a146}
+E/ActivityManager(  631): ANR in com.google.android.gms.persistent
+E/ActivityManager(  631): PID: 1340
+E/ActivityManager(  631): Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  631): ErrorId: d987188e-f5db-49b1-96c8-dd29fd3ddffd
+E/ActivityManager(  631): Frozen: false
+E/ActivityManager(  631): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  631): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  631): some avg10=2.57 avg60=2.52 avg300=0.70 total=2451896
+E/ActivityManager(  631): full avg10=0.00 avg60=0.01 avg300=0.00 total=142022
+E/ActivityManager(  631): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  631): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  631): some avg10=91.04 avg60=48.58 avg300=13.50 total=44535200
+E/ActivityManager(  631): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  631): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  631): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  631): some avg10=30.95 avg60=17.50 avg300=5.08 total=16933862
+E/ActivityManager(  631): full avg10=0.11 avg60=1.96 avg300=0.88 total=3376435
+E/ActivityManager(  631): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  631): 
+E/ActivityManager(  631): CPU usage from 35137ms to -6ms ago (2026-12-24 15:50:32.301 to 2026-12-24 15:51:07.443):
+E/ActivityManager(  631):   48% 526/surfaceflinger: 0.9% user + 47% kernel / faults: 3166 minor
+E/ActivityManager(  631):   23% 631/system_server: 17% user + 5.9% kernel / faults: 79615 minor 519 major
+E/ActivityManager(  631):   6.3% 493/android.hardware.graphics.composer3-service.ranchu: 0.1% user + 6.1% kernel / faults: 21 minor
+E/ActivityManager(  631):   4.3% 592/logcat: 0.1% user + 4.1% kernel / faults: 6 minor
+E/ActivityManager(  631):   1.3% 467/android.hardware.graphics.allocator-service.ranchu: 0% user + 1.3% kernel
+E/ActivityManager(  631):   1.5% 83/kworker/1:9H-kverityd: 0% user + 1.5% kernel
+E/ActivityManager(  631):   1.1% 209/logd: 0.5% user + 0.6% kernel / faults: 1588 minor
+E/ActivityManager(  631):   0.9% 213/servicemanager: 0.1% user + 0.7% kernel / faults: 13 minor
+E/ActivityManager(  631):   0.8% 1/init: 0.1% user + 0.7% kernel / faults: 929 minor
+E/ActivityManager(  631):   0.6% 598/installd: 0.3% user + 0.3% kernel / faults: 4 minor
+E/ActivityManager(  631): 99% TOTAL: 30% user + 67% kernel + 0.3% iowait + 1% softirq
+E/ActivityManager(  631): CPU usage from 73130ms to 73130ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  631): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  631): Timeout waiting for provider com.google.android.gms/10147 for provider com.google.android.gsf.gservices caller=ProcessRecord{a12b0be 1570:com.google.android.apps.wellbeing/u0a141}
+E/ActivityManager(  631): Timeout waiting for provider com.google.android.gms/10147 for provider com.google.android.gsf.gservices caller=ProcessRecord{cc6f630 1504:com.google.android.inputmethod.latin/u0a154}
+E/ActivityManager(  631): Timeout waiting for provider com.google.android.gms/10147 for provider com.google.android.gsf.gservices caller=ProcessRecord{e8c478f 1835:com.google.android.googlequicksearchbox:search/u0a146}
+E/ActivityManager(  631): Timeout waiting for provider com.google.android.gms/10147 for provider com.google.android.gsf.gservices caller=ProcessRecord{bede824 2259:com.google.android.partnersetup/u0a139}
+E/ActivityManager(  631): Unable to freeze binder for 3587: -11
+E/ActivityManager(  631): Unable to freeze binder for 3645: -11
+E/ActivityManager(  631): Unable to freeze binder for 4864: -11
