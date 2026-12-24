@@ -1,0 +1,3 @@
+--------- beginning of main
+12-24 14:19:01.170 I/TestRunner( 5976): run started: 1 tests
+12-24 14:19:01.171 I/TestRunner( 5976): run finished: 0 tests, 0 failed, 0 ignored
