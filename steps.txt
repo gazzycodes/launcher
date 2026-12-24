@@ -1,0 +1,8 @@
+one:       1     topResumedActivity=ActivityRecord{48946716 u0 com.android.settings/.Settings t7}
+one:       1   ResumedActivity: ActivityRecord{48946716 u0 com.android.settings/.Settings t7}
+adjacent:       1     topResumedActivity=ActivityRecord{48946716 u0 com.android.settings/.Settings t7}
+adjacent:       1   ResumedActivity: ActivityRecord{48946716 u0 com.android.settings/.Settings t7}
+adjacentmulti:       1       topResumedActivity=ActivityRecord{63398313 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+adjacentmulti:       1   ResumedActivity: ActivityRecord{63398313 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+mode6:       1     topResumedActivity=ActivityRecord{74439852 u0 com.google.android.gms/.auth.uiflows.addaccount.PreAddAccountActivity t13}
+mode6:       1   ResumedActivity: ActivityRecord{74439852 u0 com.google.android.gms/.auth.uiflows.addaccount.PreAddAccountActivity t13}
