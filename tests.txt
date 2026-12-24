@@ -1,0 +1,23 @@
+
+com.uruj.launcher.TenTest:
+Error in a_fuse(com.uruj.launcher.TenTest):
+java.lang.AssertionError: the music stops by itself
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.TenTest.a_fuse(TenTest.kt:30)
+
+
+Time: 35.628
+There was 1 failure:
+1) a_fuse(com.uruj.launcher.TenTest)
+java.lang.AssertionError: the music stops by itself
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.uruj.launcher.TenTest.a_fuse(TenTest.kt:30)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
