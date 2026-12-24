@@ -1,0 +1,59 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 1930): ANR in com.google.android.googlequicksearchbox:search
+E/ActivityManager( 1930): PID: 2725
+E/ActivityManager( 1930): Reason: Broadcast of Intent { act=com.google.android.systemui.smartspace.EXPIRE_EVENT flg=0x10000010 pkg=com.google.android.googlequicksearchbox cmp=com.google.android.googlequicksearchbox/com.google.android.apps.gsa.broadcastreceiver.external.PixelLauncherBroadcastReceiver }
+E/ActivityManager( 1930): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager( 1930): CPU usage from 9459ms to 0ms ago (2026-12-24 14:19:00.093 to 2026-12-24 14:19:09.552):
+E/ActivityManager( 1930):   69% 1767/surfaceflinger: 4.2% user + 65% kernel / faults: 85 minor
+E/ActivityManager( 1930):   30% 2777/com.google.android.apps.nexuslauncher: 6% user + 24% kernel / faults: 14187 minor 11 major
+E/ActivityManager( 1930):   30% 1930/system_server: 20% user + 9.6% kernel / faults: 13961 minor 4 major
+E/ActivityManager( 1930):   13% 2725/com.google.android.googlequicksearchbox:search: 10% user + 2.2% kernel / faults: 12240 minor 50 major
+E/ActivityManager( 1930):   8.1% 2144/com.android.systemui: 2.8% user + 5.3% kernel / faults: 5408 minor 12 major
+E/ActivityManager( 1930):   8% 2450/com.google.android.gms: 6.1% user + 1.9% kernel / faults: 5402 minor 2 major
+E/ActivityManager( 1930):   3.6% 2123/com.google.android.gms.persistent: 3% user + 0.5% kernel / faults: 3628 minor
+E/ActivityManager( 1930):   2.2% 2251/com.android.phone: 1.2% user + 0.9% kernel / faults: 1826 minor 3 major
+E/ActivityManager( 1930):   2.1% 1768/zygote64: 0.6% user + 1.4% kernel / faults: 1352 minor
+E/ActivityManager( 1930):   2% 1602/android.hardware.sensors@1.0-service: 0.3% user + 1.6% kernel
+E/ActivityManager( 1930):   1.9% 1834/android.hardware.graphics.composer@2.1-service: 0.4% user + 1.4% kernel / faults: 16 minor
+E/ActivityManager( 1930):   1.2% 1748/kworker/u5:0: 0% user + 1.2% kernel
+E/ActivityManager( 1930):   1.1% 2601/com.google.process.gservices: 0.7% user + 0.4% kernel / faults: 742 minor
+E/ActivityManager( 1930):   1.1% 2692/com.google.android.apps.restore: 0.8% user + 0.3% kernel / faults: 493 minor
+E/ActivityManager( 1930):   1% 2322/com.google.android.setupwizard: 0.7% user + 0.3% kernel / faults: 277 minor
+E/ActivityManager( 1930):   0.9% 1598/android.hardware.graphics.allocator@2.0-service: 0% user + 0.9% kernel / faults: 24 minor
+E/ActivityManager( 1930):   0.4% 1526/kworker/0:1H: 0% user + 0.4% kernel
+E/ActivityManager( 1930):   0.6% 1756/kworker/u5:1: 0% user + 0.6% kernel
+E/ActivityManager( 1930):   0.2% 1616/adbd: 0% user + 0.2% kernel / faults: 8982 minor
+E/ActivityManager( 1930):   0.5% 1750/dmcrypt_write: 0% user + 0.5% kernel
+E/ActivityManager( 1930):   0% 1779/netd: 0% user + 0% kernel / faults: 157 minor
+E/ActivityManager( 1930):   0.4% 1533/logd: 0% user + 0.4% kernel / faults: 28 minor
+E/ActivityManager( 1930):   0.3% 7/rcu_preempt: 0.3% user + 0% kernel
+E/ActivityManager( 1930):   0.2% 607/kworker/u4:2: 0% user + 0.2% kernel
+E/ActivityManager( 1930):   0.3% 1761/jbd2/dm-1-8: 0% user + 0.3% kernel
+E/ActivityManager( 1930):   0.3% 1773/installd: 0% user + 0.3% kernel / faults: 68 minor
+E/ActivityManager( 1930):   0.2% 1//init: 0% user + 0.2% kernel / faults: 1 minor
+E/ActivityManager( 1930):   0.2% 6/kworker/u4:0: 0% user + 0.2% kernel
+E/ActivityManager( 1930):   0% 1600/android.hardware.health@2.0-service.goldfish: 0% user + 0% kernel
+E/ActivityManager( 1930):   0.2% 1603/android.hardware.wifi@1.0-service: 0.2% user + 0% kernel / faults: 13 minor
+E/ActivityManager( 1930):   0.2% 2393/com.android.settings: 0% user + 0.2% kernel / faults: 121 minor
+E/ActivityManager( 1930):   0.2% 2764/com.android.keychain: 0% user + 0.2% kernel / faults: 111 minor
+E/ActivityManager( 1930):   0% 3/ksoftirqd/0: 0% user + 0% kernel
+E/ActivityManager( 1930):   0.1% 8/rcu_sched: 0.1% user + 0% kernel
+E/ActivityManager( 1930):   0% 1587/healthd: 0% user + 0% kernel
+E/ActivityManager( 1930):   0% 1903/dhcpclient: 0% user + 0% kernel
+E/ActivityManager( 1930):   0.1% 2550/com.google.android.deskclock: 0.1% user + 0% kernel / faults: 157 minor
+E/ActivityManager( 1930):   0.1% 2614/com.google.android.googlequicksearchbox:interactor: 0.1% user + 0% kernel / faults: 130 minor 1 major
+E/ActivityManager( 1930):   0.1% 2637/com.android.printspooler: 0% user + 0.1% kernel / faults: 138 minor
+E/ActivityManager( 1930):   0.1% 2748/com.android.smspush: 0.1% user + 0% kernel / faults: 44 minor
+E/ActivityManager( 1930):   0.1% 2806/com.google.process.gapps: 0.1% user + 0% kernel / faults: 125 minor
+E/ActivityManager( 1930):  +0% 2858/com.google.android.inputmethod.latin: 0% user + 0% kernel
+E/ActivityManager( 1930):  +0% 2976/android.process.acore: 0% user + 0% kernel
+E/ActivityManager( 1930):  +0% 3028/com.android.defcontainer: 0% user + 0% kernel
+E/ActivityManager( 1930):  +0% 3080/com.google.android.partnersetup: 0% user + 0% kernel
+E/ActivityManager( 1930):  +0% 3120/sh: 0% user + 0% kernel
+E/ActivityManager( 1930): 99% TOTAL: 35% user + 63% kernel + 0.2% iowait + 0.4% softirq
+E/ActivityManager( 1930): CPU usage from 127485ms to 127485ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager( 1930): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager( 1930): applyOptionsLocked: Unknown animationType=0
