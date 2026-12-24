@@ -1,0 +1,8 @@
+--------- beginning of system
+E/ActivityManager(  556): Unable to freeze binder for 2994: -11
+E/ActivityManager(  556): Unable to freeze binder for 3094: -11
+E/ActivityManager(  556): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{ec2b834 1217:com.google.android.apps.nexuslauncher/u0a179}
+E/ActivityManager(  556): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{ec2b834 1217:com.google.android.apps.nexuslauncher/u0a179}
+E/ActivityManager(  556): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{ec2b834 1217:com.google.android.apps.nexuslauncher/u0a179}
+E/ActivityManager(  556): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{ec2b834 1217:com.google.android.apps.nexuslauncher/u0a179}
+E/ActivityManager(  556): Unable to freeze binder for 4225: -11
