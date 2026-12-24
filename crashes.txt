@@ -1,0 +1,60 @@
+E/ActivityManager(  520): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  520): 
+E/ActivityManager(  520): CPU usage from 2359ms to -4557ms ago (2026-12-24 17:15:34.256 to 2026-12-24 17:15:41.173):
+E/ActivityManager(  520):   33% 520/system_server: 25% user + 8.5% kernel / faults: 22406 minor 61 major
+E/ActivityManager(  520):   16% 387/android.hardware.graphics.composer3-service.ranchu: 0.1% user + 16% kernel / faults: 10 minor
+E/ActivityManager(  520):   12% 1095/com.google.android.apps.nexuslauncher: 4.2% user + 8% kernel / faults: 19253 minor 42 major
+E/ActivityManager(  520):   10% 1766/com.google.android.googlequicksearchbox:search: 5.6% user + 5% kernel / faults: 17838 minor 14 major
+E/ActivityManager(  520):   10% 1778/com.google.android.youtube: 9.1% user + 1.3% kernel / faults: 13113 minor 3 major
+E/ActivityManager(  520):   9.2% 1740/com.google.android.apps.youtube.music: 7.9% user + 1.3% kernel / faults: 14103 minor 1 major
+E/ActivityManager(  520):   8.4% 1581/com.google.android.inputmethod.latin: 7.2% user + 1.2% kernel / faults: 7957 minor 12 major
+E/ActivityManager(  520):   6.1% 832/com.android.systemui: 3.4% user + 2.6% kernel / faults: 9159 minor 14 major
+E/ActivityManager(  520):   5.8% 1446/com.google.android.gms.persistent: 4.5% user + 1.3% kernel / faults: 9892 minor 27 major
+E/ActivityManager(  520):   5.3% 1662/com.google.android.as: 3.8% user + 1.4% kernel / faults: 14819 minor 200 major
+E/ActivityManager(  520): 100% TOTAL: 56% user + 42% kernel + 1.5% softirq
+E/ActivityManager(  520): CPU usage from 486ms to 1070ms later (2026-12-24 17:15:37.101 to 2026-12-24 17:15:37.685):
+E/ActivityManager(  520):   43% 387/android.hardware.graphics.composer3-service.ranchu: 0% user + 43% kernel
+E/ActivityManager(  520):     43% 431/binder:387_4: 0% user + 43% kernel
+E/ActivityManager(  520):   37% 520/system_server: 18% user + 18% kernel / faults: 695 minor
+E/ActivityManager(  520):     11% 2984/AnrAuxiliaryTas: 3.7% user + 7.4% kernel
+E/ActivityManager(  520):     7.4% 570/PackageManagerB: 7.4% user + 0% kernel
+E/ActivityManager(  520):     3.7% 2354/binder:520_17: 0% user + 3.7% kernel
+E/ActivityManager(  520):     3.7% 2368/binder:520_18: 0% user + 3.7% kernel
+E/ActivityManager(  520):   22% 1095/com.google.android.apps.nexuslauncher: 0% user + 22% kernel / faults: 239 minor
+E/ActivityManager(  520):     18% 1875/RenderThread: 0% user + 18% kernel
+E/ActivityManager(  520):    +0% 3036/ImageReader-173: 0% user + 0% kernel
+E/ActivityManager(  520):   15% 1766/com.google.android.googlequicksearchbox:search: 7.8% user + 7.8% kernel / faults: 2500 minor
+E/ActivityManager(  520):     7.8% 2548/RenderThread: 3.9% user + 3.9% kernel
+E/ActivityManager(  520):    +0% 3042/earchbox:search: 0% user + 0% kernel
+E/ActivityManager(  520):   7.4% 399/surfaceflinger: 0% user + 7.4% kernel / faults: 3 minor
+E/ActivityManager(  520):     7.4% 438/RegionSampling: 0% user + 7.4% kernel
+E/ActivityManager(  520):   7.4% 467/mediaserver: 3.7% user + 3.7% kernel / faults: 3 minor
+E/ActivityManager(  520):    +0% 3043/binder:467_2: 0% user + 0% kernel
+E/ActivityManager(  520):   1.7% 25/kworker/1:0H-kblockd: 0% user + 1.7% kernel
+E/ActivityManager(  520):   1.7% 131/logd: 1.7% user + 0% kernel / faults: 8 minor
+E/ActivityManager(  520):     3.5% 141/logd.writer: 1.7% user + 1.7% kernel
+E/ActivityManager(  520):   3.7% 451/logcat: 0% user + 3.7% kernel
+E/ActivityManager(  520):   3.7% 1053/com.android.phone: 0% user + 3.7% kernel / faults: 108 minor
+E/ActivityManager(  520):     3.7% 1053/m.android.phone: 3.7% user + 0% kernel
+E/ActivityManager(  520):   3.8% 1662/com.google.android.as: 0% user + 3.8% kernel / faults: 47 minor
+E/ActivityManager(  520):     3.8% 1662/ogle.android.as: 3.8% user + 0% kernel
+E/ActivityManager(  520):     3.8% 1945/aiai-app-predic: 0% user + 3.8% kernel
+E/ActivityManager(  520):   4% 2431/com.google.android.gm: 4% user + 0% kernel / faults: 468 minor
+E/ActivityManager(  520):     4% 2431/ogle.android.gm: 4% user + 0% kernel
+E/ActivityManager(  520):    +0% 3040/ogle.android.gm: 0% user + 0% kernel
+E/ActivityManager(  520): 100% TOTAL: 35% user + 62% kernel + 2.1% softirq
+E/ActivityManager(  520): Unable to freeze binder for 2431: -11
+E/ActivityManager(  520): Unable to freeze binder for 4162: -11
+--------- beginning of main
+E/ActivityManager(  520): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1054:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  520): java.lang.Throwable
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  520): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  520): Unable to freeze binder for 4259: -11
+E/ActivityManager(  520): Unable to freeze binder for 6125: -11
