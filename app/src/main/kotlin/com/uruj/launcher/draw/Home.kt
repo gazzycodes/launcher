@@ -145,7 +145,7 @@ class HomePainter(val pen: Pen) {
     private fun under(f: Frame, now: Frame, a: Float, u: Float, from: Frame?) {
         if (a <= 0) return; pen.alpha = a; val q = f.q; f.arr.deco.forEach { Widgets.deco(pen, q, it, now.data.of["battery"]?.share ?: 0f) }
         f.arr.clock.panel?.takeIf { !f.arr.clock.off }?.let { pen.shape(it.x.toFloat(), it.y.toFloat(), it.w.toFloat(), it.h.toFloat(), q.shape, if (q.icon <= 1) null else q.wash, if (q.icon == 1 || q.icon == 6) ink(q, .4) else null, maxR = .22) }
-        f.arr.widgets.forEach { w -> val p = from?.arr?.widgets?.find { it.type == w.type && it.kind == w.kind && it.type + it.kind != held } ?: w; pen.c.save(); pen.c.translate(lerp(p.x.toFloat(), w.x.toFloat(), u), lerp(p.y.toFloat(), w.y.toFloat(), u)); Widgets.draw(pen, f.q(w.type + w.kind), w, now.now, now.data, now.shows(w), plain = q.textSize); pen.c.restore() }
+        f.arr.widgets.forEach { w -> val p = from?.arr?.widgets?.find { it.type == w.type && it.kind == w.kind && it.type + it.kind != held } ?: w; pen.c.save(); pen.c.translate(lerp(p.x.toFloat(), w.x.toFloat(), u), lerp(p.y.toFloat(), w.y.toFloat(), u)); /* while home shows an earlier hour, what only knows the present steps back */ pen.alpha = if (now.now.past && w.type != "date" && w.type != "prompt") a * .22f else a; Widgets.draw(pen, f.q(w.type + w.kind), w, now.now, now.data, now.shows(w), plain = q.textSize); pen.c.restore() }
     }
     private fun clock(f: Frame, o: Frame?, u: Float) {
         fun put(k: Frame, a: Float, x: Double, y: Double) { if (a <= 0) return; pen.alpha = a; pen.c.save(); pen.c.translate(x.toFloat(), y.toFloat()); Clock.draw(pen, k.q("clock"), k.arr.clock, if (second != null) f.now.at(second) else f.now, k.clockAccent); pen.c.restore() }
