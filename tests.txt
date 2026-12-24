@@ -1,0 +1,23 @@
+
+com.uruj.launcher.NineTest:
+Error in c_grow(com.uruj.launcher.NineTest):
+java.lang.AssertionError: a tap on the song opens the player, page
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.uruj.launcher.NineTest.c_grow(NineTest.kt:48)
+.
+
+Time: 227.836
+There was 1 failure:
+1) c_grow(com.uruj.launcher.NineTest)
+java.lang.AssertionError: a tap on the song opens the player, page
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.uruj.launcher.NineTest.c_grow(NineTest.kt:48)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
