@@ -1,0 +1,17 @@
+--------- beginning of main
+12-25 20:24:19.723 I/TestRunner( 5954): run started: 4 tests
+12-25 20:24:19.724 I/TestRunner( 5954): started: h_otherWays(com.uruj.launcher.TidyTest)
+12-25 20:25:14.351 I/Tour    ( 5954): good the grid at the end
+12-25 20:25:14.463 I/TestRunner( 5954): finished: h_otherWays(com.uruj.launcher.TidyTest)
+12-25 20:25:15.240 I/TestRunner( 5954): started: g_guide(com.uruj.launcher.TidyTest)
+12-25 20:25:51.868 I/Tour    ( 5954): good after the guide
+12-25 20:26:08.831 I/TestRunner( 5954): finished: g_guide(com.uruj.launcher.TidyTest)
+12-25 20:26:09.589 I/TestRunner( 5954): started: f_seconds(com.uruj.launcher.TidyTest)
+12-25 20:27:16.103 I/Tour    ( 5954): in battery saver: 6 pictures in 6 s
+12-25 20:28:01.469 I/TestRunner( 5954): finished: f_seconds(com.uruj.launcher.TidyTest)
+12-25 20:28:02.329 I/TestRunner( 5954): started: a_placesStay(com.uruj.launcher.TidyTest)
+12-25 20:28:21.150 I/Tour    ( 5954): good after a place was filled
+12-25 20:28:39.642 I/Tour    ( 5954): good after a place was filled
+12-25 20:28:58.231 I/Tour    ( 5954): good after a place was filled
+12-25 20:30:58.678 I/TestRunner( 5954): finished: a_placesStay(com.uruj.launcher.TidyTest)
+12-25 20:30:59.424 I/TestRunner( 5954): run finished: 4 tests, 0 failed, 0 ignored
