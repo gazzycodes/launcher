@@ -144,7 +144,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         shade(c, s)
         if (deep > 0) { val g = page; val b = g?.blur ?: 0; if (b > 0) wallNow?.let { soft(c, it, b * .45f * d) }; c.drawColor(((deep * veil(s.q) * (1 - (g?.clear ?: 0) * .0085f) * 255).toInt() shl 24) or (g?.back ?: s.q.bg)) }
         if (deep >= GONE) return; ghost(c, s)
-        if (deep == 0f && tugX == 0f && tugY == 0f) { if (seconds && t >= 1f && !editing && dragging == null && Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated) { val n = (rest ?: RenderNode("rest").also { rest = it }); if (staler || !n.hasDisplayList() || n.width != width) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, 1f, HomePainter.Part.REST); n.endRecording(); staler = false }; c.drawRenderNode(n); painter.draw(c, d, 1f, HomePainter.Part.CLOCK) } else painter.draw(c, d, t); if (editing) outlines(c, s.q); bin(c, s.q); bubble(c, s.q); return }
+        if (deep == 0f && tugX == 0f && tugY == 0f) { if (seconds && t >= 1f && !editing && dragging == null && shaking == null && Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated) { val n = (rest ?: RenderNode("rest").also { rest = it }); if (staler || !n.hasDisplayList() || n.width != width) { n.setPosition(0, 0, width, height); painter.draw(n.beginRecording(), d, 1f, HomePainter.Part.REST); n.endRecording(); staler = false }; c.drawRenderNode(n); painter.draw(c, d, 1f, HomePainter.Part.CLOCK) } else painter.draw(c, d, t); if (editing) outlines(c, s.q); bin(c, s.q); bubble(c, s.q); return }
         // while a page is being pulled over it, home sinks back. Its drawing is recorded once and only moved, so every frame is cheap
         val z = 1 - deep * .16f; val dx = tugX + slideX * deep * width * .3f; val dy = tugY + slideY * deep * height * .16f; val a = (1 - deep / GONE).coerceIn(0f, 1f)
         if (Build.VERSION.SDK_INT >= 29 && c.isHardwareAccelerated && t >= 1f) {
@@ -206,8 +206,11 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private var trial: Map<String, Nudge> = emptyMap(); private var moving: String? = null; private var movingFrom = Nudge(0, 0)
     private fun nudgeKey(id: String) = "${snap?.q?.layout}/$id"
     /** This touch wanted to move something on a locked home, so it does nothing more. */
-    private var refused = false
-    private fun startMoving(h: Hit?): Boolean { if (h == null || h is Hit.Empty || (h is Hit.BoardHit && !grid)) return false; val id = idOf(h); if (snap?.lock == true) { refused = true; onLocked(id); return true }; moving = id; movingFrom = snap?.nudges?.get(nudgeKey(id)) ?: Nudge(0, 0); picked = id; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); parent?.requestDisallowInterceptTouchEvent(true); return true }
+    private var refused = false; private var shaking: ValueAnimator? = null
+    /** An app shakes its head: it stays where it is. */
+    private fun nope(key: String?) { performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS); if (key == null) return; shaking?.cancel(); shaking = ValueAnimator.ofFloat(0f, 1f).apply { duration = 380; addUpdateListener { val k = it.animatedValue as Float; painter.lift = key; painter.liftX = 7 * kotlin.math.sin(k * 6 * Math.PI).toFloat() * (1 - k); invalidate() }
+        addListener(object : android.animation.AnimatorListenerAdapter() { override fun onAnimationEnd(a: android.animation.Animator) { shaking = null; if (dragging == null) { painter.lift = null; painter.liftX = 0f; stale = true; staler = true; invalidate() } } }); start() } }
+    private fun startMoving(h: Hit?): Boolean { if (h == null || h is Hit.Empty || (h is Hit.BoardHit && !grid)) return false; val id = idOf(h); if (snap?.lock == true) { refused = true; nope((h as? Hit.AppHit)?.key); onLocked(id); return true }; moving = id; movingFrom = snap?.nudges?.get(nudgeKey(id)) ?: Nudge(0, 0); picked = id; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); parent?.requestDisallowInterceptTouchEvent(true); return true }
     private fun moveTo(dx: Float, dy: Float) { val id = moving ?: return; val s = snap ?: return
         if (grid) { val c = s.cells[id] ?: return; val b = cellBox(c); val (w, h) = room(); float = RectF(b).apply { offset(dx, dy) }; painter.held = id; val n = Grid.at(((b.left + dx) / d).toDouble(), ((b.top + dy) / d).toDouble(), w, h, topPad.toDouble(), botPad.toDouble(), s.q.cols, s.q.rows, c.w, c.h); if (n == (trialCells ?: s.cells)[id]) return follow(); trialCells = Grid.put(s.cells, id, n, s.q.cols, s.q.rows) ?: trialCells; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); submit(s, true); return }
         trial = mapOf(nudgeKey(id) to Nudge(movingFrom.x + (dx * 1000 / width).roundToInt(), movingFrom.y + (dy * 1000 / height).roundToInt())); submit(s, false) }
@@ -286,7 +289,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
                 if (hypot(dx, dy) > slop) {
                     val first = !moved; moved = true; unhold(); val h = down; if (editing && first && e.pointerCount == 1 && startMoving(h)) return true
                     val b = if (held && h is Hit.AppHit) tumble.body(h.key) else null; if (b != null) { grabbed = b; holdX = b.x; holdY = b.y; tumble.grab(b); onDragStart(); parent?.requestDisallowInterceptTouchEvent(true) }
-                    else if (held && h is Hit.AppHit && tumble.loose == null && !h.key.startsWith(HomeState.GAP) && snap?.lock == true) { refused = true; onLocked(h.key) }
+                    else if (held && h is Hit.AppHit && tumble.loose == null && !h.key.startsWith(HomeState.GAP) && snap?.lock == true) { refused = true; nope(h.key); onLocked(h.key) }
                     else if (held && h is Hit.AppHit && tumble.loose == null && !h.key.startsWith(HomeState.GAP)) { dragging = h; painter.lift = h.key; onDragStart(); parent?.requestDisallowInterceptTouchEvent(true); invalidate() }
                     else if (!held && !swiped && !editing && e.pointerCount == 1) { swiped = true; swipes?.start(way(dx, dy)) }
                 }
