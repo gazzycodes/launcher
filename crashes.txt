@@ -1,0 +1,60 @@
+E/ActivityManager(  522):     0.7% 582/statsd.writer: 0% user + 0.7% kernel
+E/ActivityManager(  522):   0.7% 336/zygote64: 0% user + 0.7% kernel / faults: 73 minor
+E/ActivityManager(  522):   0.7% 352/ip6tables-restore: 0.7% user + 0% kernel
+E/ActivityManager(  522):   0.7% 396/audioserver: 0% user + 0.7% kernel
+E/ActivityManager(  522):   0.7% 413/adbd: 0% user + 0.7% kernel / faults: 1738 minor
+E/ActivityManager(  522):    +0% 3011/shell svc 3009: 0% user + 0% kernel
+E/ActivityManager(  522):   0.7% 471/media.metrics: 0.7% user + 0% kernel / faults: 3 minor
+E/ActivityManager(  522):   0.7% 473/mediaserver: 0% user + 0.7% kernel / faults: 30 minor
+E/ActivityManager(  522):    +0% 2947/binder:473_4: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2977/binder:473_5: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2993/binder:473_6: 0% user + 0% kernel
+E/ActivityManager(  522):   0.7% 996/com.android.networkstack.process: 0.7% user + 0% kernel / faults: 102 minor
+E/ActivityManager(  522):     0.7% 1216/IpClient.wlan0: 0.7% user + 0% kernel
+E/ActivityManager(  522):    +0% 3001/binder:996_7: 0% user + 0% kernel
+E/ActivityManager(  522):   0.7% 1590/com.google.android.apps.wellbeing: 0.7% user + 0% kernel / faults: 99 minor
+E/ActivityManager(  522):     0.7% 1590/.apps.wellbeing: 0.7% user + 0% kernel
+E/ActivityManager(  522):    +0% 2937/binder:1590_4: 0% user + 0% kernel
+E/ActivityManager(  522):   1.7% 1697/com.google.android.googlequicksearchbox:interactor: 0% user + 1.7% kernel / faults: 8 minor
+E/ActivityManager(  522):   1.7% 1747/com.google.process.gservices: 1.7% user + 0% kernel / faults: 12 minor
+E/ActivityManager(  522):   1.7% 1788/com.google.android.apps.youtube.music: 1.7% user + 0% kernel / faults: 267 minor
+E/ActivityManager(  522):    +0% 3013/gads-5: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3014/gads-6: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3015/gads-7: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3016/gads-8: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3017/gads-9: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3018/gads-10: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3019/gads-11: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3020/gads-12: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3021/gads-13: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3022/gads-14: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3023/gads-15: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3024/gads-16: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3025/gads-17: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 3026/gads-18: 0% user + 0% kernel
+E/ActivityManager(  522):   4.2% 1994/com.google.android.contacts: 0% user + 4.2% kernel / faults: 10 minor
+E/ActivityManager(  522):   4.2% 2166/com.google.android.gm: 4.2% user + 0% kernel / faults: 49 minor
+E/ActivityManager(  522):   4.3% 2691/com.google.android.dialer: 4.3% user + 0% kernel / faults: 51 minor
+E/ActivityManager(  522):     4.3% 2806/BG Thread #0: 4.3% user + 0% kernel
+E/ActivityManager(  522):   4.3% 2848/com.google.android.apps.wallpaper: 4.3% user + 0% kernel / faults: 74 minor
+E/ActivityManager(  522):  +0% 2911/com.android.externalstorage: 0% user + 0% kernel
+E/ActivityManager(  522):  +0% 3009/sh: 0% user + 0% kernel
+E/ActivityManager(  522):  +0% 3027/cmd: 0% user + 0% kernel
+E/ActivityManager(  522): 100% TOTAL: 41% user + 57% kernel + 0.3% softirq
+E/ActivityManager(  522): Unable to freeze binder for 2166: -11
+E/ActivityManager(  522): Unable to freeze binder for 3941: -11
+E/ActivityManager(  522): Unable to freeze binder for 4018: java.lang.RuntimeException: Unable to freeze/unfreeze binder
+--------- beginning of main
+E/ActivityManager(  522): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1045:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  522): java.lang.Throwable
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  522): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  522): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  522): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  522): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  522): Cannot find package for uid: 1013
+E/ActivityManager(  522): Unable to freeze binder for 4038: -11
+E/ActivityManager(  522): Unable to freeze binder for 6074: -11
