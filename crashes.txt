@@ -1,0 +1,2 @@
+--------- beginning of main
+E/ActivityManager(  516): Cannot find package for uid: 1013
