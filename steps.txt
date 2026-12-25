@@ -1,0 +1,6 @@
+--------- beginning of main
+12-25 19:35:42.426 I/TestRunner( 5732): run started: 1 tests
+12-25 19:35:42.427 I/TestRunner( 5732): started: b_lock(com.uruj.launcher.ElevenTest)
+12-25 19:39:06.511 I/Tour    ( 5732): good after the lock
+12-25 19:39:06.597 I/TestRunner( 5732): finished: b_lock(com.uruj.launcher.ElevenTest)
+12-25 19:39:07.473 I/TestRunner( 5732): run finished: 1 tests, 0 failed, 0 ignored
