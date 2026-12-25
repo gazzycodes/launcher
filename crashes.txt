@@ -1,0 +1,60 @@
+E/ActivityManager(  595): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  595): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  595): some avg10=87.06 avg60=42.75 avg300=11.51 total=37585285
+E/ActivityManager(  595): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  595): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  595): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  595): some avg10=30.00 avg60=16.29 avg300=4.64 total=15620490
+E/ActivityManager(  595): full avg10=0.17 avg60=2.10 avg300=0.87 total=3204930
+E/ActivityManager(  595): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  595): 
+E/ActivityManager(  595): CPU usage from 28512ms to -4ms ago (2026-12-25 20:37:43.694 to 2026-12-25 20:38:12.209):
+E/ActivityManager(  595):   48% 530/surfaceflinger: 1.1% user + 47% kernel / faults: 2877 minor
+E/ActivityManager(  595):   25% 595/system_server: 19% user + 5.7% kernel / faults: 71863 minor 517 major
+E/ActivityManager(  595):   9.2% 494/android.hardware.graphics.composer3-service.ranchu: 0.1% user + 9.1% kernel / faults: 19 minor
+E/ActivityManager(  595):   4% 603/logcat: 0.2% user + 3.7% kernel / faults: 6 minor
+E/ActivityManager(  595):   1.8% 85/kworker/1:11H-kverityd: 0% user + 1.8% kernel
+E/ActivityManager(  595):   0.8% 473/android.hardware.graphics.allocator-service.ranchu: 0% user + 0.8% kernel
+E/ActivityManager(  595):   1.1% 215/logd: 0.4% user + 0.7% kernel / faults: 1423 minor
+E/ActivityManager(  595):   1.1% 217/servicemanager: 0.1% user + 0.9% kernel / faults: 15 minor
+E/ActivityManager(  595):   1% 1/init: 0% user + 1% kernel / faults: 988 minor
+E/ActivityManager(  595):   0.6% 608/installd: 0.2% user + 0.4% kernel / faults: 5 minor
+E/ActivityManager(  595): 99% TOTAL: 30% user + 68% kernel + 0.1% iowait + 1.4% softirq
+E/ActivityManager(  595): CPU usage from 66884ms to 66884ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  595): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  595): ANR in com.google.android.gms.persistent
+E/ActivityManager(  595): PID: 1346
+E/ActivityManager(  595): Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  595): ErrorId: d637c9ac-db34-446f-91e6-5fd2641ee2f6
+E/ActivityManager(  595): Frozen: false
+E/ActivityManager(  595): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  595): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  595): some avg10=1.64 avg60=1.92 avg300=0.56 total=2003210
+E/ActivityManager(  595): full avg10=0.00 avg60=0.01 avg300=0.00 total=152247
+E/ActivityManager(  595): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  595): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  595): some avg10=91.23 avg60=51.84 avg300=14.80 total=48949846
+E/ActivityManager(  595): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  595): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  595): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  595): some avg10=28.64 avg60=18.71 avg300=5.66 total=19347590
+E/ActivityManager(  595): full avg10=0.05 avg60=1.72 avg300=0.83 total=3204930
+E/ActivityManager(  595): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  595): 
+E/ActivityManager(  595): CPU usage from 15ms to 7794ms later (2026-12-25 20:38:24.000 to 2026-12-25 20:38:31.778):
+E/ActivityManager(  595):   41% 530/surfaceflinger: 1.5% user + 40% kernel / faults: 23 minor
+E/ActivityManager(  595):   24% 1279/com.google.android.apps.nexuslauncher: 2.8% user + 21% kernel / faults: 8814 minor 14 major
+E/ActivityManager(  595):   17% 595/system_server: 12% user + 4.2% kernel / faults: 9740 minor
+E/ActivityManager(  595):   10% 494/android.hardware.graphics.composer3-service.ranchu: 0.1% user + 10% kernel / faults: 5 minor
+E/ActivityManager(  595):   7.3% 1031/com.android.systemui: 2.1% user + 5.2% kernel / faults: 4176 minor 3 major
+E/ActivityManager(  595):   4.6% 1346/com.google.android.gms.persistent: 4.2% user + 0.4% kernel / faults: 4655 minor 4 major
+E/ActivityManager(  595):   4.6% 2574/com.google.android.tts: 3.9% user + 0.7% kernel / faults: 6620 minor 143 major
+E/ActivityManager(  595):   4.5% 603/logcat: 0.1% user + 4.4% kernel
+E/ActivityManager(  595):   4.5% 1602/com.google.android.gms: 3.4% user + 1.1% kernel / faults: 4098 minor 19 major
+E/ActivityManager(  595):   4.3% 1731/com.google.android.googlequicksearchbox:search: 3.5% user + 0.8% kernel / faults: 2407 minor 19 major
+E/ActivityManager(  595): 100% TOTAL: 29% user + 68% kernel + 1.3% softirq
+E/ActivityManager(  595): CPU usage from 78663ms to 78663ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  595): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  595): Unable to freeze binder for 3359: -11
+E/ActivityManager(  595): Unable to freeze binder for 3611: -11
+E/ActivityManager(  595): Unable to freeze binder for 5235: -11
