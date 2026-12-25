@@ -112,5 +112,19 @@ import java.util.regex.Pattern
         for (f in Finds.ALL.filter { !it.flip && it.page !in setOf("power", "loose") }) { if (atHome()) { list(); tag("Settings").click() }; tag("Find a setting").text = f.title; Thread.sleep(500); val o = look(By.res(f.title), 2500); if (o == null) { check(false, "${f.title} isn't found by its own name"); button(); continue }; val was = MainActivity.where; o.click(); Thread.sleep(700); check(MainActivity.where != was, "${f.title} leads nowhere"); button(); Thread.sleep(250) }
         list(); tag("Settings").click(); tag("Find a setting").text = "zzqx"; Thread.sleep(500); shot("e-none"); button(); button(); remember(); clean("after the search")
     }
+    /** A widget on home takes only the touches on itself. Apps beside it still open, open their menu, and let home be swiped. */
+    @Test fun f_widgetsLeaveRoom() {
+        for ((what, l, at) in listOf(Triple("grid", ReadyLooks.ALL[3].pin("layout", Grid.LAYOUT), BoardItem.TOP), Triple("grid with a dock", ReadyLooks.ALL[4].pin("layout", Grid.LAYOUT).pin("dock", 1), BoardItem.BOTTOM), Triple("list", ReadyLooks.ALL[4], BoardItem.TOP), Triple("tiles", ReadyLooks.ALL[6], BoardItem.BOTTOM), Triple("bubbles", ReadyLooks.ALL[3], BoardItem.TOP))) {
+            fresh(l, 6); ui { store.update { it.copy(board = listOf(BoardItem(-3, 86, cols = 2, at = at, kind = "battery:battery:bar")), prefs = it.prefs.copy(gestures = it.prefs.gestures + ("double" to "search"))) } }; Thread.sleep(1200); shot("f-${what.replace(" ", "")}")
+            for (k in listOf(s.home.first(), s.home.last())) { val r = spot(k)!!; holdOn(r); check(has("Move and resize", 2500), "$what: holding an app beside a widget does nothing"); button(); Thread.sleep(400)
+                val f = Finger(r.exactCenterX(), r.exactCenterY()); f.to(r.exactCenterX(), r.exactCenterY() - h * .3f, 200).up(); check(has("app list", 2500), "$what: a swipe up from an app doesn't open the list"); button(); Thread.sleep(700)
+                dev.click(r.centerX(), r.centerY()); val end = System.currentTimeMillis() + 6000; while (front == pkg && System.currentTimeMillis() < end) Thread.sleep(150); check(front != pkg, "$what: an app beside a widget doesn't open"); button(); Thread.sleep(700) }
+            // and the widget itself
+            val w = look(By.res("widget Battery"), 2500)?.visibleBounds; if (w == null) { check(false, "$what: the widget isn't there"); continue }
+            val g = Finger(w.exactCenterX(), w.exactCenterY()); g.to(w.exactCenterX(), w.exactCenterY() - h * .1f, 120).up(); Thread.sleep(600); check(!atHome(), "$what: a swipe up from the widget does nothing"); button(); Thread.sleep(700)
+            dev.click(w.centerX(), w.centerY()); val end = System.currentTimeMillis() + 6000; while (front == pkg && System.currentTimeMillis() < end) Thread.sleep(150); check(front != pkg, "$what: the battery widget opens nothing"); button(); Thread.sleep(700)
+            holdOn(w); check(has("arrange bar", 2500), "$what: holding the widget does nothing"); button(); Thread.sleep(500) }
+        ui { store.update { it.copy(board = emptyList()) } }; Thread.sleep(400); button(); remember(); clean("after the widgets")
+    }
     private fun small() = android.graphics.Bitmap.createScaledBitmap(inst.getUiAutomation(android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES).takeScreenshot()!!.copy(android.graphics.Bitmap.Config.ARGB_8888, false).let { b -> android.graphics.Bitmap.createBitmap(b, 0, (b.height * .3f).toInt(), b.width, (b.height * .6f).toInt()) }, 90, 120, true)
 }
