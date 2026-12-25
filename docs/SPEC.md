@@ -73,6 +73,8 @@ Stages 1, 2 and 3 are written, except the shared readings from Tracker Map and S
 
 ### Over other apps
 - The usual way is Android's plain permission to display over other apps. The status bar lies above such a window and takes every touch there, so a small unseen spot right under the camera stands in for the ring: tap for the card, pull for the shade, hold for the editor. It can be switched off.
+- The ring's card holds the player, up to four apps that have something waiting, and up to three readings: battery, next event, next alarm, storage, or the call that is on. Each is a plate of its own and opens its own thing: the player, that very notification, the battery page, the event, the alarm. It names apps and numbers; what notifications say only shows when someone switches that on. Over a locked screen it names neither apps nor events.
+- The edge panel is pulled out and stays until something in it is tapped, or a tap beside it or a push back closes it. Sliding to an app and letting go is a choice on its page.
 - With the accessibility extras on, the service draws instead: the ring itself takes the finger, the shade can be pulled from the top left corner of the status bar, and a double tap there locks the phone. The top right corner still opens Android's shade.
 - Turning the extras off hands everything back to the plain way at once. Some payment apps refuse to pay while any accessibility service from an unknown app is on, so nothing but the extras depends on it.
 - Locking without the extras works with Shizuku, the same as the power button. A device admin could lock too, but Android then asks for the PIN instead of a finger the next time, so that way isn't used.
@@ -134,7 +136,16 @@ Off at first. A press in Explore, a gesture of choice, or a shake if that is swi
 Off until switched on. Then holding the clock turns home back: a finger round the clock or along a line of the day goes to any minute of today. Badges, the news on large apps, the list of what waited and what was open are those of that minute. "Now", back and the home button return. It only knows what came after it was switched on. What it keeps, and what it never keeps, is in the privacy policy.
 
 ### Clock
-All seven clocks can show seconds and the date. Only the clock is redrawn each second, and only while home is what you see: not behind another app or page, not with the screen off, not in battery saver.
+All seven clocks can show seconds and the date. Only the clock is redrawn each second, and only while home is what you see: not behind another app or page, not with the screen off. Seconds belong to the person and not to one look, so they stay on whichever way another look comes: a card, a dial, a shuffle, a code, a finished set or a scene.
+
+## The lock on home
+
+Lock home is one switch, shown wherever things can be moved: beside the grid sizes, on the Style and Edit pages, in the bar for moving and resizing, in the menu of a held app, in Settings and in the guide.
+
+- While it is on, nothing on home moves, grows, shrinks, comes or goes, whichever way it is tried: a drag, a grip, a slider, the menu, a + box, a widget, another layout or grid size, the dock, a folder. A shake does nothing either.
+- Every such try is answered with one bar: Unlock, or Just this once. Both go on with what was wanted. "Once" ends when home is back.
+- Dials, colours, fonts, shuffle, other looks, finished sets, scenes and loaded setups still work. They come without their own arrangement.
+- Undo still works, and an app that is uninstalled still leaves its place.
 
 ### Guide
 Six cards that try things out for real, shown once after the first setup, never to someone who had the app before. Skip and back work on every card, and Settings opens it again.

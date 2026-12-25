@@ -127,9 +127,10 @@ class Island(c: Context, private val k: Skin, private val hole: RectF, face: Typ
             val n = if (x.n > 99) "99+" else "${x.n}"; words.textSize = 13 * d * k.size; val w = max(22 * u, words.measureText(n) + 13 * d); val cx = o.right - 26 * u - w; p.color = c(k.pop); p.alpha = (p.alpha * a).toInt(); cv.drawRoundRect(cx, o.centerY() - 11 * u, cx + w, o.centerY() + 11 * u, 11 * u, 11 * u, p); say(cv, n, cx + (w - words.measureText(n)) / 2, o.centerY() + 4.6f * u, 13f, c(k.onPop), w); glyph(cv, Glyphs.NEXT, o.right - 15 * u, o.centerY(), 13 * u, dim)
             val tx = px + z + 11 * u; val room = cx - tx - 8 * d; if (x.sub.isEmpty()) say(cv, x.title, tx, o.centerY() + 6 * u, 16f, ink, room) else { say(cv, x.title, tx, o.centerY() - 3 * u, 15f, ink, room); say(cv, x.sub, tx, o.centerY() + 14.5f * u, 13f, dim, room) } }
         if (inside.more > 0) { val o = s[i].box; plate(cv, o, lit(s[i])); i++; say(cv, more(), o.left + 14 * u, o.centerY() + 5 * u, 14f, ink, o.width() - 44 * u); glyph(cv, Glyphs.DOWN, o.right - 18 * u, o.centerY(), 15 * u, dim) }
-        for (f in inside.facts) { val o = s[i].box; plate(cv, o, lit(s[i])); i++; val x = o.left + 11 * u; val room = o.width() - 18 * u; say(cv, f.r.value + f.r.unit, x, o.top + 24 * u, 17f, ink, room); say(cv, f.r.sub.ifEmpty { f.r.label }, x, o.top + 43 * u, 13f, dim, room) }; cv.restore()
+        for (f in inside.facts) { val o = s[i].box; plate(cv, o, lit(s[i])); i++; val x = o.left + 11 * u; val room = o.width() - 18 * u; val g = GLYPHS[f.key]; if (g != null) glyph(cv, g, o.right - 14 * u, o.top + 18 * u, 13 * u, dim); say(cv, f.r.value + f.r.unit, x, o.top + 24 * u, 17f, ink, room - (if (g != null) 14 * u else 0f)); say(cv, f.r.sub.ifEmpty { f.r.label }, x, o.top + 43 * u, 13f, dim, room) }; cv.restore()
     }
     override fun onDetachedFromWindow() { removeCallbacks(away); removeCallbacks(long); anim?.cancel(); turn?.cancel(); grow?.cancel(); super.onDetachedFromWindow() }
-    companion object { /** Three facts that matter in a glance. Whatever isn't allowed or known is left out. */
+    companion object { private val GLYPHS = mapOf("battery" to Glyphs.BOLT, "alarm" to Glyphs.CLOCKG, "storage" to Glyphs.SAVE)
+        /** Three facts that matter in a glance. Whatever isn't allowed or known is left out. */
         fun pick(all: Map<String, Reading>, n: Int = 3) = listOf("battery", "event", "alarm", "storage").mapNotNull { k -> all[k]?.let { k to it } }.filter { (_, r) -> !r.missing && r.value != "None" && r.value != "No events" }.take(n) }
 }

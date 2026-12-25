@@ -10,9 +10,10 @@ Unplain is a home screen that looks like nobody else's. Turn three dials, minima
 - A day you can turn back, to see what was waiting at any hour. Off until you want it, and only on your phone
 - Finished sets that dress the whole phone in one press, and Shuffle for a surprise
 - Widgets that wear your look, next to the ones from your other apps
-- A ring round the camera that follows your look, moves during calls and opens a card with what is playing
+- A ring round the camera that follows your look, moves during calls and opens a card with what is playing, what waits and what is next
 - Edge lights for notifications, calls and charging
 - An edge panel with up to 24 apps and tools, over every app
+- A lock for home, so nothing on it moves by accident
 - Scenes that change your home by time, day, place, charging or headphones
 - Share your look, or your whole setup, as a QR picture, a file or a code. It never holds your apps, places or habits
 

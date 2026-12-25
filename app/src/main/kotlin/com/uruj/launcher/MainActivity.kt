@@ -99,7 +99,7 @@ class MainActivity : ComponentActivity() {
     /** Android doesn't always stop the home screen when the screen goes off for a moment, so that counts by itself. */
     private val dark = object : android.content.BroadcastReceiver() { override fun onReceive(c: android.content.Context?, i: Intent?) { if (started) { val held = pull.touched; touch(false); pull.deaf = held; leave(); if (panel is Panel.None) quietly() } } }
     override fun onDestroy() { runCatching { unregisterReceiver(dark) }; super.onDestroy() }
-    private fun goHome() { home.swipes?.forget(); pull.deaf = pull.touched; panel = Panel.None; arranging = null; if (pull.page != null) pull.settle(false); alone(); quietly() }
+    private fun goHome() { home.swipes?.forget(); pull.deaf = pull.touched; panel = Panel.None; arranging = null; desk.held.value = null; if (pull.page != null) pull.settle(false); alone(); quietly() }
     /** Nothing that was open over other apps comes along to home. */
     private fun alone() = Above.tidy()
 
@@ -256,7 +256,7 @@ class MainActivity : ComponentActivity() {
     private fun missing() = access.value.filter { !it.on }.map { it.id }.toSet()
     private fun check() { val p = desk.phone; val before = access.value.filter { it.on }.map { it.id }; access.value = listOf(
         Access("usage", "Usage access", "Screen time, rings on icons, what you use most, and which apps grew", p.canUsage(), "It reads Android's own record of which apps were opened, when and for how long, and how big they are. That stays on this phone. It keeps nothing but a daily note of app sizes, for 15 days."),
-        Access("alerts", "Notification badges", "Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones", Alerts.allowed(this), "Android calls this notification access. It covers all notifications, which may hold names and messages. Unplain counts them. It reads their words only while you use its own shade, Peek or news on large apps, keeps them in memory while they wait, and sends nothing anywhere. Only if you switch on Rewind, they are also written down on this phone, for today."),
+        Access("alerts", "Notification badges", "Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones", Alerts.allowed(this), "Android calls this notification access. It covers all notifications, which may hold names and messages. Unplain counts them. It reads their words only while you use its own shade, Peek, news on large apps or words on the ring's card, keeps them in memory while they wait, and sends nothing anywhere. Only if you switch on Rewind, they are also written down on this phone, for today."),
         Access("calendar", "Calendar", "Your next event on home", p.can(Manifest.permission.READ_CALENDAR), "It reads the title and time of your next event, only to show it on home. It isn't saved and never leaves this phone."),
         Access("steps", "Steps", "Counts from the phone's own sensor", p.canSteps(), "Android calls this physical activity. It reads how many steps the phone counted, only to show them on home. Today's count is kept on this phone."),
         Access("place", "Rough location", "Only for a scene that waits for a place", p.canPlace(), "It looks up roughly where the phone is, to about a neighbourhood, while home is on screen and a scene waits for a place. The place you set stays on this phone. It never looks in the background."),

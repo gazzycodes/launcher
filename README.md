@@ -15,14 +15,15 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 - **Loose pieces.** Let everything on home fall, tilt the phone, throw things about, and tidy up with one press. At rest it uses no sensors and draws nothing.
 - **Turn back the day.** Hold the clock and turn it with a finger: home shows that minute of today, with what waited then, also what you cleared since, and what you had open. Only on your phone, only today, off until you want it.
 - **A familiar start** for anyone who is used to an ordinary home screen: rows, a dock, your own icons and wallpaper.
-- Seven clocks, with seconds and the date inside if you want them. The seconds rest while home is out of sight.
+- Lock home, and nothing on it moves by accident. Looks and colours still change. Try to move something and it offers to unlock, for good or just this once.
+- Seven clocks, with seconds and the date inside if you want them. The seconds stay on in every look and rest while home is out of sight.
 - A short guide for new users. It can be skipped, and opened again from Settings.
 - Pages follow your finger: swipe up for apps, left for widgets, and the other way to send them back. The buttons do the same.
 - The list of all apps is laid out by the look too: words, stripes, stones, tiles, a honeycomb, a console.
 - Widgets from any app, and a set that wears your look. Hold one to move or resize it, or to put it on home.
 - Badges as numbers or dots, or none.
 - Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
-- Over every app: an edge panel with up to 24 apps and tools of your choice, your own notification shade, and a ring round the camera that follows your look, moves during calls and opens a live card. Each part of the ring can be changed.
+- Over every app: an edge panel with up to 24 apps and tools of your choice, your own notification shade, and a ring round the camera that follows your look, moves during calls and opens a live card where the player, each waiting app, the battery, the next event and the alarm open their own page. Each part of the ring can be changed.
 - Edge lights: light along the edges of the screen for notifications, calls and charging, in your look's colours. If you ask for it, also on a dark, locked phone, without saying who wrote.
 - Editing starts from any screen, and back returns to the same spot.
 - Everything outside home can be styled too: the ring's card, the edge panel, the shade and all pages, with their own background, blur, colour, shape, size and outline. 17 finished sets change all of it in one press.
@@ -49,7 +50,7 @@ Everything is optional and can be left off.
 | Access | What it is for |
 |---|---|
 | Usage access | Most used apps, screen time, how big apps are |
-| Notifications | Badges on icons, what is playing, and the edge lights. If you switch on its own shade, Peek or news on large apps, it also shows what your notifications say. That stays in memory while they wait and is never saved |
+| Notifications | Badges on icons, what is playing, what waits on the ring's card, and the edge lights. If you switch on its own shade, Peek, news on large apps or words on the ring's card, it also shows what your notifications say. That stays in memory while they wait and is never saved |
 | Calendar | Your next event, or the next few on a large calendar app |
 | Physical activity | Steps today |
 | Display over other apps | The camera ring, the edge lights, the edge panel and your own shade on top of other apps |

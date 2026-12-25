@@ -1,0 +1,5 @@
+Lock home: nothing on it moves, grows or goes by accident. Try to move something and it offers to unlock, for good or just this once.
+Seconds in the clock now stay on in every look and in battery saver.
+The camera ring's card shows which apps have something waiting, and everything on it opens its own page.
+The edge panel stays open until you tap. Sliding to an app and letting go is a choice.
+Settings can be searched, also from the app list.
