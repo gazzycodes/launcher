@@ -1,0 +1,82 @@
+
+com.uruj.launcher.OldSave:.
+
+Time: 19.68
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 3
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 27.905
+
+OK (1 test)
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 14.875
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 9
+
+com.uruj.launcher.UpdateTest:
+Error in everythingIsStillThere(com.uruj.launcher.UpdateTest):
+java.lang.AssertionError: a home that was locked still is, and says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.UpdateTest.everythingIsStillThere(UpdateTest.kt:25)
+
+
+Time: 29.974
+There was 1 failure:
+1) everythingIsStillThere(com.uruj.launcher.UpdateTest)
+java.lang.AssertionError: a home that was locked still is, and says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.UpdateTest.everythingIsStillThere(UpdateTest.kt:25)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 14.37
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 10
+
+com.uruj.launcher.UpdateTest:
+Error in everythingIsStillThere(com.uruj.launcher.UpdateTest):
+java.lang.AssertionError: a home that was locked still is, and says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.UpdateTest.everythingIsStillThere(UpdateTest.kt:25)
+
+
+Time: 27.869
+There was 1 failure:
+1) everythingIsStillThere(com.uruj.launcher.UpdateTest)
+java.lang.AssertionError: a home that was locked still is, and says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.UpdateTest.everythingIsStillThere(UpdateTest.kt:25)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+it was stopped while away
+ok: home after Android stopped the launcher, from a chat
+ok: home after it crashed once
+ok: home after the phone restarted
+ok: and home again
