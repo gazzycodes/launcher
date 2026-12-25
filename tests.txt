@@ -1,0 +1,21 @@
+
+com.uruj.launcher.RushTest:
+Error in c_rushOne(com.uruj.launcher.RushTest):
+java.lang.AssertionError: 
+home after rush 1.16 [12 10 4 11 ]: com.google.android.apps.safetyhub is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+.
+
+Time: 445.651
+There was 1 failure:
+1) c_rushOne(com.uruj.launcher.RushTest)
+java.lang.AssertionError: 
+home after rush 1.16 [12 10 4 11 ]: com.google.android.apps.safetyhub is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
