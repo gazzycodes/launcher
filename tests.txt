@@ -1,0 +1,21 @@
+
+com.uruj.launcher.ElevenTest:
+Error in a_secondsStay(com.uruj.launcher.ElevenTest):
+java.lang.AssertionError: 
+after the seconds: home looks different: 94%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 93.814
+There was 1 failure:
+1) a_secondsStay(com.uruj.launcher.ElevenTest)
+java.lang.AssertionError: 
+after the seconds: home looks different: 94%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
