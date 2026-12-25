@@ -1,0 +1,26 @@
+
+com.uruj.launcher.ElevenTest:
+Error in b_lock(com.uruj.launcher.ElevenTest):
+java.lang.AssertionError: 
+free: unlocked, a drag moves it
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 162.663
+There were 2 failures:
+1) b_lock(com.uruj.launcher.ElevenTest)
+java.lang.AssertionError: the lock ends it
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.ElevenTest.b_lock(ElevenTest.kt:60)
+2) b_lock(com.uruj.launcher.ElevenTest)
+java.lang.AssertionError: 
+free: unlocked, a drag moves it
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 2
+
+
