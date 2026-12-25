@@ -1,0 +1,36 @@
+
+com.uruj.launcher.ElevenTest:
+Error in f_widgetsLeaveRoom(com.uruj.launcher.ElevenTest):
+java.lang.AssertionError: 
+list: holding the widget does nothing
+tiles: holding the widget does nothing
+bubbles: holding the widget does nothing
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+Error in a_secondsStay(com.uruj.launcher.ElevenTest):
+java.lang.AssertionError: 
+seconds in battery saver: 18 pictures in 6 s
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 296.717
+There were 2 failures:
+1) f_widgetsLeaveRoom(com.uruj.launcher.ElevenTest)
+java.lang.AssertionError: 
+list: holding the widget does nothing
+tiles: holding the widget does nothing
+bubbles: holding the widget does nothing
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+2) a_secondsStay(com.uruj.launcher.ElevenTest)
+java.lang.AssertionError: 
+seconds in battery saver: 18 pictures in 6 s
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
