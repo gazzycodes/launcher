@@ -1,0 +1,60 @@
+E/ActivityManager(  523):  +0% 2161/com.google.android.gm: 0% user + 0% kernel
+E/ActivityManager(  523):  +0% 2309/abb: 0% user + 0% kernel
+E/ActivityManager(  523):  +0% 2422/com.google.android.gms.unstable: 0% user + 0% kernel
+E/ActivityManager(  523):  +0% 2478/com.android.carrierdefaultapp: 0% user + 0% kernel
+E/ActivityManager(  523):  +0% 2502/sh: 0% user + 0% kernel
+E/ActivityManager(  523):  +0% 2505/cmd: 0% user + 0% kernel
+E/ActivityManager(  523): 99% TOTAL: 41% user + 57% kernel + 0% iowait + 1.5% softirq
+E/ActivityManager(  523): CPU usage from 3ms to 269ms later (2026-12-25 19:33:43.021 to 2026-12-25 19:33:43.288):
+E/ActivityManager(  523):   53% 1030/com.google.android.apps.nexuslauncher: 8.1% user + 45% kernel / faults: 4931 minor 1 major
+E/ActivityManager(  523):    +0% 2041/RenderThread: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2046/Binder:1030_7: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2049/ImageReader-48x: 0% user + 0% kernel
+E/ActivityManager(  523):   47% 523/system_server: 27% user + 19% kernel / faults: 1868 minor
+E/ActivityManager(  523):     7.8% 1521/Binder:523_F: 3.9% user + 3.9% kernel
+E/ActivityManager(  523):     7.8% 1671/Binder:523_14: 3.9% user + 3.9% kernel
+E/ActivityManager(  523):     7.8% 2039/AnrConsumer: 0% user + 7.8% kernel
+E/ActivityManager(  523):     3.9% 560/android.display: 0% user + 3.9% kernel
+E/ActivityManager(  523):     3.9% 700/WifiHandlerThre: 3.9% user + 0% kernel
+E/ActivityManager(  523):     3.9% 848/Binder:523_8: 3.9% user + 0% kernel
+E/ActivityManager(  523):     3.9% 1668/Binder:523_11: 0% user + 3.9% kernel
+E/ActivityManager(  523):     3.9% 1814/Binder:523_15: 3.9% user + 0% kernel
+E/ActivityManager(  523):    +0% 2058/system_server: 0% user + 0% kernel
+E/ActivityManager(  523):   22% 1711/com.google.android.googlequicksearchbox:search: 18% user + 4.5% kernel / faults: 637 minor 28 major
+E/ActivityManager(  523):     4.5% 1836/BG Thread #0: 4.5% user + 0% kernel
+E/ActivityManager(  523):     4.5% 2004/EventBus0: 4.5% user + 0% kernel
+E/ActivityManager(  523):    +0% 2055/SharedPreferenc: 0% user + 0% kernel
+E/ActivityManager(  523):   13% 1707/com.google.android.apps.youtube.music: 9% user + 4.5% kernel / faults: 974 minor 13 major
+E/ActivityManager(  523):     4.5% 1707/s.youtube.music: 4.5% user + 0% kernel
+E/ActivityManager(  523):    +0% 2051/BG Thread #9: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2057/s.youtube.music: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2060/pool-23-thread-: 0% user + 0% kernel
+E/ActivityManager(  523):   8% 772/com.google.android.permissioncontroller: 4% user + 4% kernel / faults: 183 minor
+E/ActivityManager(  523):     4% 926/RoleControllerS: 4% user + 0% kernel
+E/ActivityManager(  523):   8.1% 1059/com.google.android.gms.persistent: 8.1% user + 0% kernel / faults: 132 minor
+E/ActivityManager(  523):     4% 1059/.gms.persistent: 4% user + 0% kernel
+E/ActivityManager(  523):     4% 1068/HeapTaskDaemon: 4% user + 0% kernel
+E/ActivityManager(  523):   3.7% 24/kworker/1:1-events: 0% user + 3.7% kernel
+E/ActivityManager(  523):   3.7% 130/kworker/0:3-events: 0% user + 3.7% kernel
+E/ActivityManager(  523):   3.8% 170/logd: 3.8% user + 0% kernel / faults: 9 minor
+E/ActivityManager(  523):     3.8% 177/logd.writer: 3.8% user + 0% kernel
+E/ActivityManager(  523):   3.8% 348/android.hardware.graphics.composer@2.3-service: 0% user + 3.8% kernel
+E/ActivityManager(  523):     3.8% 348/composer@2.3-se: 0% user + 3.8% kernel
+E/ActivityManager(  523):   3.8% 451/logcat: 0% user + 3.8% kernel
+E/ActivityManager(  523):   4% 749/wpa_supplicant: 0% user + 4% kernel / faults: 6 minor 2 major
+E/ActivityManager(  523):   4% 770/com.android.systemui: 4% user + 0% kernel / faults: 35 minor
+E/ActivityManager(  523):    +0% 2047/Binder:770_C: 0% user + 0% kernel
+E/ActivityManager(  523):   4% 960/com.android.phone: 4% user + 0% kernel / faults: 48 minor
+E/ActivityManager(  523):   4% 1077/com.android.settings: 4% user + 0% kernel / faults: 5 minor
+E/ActivityManager(  523):   4% 1147/com.google.android.gms: 4% user + 0% kernel / faults: 89 minor
+E/ActivityManager(  523):    +0% 2056/Binder:1147_5: 0% user + 0% kernel
+E/ActivityManager(  523):   4% 1399/com.google.android.apps.wellbeing: 4% user + 0% kernel / faults: 84 minor
+E/ActivityManager(  523):     4% 1433/BG Thread #2: 4% user + 0% kernel
+E/ActivityManager(  523):    +0% 2059/BG Thread #2: 0% user + 0% kernel
+E/ActivityManager(  523):   4% 1440/com.google.android.providers.media.module: 4% user + 0% kernel / faults: 130 minor
+E/ActivityManager(  523):   4.5% 1638/android.process.acore: 4.5% user + 0% kernel / faults: 13 minor
+E/ActivityManager(  523):    +0% 2048/Worker-1: 0% user + 0% kernel
+E/ActivityManager(  523):   4.4% 1713/com.google.android.youtube: 4.4% user + 0% kernel / faults: 90 minor 11 major
+E/ActivityManager(  523): 100% TOTAL: 51% user + 48% kernel
+E/ActivityManager(  523): ProcessRecord{d172e98 5058:com.google.android.apps.maps:server_recovery_process/u0a112} is attached to a previous process
+E/ActivityManager(  523): Already have existing proc ProcessRecord{d172e98 5058:com.google.android.apps.maps:server_recovery_process/u0a112} when adding ProcessRecord{3fcaf37 0:com.google.android.apps.maps:server_recovery_process/u0a112}
