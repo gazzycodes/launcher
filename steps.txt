@@ -1,0 +1,77 @@
+--------- beginning of main
+12-25 20:25:30.341 I/TestRunner( 5920): run started: 5 tests
+12-25 20:25:30.342 I/TestRunner( 5920): started: b_notice(com.uruj.launcher.EdgeTest)
+12-25 20:25:59.471 I/Tour    ( 5920): b0-over-app 204:0/3 417:0/4 681:0/6 1151:0/7 1510:0/10 1837:0/14 2158:100/18 2407:100/24 2679:100/28 2890:100/32 3301:100/35 3842:50/40 
+12-25 20:26:05.847 I/Tour    ( 5920): after the swipe com.uruj.launcher.Panel$Board@6c35a63 over com.uruj.launcher.Panel$Board@6c35a63 at 0.77114165
+12-25 20:26:21.259 I/Tour    ( 5920): Do not disturb: true
+12-25 20:26:37.872 I/Tour    ( 5920): good after notifications
+12-25 20:26:48.298 I/TestRunner( 5920): finished: b_notice(com.uruj.launcher.EdgeTest)
+12-25 20:26:50.100 I/TestRunner( 5920): started: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-25 20:26:58.668 I/Tour    ( 5920): apps 17 here, 17 there
+12-25 20:26:58.684 I/Tour    ( 5920): widgets 28 here, 28 there
+12-25 20:26:58.685 I/Tour    ( 5920): android.intent.action.MAIN 3
+12-25 20:26:58.685 I/Tour    ( 5920): android.intent.action.VIEW 1
+12-25 20:26:58.686 I/Tour    ( 5920): android.media.action.IMAGE_CAPTURE 1
+12-25 20:26:58.850 I/TestRunner( 5920): finished: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-25 20:27:00.827 I/TestRunner( 5920): started: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-25 20:27:08.335 I/Tour    ( 5920): setup code 265 letters, picture 900
+12-25 20:27:11.905 I/Tour    ( 5920): setup straight: true in 149 ms
+12-25 20:27:15.350 I/Tour    ( 5920): setup tilted: true in 94 ms
+12-25 20:27:18.724 I/Tour    ( 5920): setup soft: true in 83 ms
+12-25 20:27:22.009 I/Tour    ( 5920): setup dark: true in 84 ms
+12-25 20:27:25.367 I/Tour    ( 5920): setup upside down: true in 41 ms
+12-25 20:27:28.783 I/Tour    ( 5920): look straight: true in 29 ms
+12-25 20:27:32.177 I/Tour    ( 5920): look tilted: true in 54 ms
+12-25 20:27:35.550 I/Tour    ( 5920): look soft: true in 68 ms
+12-25 20:27:38.841 I/Tour    ( 5920): look dark: true in 111 ms
+12-25 20:27:42.194 I/Tour    ( 5920): look upside down: true in 31 ms
+12-25 20:28:50.999 I/Tour    ( 5920): camera: com.android.camera2
+12-25 20:28:58.285 I/Tour    ( 5920): good after scanning
+12-25 20:28:58.528 I/TestRunner( 5920): finished: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-25 20:29:00.018 I/TestRunner( 5920): started: h_pro(com.uruj.launcher.EdgeTest)
+12-25 20:30:45.833 E/TestRunner( 5920): failed: h_pro(com.uruj.launcher.EdgeTest)
+12-25 20:30:45.835 E/TestRunner( 5920): ----- begin exception -----
+12-25 20:30:45.835 E/TestRunner( 5920): java.lang.AssertionError: "Unplain Pro" isn't on screen
+12-25 20:30:45.835 E/TestRunner( 5920): 	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at com.uruj.launcher.EdgeTest.h_pro(EdgeTest.kt:110)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-25 20:30:45.835 E/TestRunner( 5920): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-25 20:30:45.835 E/TestRunner( 5920): ----- end exception -----
+12-25 20:30:45.839 I/TestRunner( 5920): finished: h_pro(com.uruj.launcher.EdgeTest)
+12-25 20:30:46.879 I/TestRunner( 5920): started: i_icon(com.uruj.launcher.EdgeTest)
+12-25 20:31:02.774 I/TestRunner( 5920): finished: i_icon(com.uruj.launcher.EdgeTest)
+12-25 20:31:03.483 I/TestRunner( 5920): run finished: 5 tests, 1 failed, 0 ignored
