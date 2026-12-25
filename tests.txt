@@ -1,0 +1,21 @@
+
+com.uruj.launcher.ElevenTest:
+Error in e_everythingOpensSomething(com.uruj.launcher.ElevenTest):
+java.lang.AssertionError: 
+after the search: home looks different: 66%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 293.515
+There was 1 failure:
+1) e_everythingOpensSomething(com.uruj.launcher.ElevenTest)
+java.lang.AssertionError: 
+after the search: home looks different: 66%
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
