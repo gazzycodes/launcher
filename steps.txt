@@ -1,0 +1,21 @@
+--------- beginning of main
+12-25 20:37:42.975 I/TestRunner( 4992): run started: 2 tests
+12-25 20:37:42.976 I/TestRunner( 4992): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-25 20:37:57.112 I/Tour    ( 4992): lit 42 ms after the charger
+12-25 20:37:59.679 I/Tour    ( 4992): c0-charging 334:0/1 944:0/3 1480:0/4 1736:0/6 2233:0/7 2567:0/12 
+12-25 20:38:01.886 I/Tour    ( 4992): sound mode 1
+12-25 20:38:06.691 I/Tour    ( 4992): c1-ringing 182:0/55 439:0/61 739:38/67 1061:98/75 1328:91/80 1506:59/82 1807:63/90 2085:90/96 2364:99/101 2581:100/108 2779:86/111 3010:70/116 3284:60/122 3719:94/132 3962:100/137 4227:100/141 4456:80/147 4805:75/153 
+12-25 20:38:10.937 I/Tour    ( 4992): asleep after 253 ms, gone 1531 ms later
+12-25 20:38:14.397 I/Tour    ( 4992): good after the screen went off
+12-25 20:38:14.569 I/TestRunner( 4992): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-25 20:38:15.486 I/TestRunner( 4992): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-25 20:38:45.812 I/Tour    ( 4992): locked true, secure true
+12-25 20:38:51.228 I/Tour    ( 4992): d0-dark 260:-1/224 499:-1/224 608:-1/224 918:-1/224 1094:100/224 1431:100/224 1669:0/224 2141:0/224 2307:100/224 2439:100/224 2607:100/224 2720:100/224 2872:100/224 2992:100/224 3128:100/224 3253:100/224 3405:100/224 3572:100/224 3705:100/224 3848:100/224 3969:100/224 4115:100/224 4235:100/224 4383:100/224 4541:100/224 4844:0/224 5147:off 0/224 
+12-25 20:38:56.089 I/Tour    ( 4992): dark again after 3 s: true
+12-25 20:39:12.344 I/Tour    ( 4992): battery saver true
+12-25 20:39:32.047 I/Tour    ( 4992): good after lights in the dark
+12-25 20:39:32.222 I/Tour    ( 4992): asleep: false
+12-25 20:39:40.184 I/Tour    ( 4992): gone 1122 ms after the first touch, by touch true
+12-25 20:39:54.454 I/Tour    ( 4992): good touched while they shine
+12-25 20:39:54.466 I/TestRunner( 4992): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-25 20:39:55.241 I/TestRunner( 4992): run finished: 2 tests, 0 failed, 0 ignored
