@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TidyTest:..
+Error in f_seconds(com.uruj.launcher.TidyTest):
+java.lang.AssertionError: a clock without them stands still: 
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TidyTest.f_seconds(TidyTest.kt:114)
+.
+
+Time: 411.28
+There was 1 failure:
+1) f_seconds(com.uruj.launcher.TidyTest)
+java.lang.AssertionError: a clock without them stands still: 
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TidyTest.f_seconds(TidyTest.kt:114)
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
