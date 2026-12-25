@@ -46,9 +46,11 @@ val LocalPainter = staticCompositionLocalOf<HomePainter> { error("no painter") }
 /** One app in a list. [share] is how it compares with the first in a ranking, 0 to 1. */
 class DrawerApp(val key: String, val name: String, val hidden: Boolean, val frozen: Boolean, val work: Boolean, val alerts: Boolean, val use: Double, val side: String = "", val share: Float? = null)
 /** A command that was understood, with the words to show and what it does. */
+/** Something the command bar offers to do. */
+@Composable private fun Bid(o: Offer) { val s = LocalSkin.current; Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(s.card).background(s.soft).clickable(onClick = o.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag("offer ${o.title}").padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Box(Modifier.size(44.dp).clip(s.button).background(s.pop), Alignment.Center) { Glyph(Glyphs.NEXT, 22.dp, s.onPop) }; Column(Modifier.weight(1f)) { Text(o.title, size = 17.sp); if (o.sub.isNotEmpty()) Text(o.sub, size = 14.sp, color = s.dim) } } }
 class Offer(val title: String, val sub: String, val run: () -> Unit)
 
-class DrawerActions(val open: (String) -> Unit, val hold: (String) -> Unit, val close: () -> Unit, val offers: (Command, String) -> List<Offer>, val listFor: (Command) -> Pair<String, List<DrawerApp>>?, val web: (String) -> Unit, val style: () -> Unit, val settings: () -> Unit)
+class DrawerActions(val open: (String) -> Unit, val hold: (String) -> Unit, val close: () -> Unit, val offers: (Command, String) -> List<Offer>, val listFor: (Command) -> Pair<String, List<DrawerApp>>?, val web: (String) -> Unit, val style: () -> Unit, val finds: (String) -> List<Offer>, val settings: () -> Unit)
 
 /** One app, drawn by the look's own rules in the place its list gives it. It gives a little when pressed. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -74,7 +76,7 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
     val s = LocalSkin.current; var q by remember { mutableStateOf(start) }; val focus = remember { FocusRequester() }; val list = rememberLazyListState(); var typing by remember { mutableStateOf(false) }; var letter by remember { mutableStateOf<Char?>(null) }; var sliding by remember { mutableStateOf(false) }; val all = remember(apps) { letters(apps?.filter { !it.hidden }?.map { it.name } ?: emptyList()) }; val view = androidx.compose.ui.platform.LocalView.current
     val focused = androidx.compose.ui.platform.LocalFocusManager.current; LaunchedEffect(asleep) { if (asleep) { focused.clearFocus(true); q = start; letter = null; list.scrollToItem(0) } }
     LaunchedEffect(keyboard) { if (keyboard) runCatching { focus.requestFocus() } }
-    val cmd = remember(q) { Commands.parse(q) }; val special = remember(cmd, apps) { cmd?.let { a.listFor(it) } }; val offers = remember(cmd, q, apps) { if (cmd == null) emptyList() else a.offers(cmd, q) }; val finding = q.isNotBlank() || letter != null
+    val cmd = remember(q) { Commands.parse(q) }; val special = remember(cmd, apps) { cmd?.let { a.listFor(it) } }; val offers = remember(cmd, q, apps) { if (cmd == null) emptyList() else a.offers(cmd, q) }; val finds = remember(q, cmd, apps) { if (q.trim().length < 3 || (cmd != null && cmd !is com.uruj.launcher.core.Command.Lock)) emptyList() else a.finds(q) }; val finding = q.isNotBlank() || letter != null
     val shown = remember(q, apps, cmd, letter) { when { apps == null -> emptyList(); special != null -> special.second; letter != null && q.isBlank() -> apps.filter { !it.hidden && initial(it.name) == letter }; q.isBlank() -> apps.filter { !it.hidden }; else -> Search.rank(apps, q, { it.name }, { it.use }).filter { !it.hidden || it.name.equals(q.trim(), true) } } }
     LaunchedEffect(q, letter) { list.scrollToItem(0) }; androidx.activity.compose.BackHandler(letter != null && !asleep) { letter = null }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
@@ -86,10 +88,10 @@ fun LazyListScope.appRows(rows: List<ListRow>, all: List<Item>, open: (String) -
             if (apps == null) Note("Reading your apps…")
             // while searching, the best answer sits right above the bar and the keyboard
             LazyColumn(Modifier.fillMaxSize().softEdges(list).testTag("app list"), list, contentPadding = PaddingValues(top = 6.dp, bottom = 14.dp), reverseLayout = finding && special == null) {
-                items(offers, key = { "o" + it.title }) { o -> Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(s.card).background(s.soft).clickable(onClick = o.run).semantics(mergeDescendants = true) { role = Role.Button }.testTag("offer ${o.title}").padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Box(Modifier.size(44.dp).clip(s.button).background(s.pop), Alignment.Center) { Glyph(Glyphs.NEXT, 22.dp, s.onPop) }; Column(Modifier.weight(1f)) { Text(o.title, size = 17.sp); if (o.sub.isNotEmpty()) Text(o.sub, size = 14.sp, color = s.dim) } } }
+                items(offers, key = { "o" + it.title }) { o -> Bid(o) }
                 if (special != null) { if (special.first.isNotEmpty()) item(key = "note") { Note(special.first) }; items(shown, key = { it.key }) { e -> Line(e, icon, { a.open(e.key) }, { a.hold(e.key) }) } }
-                else appRows(rows, cells, a.open, a.hold)
-                if (apps != null && shown.isEmpty() && offers.isEmpty() && special == null) item(key = "none") { Column { Note("No app called \"${q.trim()}\"."); Row(Modifier.padding(16.dp, 8.dp)) { Pill("Search the web", { a.web(q) }, glyph = Glyphs.SEARCH, main = true) } } }
+                else { appRows(rows, cells, a.open, a.hold); items(finds, key = { "f" + it.title }) { o -> Bid(o) } }
+                if (apps != null && shown.isEmpty() && offers.isEmpty() && finds.isEmpty() && special == null) item(key = "none") { Column { Note("No app called \"${q.trim()}\"."); Row(Modifier.padding(16.dp, 8.dp)) { Pill("Search the web", { a.web(q) }, glyph = Glyphs.SEARCH, main = true) } } }
             } }
         if (sliding || letter != null) Letters(all, letter, sliding) { letter = null }
         // what is usually opened around now, where the thumb already is

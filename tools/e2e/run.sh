@@ -2,6 +2,7 @@
 # Runs on the emulator. walk0 to walk4 are parts of the tests with their pictures; tidy0 to tidy2 are the tidy grid, sizes, fonts, seconds and the guide; day0 to day2 are an ordinary day of leaving and coming home; edge0 to edge2 are the edge lights, the pages that ask first and codes in pictures; rush0 to rush2 are someone in a hurry; update puts this build over older ones and restarts the phone; release is the real (shrunk) build with stops and a monkey.
 # nine0 and nine1 are sizing right on home, apps that show their news, and the familiar start.
 # ten0 and ten1 are two apps made into one, pieces that lie around, and a day turned back.
+# eleven0 to eleven3 are seconds that stay, the lock on home, the edge panel and the ring's card, and that everything opens something.
 # open0 is whether a tap in the shade, on the ring and in Peek opens the app.
 # run.sh <api> <part>
 set -u
@@ -12,7 +13,7 @@ if [ "$2" = update ]; then
 A=app/build/outputs/apk; T="$D.test/androidx.test.runner.AndroidJUnitRunner"; mkdir -p e2e-out/shots; note() { echo "$*" | tee -a e2e-out/tests.txt; }
 now() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml; }; pic() { adb exec-out screencap -p > "e2e-out/shots/$1.png"; }
 see() { for i in $(seq 25); do X=$(now); grep -q 'resource-id="Apps"' <<<"$X" && grep -q 'Daily' <<<"$X" && ! adb shell dumpsys input_method | grep -q mInputShown=true && { note "ok: $1"; return; }; sleep 2; done; note "FAIL: $1"; code=1; pic "bad-$(tr -dc a-z <<<"$1")"; }
-for n in 3 8 9; do
+for n in 3 9 10; do
   adb install -r -g -t $A/old$n/app-debug.apk && adb install -r -t $A/old$n/app-debug-androidTest.apk || code=1
   timeout 200 adb shell am instrument -w -e class com.uruj.launcher.OldSave $T | tee -a e2e-out/tests.txt | grep -q '^OK (' || { note "FAIL: build $n couldn't be set up"; code=1; }; for i in $(seq 8); do adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity 2>&1 | grep -q Success && break; sleep 4; done; adb shell input keyevent HOME; sleep 3; pic "old$n-home"
   adb install -r -t $A/open/debug/app-open-debug.apk && adb install -r -t $A/androidTest/open/debug/app-open-debug-androidTest.apk || { note "FAIL: it doesn't install over build $n"; code=1; }
@@ -20,7 +21,7 @@ for n in 3 8 9; do
   [ "$1" -lt 29 ] && adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity
   adb shell input keyevent HOME; see "home is back by itself after the update from build $n"
   timeout 300 adb shell am instrument -w -e class com.uruj.launcher.UpdateTest $T | tee e2e-out/one.txt; cat e2e-out/one.txt >> e2e-out/tests.txt; grep -q '^OK (' e2e-out/one.txt || code=1; rm -rf e2e-out/one; adb pull /sdcard/Android/data/$D/files/shots e2e-out/one >/dev/null 2>&1; for p in e2e-out/one/*; do [ -f "$p" ] && mv "$p" "e2e-out/shots/from$n-$(basename "$p")"; done
-  [ $n != 9 ] && { adb uninstall $D; adb uninstall $D.test; } >/dev/null
+  [ $n != 10 ] && { adb uninstall $D; adb uninstall $D.test; } >/dev/null
 done
 adb shell cmd package set-home-activity $D/com.uruj.launcher.MainActivity; adb shell input keyevent HOME; sleep 2
 adb shell am start -W -n $D.test/com.uruj.launcher.Typer --es as chat >/dev/null; sleep 3; adb shell am kill $D; sleep 1; adb shell "ps -A | grep -c '$D\$'" | grep -q '^0' && note "it was stopped while away" || note "it was still running while away"; adb shell input keyevent HOME; see "home after Android stopped the launcher, from a chat"; pic after-stop
@@ -31,7 +32,7 @@ fi
 if [ "$2" != release ]; then
 adb install -r -g app/build/outputs/apk/open/debug/app-open-debug.apk && adb install -r app/build/outputs/apk/androidTest/open/debug/app-open-debug-androidTest.apk
 adb shell appops set $D GET_USAGE_STATS allow; adb shell appwidget grantbind --package $D --user 0
-case "$2" in day*) C=DayTest; N=3;; tidy*) C=TidyTest; N=3;; nine*) C=NineTest; N=2;; ten0) C="TenTest#a_fuse"; N=1;; ten1) C="TenTest#b_loose,com.uruj.launcher.TenTest#c_rewind"; N=1;; open*) C=OpenTest; N=1;; edge*) C=EdgeTest; N=3; for q in READ_CALENDAR ACCESS_COARSE_LOCATION; do adb shell pm revoke $D android.permission.$q; done;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#aa_longScreenshots,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
+case "$2" in day*) C=DayTest; N=3;; tidy*) C=TidyTest; N=3;; nine*) C=NineTest; N=2;; ten0) C="TenTest#a_fuse"; N=1;; ten1) C="TenTest#b_loose,com.uruj.launcher.TenTest#c_rewind"; N=1;; eleven0) C="ElevenTest#a_secondsStay"; N=1;; eleven1) C="ElevenTest#b_lock"; N=1;; eleven2) C="ElevenTest#c_edgePanel,com.uruj.launcher.ElevenTest#d_theCard"; N=1;; eleven3) C="ElevenTest#e_everythingOpensSomething"; N=1;; open*) C=OpenTest; N=1;; edge*) C=EdgeTest; N=3; for q in READ_CALENDAR ACCESS_COARSE_LOCATION; do adb shell pm revoke $D android.permission.$q; done;; rush0) C="RushTest#a_fingerOutlivesHome,com.uruj.launcher.RushTest#aa_longScreenshots,com.uruj.launcher.RushTest#b_sheets"; N=1;; rush1) C="RushTest#c_rushOne,com.uruj.launcher.RushTest#e_overAnApp"; N=1;; rush2) C="RushTest#d_rushTwo,com.uruj.launcher.RushTest#f_everyTap"; N=1;; *) C=TourTest; N=5;; esac
 # a phone that has just started is busy with itself, and Android 16's sometimes stops as a whole then: wait until it is calm
 S=$(( ${2//[a-z]/} % N )); for i in $(seq 37); do [ "$(adb shell cat /proc/loadavg | cut -d. -f1)" -lt 4 ] && break; sleep 5; done; echo "calm after $((i * 5 - 5)) s: $(adb shell cat /proc/loadavg)"
 ask() { timeout 840 adb shell am instrument -w -e class com.uruj.launcher.$C -e numShards $N -e shardIndex $S $D.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-out/tests.txt; }

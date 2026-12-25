@@ -46,7 +46,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     /** An app was dropped on the place of another one, or on a free spot of the grid. */
     var onMove: (String, String, Int) -> Unit = { _, _, _ -> }; var onPlace: (String, Cell) -> Unit = { _, _ -> }; var onGroup: (String, String, Fuse.Offer) -> Unit = { _, _, _ -> }
     /** What would come out if one app were dropped on another. */
-    var offers: (String, String) -> List<Fuse.Offer> = { _, _ -> emptyList() }; var onDragStart: () -> Unit = {}
+    var offers: (String, String) -> List<Fuse.Offer> = { _, _ -> emptyList() }; var onDragStart: () -> Unit = {}; /** Someone tried to move or resize a piece while home is locked. */ var onLocked: (String) -> Unit = {}
     /** An app was dropped at the top, to take it off home. */
     var onRemove: (String) -> Unit = {}
     private val d = resources.displayMetrics.density; private val painter = HomePainter(Pen(type)); private var snap: Snap? = null; private var t = 1f; private var run: ValueAnimator? = null
@@ -84,8 +84,8 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     private val seconds get() = snap?.q?.seconds == true && snap?.trims?.get("clock")?.off != true
     private val ticker = Runnable { ticking = false; beat() }; private var ticking = false; private var seen = false
     private fun beat() { val on = seconds && isAttachedToWindow && windowVisibility == VISIBLE && isShown && deep < GONE && seen; if (!on) { removeCallbacks(ticker); ticking = false; return }
-        val saver = (context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isPowerSaveMode; val now = System.currentTimeMillis(); val s = if (saver || snap?.now?.past == true) null else ((now / 1000) % 60).toInt(); if (painter.second != s) { painter.second = s; invalidate() }
-        if (!ticking) { ticking = true; postDelayed(ticker, if (saver) 30_000 else 1000 - now % 1000 + 4) } }
+        val now = System.currentTimeMillis(); val s = if (snap?.now?.past == true) null else ((now / 1000) % 60).toInt(); if (painter.second != s) { painter.second = s; invalidate() }
+        if (!ticking) { ticking = true; postDelayed(ticker, 1000 - now % 1000 + 4) } }
     /** Whether home is in front, so that nothing moves for nobody. */
     fun seen(on: Boolean) { if (seen != on) { seen = on; beat(); fall() } }
 
@@ -178,7 +178,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         if (grid) { ep.color = (0x66 shl 24) or (q.ink and 0xffffff); ep.style = Paint.Style.STROKE; ep.pathEffect = null; ep.strokeWidth = 1.6f * d; val r = 5 * d; for (x in open()) { val b = cellBox(x); c.drawLine(b.centerX() - r, b.centerY(), b.centerX() + r, b.centerY(), ep); c.drawLine(b.centerX(), b.centerY() - r, b.centerX(), b.centerY() + r, ep) } }
         for (h in hits()) { val id = idOf(h); val on = id == picked; val app = h is Hit.AppHit; ep.color = col; ep.style = Paint.Style.STROKE; ep.strokeWidth = (if (on) 3f else 1.3f) * d; ep.pathEffect = if (on) null else dash; val o = (if (grid) -1f else if (app) 2f else 5f) * d; val r = RectF(h.box).apply { inset(-o, -o); intersect(2f, 2f, width() + left, this@HomeView.height - 2f) }; c.drawRoundRect(r, 8 * d, 8 * d, ep); if (!on) { ep.style = Paint.Style.FILL; ep.pathEffect = null; c.drawCircle(r.right - 2 * d, r.top + 2 * d, (if (app) 4f else 6f) * d, ep) } }
         // the picked piece has grips on its right and lower edge, and one in the corner for both
-        val h = hits().find { idOf(it) == picked && sizable(it) } ?: return; val z = 1 / zoom; val l = min(34 * d * z, min(h.box.width(), h.box.height()) * .5f); val w = 6 * d * z; fun grip(x: Float, y: Float, a: Float, b: Float) { ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; val e = 2 * d * z; c.drawRoundRect(x - a / 2 - e, y - b / 2 - e, x + a / 2 + e, y + b / 2 + e, w, w, ep); ep.color = col; c.drawRoundRect(x - a / 2, y - b / 2, x + a / 2, y + b / 2, w, w, ep) }
+        val h = hits().find { idOf(it) == picked && sizable(it) && snap?.lock != true } ?: return; val z = 1 / zoom; val l = min(34 * d * z, min(h.box.width(), h.box.height()) * .5f); val w = 6 * d * z; fun grip(x: Float, y: Float, a: Float, b: Float) { ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; val e = 2 * d * z; c.drawRoundRect(x - a / 2 - e, y - b / 2 - e, x + a / 2 + e, y + b / 2 + e, w, w, ep); ep.color = col; c.drawRoundRect(x - a / 2, y - b / 2, x + a / 2, y + b / 2, w, w, ep) }
         val r = h.box; if (sizable(h)) { grip(r.right, r.centerY(), w, l); grip(r.centerX(), r.bottom, l, w) }; ep.pathEffect = null; ep.style = Paint.Style.FILL; ep.color = (0xff shl 24) or q.bg; c.drawCircle(r.right, r.bottom, 9 * d * z, ep); ep.color = col; c.drawCircle(r.right, r.bottom, 7 * d * z, ep)
     }
     /** The middle of the clock on the real screen, also while home is drawn smaller. */
@@ -205,7 +205,9 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     var onNudge: (String, Nudge) -> Unit = { _, _ -> }
     private var trial: Map<String, Nudge> = emptyMap(); private var moving: String? = null; private var movingFrom = Nudge(0, 0)
     private fun nudgeKey(id: String) = "${snap?.q?.layout}/$id"
-    private fun startMoving(h: Hit?): Boolean { if (h == null || h is Hit.Empty || (h is Hit.BoardHit && !grid)) return false; val id = idOf(h); moving = id; movingFrom = snap?.nudges?.get(nudgeKey(id)) ?: Nudge(0, 0); picked = id; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); parent?.requestDisallowInterceptTouchEvent(true); return true }
+    /** This touch wanted to move something on a locked home, so it does nothing more. */
+    private var refused = false
+    private fun startMoving(h: Hit?): Boolean { if (h == null || h is Hit.Empty || (h is Hit.BoardHit && !grid)) return false; val id = idOf(h); if (snap?.lock == true) { refused = true; onLocked(id); return true }; moving = id; movingFrom = snap?.nudges?.get(nudgeKey(id)) ?: Nudge(0, 0); picked = id; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); parent?.requestDisallowInterceptTouchEvent(true); return true }
     private fun moveTo(dx: Float, dy: Float) { val id = moving ?: return; val s = snap ?: return
         if (grid) { val c = s.cells[id] ?: return; val b = cellBox(c); val (w, h) = room(); float = RectF(b).apply { offset(dx, dy) }; painter.held = id; val n = Grid.at(((b.left + dx) / d).toDouble(), ((b.top + dy) / d).toDouble(), w, h, topPad.toDouble(), botPad.toDouble(), s.q.cols, s.q.rows, c.w, c.h); if (n == (trialCells ?: s.cells)[id]) return follow(); trialCells = Grid.put(s.cells, id, n, s.q.cols, s.q.rows) ?: trialCells; performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); submit(s, true); return }
         trial = mapOf(nudgeKey(id) to Nudge(movingFrom.x + (dx * 1000 / width).roundToInt(), movingFrom.y + (dy * 1000 / height).roundToInt())); submit(s, false) }
@@ -243,7 +245,7 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
     /** Whether an app is a tile with room for its news. */
     fun roomy(id: String): Boolean = slotOf(id)?.let { it.tile && Grow.level(it.w, it.h) > 0 } == true
     fun sizable(h: Hit) = h !is Hit.Empty && (grid || (h !is Hit.BoardHit && (h !is Hit.AppHit || slotOf(h.key).let { it?.plate != null && !it.band && painter.frame?.items?.find { i -> i.key == h.key }?.gap != true })))
-    private fun startSizing(x: Float, y: Float): Boolean { val h = hits().find { idOf(it) == picked && sizable(it) } ?: return false; val r = h.box; val near = 24 * d / zoom; if (x < r.left - near || y < r.top - near || x > r.right + near || y > r.bottom + near) return false; val right = abs(x - r.right) < near; val low = abs(y - r.bottom) < near; val one = uniform(h)
+    private fun startSizing(x: Float, y: Float): Boolean { if (snap?.lock == true) return false; val h = hits().find { idOf(it) == picked && sizable(it) } ?: return false; val r = h.box; val near = 24 * d / zoom; if (x < r.left - near || y < r.top - near || x > r.right + near || y > r.bottom + near) return false; val right = abs(x - r.right) < near; val low = abs(y - r.bottom) < near; val one = uniform(h)
         // over a neighbour only its nearest rim belongs to the grip
         val other = down?.takeIf { it !is Hit.Empty && idOf(it) != picked }; if (other != null && max(x - r.right, y - r.bottom) > near * .4f) return false
         // a small piece still has a middle to take hold of for moving
@@ -272,10 +274,10 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
         // a page opened under the finger: whatever it was doing here ends
         if (!live) { if (e.actionMasked != MotionEvent.ACTION_DOWN) cancelled(); return false }; if (e.actionMasked == MotionEvent.ACTION_DOWN) track.clear(); track.addMovement(e)
         when (e.actionMasked) {
-            MotionEvent.ACTION_DOWN -> { if (tumble.loose != null || tumble.shakes) tumble.near(); x0 = e.x; y0 = e.y; moved = false; held = false; swiped = false; down = find(e.x, e.y); if (editing && startSizing(e.x, e.y)) return true; postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong()) }
+            MotionEvent.ACTION_DOWN -> { if (tumble.loose != null || tumble.shakes) tumble.near(); x0 = e.x; y0 = e.y; moved = false; held = false; swiped = false; refused = false; down = find(e.x, e.y); if (editing && startSizing(e.x, e.y)) return true; postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong()) }
             MotionEvent.ACTION_POINTER_DOWN -> { unhold(); moved = true }
             MotionEvent.ACTION_MOVE -> {
-                val dx = e.x - x0; val dy = e.y - y0; val g = dragging
+                val dx = e.x - x0; val dy = e.y - y0; val g = dragging; if (refused) return true
                 if (sizing != null) { if (moved || hypot(dx, dy) > slop / 2) { moved = true; sizeTo(dx, dy) }; return true }
                 if (moving != null) { moveTo(dx, dy); return true }
                 grabbed?.let { tumble.pull(it, holdX + dx / d, holdY + dy / d); return true }
@@ -284,7 +286,8 @@ class HomeView(ctx: Context, type: Type) : View(ctx) {
                 if (hypot(dx, dy) > slop) {
                     val first = !moved; moved = true; unhold(); val h = down; if (editing && first && e.pointerCount == 1 && startMoving(h)) return true
                     val b = if (held && h is Hit.AppHit) tumble.body(h.key) else null; if (b != null) { grabbed = b; holdX = b.x; holdY = b.y; tumble.grab(b); onDragStart(); parent?.requestDisallowInterceptTouchEvent(true) }
-                    else if (held && h is Hit.AppHit && tumble.loose == null && !h.key.startsWith(HomeState.GAP) && snap?.lock != true) { dragging = h; painter.lift = h.key; onDragStart(); parent?.requestDisallowInterceptTouchEvent(true); invalidate() }
+                    else if (held && h is Hit.AppHit && tumble.loose == null && !h.key.startsWith(HomeState.GAP) && snap?.lock == true) { refused = true; onLocked(h.key) }
+                    else if (held && h is Hit.AppHit && tumble.loose == null && !h.key.startsWith(HomeState.GAP)) { dragging = h; painter.lift = h.key; onDragStart(); parent?.requestDisallowInterceptTouchEvent(true); invalidate() }
                     else if (!held && !swiped && !editing && e.pointerCount == 1) { swiped = true; swipes?.start(way(dx, dy)) }
                 }
             }

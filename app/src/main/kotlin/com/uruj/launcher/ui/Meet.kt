@@ -9,8 +9,8 @@ object Meet { class Word(val title: String, val text: String)
         "board" to Word("Your widgets page", "Add widgets from any app, or ours that wear your look. Hold one to move or resize it, or to put it on home."),
         "dials" to Word("Three dials change everything", "Turn them, or press Shuffle. Then tap any piece of home to change only that. Undo is always there."),
         "shade" to Word("This is your own shade", "Swipe a card aside to clear it. Hold a switch to open its page. Android's own shade is one press away at the bottom."),
-        "edge" to Word("There is a panel at the edge", "Pull the thin line inwards, slide to an app and let go. Hold the panel to choose what is in it."),
+        "edge" to Word("There is a panel at the edge", "Pull the thin line inwards and tap what you want. Hold the panel to choose what is in it."),
     )
     /** Once, on home, for someone whose launcher was updated to this. */
-    const val NEWS = "news10"; val news = Word("Two apps can become one", "Hold an app over another and see what they make, like a sleep timer or a direct line to someone. Let go quickly for a folder. Loose pieces and turning back the day are in Explore.")
+    const val NEWS = "news11"; val news = Word("Home can be locked now", "Hold an empty spot and press the lock, and nothing on home moves by accident. The camera ring opens what waits for you, and the edge panel stays open until you tap.")
     const val GUIDE = "guide" }

@@ -21,7 +21,7 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
     override fun hashCode() = key.hashCode()
 }
 
-/** Knows which apps have a notification waiting, for the badges. What notifications say is only looked at while the launcher's own shade, Peek or news on large apps is switched on, and is never kept. */
+/** Knows which apps have a notification waiting, for the badges. What notifications say is only looked at while the launcher's own shade, Peek or news on large apps is switched on, or for the ring's card when that is asked for, and is never kept. */
 class Alerts : NotificationListenerService() {
     override fun onListenerConnected() { me = this; read(); catchUp() }
     /** After a pause, or when Rewind is switched on: what waits now is written down, and what went meanwhile is closed. */
@@ -38,6 +38,10 @@ class Alerts : NotificationListenerService() {
         live.value = all.filter { it.isClearable && !it.sums }.groupBy { it.packageName }.mapValues { (_, l) -> l.sumOf { it.notification.number.coerceIn(1, 999) } }
         notes.value = if (!words) emptyList() else runCatching { all.filter { s -> s.packageName != packageName && (!s.sums || all.none { it !== s && it.groupKey == s.groupKey }) && !quiet(s.key) }.map { note(it) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() }.sortedWith(compareBy({ it.stays }, { -it.at })) }.getOrDefault(emptyList())
     }
+    /** One app with something waiting: how much, and the newest of it. */
+    class Wait(val pkg: String, val user: android.os.UserHandle, val n: Int, val key: String, val open: PendingIntent?, val stays: Boolean, val title: String, val text: String)
+    private fun waiting(say: Boolean): List<Wait> { val all = activeNotifications?.filterNotNull() ?: return emptyList(); return all.filter { s -> s.isClearable && s.packageName != packageName && !s.plays && (!s.sums || all.none { it !== s && it.groupKey == s.groupKey && !it.sums }) && !quiet(s.key) }.groupBy { it.packageName to it.user }.map { (_, l) -> val s = l.maxByOrNull { it.postTime }!!; val t = if (say) note(s) else null
+        s.postTime to Wait(s.packageName, s.user, l.sumOf { it.notification.number.coerceIn(1, 999) }, s.key, s.notification.contentIntent, s.notification.flags and Notification.FLAG_AUTO_CANCEL == 0, t?.title ?: "", t?.text?.substringAfterLast('\n') ?: "") }.sortedByDescending { it.first }.map { it.second } }
     private val StatusBarNotification.sums get() = notification.flags and Notification.FLAG_GROUP_SUMMARY != 0
     /** Android keeps these out of sight too. */
     private fun quiet(key: String): Boolean = runCatching { val r = Ranking(); currentRanking.getRanking(key, r) && (r.importance <= 1 || (Build.VERSION.SDK_INT >= 28 && r.isSuspended)) }.getOrDefault(false)
@@ -64,6 +68,10 @@ class Alerts : NotificationListenerService() {
         fun dismiss(key: String) { runCatching { me?.cancelNotification(key) } }
         /** What the notification of the player [pkg] opens, and whose app it is. */
         fun player(pkg: String): Pair<PendingIntent?, android.os.UserHandle> = runCatching { me?.activeNotifications?.firstOrNull { it.packageName == pkg && it.notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true } }.getOrNull().let { it?.notification?.contentIntent to (it?.user ?: android.os.Process.myUserHandle()) }
+        /** Which apps have something waiting, the newest first, asked for while the ring's card is open. What they say is only looked at with [say], and never kept. */
+        fun waiting(say: Boolean): List<Wait> = runCatching { me?.waiting(say) }.getOrNull() ?: emptyList()
+        /** What the notification of a running call opens. */
+        fun call(): PendingIntent? = runCatching { me?.activeNotifications?.firstOrNull { it.notification.category == Notification.CATEGORY_CALL }?.notification?.contentIntent }.getOrNull()
         fun clear() { runCatching { me?.cancelAllNotifications() } }
         /** Answers from the shade, the way Android's own does. */
         fun reply(c: Context, a: Note.Act, words: String): Boolean = runCatching { val r = a.reply!!; val i = Intent(); RemoteInput.addResultsToIntent(arrayOf(r), i, Bundle().apply { putCharSequence(r.resultKey, words) }); a.run.send(c, 0, i); true }.getOrDefault(false)

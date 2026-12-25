@@ -104,13 +104,14 @@ data class Prefs(
     val soon: Boolean = true,
     /** Holding an app shows what its notifications say. Off until someone asks for it. */
     val peek: Boolean = false,
+    /** Nothing on home moves, grows, comes or goes until it is unlocked. */
     val lockHome: Boolean = false,
     val drawerIcons: Boolean = true,
     val wallDim: Int = 0,
     /** Drawn over other apps: a panel at the edge, and a ring round the front camera. Heights and sizes are 0 to 100. */
     val edge: Boolean = false, val edgeLeft: Boolean = false, val edgeAt: Int = 40,
     /** What the edge panel holds: app keys and "tool:" names. Null is the first six apps on home and three tools. How strong the line shows is 0 to 100. */
-    val edgeItems: List<String>? = null, val edgeLine: Int = 60,
+    val edgeItems: List<String>? = null, val edgeLine: Int = 60, /** Pulling the panel out, sliding to an app and letting go opens it. Otherwise the panel stays open until something is pressed. */ val edgeSlide: Boolean = false,
     val ring: Boolean = false, val ringSize: Int = 20, val ringDown: Int = 50,
     /** The ring's kind (0 goes with the look), its colour (0 accent, 1 second colour, 2 white, 3 both), whether it shows the battery, and whether it hides until something happens. */
     val ringKind: Int = 0, val ringTint: Int = 0, val ringBattery: Boolean = false, val ringRests: Boolean = false,
@@ -122,6 +123,8 @@ data class Prefs(
     val lights: Boolean = false, val lightKind: Int = 0, val lightWhere: Int = 0, val lightTint: Int = 0, val lightColor: Int? = null, val lightWide: Int = 50, val lightMove: Int = 0, val lightNotes: Boolean = true, val lightCalls: Boolean = true, val lightPower: Boolean = true,
     /** Wake a dark, locked screen for a moment to show them. Only the lights, never what a notification says. */
     val lightLocked: Boolean = false,
+    /** The ring's card says what waiting notifications say. Off until someone asks for it. */
+    val ringWords: Boolean = false,
     /** Features that have introduced themselves already. */
     val met: Set<String> = emptySet(),
     /** Waiting notifications on icons: 0 nothing, 1 a dot, 2 how many. */
@@ -140,7 +143,7 @@ data class Prefs(
     val rewind: Boolean = false, val rewindOut: Set<String> = emptySet(),
 ) {
     /** These settings, with how things look and what they hold taken from [o]. For undo. */
-    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim, gaps = o.gaps, grow = o.grow, loose = o.loose)
+    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, edgeSlide = o.edgeSlide, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim, gaps = o.gaps, grow = o.grow, loose = o.loose)
     /** What is in the edge panel. With [extras], the tools that need the accessibility service are there from the start. */
     fun edge(home: List<String>, extras: Boolean = false) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) && !it.startsWith(HomeState.GAP) }.take(6) + if (extras) listOf("tool:shot", "tool:quick", "tool:lock") else listOf("tool:quick", "tool:torch", "tool:sound"))
     companion object { const val BOX = 0; const val EMPTY = 1; const val CLOSE = 2; const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }
@@ -185,10 +188,29 @@ data class HomeState(
     /** Home as it is while the scene [id] is on. */
     fun seen(id: String?): HomeState { val c = scenes.find { it.id == id } ?: return this; return copy(look = c.look, home = c.home ?: home, grids = if (c.home == null) grids else grids.filterKeys { it.startsWith("$id:") }.mapKeys { it.key.substringAfter(':') }) }
     /** A change made while the scene [id] is on. Its look, and its own apps if it has any, change in the scene; the everyday home stays as it was. */
-    fun edit(id: String?, f: (HomeState) -> HomeState): HomeState {
+    fun edit(id: String?, f: (HomeState) -> HomeState): HomeState { val n = edited(id, f); val now = n.seen(id).look.pins["seconds"]
+        // seconds are about the person and not about one look: switched on or off anywhere, they are so everywhere
+        return if (now == seen(id).look.pins["seconds"]) n else n.copy(look = n.look.pin("seconds", now), scenes = n.scenes.map { it.copy(look = it.look.pin("seconds", now)) }) }
+    private fun edited(id: String?, f: (HomeState) -> HomeState): HomeState {
         val c = scenes.find { it.id == id } ?: return f(this); val a = f(seen(id))
         return a.copy(look = look, home = if (c.home == null) a.home else home, scenes = a.scenes.map { if (it.id == id) it.copy(look = a.look, home = if (c.home == null) null else a.home) else it }, grids = if (c.home == null) a.grids else grids.filterKeys { !it.startsWith("$id:") } + a.grids.mapKeys { "$id:${it.key}" }).tidy()
     }
+
+    /** Puts another look on: from a card, a code or a finished set. Seconds that are on stay on. */
+    fun dress(k: Look) = copy(look = if (look.pins["seconds"] == 1 && "seconds" !in k.pins) k.pin("seconds", 1) else k)
+
+    // ---- the lock ----
+    /** Where everything is and how large: all that the lock keeps. */
+    private fun places(): List<Any?> { val q = Engine.derive(look); val grid = Grid.on(look); val own = "${q.layout}/"
+        return listOf(q.layout, q.dateAt, if (grid) Triple(q.cols, q.rows, q.dock) else null, home, folders.mapValues { it.value.apps }, trims.filterValues { it.off }.keys, board.filter { it.at != BoardItem.PAGE }, if (grid) cells else nudges.filterKeys { it.startsWith(own) } to stretch.filterKeys { it.startsWith(own) }) }
+    /** Whether anything is moved, resized, added or taken away between this home and [o]. */
+    fun moves(o: HomeState) = places() != o.places()
+    /**
+     * A change while home is locked: what comes of it, or null when it would move things, which is then asked first.
+     * Another look, a dial or a shuffle still works. It comes without its own arrangement.
+     */
+    fun locked(id: String?, f: (HomeState) -> HomeState): HomeState? { val was = seen(id); val a = edit(id, f).seated(); if (!was.moves(a.seen(id))) return a; if (a.seen(id).look.loose() == was.look.loose()) return null
+        return edit(id) { f(it).let { n -> n.copy(look = n.look.placed(was.look)) } }.seated().takeIf { !was.moves(it.seen(id)) } }
 
     // ---- the tidy grid ----
     private val gridKey get() = Grid.size(look).let { "${it.first}x${it.second}" }
@@ -296,4 +318,9 @@ object ReadyLooks {
     val DECK = ALL.take(8)
 }
 
+private val PLACES = listOf("cols", "rows", "dock", "date")
+/** This look with the arrangement of [o]. */
+internal fun Look.placed(o: Look) = PLACES.fold(pin("layout", Engine.derive(o).layout)) { k, p -> k.pin(p, o.pins[p]) }
+/** This look without anything about where things are. */
+private fun Look.loose() = PLACES.fold(pin("layout", null)) { k, p -> k.pin(p, null) }
 internal fun Look.safe() = Look(d.coerceIn(0, 127), e.coerceIn(0, 127), s.coerceIn(0, 127), seed and 65535, pins.filter { (k, v) -> k in ShareCode.PINS && v in 0..63 })

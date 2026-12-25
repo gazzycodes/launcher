@@ -79,8 +79,8 @@ class Live(val pen: Pen, val now: Now, val data: Readings, val trims: Map<String
     fun q(q: com.uruj.launcher.core.Derived, id: Int) = com.uruj.launcher.core.Engine.trim(q, trims[com.uruj.launcher.core.Grid.board(id)])
 }
 /** The time for a clock with seconds, once a second while it is on screen. Null for everything else, which then never draws again by itself. */
-@Composable private fun second(kind: String): Int? { val s = LocalSkin.current; if (!s.q.seconds || !kind.startsWith("clock")) return null; val saver = androidx.compose.ui.platform.LocalView.current.context.getSystemService(android.os.PowerManager::class.java); val owner = androidx.compose.ui.platform.LocalView.current
-    val v by produceState<Int?>(null) { while (true) { val now = System.currentTimeMillis(); val on = saver?.isPowerSaveMode != true; if (owner.isShown && owner.hasWindowFocus()) value = if (on) ((now / 1000) % 60).toInt() else null; kotlinx.coroutines.delay(if (on) 1000 - now % 1000 + 4 else 30_000) } }; return v }
+@Composable private fun second(kind: String): Int? { val s = LocalSkin.current; if (!s.q.seconds || !kind.startsWith("clock")) return null; val owner = androidx.compose.ui.platform.LocalView.current
+    val v by produceState<Int?>(null) { while (true) { val now = System.currentTimeMillis(); if (owner.isShown && owner.hasWindowFocus()) value = ((now / 1000) % 60).toInt(); kotlinx.coroutines.delay(1000 - now % 1000 + 4) } }; return v }
 /** What the widgets of one place can do. [sel] is the one being arranged, or null while they are simply in use. */
 class BoardActions(val change: ((List<BoardItem>) -> List<BoardItem>) -> Unit, val select: (Int?) -> Unit, val tap: (String) -> Unit, val tick: () -> Unit)
 
@@ -171,13 +171,18 @@ class NewsAsk(val on: Boolean, val first: Boolean, val set: (Boolean) -> Unit, v
     Column(modifier.fillMaxWidth().padding(12.dp, 8.dp).clip(s.card).background(s.tray).border(s.stroke.coerceAtLeast(1f).dp, s.soft2, s.card).padding(16.dp).testTag("news ask"), Arrangement.spacedBy(10.dp)) { Text("Large enough to talk", size = 18.sp, face = s.display); Text("It can show its latest message, song or event right here. The words stay in memory only.", size = 15.sp, color = s.dim)
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { Pill("Show it", { news.answer(true) }, main = true); Pill("Just the icon", { news.answer(false) }) } } }
 /** What someone can do with the piece they picked, in the room where the buttons of home usually are, so that nothing of home is covered. */
-@Composable fun ArrangeBar(id: String?, can: Boolean, news: NewsAsk?, undo: () -> Unit, remove: () -> Unit, more: () -> Unit, widget: () -> Unit, done: () -> Unit) { val s = LocalSkin.current
+/** Someone wants to move something on a locked home. It says why nothing happened, and goes on with what they wanted. */
+@Composable fun LockAsk(m: Modifier, unlock: () -> Unit, once: () -> Unit, close: () -> Unit) { val s = LocalSkin.current
+    Column(m.fillMaxWidth().padding(16.dp).clip(s.card).background(s.tray).border(1.5.dp, s.pop, s.card).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) {}.testTag("lock ask").padding(16.dp, 12.dp), Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { Glyph(Glyphs.LOCK, 24.dp, s.say); Text("Home is locked", Modifier.weight(1f), 20.sp, face = s.display); Round(Glyphs.CLOSE, "Keep it locked", close) }
+        Text("So nothing on it moves by accident.", size = 16.sp, color = s.dim); Row(Modifier.padding(top = 4.dp), Arrangement.spacedBy(8.dp)) { Pill("Unlock", unlock, main = true); Pill("Just this once", once) } } }
+@Composable fun ArrangeBar(id: String?, can: Boolean, news: NewsAsk?, lock: () -> Unit, undo: () -> Unit, remove: () -> Unit, more: () -> Unit, widget: () -> Unit, done: () -> Unit) { val s = LocalSkin.current
     Column(Modifier.fillMaxWidth()) {
         var tip by remember { mutableStateOf(true) }; LaunchedEffect(Unit) { kotlinx.coroutines.delay(4000); tip = false }
         androidx.compose.animation.AnimatedVisibility(tip && id == null, Modifier.align(Alignment.CenterHorizontally)) { Text("Tap a piece and pull its edge, or drag it", Modifier.padding(8.dp).clip(s.button).background(s.tray).padding(14.dp, 7.dp), 14.sp, s.dim) }
         Row(Modifier.fillMaxWidth().background(s.tray, s.sheetTop).navigationBarsPadding().padding(16.dp, 6.dp).testTag("arrange bar"), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             Round(Glyphs.UNDO, "Undo", undo, can)
-            if (id == null) Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Widget", widget, glyph = Glyphs.PLUS, tag = "Add a widget"); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") } else Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Remove", remove, glyph = Glyphs.CLOSE); if (news != null && !news.first) Pill("News", { news.set(!news.on) }, on = news.on, glyph = Glyphs.BELL, tag = "News on it"); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") }
+            if (id == null) Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Widget", widget, glyph = Glyphs.PLUS, tag = "Add a widget"); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it"); Round(Glyphs.LOCK, "Lock home", lock) } else Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { Pill("Remove", remove, glyph = Glyphs.CLOSE); if (news != null && !news.first) Pill("News", { news.set(!news.on) }, on = news.on, glyph = Glyphs.BELL, tag = "News on it"); Pill("Style", more, glyph = Glyphs.STYLE, tag = "Style it") }
             Pill("Done", done, main = true)
         }
     }

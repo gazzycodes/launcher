@@ -53,8 +53,21 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     private fun letGo() { hand.value = null; keep.edit().clear().apply() }
     private fun settle(s: HomeState) { val a = if (moment.value == null) worn.value else auto(s); val h = hand.value; if (h != null && moment.value != null && h.auto != a) letGo(); val f = focus.value
         val id = if (f != null) f.ifEmpty { null } else if (hand.value != null) hand.value!!.id else a; worn.value = id?.takeIf { i -> s.scenes.any { it.id == i } } }
-    /** A change to how home looks now, whichever scene is on. */
-    fun change(tag: String? = null, f: (HomeState) -> HomeState) { val id = worn.value; store.change(tag) { it.edit(id, f) } }
+    /** A change to how home looks now, whichever scene is on. While home is locked, one that moves things waits in [held], and the answer is false. */
+    fun change(tag: String? = null, f: (HomeState) -> HomeState): Boolean { val id = worn.value; if (!locked) { store.change(tag) { it.edit(id, f) }; return true }
+        val n = store.state.value.locked(id, f); if (n == null) { held.value = { change(tag, f) }; return false }; store.change(tag) { n }; return true }
+
+    // ---- the lock on home ----
+    /** What someone wanted to do while home is locked. It waits until they unlock it, or say that it may happen this once. */
+    val held = MutableStateFlow<(() -> Unit)?>(null)
+    /** Unlocked for one go. It ends when home is back. */
+    val once = MutableStateFlow(false)
+    val locked get() = store.state.value.prefs.lockHome && !once.value
+    /** Whether something that moves things may go ahead now. If not, [again] waits for the answer. */
+    fun may(again: () -> Unit): Boolean { if (locked) held.value = again; return !locked }
+    /** Does [f] with the lock out of the way, for the last step of something that was allowed before. */
+    fun free(f: () -> Unit) { val was = once.value; once.value = true; f(); once.value = was }
+    fun fix(on: Boolean) { once.value = false; held.value = null; store.update { it.copy(prefs = it.prefs.copy(lockHome = on)) } }
     val seen: HomeState get() = store.state.value.seen(worn.value)
 
     val home: Flow<List<String>> get() = store.state.map { it.home }.distinctUntilChanged()
@@ -139,9 +152,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     val picks = MutableStateFlow<Map<String, String>>(ctx.getSharedPreferences("picks", 0).all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap())
     fun choose(place: String, what: String?) { picks.value = if (what == null) picks.value - place else picks.value + (place to what); ctx.getSharedPreferences("picks", 0).edit().apply { if (what == null) remove(place) else putString(place, what) }.apply() }
 
-    fun now(s: HomeState = store.state.value): Now { val then = past.value; val c = Calendar.getInstance().apply { then?.let { timeInMillis = it.at } }; return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString(), if (saving() || then != null) null else c.get(Calendar.SECOND), then != null) }
-    /** In battery saver the clock leaves its seconds out. */
-    fun saving() = ctx.service(android.os.PowerManager::class.java).isPowerSaveMode
+    fun now(s: HomeState = store.state.value): Now { val then = past.value; val c = Calendar.getInstance().apply { then?.let { timeInMillis = it.at } }; return Now(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), s.prefs.clock24 ?: DateFormat.is24HourFormat(ctx), DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (Engine.derive(look()).d > .6) "EEEEdMMM" else "EEEEdMMMM"), c).toString(), if (then != null) null else c.get(Calendar.SECOND), then != null) }
     fun seeShizuku() { shizuku.value = if (power.shell === ShizukuShell) ShizukuShell.state(ctx) else ShizukuShell.State.READY }
 
     /** With [places], for home itself, places without an app are in the list as well, so nothing else moves up while an app is away. */
@@ -162,7 +173,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     private fun badge(s: HomeState, n: Int) = if (n <= 0 || s.prefs.badges == 0) null else if (s.prefs.badges == 1) "" else if (n > 99) "99+" else n.toString()
     fun readings(items: List<Item>): Readings = Readings(quick.value + slow.value + (net.value?.let { mapOf("net" to it) } ?: emptyMap()), usage.value?.hours, items.filter { (it.used ?: 0f) > 0 }.map { Readings.AppUse(it.used!!, it.alerts, it.key) }, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
 
-    fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s, places = true); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome, s.nudges, s.stretch, s.trims, s.cells, s.prefs.gaps != Prefs.EMPTY) }
+    fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s, places = true); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome && !once.value, s.nudges, s.stretch, s.trims, s.cells, s.prefs.gaps != Prefs.EMPTY) }
     /** A new picture of home whenever anything it shows has changed. The flag says whether to animate: looks fly, readings just update. */
-    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo) { s, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans, Sleep.until, past) { _, _, _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
+    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo, once) { s, _, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans, Sleep.until, past) { _, _, _, _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
 }

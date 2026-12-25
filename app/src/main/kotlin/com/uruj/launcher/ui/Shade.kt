@@ -33,6 +33,7 @@ import com.uruj.launcher.Desk
 import com.uruj.launcher.Hands
 import com.uruj.launcher.Player
 import com.uruj.launcher.Playing
+import com.uruj.launcher.visit
 import com.uruj.launcher.data.Alerts
 import com.uruj.launcher.data.Note
 import com.uruj.launcher.data.Quick
@@ -56,7 +57,7 @@ private fun ago(at: Long): String { val m = (System.currentTimeMillis() - at) / 
     LaunchedEffect(turn) { vol = quick.volume; light = quick.light }
     val cells = remember(notes.map { it.pkg }.toSet(), apps, art, s.q) { val by = apps?.filter { it.main }?.associateBy { it.pkg } ?: emptyMap(); val all = desk.items(desk.seen, notes.mapNotNull { by[it.pkg]?.key }.distinct()).associateBy { it.key }; notes.map { it.pkg }.distinct().associateWith { p -> by[p]?.let { all[it.key] }?.let { Item(it.key, it.name, it.art, null) } } }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag("shade")) {
-        Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("${now.hh}:${now.mm}", size = 40.sp * s.headSize, face = s.display, lines = 1); Text(now.date, size = 14.sp, color = s.dim, lines = 1) }; Round(Glyphs.STYLE, "Style", style); Round(Glyphs.GEAR, "Phone settings", { start(Intent(android.provider.Settings.ACTION_SETTINGS)) }); Round(Glyphs.UP, "Close", close) }
+        Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("${now.hh}:${now.mm}", Modifier.clip(s.small).clickable { if (desk.visit("alarms")) close() }.semantics { contentDescription = "Alarms"; role = Role.Button }.testTag("shade clock"), 40.sp * s.headSize, face = s.display, lines = 1); Text(now.date, Modifier.clip(s.small).clickable { if (desk.visit("date")) close() }.semantics { role = Role.Button }.testTag("shade date"), 14.sp, s.dim, lines = 1) }; Round(Glyphs.STYLE, "Style", style); Round(Glyphs.GEAR, "Phone settings", { start(Intent(android.provider.Settings.ACTION_SETTINGS)) }); Round(Glyphs.UP, "Close", close) }
         tiles.chunked(4).forEach { r -> Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp), Arrangement.spacedBy(8.dp)) { r.forEach { t -> Knob(t, Modifier.weight(1f), { quick.page(t.id).let { close(); start(it) } }) { scope.launch { val go = withContext(Dispatchers.IO) { quick.press(t) }; if (go != null) { close(); start(go) } else repeat(3) { turn++; delay(700) } } } }; repeat(4 - r.size) { Spacer(Modifier.weight(1f)) } } }
         Slide("Volume", vol, 0..100) { vol = it; quick.volume(it) }
         if (canLight) Slide("Brightness", light, 0..100) { v -> light = v; scope.launch(Dispatchers.IO) { quick.light(v) } }

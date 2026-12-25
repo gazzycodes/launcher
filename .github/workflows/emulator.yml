@@ -28,7 +28,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false } # this branch never sees the signing key, so its downloads are safe to keep
       - run: ./gradlew :app:assembleOpenDebug :app:assembleOpenDebugAndroidTest :app:assembleOpenRelease :app:assemblePlayRelease
-      - run: tools/e2e/old/build.sh # builds 3, 8 and 9, to update from
+      - run: tools/e2e/old/build.sh # builds 3, 9 and 10, to update from
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: "app/build/outputs/apk/**/*.apk", retention-days: 2, compression-level: 0 }
   run:
@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0, walk1, walk2, walk3, walk4, tidy0, tidy1, tidy2, nine0, nine1, ten0, ten1, open0, day0, day1, day2, edge0, edge1, edge2, rush0, rush1, rush2, update, release] }
+      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0, walk1, walk2, walk3, walk4, tidy0, tidy1, tidy2, nine0, nine1, ten0, ten1, eleven0, eleven1, eleven2, eleven3, open0, day0, day1, day2, edge0, edge1, edge2, rush0, rush1, rush2, update, release] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

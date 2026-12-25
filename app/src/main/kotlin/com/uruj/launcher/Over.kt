@@ -25,6 +25,7 @@ import com.uruj.launcher.draw.Ring
 import com.uruj.launcher.data.Alerts
 import com.uruj.launcher.ui.Glyphs
 import com.uruj.launcher.ui.Skin
+import com.uruj.launcher.ui.follow
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.math.*
@@ -69,7 +70,7 @@ class Over(private val s: Context, private val hands: Hands?) {
         val hole = if (on && p.ring && upright) hole(s) else null
         // the status bar lies above a plain overlay and takes every touch there, so a small spot right under the camera takes the ring's taps
         val want = on && hands == null && p.spot && (hole != null || p.shade) && !s.service(android.app.KeyguardManager::class.java).isKeyguardLocked; if (!want) { drop(spot); spot = null } else { val at = spotAt(s, hole); val lp = window(at.width(), at.height(), 0).apply { gravity = Gravity.TOP or Gravity.LEFT; x = at.left; y = at.top; title = "Ring spot" }
-            val v = spot; if (v == null) spot = Corner(s).also { c -> c.contentDescription = "Under the camera. Tap for what is playing and what is next, pull for notifications."; c.tap = { val h = hole(s); if (h != null && desk.store.state.value.prefs.ring) open(h) else shade() }; c.hold = { MainActivity.edit(s, if (desk.store.state.value.prefs.ring) "ring" else "over") }; c.moved = { e, dy, v2 -> if (desk.store.state.value.prefs.shade) reach(e, dy, v2) else if (e.actionMasked == MotionEvent.ACTION_UP && dy > 24 * d) shade() }; runCatching { wm.addView(c, lp) } } else runCatching { wm.updateViewLayout(v, lp) } }
+            val v = spot; if (v == null) spot = Corner(s).also { c -> c.contentDescription = "Under the camera. Tap for what is playing, what waits and what is next, pull for notifications."; c.tap = { val h = hole(s); if (h != null && desk.store.state.value.prefs.ring) open(h) else shade() }; c.hold = { MainActivity.edit(s, if (desk.store.state.value.prefs.ring) "ring" else "over") }; c.moved = { e, dy, v2 -> if (desk.store.state.value.prefs.shade) reach(e, dy, v2) else if (e.actionMasked == MotionEvent.ACTION_UP && dy > 24 * d) shade() }; runCatching { wm.addView(c, lp) } } else runCatching { wm.updateViewLayout(v, lp) } }
         if (hole == null) { drop(ring); ring = null } else {
             val r = hole.width() / 2f + (3 + p.ringSize * .12f) * d; val side = ((r + 14 * d) * 2).toInt(); val lp = window(side, side, if (hands != null) 0 else LP.FLAG_NOT_TOUCHABLE).apply { gravity = Gravity.TOP or Gravity.LEFT; x = (hole.centerX() - side / 2f).toInt(); y = (hole.centerY() + (p.ringDown - 50) * .12f * d - side / 2f).toInt() }
             val v = ring; if (v == null) ring = RingView(s, { open(hole) }, ::shade, hands != null) { MainActivity.edit(s, "ring") }.also { it.look(desk.derived(), p, r); runCatching { wm.addView(it, lp) } } else { v.look(desk.derived(), p, r); runCatching { wm.updateViewLayout(v, lp) } }; ring?.call(calls.now) }; listen(ring != null || (on && p.lights && p.lightPower))
@@ -96,8 +97,15 @@ class Over(private val s: Context, private val hands: Hands?) {
     /** Lets the launcher's own shade down by itself. */
     fun drop() { val e = MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, 0f, 0f, 0); reach(e, 1f, 0f); e.recycle(); shade?.fall() }
     private fun open(hole: RectF) { if (island != null) return shut(); val v = Island(s, skin(Piece.CARD), hole, face(), ::shut, ::shade, { MainActivity.edit(s, "wear card") }) { it.open(desk) }; island = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.CARD) }) }.onFailure { island = null; return }
-        val live = Player(s) { if (island === v) v.update(it) }; player = live; suspend fun facts(): List<Reading> { val f = withContext(Dispatchers.IO) { Island.pick(desk.phone.quick()) }; return listOfNotNull(if (calls.now == Calls.CALL) Reading("In a call", ((android.os.SystemClock.elapsedRealtime() - calls.since) / 60_000).let { if (it < 1) "Just started" else "$it min" }) else null) + f.take(if (calls.now == Calls.CALL) 2 else 3) }
-        scope.launch { v.show(Playing.now(s), facts()); live.start(); while (island === v) { delay(2500); if (island === v) v.facts(facts()) } } }
+        val live = Player(s) { if (island === v) v.update(it) }; player = live
+        // a new notification shows at once, everything else is looked at every few seconds, and only while the card is open
+        scope.launch { v.show(Playing.now(s), inside()); live.start(); while (island === v) { withTimeoutOrNull(2500) { Alerts.live.drop(1).first(); delay(150) }; if (island === v) v.fill(inside()) } } }
+    /** What the card says besides the player: who waits, and the readings that matter now. Over the lock screen it names neither apps nor events. */
+    private suspend fun inside(): Island.Inside { val private = s.service(android.app.KeyguardManager::class.java).isKeyguardLocked; val all = withContext(Dispatchers.IO) { if (private) emptyList() else Alerts.waiting(desk.store.state.value.prefs.ringWords) }; val st = desk.seen; val q = desk.derived(); val apps = desk.apps.all.value ?: emptyList(); val show = if (all.size == 4) 4 else 3
+        val lines = all.take(show).map { w -> val a = apps.firstOrNull { it.pkg == w.pkg && it.user == w.user }; val name = a?.let { st.own[it.key]?.label ?: it.name } ?: runCatching { s.packageManager.run { getApplicationLabel(getApplicationInfo(w.pkg, 0)).toString() } }.getOrDefault(w.pkg.substringAfterLast('.')); val words = listOf(w.title, w.text).filter { it.isNotEmpty() }
+            Island.Line(w.key, words.firstOrNull() ?: name, words.getOrNull(1) ?: (if (words.isEmpty()) "" else name), w.n, a?.let { minis.icon(it, q, st.own[it.key], apps.indexOf(it)) }) { if (desk.follow(w.open, w.pkg, w.user) && !w.stays) Alerts.dismiss(w.key) } }
+        val talk = calls.now == Calls.CALL; val f = withContext(Dispatchers.IO) { Island.pick(desk.phone.quick().let { if (private) it - "event" else it }, if (talk) 2 else 3) }.map { (k, r) -> Island.Fact(k, r) { desk.visit(k) } }
+        return Island.Inside(lines, all.size - lines.size, (if (talk) listOf(Island.Fact("call", Reading("In a call", ((android.os.SystemClock.elapsedRealtime() - calls.since) / 60_000).let { if (it < 1) "Just started" else "$it min" })) { desk.visit("call") }) else emptyList()) + f) }
     private var player: Player? = null
     private fun skin(piece: String) = desk.seen.pieces[piece].let { Skin(Engine.dress(desk.derived(), it), piece = it ?: Piece()) }
     /** Blurs what is behind a window, where the phone can. */
@@ -107,9 +115,9 @@ class Over(private val s: Context, private val hands: Hands?) {
     fun demo() { val r = ring ?: return; if (calls.now != Calls.NONE) return; scope.launch { r.call(Calls.RINGS); delay(3200); r.call(Calls.CALL); delay(5200); r.call(calls.now) } }
     private fun shut() { player?.stop(); player = null; val v = island ?: return; island = null; v.leave { drop(v) } }
 
-    // ---- the edge panel: pull it out, slide to an app and let go, or let go early and tap ----
+    // ---- the edge panel: pull it out and tap what you want. For those who like it quicker: slide to it and let go ----
     private fun pull(e: MotionEvent) { val p = panel; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> unfold(e.rawY); MotionEvent.ACTION_MOVE -> p?.drag(e.rawX, e.rawY); MotionEvent.ACTION_UP -> p?.let { it.drag(e.rawX, e.rawY); if (!it.letGo()) fold() }; MotionEvent.ACTION_CANCEL -> fold() } }
-    private fun unfold(at: Float) { fold(); val p = desk.store.state.value.prefs; val q = desk.derived(); val v = EdgePanel(s, skin(Piece.EDGE), p.edgeLeft, at, face(), { MainActivity.edit(s, "wear edge") }) { fold() }; panel = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.EDGE) }) }.onFailure { panel = null; return }
+    private fun unfold(at: Float) { fold(); val p = desk.store.state.value.prefs; val q = desk.derived(); val v = EdgePanel(s, skin(Piece.EDGE), p.edgeLeft, at, face(), { MainActivity.edit(s, "wear edge") }, slide = p.edgeSlide) { fold() }; panel = v; runCatching { wm.addView(v, window(LP.MATCH_PARENT, LP.MATCH_PARENT, 0).also { blur(it, wm, Piece.EDGE) }) }.onFailure { panel = null; return }
         val st = desk.seen; val all = p.edge(st.home, hands != null).mapNotNull { k -> if (k.startsWith(EdgeTools.TOOL)) EdgeTools.ALL.firstOrNull { it.key == k && Build.VERSION.SDK_INT >= it.from }?.let { t -> null to EdgeItem(t.name, t.glyph) { tool(t.key) } } else desk.app(k)?.takeIf { !it.frozen }?.let { a -> a to EdgeItem(st.own[k]?.label ?: a.name, null) { desk.apps.open(a, null) } } }
         v.items(all.map { it.second }); scope.launch { all.forEachIndexed { i, (a, _) -> if (a != null) v.icon(i, minis.icon(a, q, st.own[a.key], desk.apps.all.value?.indexOf(a) ?: 0)) } }
     }
@@ -152,7 +160,7 @@ private class EdgeStrip(c: Context, val pull: (MotionEvent) -> Unit) : View(c) {
 class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit)
 
 /** The panel itself: apps and tools in one column, or in more when they don't fit under each other. */
-@Suppress("ViewConstructor") class EdgePanel(c: Context, val k: Skin, val left: Boolean, val at: Float, face: Typeface?, val change: () -> Unit = {}, val sample: Boolean = false, val gone: () -> Unit) : View(c) {
+@Suppress("ViewConstructor") class EdgePanel(c: Context, val k: Skin, val left: Boolean, val at: Float, face: Typeface?, val change: () -> Unit = {}, val sample: Boolean = false, /** Whether letting go on an app opens it. Otherwise only a tap does. */ val slide: Boolean = false, val gone: () -> Unit) : View(c) {
     private val d = resources.displayMetrics.density; private var list = emptyList<EdgeItem>(); private var pics = arrayOfNulls<Bitmap>(0); private var out = 0f; private var pick = -1; private var from = -1f; private var fromY = 0f; private var chose = false; private var anim: ValueAnimator? = null; private var pulled = false
     private val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG); private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }; private val words = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face; textSize = 17 * d * k.size }; private val way = Path()
     private val z = k.scale; private val row = 60 * d * z; private val col = 64 * d * z; private var held = false; private val long = Runnable { held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); gone(); change() }
@@ -165,14 +173,24 @@ class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit)
     private fun box(): RectF { val n = cols; val wide = n * col + 12 * d; val h = ((list.size + n - 1) / n) * row + 16 * d; val far = if (sample) 6 * d else 48 * d; val t = (at - h / 2).coerceIn(far, max(far, height - h - far)); val x = if (left) -wide - 14 * d + out * (wide + 24 * d) else width + 14 * d - out * (wide + 24 * d); return RectF(x, t, x + wide, t + h) }
     private fun slide(to: Float, then: () -> Unit = {}) { anim?.cancel(); anim = ValueAnimator.ofFloat(out, to).apply { duration = ((if (to > 0) 240 else 180) * k.slow).toLong(); interpolator = if (to > 0 && k.q.bounce > .2) android.view.animation.OvershootInterpolator((k.q.bounce * 1.1).toFloat()) else DecelerateInterpolator(2f); addUpdateListener { out = it.animatedValue as Float; invalidate() }; addListener(object : android.animation.AnimatorListenerAdapter() { override fun onAnimationEnd(a: android.animation.Animator) = then() }); start() } }
     /** The finger that pulled the panel out is still down. */
-    fun drag(x: Float, y: Float) { if (from < 0) { from = x; fromY = y }; val way = if (left) x - from else from - x; if (way > 14 * d && !pulled) { pulled = true; performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); slide(1f) }; if (abs(y - fromY) > 22 * d || (cols > 1 && way > col * 1.4f)) chose = true; if (pulled && chose) choose(if (way > 20 * d) find(x, y, true) else -1) }
+    fun drag(x: Float, y: Float) { if (from < 0) { from = x; fromY = y }; val way = if (left) x - from else from - x; if (way > 14 * d && !pulled) { pulled = true; fromY = y; performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); slide(1f) }; if (!slide) return; if (abs(y - fromY) > 36 * d || (cols > 1 && way > col * 1.4f)) chose = true; if (pulled && chose) choose(if (way > 20 * d) find(x, y, true) else -1) }
     /** What is under the finger. While it still slides, it may be beside the panel. */
     private fun find(x: Float, y: Float, near: Boolean): Int { val b = box(); if (y < b.top || y > b.bottom || (!near && (x < b.left || x > b.right))) return -1; val n = cols; val cx = ((x - b.left - 6 * d) / col).toInt().coerceIn(0, n - 1); val i = ((y - b.top - 8 * d) / row).toInt().coerceAtLeast(0) * n + cx; return if (i < list.size) i else -1 }
     private fun choose(i: Int) { if (i == pick) return; pick = i; if (i >= 0) performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); invalidate() }
+    // open, and pressed: an app opens when the finger goes down and up on it. A push back to the edge, or a tap beside the panel, closes it
+    private var x0 = 0f; private var y0 = 0f; private var first = -1; private var off = false
+    private fun press(i: Int) { performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); list[i].run(); gone() }
+    private fun spots(): List<Press> { val b = box(); val n = cols; return list.mapIndexed { i, it -> val x = b.left + 6 * d + col * (i % n); val y = b.top + 8 * d + row * (i / n); Press(RectF(x, y, x + col, y + row), it.name, run = it.run) } }
+    private val provider by lazy { Presses(this, ::spots) { it.run(); gone() } }
+    override fun getAccessibilityNodeProvider(): android.view.accessibility.AccessibilityNodeProvider? = if (sample) null else provider
     /** True when the panel stays open for a tap. */
     fun letGo(): Boolean { val i = pick; if (i >= 0) { list[i].run(); return false }; return pulled }
     fun leave(done: () -> Unit) { slide(0f, done) }
-    @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { if (sample) return false; when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { held = false; choose(find(e.x, e.y, false)); if (box().contains(e.x, e.y)) postDelayed(long, 480) }; MotionEvent.ACTION_MOVE -> { val was = pick; choose(find(e.x, e.y, false)); if (pick != was) removeCallbacks(long) }; MotionEvent.ACTION_CANCEL -> removeCallbacks(long); MotionEvent.ACTION_UP -> { removeCallbacks(long); if (held) return true; val i = pick; if (i >= 0) list[i].run(); gone() } }; return true }
+    @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { if (sample) return false; when (e.actionMasked) {
+        MotionEvent.ACTION_DOWN -> { held = false; off = false; x0 = e.x; y0 = e.y; first = find(e.x, e.y, false); choose(first); if (box().contains(e.x, e.y)) postDelayed(long, 480) }
+        MotionEvent.ACTION_MOVE -> { if (hypot(e.x - x0, e.y - y0) > 12 * d) removeCallbacks(long); val out = (if (left) x0 - e.x else e.x - x0) > 44 * d; if (out && !held && abs(e.y - y0) < 60 * d) { off = true; choose(-1) } else if (!off) { val i = find(e.x, e.y, false); choose(if (slide || i == first) i else -1) } }
+        MotionEvent.ACTION_CANCEL -> { removeCallbacks(long); choose(-1) }
+        MotionEvent.ACTION_UP -> { removeCallbacks(long); if (held) return true; val i = pick; if (off) gone() else if (i >= 0) press(i) else if (!box().contains(e.x, e.y) && !box().contains(x0, y0)) gone() } }; return true }
     /** Something in the outline of the look. */
     private fun plate(cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, most: Float, edge: Int? = null) { way.reset(); com.uruj.launcher.draw.Outline.add(way, l, t, r - l, b - t, k.q.shape, (most * d / min(r - l, b - t)).toDouble()); p.color = color; cv.drawPath(way, p); if (edge != null) { p.style = Paint.Style.STROKE; p.strokeWidth = k.stroke * d; p.color = edge; cv.drawPath(way, p); p.style = Paint.Style.FILL } }
     override fun onDraw(cv: Canvas) { if (out <= 0f || list.isEmpty()) return; val b = box(); val n = cols; if (!sample) { p.color = Color.BLACK; p.alpha = (70 * out).toInt().coerceIn(0, 255); cv.drawRect(0f, 0f, width.toFloat(), height.toFloat(), p) }; plate(cv, b.left, b.top, b.right, b.bottom, c(k.tray), 28f, if (k.lined) c(k.soft2) else null)
@@ -186,7 +204,7 @@ class EdgeItem(val name: String, val glyph: String?, val run: () -> Unit)
  * sends rings outwards while the phone rings, and has a light going round it now and then during a call. Between those it draws nothing new.
  */
 @Suppress("ViewConstructor") private class RingView(c: Context, val tap: () -> Unit, val pull: () -> Unit, val touch: Boolean, val hold: () -> Unit) : View(c) {
-    private var y0 = 0f; init { contentDescription = "Camera ring. Opens what is playing and what is next. Hold to change it." }
+    private var y0 = 0f; init { contentDescription = "Camera ring. Opens what is playing, what waits and what is next. Hold to change it." }
     @Suppress("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { y0 = e.y; held = false; postDelayed(long, 480) }; MotionEvent.ACTION_MOVE -> if (abs(e.y - y0) > 12 * resources.displayMetrics.density) removeCallbacks(long); MotionEvent.ACTION_CANCEL -> removeCallbacks(long); MotionEvent.ACTION_UP -> { removeCallbacks(long); if (held) return true; performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); if (e.y - y0 > 24 * resources.displayMetrics.density) pull() else tap() } }; return true }
     private var held = false; private val long = Runnable { held = true; performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); hold() }
     private val art = Ring(resources.displayMetrics.density); private var set = Prefs(); private var battery = false; private var rests = false; private var level = 1f; private var call = Calls.NONE

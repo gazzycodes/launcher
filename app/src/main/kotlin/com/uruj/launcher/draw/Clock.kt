@@ -7,7 +7,7 @@ import com.uruj.launcher.core.Engine
 import com.uruj.launcher.core.Grid
 import kotlin.math.*
 
-/** [second] is null while seconds rest, as they do in battery saver. */
+/** [second] is null for a moment that has passed, when home was turned back to it. */
 class Now(val hour: Int, val minute: Int, val h24: Boolean, val date: String, val second: Int? = null, /** A moment that was, so nothing ticks. */ val past: Boolean = false) {
     val ss get() = second?.toString()?.padStart(2, '0')
     fun at(second: Int?) = Now(hour, minute, h24, date, second, past)

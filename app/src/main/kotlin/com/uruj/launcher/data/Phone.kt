@@ -95,6 +95,10 @@ class Phone(private val ctx: Context) {
         ctx.contentResolver.query(uri, arrayOf(CalendarContract.Instances.TITLE, CalendarContract.Instances.EVENT_LOCATION, CalendarContract.Instances.END), "${CalendarContract.Instances.VISIBLE}=1 AND ${CalendarContract.Instances.SELF_ATTENDEE_STATUS}!=${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}", null, "${CalendarContract.Instances.BEGIN} ASC")?.use { c -> while (c.moveToNext()) { val at = c.getString(1)?.trim(); if (c.getLong(2) > now && !at.isNullOrEmpty() && !at.startsWith("http")) return@use (c.getString(0) ?: "") to at }; null } }.getOrNull() }
     /** The apps that are calendars. */
     val calendars: Set<String> by lazy { runCatching { ctx.packageManager.queryIntentActivities(android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_APP_CALENDAR), 0).map { it.activityInfo.packageName }.toSet() }.getOrDefault(emptySet()) }
+    /** The next event itself: its id, and when it begins and ends. */
+    fun next(): Triple<Long, Long, Long>? { if (!can(Manifest.permission.READ_CALENDAR)) return null; val now = System.currentTimeMillis(); return runCatching {
+        val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().apply { appendPath(now.toString()); appendPath((now + 7 * DateUtils.DAY_IN_MILLIS).toString()) }.build()
+        ctx.contentResolver.query(uri, arrayOf(CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END), "${CalendarContract.Instances.ALL_DAY}=0 AND ${CalendarContract.Instances.VISIBLE}=1 AND ${CalendarContract.Instances.SELF_ATTENDEE_STATUS}!=${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}", null, "${CalendarContract.Instances.BEGIN} ASC")?.use { c -> while (c.moveToNext()) if (c.getLong(2) > now) return@use Triple(c.getLong(0), c.getLong(1), c.getLong(2)); null } }.getOrNull() }
     private fun event(): Reading {
         if (!can(Manifest.permission.READ_CALENDAR)) return Reading("Next event", "", missing = true)
         val now = System.currentTimeMillis(); val none = Reading("Nothing in the next 7 days", "No events")

@@ -3,7 +3,7 @@ package com.uruj.launcher.core
 /** A finished set: home, how each piece around it looks, and the ring that belongs to it. */
 class Theme(val name: String, val look: Look, val piece: Piece, val ring: Int, val tint: Int = 0) {
     /** Puts it on [s]. Whether the ring, the panel or the shade are switched on stays as it was. */
-    fun wear(s: HomeState): HomeState = s.copy(look = look, pieces = if (piece.isPlain) emptyMap() else Piece.ALL.associateWith { piece }, prefs = s.prefs.copy(ringKind = ring, ringTint = tint, ringColor = null, lightKind = 0, lightTint = tint, lightColor = null))
+    fun wear(s: HomeState): HomeState = s.dress(look).copy(pieces = if (piece.isPlain) emptyMap() else Piece.ALL.associateWith { piece }, prefs = s.prefs.copy(ringKind = ring, ringTint = tint, ringColor = null, lightKind = 0, lightTint = tint, lightColor = null))
     companion object {
         private fun t(name: String, d: Int, e: Int, s: Int, palette: Int, layout: Int, font: Int, wall: Int, icon: Int, clock: Int, piece: Piece, ring: Int, tint: Int = 0) = Theme(name, Look(d, e, s, 100 + layout * 7 + palette, mapOf("palette" to palette, "layout" to layout, "font" to font, "wall" to wall, "icon" to icon, "clock" to clock)), piece, ring, tint)
         private val glass = Piece(clear = 40, blur = 70, line = 1); private val paper = Piece(line = 0, shape = 18); private val bubble = Piece(shape = 0, line = 0); private val sharp = Piece(shape = 120, line = 2); private val clear = Piece(clear = 65, blur = 100, line = 0)
