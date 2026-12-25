@@ -1,0 +1,7 @@
+--------- beginning of main
+12-25 19:57:43.118 I/TestRunner( 4972): run started: 1 tests
+12-25 19:57:43.118 I/TestRunner( 4972): started: a_secondsStay(com.uruj.launcher.ElevenTest)
+12-25 19:58:27.340 I/Tour    ( 4972): battery saver true: 6 pictures in 6 s
+12-25 19:59:02.070 I/Tour    ( 4972): good after the seconds
+12-25 19:59:02.074 I/TestRunner( 4972): finished: a_secondsStay(com.uruj.launcher.ElevenTest)
+12-25 19:59:03.083 I/TestRunner( 4972): run finished: 1 tests, 0 failed, 0 ignored
