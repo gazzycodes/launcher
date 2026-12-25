@@ -1,0 +1,26 @@
+
+com.uruj.launcher.ElevenTest:
+Error in f_widgetsLeaveRoom(com.uruj.launcher.ElevenTest):
+java.lang.AssertionError: 
+grid: holding the widget does nothing
+grid with a dock: holding the widget does nothing
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+.
+
+Time: 199.387
+There were 2 failures:
+1) f_widgetsLeaveRoom(com.uruj.launcher.ElevenTest)
+java.lang.NullPointerException
+	at com.uruj.launcher.ElevenTest.f_widgetsLeaveRoom(ElevenTest.kt:119)
+2) f_widgetsLeaveRoom(com.uruj.launcher.ElevenTest)
+java.lang.AssertionError: 
+grid: holding the widget does nothing
+grid with a dock: holding the widget does nothing
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
