@@ -1,0 +1,60 @@
+E/ActivityManager(  523):     2.6% 1476/gle.android.gms: 2.6% user + 0% kernel
+E/ActivityManager(  523):     2.6% 1485/HeapTaskDaemon: 2.6% user + 0% kernel
+E/ActivityManager(  523):   5.3% 1744/com.google.android.apps.youtube.music: 5.3% user + 0% kernel / faults: 369 minor
+E/ActivityManager(  523):     2.6% 1744/s.youtube.music: 2.6% user + 0% kernel
+E/ActivityManager(  523):    +0% 2883/CsiReporter-0: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2884/ThreadPoolServi: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2904/ThreadPoolForeg: 0% user + 0% kernel
+E/ActivityManager(  523):   1.5% 1/init: 0% user + 1.5% kernel / faults: 1 minor
+E/ActivityManager(  523):   1.5% 19/kworker/0:1-events: 0% user + 1.5% kernel
+E/ActivityManager(  523):   1.7% 131/lmkd: 1.7% user + 0% kernel
+E/ActivityManager(  523):     1.7% 131/lmkd: 1.7% user + 0% kernel
+E/ActivityManager(  523):   1.7% 187/jbd2/dm-40-8: 0% user + 1.7% kernel
+E/ActivityManager(  523):   2.3% 373/android.hardware.sensors-service.multihal: 0% user + 2.3% kernel
+E/ActivityManager(  523):   2.3% 401/surfaceflinger: 0% user + 2.3% kernel
+E/ActivityManager(  523):     2.3% 573/binder:401_3: 0% user + 2.3% kernel
+E/ActivityManager(  523):   2.4% 471/media.metrics: 2.4% user + 0% kernel / faults: 1 minor
+E/ActivityManager(  523):   2.5% 853/com.google.android.permissioncontroller: 2.5% user + 0% kernel / faults: 97 minor
+E/ActivityManager(  523):   2.6% 1101/com.google.android.apps.nexuslauncher: 2.6% user + 0% kernel / faults: 144 minor 2 major
+E/ActivityManager(  523):     2.6% 1115/Signal Catcher: 2.6% user + 0% kernel
+E/ActivityManager(  523):   2.7% 1586/com.google.android.apps.wellbeing: 2.7% user + 0% kernel / faults: 81 minor
+E/ActivityManager(  523):     2.7% 1711/Lite Thread #0: 0% user + 2.7% kernel
+E/ActivityManager(  523):   4.3% 2236/com.google.android.gm: 4.3% user + 0% kernel / faults: 98 minor
+E/ActivityManager(  523):     4.3% 2524/BG Thread #0: 4.3% user + 0% kernel
+E/ActivityManager(  523):    +0% 2882/BackgroundSingl: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2885/Lite Thread #0: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2887/Lite Thread #1: 0% user + 0% kernel
+E/ActivityManager(  523):    +0% 2889/ogle.android.gm: 0% user + 0% kernel
+E/ActivityManager(  523):   4.4% 2767/com.google.android.dialer: 4.4% user + 0% kernel / faults: 307 minor 1 major
+E/ActivityManager(  523):     4.4% 2767/.android.dialer: 0% user + 4.4% kernel
+E/ActivityManager(  523):    +0% 2905/Profile Saver: 0% user + 0% kernel
+E/ActivityManager(  523):  +0% 2871/zygote64: 0% user + 0% kernel
+E/ActivityManager(  523):  +0% 2886/zygote64: 0% user + 0% kernel
+E/ActivityManager(  523): 100% TOTAL: 65% user + 31% kernel + 2.2% irq + 0.7% softirq
+E/ActivityManager(  523): Unable to freeze binder for 2236: -11
+--------- beginning of main
+E/ActivityManager(  523): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1044:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  523): java.lang.Throwable
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  523): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  523): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  523): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  523): Unable to freeze binder for 4095: -11
+E/ActivityManager(  523): Unable to freeze binder for 4167: java.lang.RuntimeException: Unable to freeze/unfreeze binder
+E/ActivityManager(  523): Cannot find package for uid: 1013
+E/ActivityManager(  523): Unable to freeze binder for 4187: -11
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Cancel pending or running compactions as system is awake
+E/ActivityManager(  523): Unable to freeze binder for 6451: -11
