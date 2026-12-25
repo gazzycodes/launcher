@@ -1,0 +1,54 @@
+--------- beginning of main
+12-25 19:19:27.954 I/TestRunner( 4308): run started: 1 tests
+12-25 19:19:27.956 I/TestRunner( 4308): started: e_everythingOpensSomething(com.uruj.launcher.ElevenTest)
+12-25 19:19:41.685 I/Tour    ( 4308): battery opens com.android.settings
+12-25 19:19:44.937 I/Tour    ( 4308): storage opens com.android.settings
+12-25 19:19:48.747 I/Tour    ( 4308): memory opens com.android.settings
+12-25 19:19:53.041 I/Tour    ( 4308): net opens com.android.settings
+12-25 19:19:55.876 I/Tour    ( 4308): temp opens com.android.settings
+12-25 19:20:00.927 I/Tour    ( 4308): alarms opens com.google.android.deskclock
+12-25 19:20:03.006 I/Tour    ( 4308): alarm opens com.google.android.deskclock
+12-25 19:23:54.774 I/Tour    ( 4308): BAD after the search: home looks different: 66%
+12-25 19:23:55.673 E/TestRunner( 4308): failed: e_everythingOpensSomething(com.uruj.launcher.ElevenTest)
+12-25 19:23:55.673 E/TestRunner( 4308): ----- begin exception -----
+12-25 19:23:55.673 E/TestRunner( 4308): java.lang.AssertionError: 
+12-25 19:23:55.673 E/TestRunner( 4308): after the search: home looks different: 66%
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.Assert.fail(Assert.java:89)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-25 19:23:55.673 E/TestRunner( 4308): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-25 19:23:55.673 E/TestRunner( 4308): ----- end exception -----
+12-25 19:23:55.674 I/TestRunner( 4308): finished: e_everythingOpensSomething(com.uruj.launcher.ElevenTest)
+12-25 19:23:56.664 I/TestRunner( 4308): run finished: 1 tests, 1 failed, 0 ignored

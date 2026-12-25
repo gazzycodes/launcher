@@ -1,0 +1,5 @@
+--------- beginning of system
+E/ActivityManager(  559): Unable to freeze binder for 2234: -11
+E/ActivityManager(  559): Unable to freeze binder for 3152: -11
+E/ActivityManager(  559): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{b3d3fd7 4477:com.google.android.deskclock/u0a148}
+E/ActivityManager(  559): Unable to freeze binder for 4308: -11
