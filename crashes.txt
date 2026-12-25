@@ -1,0 +1,60 @@
+E/ActivityManager(  525):   0.1% 1279/com.google.android.cellbroadcastreceiver: 0.1% user + 0% kernel / faults: 263 minor
+E/ActivityManager(  525):   0.1% 1327/com.android.dialer: 0.1% user + 0% kernel / faults: 194 minor 2 major
+E/ActivityManager(  525):   0.1% 1355/com.android.carrierconfig: 0.1% user + 0% kernel / faults: 169 minor
+E/ActivityManager(  525):   0.1% 1551/com.android.keychain: 0% user + 0.1% kernel / faults: 652 minor 12 major
+E/ActivityManager(  525):  +0% 1647/idmap2d: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1662/com.google.process.gapps: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1693/com.google.android.apps.youtube.music: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1720/com.google.android.googlequicksearchbox:search: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1748/com.google.android.youtube: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1759/android.process.media: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1813/com.android.localtransport: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1916/sh: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1922/cmd: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 1942/com.google.android.deskclock: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 2059/abb: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 2069/com.google.android.sdksetup: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 2185/com.google.android.syncadapters.contacts: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 2358/com.google.android.gm: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 2428/com.android.carrierdefaultapp: 0% user + 0% kernel
+E/ActivityManager(  525): 99% TOTAL: 41% user + 55% kernel + 2.6% softirq
+E/ActivityManager(  525): CPU usage from 7ms to 507ms later (2026-12-25 19:45:16.419 to 2026-12-25 19:45:16.919):
+E/ActivityManager(  525):   28% 348/android.hardware.graphics.composer@2.3-service: 0% user + 28% kernel
+E/ActivityManager(  525):     28% 348/composer@2.3-se: 0% user + 28% kernel
+E/ActivityManager(  525):   28% 525/system_server: 12% user + 16% kernel / faults: 462 minor 2 major
+E/ActivityManager(  525):     8.1% 1070/Binder:525_10: 4% user + 4% kernel
+E/ActivityManager(  525):     8.1% 2032/AnrConsumer: 0% user + 8.1% kernel
+E/ActivityManager(  525):     4% 750/Binder:525_4: 0% user + 4% kernel
+E/ActivityManager(  525):     4% 872/Binder:525_9: 4% user + 0% kernel
+E/ActivityManager(  525):   26% 1029/com.google.android.apps.nexuslauncher: 0% user + 26% kernel / faults: 5 minor
+E/ActivityManager(  525):     30% 2034/RenderThread: 0% user + 30% kernel
+E/ActivityManager(  525):   21% 1382/com.google.android.inputmethod.latin: 21% user + 0% kernel / faults: 1100 minor
+E/ActivityManager(  525):     13% 1621/sp-control-1: 13% user + 0% kernel
+E/ActivityManager(  525):     8.7% 1389/HeapTaskDaemon: 4.3% user + 4.3% kernel
+E/ActivityManager(  525):     4.3% 1388/Jit thread pool: 4.3% user + 0% kernel
+E/ActivityManager(  525):   16% 171/logd: 4% user + 12% kernel / faults: 5 minor
+E/ActivityManager(  525):     12% 183/logd.auditd: 0% user + 12% kernel
+E/ActivityManager(  525):   8.7% 1404/android.process.acore: 4.3% user + 4.3% kernel / faults: 96 minor
+E/ActivityManager(  525):     4.3% 1718/Worker-1: 0% user + 4.3% kernel
+E/ActivityManager(  525):   3.8% 117/kworker/1:2-kdmflush: 0% user + 3.8% kernel
+E/ActivityManager(  525):   3.8% 137/kworker/u4:2-ext4-rsv-conversion: 0% user + 3.8% kernel
+E/ActivityManager(  525):   4% 224/jbd2/dm-5-8: 0% user + 4% kernel
+E/ActivityManager(  525):   4% 323/netd: 4% user + 0% kernel
+E/ActivityManager(  525):   4% 424/adbd: 0% user + 4% kernel / faults: 303 minor
+E/ActivityManager(  525):   4% 453/logcat: 0% user + 4% kernel
+E/ActivityManager(  525):   4.3% 531/kworker/1:3H-kverityd: 0% user + 4.3% kernel
+E/ActivityManager(  525):   4.3% 748/wpa_supplicant: 0% user + 4.3% kernel / faults: 7 minor 3 major
+E/ActivityManager(  525):   4.3% 766/com.android.systemui: 0% user + 4.3% kernel / faults: 24 minor
+E/ActivityManager(  525):   4.3% 894/com.android.networkstack.process: 4.3% user + 0% kernel / faults: 27 minor
+E/ActivityManager(  525):     4.3% 941/droid.tethering: 4.3% user + 0% kernel
+E/ActivityManager(  525):   4.3% 958/com.android.phone: 4.3% user + 0% kernel / faults: 19 minor
+E/ActivityManager(  525):   4.3% 1048/com.google.android.gms.persistent: 4.3% user + 0% kernel / faults: 44 minor
+E/ActivityManager(  525):   4.3% 1409/com.google.android.apps.wellbeing: 4.3% user + 0% kernel / faults: 2 minor
+E/ActivityManager(  525):   4.6% 1501/com.google.process.gservices: 4.6% user + 0% kernel / faults: 8 minor
+E/ActivityManager(  525):   4.6% 1693/com.google.android.apps.youtube.music: 4.6% user + 0% kernel / faults: 47 minor
+E/ActivityManager(  525):   4.6% 1720/com.google.android.googlequicksearchbox:search: 4.6% user + 0% kernel / faults: 234 minor 17 major
+E/ActivityManager(  525):     4.6% 1882/BG Thread #1: 4.6% user + 0% kernel
+E/ActivityManager(  525):   4.6% 1748/com.google.android.youtube: 4.6% user + 0% kernel / faults: 156 minor
+E/ActivityManager(  525):  +0% 2059/abb: 0% user + 0% kernel
+E/ActivityManager(  525):  +0% 2069/<pre-initialized>: 0% user + 0% kernel
+E/ActivityManager(  525): 100% TOTAL: 46% user + 52% kernel + 1% softirq
