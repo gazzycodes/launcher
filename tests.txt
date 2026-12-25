@@ -1,0 +1,21 @@
+
+com.uruj.launcher.EdgeTest:...
+Error in h_pro(com.uruj.launcher.EdgeTest):
+java.lang.AssertionError: "Unplain Pro" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.EdgeTest.h_pro(EdgeTest.kt:110)
+.
+
+Time: 374.215
+There was 1 failure:
+1) h_pro(com.uruj.launcher.EdgeTest)
+java.lang.AssertionError: "Unplain Pro" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.EdgeTest.h_pro(EdgeTest.kt:110)
+
+FAILURES!!!
+Tests run: 5,  Failures: 1
+
+
