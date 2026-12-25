@@ -1,0 +1,44 @@
+--------- beginning of main
+12-25 20:52:16.811 I/TestRunner( 5073): run started: 4 tests
+12-25 20:52:16.813 I/TestRunner( 5073): started: a_typingInAnotherApp(com.uruj.launcher.DayTest)
+12-25 20:52:46.895 I/Tour    ( 5073): good typing in a chat, home button
+12-25 20:52:50.076 I/Tour    ( 5073): good typing in a chat, home button again
+12-25 20:52:58.494 I/Tour    ( 5073): good typing in a chat, back
+12-25 20:53:11.700 I/Tour    ( 5073): good typing in a chat, recent apps and then home
+12-25 20:53:30.877 I/Tour    ( 5073): good typing in a chat, swipe home
+12-25 20:53:40.620 I/Tour    ( 5073): good typing in a chat, swipe home twice
+12-25 20:53:51.154 I/TestRunner( 5073): finished: a_typingInAnotherApp(com.uruj.launcher.DayTest)
+12-25 20:53:52.113 I/TestRunner( 5073): started: d_filmSideSplit(com.uruj.launcher.DayTest)
+12-25 20:54:04.814 I/Tour    ( 5073): good a film in full screen, home button
+12-25 20:54:07.995 I/Tour    ( 5073): good a film in full screen, home button again
+12-25 20:54:14.166 I/Tour    ( 5073): good a film in full screen, back
+12-25 20:54:26.037 I/Tour    ( 5073): good a film in full screen, recent apps and then home
+12-25 20:54:40.905 I/Tour    ( 5073): Android let that swipe pass, so once more
+12-25 20:54:45.022 I/Tour    ( 5073): good a film in full screen, swipe home
+12-25 20:54:48.462 I/Tour    ( 5073): Android let that swipe pass, so once more
+12-25 20:54:54.777 I/Tour    ( 5073): good a film in full screen, swipe home twice
+12-25 20:55:11.553 I/Tour    ( 5073): good a game on its side, home button
+12-25 20:55:20.832 I/Tour    ( 5073): good typing on the side, home button
+12-25 20:55:40.081 I/Tour    ( 5073): good a film on its side, swipe home
+12-25 20:55:50.594 I/TestRunner( 5073): finished: d_filmSideSplit(com.uruj.launcher.DayTest)
+12-25 20:55:51.466 I/TestRunner( 5073): started: e_lock(com.uruj.launcher.DayTest)
+12-25 20:56:03.735 I/Tour    ( 5073): good locked while on home
+12-25 20:56:13.517 I/Tour    ( 5073): good locked while typing in the list
+12-25 20:56:20.152 I/Tour    ( 5073): good locked while the list is open
+12-25 20:56:30.746 I/Tour    ( 5073): good home after unlocking into the chat
+12-25 20:56:37.537 I/Tour    ( 5073): good locked with half a swipe up
+12-25 20:56:44.072 I/Tour    ( 5073): good locked with half a swipe left
+12-25 20:56:52.110 I/Tour    ( 5073): good locked while pushing the list away
+12-25 20:56:58.775 I/Tour    ( 5073): good locked while an app is held
+12-25 20:57:06.719 I/Tour    ( 5073): good home from a settings page
+12-25 20:57:15.513 I/Tour    ( 5073): good after a call on the lock screen
+12-25 20:57:19.816 I/Tour    ( 5073): good home during a call
+12-25 20:57:20.086 I/TestRunner( 5073): finished: e_lock(com.uruj.launcher.DayTest)
+12-25 20:57:20.909 I/TestRunner( 5073): started: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-25 20:57:34.553 I/Tour    ( 5073): good home from search, time 1
+12-25 20:57:41.441 I/Tour    ( 5073): good home from search, time 2
+12-25 20:57:48.328 I/Tour    ( 5073): good home from search, time 3
+12-25 20:57:56.492 I/Tour    ( 5073): good from a chat
+12-25 20:58:04.188 I/Tour    ( 5073): good home at the end
+12-25 20:58:11.585 I/TestRunner( 5073): finished: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-25 20:58:12.520 I/TestRunner( 5073): run finished: 4 tests, 0 failed, 0 ignored
