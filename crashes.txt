@@ -1,0 +1,129 @@
+--------- beginning of crash
+E/AndroidRuntime(  579): *** FATAL EXCEPTION IN SYSTEM PROCESS: android.fg
+E/AndroidRuntime(  579): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1459): FATAL EXCEPTION: GoogleApiHandler
+E/AndroidRuntime( 1459): Process: com.google.android.inputmethod.latin, PID: 1459
+E/AndroidRuntime( 1459): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2457): FATAL EXCEPTION: GoogleApiHandler
+E/AndroidRuntime( 2457): Process: com.google.android.gms.persistent, PID: 2457
+E/AndroidRuntime( 2457): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1019): FATAL EXCEPTION: main
+E/AndroidRuntime( 1019): Process: com.android.systemui, PID: 1019
+E/AndroidRuntime( 1019): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1571): FATAL EXCEPTION: aiai-min-shared-0
+E/AndroidRuntime( 1571): Process: com.google.android.as, PID: 1571
+E/AndroidRuntime( 1571): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2705): FATAL EXCEPTION: main
+E/AndroidRuntime( 2705): PID: 2705
+E/AndroidRuntime( 2705): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2457): FATAL EXCEPTION: main
+E/AndroidRuntime( 2457): Process: com.google.android.gms.persistent, PID: 2457
+E/AndroidRuntime( 2457): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2457): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 2457): Process: com.google.android.gms.persistent, PID: 2457
+E/AndroidRuntime( 2457): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2457): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 2457): Process: com.google.android.gms.persistent, PID: 2457
+E/AndroidRuntime( 2457): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2457): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 2457): Process: com.google.android.gms.persistent, PID: 2457
+E/AndroidRuntime( 2457): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2457): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 2457): Process: com.google.android.gms.persistent, PID: 2457
+E/AndroidRuntime( 2457): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1917): FATAL EXCEPTION: main
+E/AndroidRuntime( 1917): Process: android.process.media, PID: 1917
+E/AndroidRuntime( 1917): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1697): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 1697): Process: com.google.android.gms, PID: 1697
+E/AndroidRuntime( 1697): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1569): FATAL EXCEPTION: main
+E/AndroidRuntime( 1569): Process: com.google.android.providers.media.module, PID: 1569
+E/AndroidRuntime( 1569): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2674): FATAL EXCEPTION: main
+E/AndroidRuntime( 2674): Process: com.android.managedprovisioning, PID: 2674
+E/AndroidRuntime( 2674): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1697): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 1697): Process: com.google.android.gms, PID: 1697
+E/AndroidRuntime( 1697): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1697): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 1697): Process: com.google.android.gms, PID: 1697
+E/AndroidRuntime( 1697): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1575): FATAL EXCEPTION: GoogleApiHandler
+E/AndroidRuntime( 1575): Process: com.google.android.googlequicksearchbox:interactor, PID: 1575
+E/AndroidRuntime( 1575): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1695): FATAL EXCEPTION: GoogleApiHandler
+E/AndroidRuntime( 1695): Process: com.google.android.googlequicksearchbox:search, PID: 1695
+E/AndroidRuntime( 1695): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1019): FATAL EXCEPTION: BroadcastRunning
+E/AndroidRuntime( 1019): Process: com.android.systemui, PID: 1019
+E/AndroidRuntime( 1019): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1575): FATAL EXCEPTION: main
+E/AndroidRuntime( 1575): Process: com.google.android.googlequicksearchbox:interactor, PID: 1575
+E/AndroidRuntime( 1575): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 2478): FATAL EXCEPTION: AsyncTask #1
+E/AndroidRuntime( 2478): Process: com.google.android.apps.wallpaper, PID: 2478
+E/AndroidRuntime( 2478): DeadSystemException: The system died; earlier logs will point to the root cause
+E/AndroidRuntime( 1276): FATAL EXCEPTION: launcher-loader
+E/AndroidRuntime( 1276): Process: com.google.android.apps.nexuslauncher, PID: 1276
+E/AndroidRuntime( 1276): DeadSystemException: The system died; earlier logs will point to the root cause
+E/ActivityManager(  579):   6.6% 620/logcat: 0.1% user + 6.4% kernel
+E/ActivityManager(  579):   5.6% 1571/com.google.android.as: 4.2% user + 1.4% kernel / faults: 4934 minor 56 major
+E/ActivityManager(  579):   5.2% 1697/com.google.android.gms: 4% user + 1.1% kernel / faults: 2021 minor 6 major
+E/ActivityManager(  579):   5% 1695/com.google.android.googlequicksearchbox:search: 4% user + 0.9% kernel / faults: 3192 minor 5 major
+E/ActivityManager(  579): 100% TOTAL: 42% user + 55% kernel + 1.8% irq + 0.4% softirq
+E/ActivityManager(  579): CPU usage from 95611ms to 95611ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  579): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager( 2837): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager( 2837): java.lang.Throwable
+E/ActivityManager( 2837): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager( 2837): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager( 2837): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager( 2837): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager( 2837): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager( 2837): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager( 2837): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager( 2837): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager( 2837): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager( 2837): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager( 2837): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager( 2837): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager( 2837): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+E/ActivityManager( 2837): ANR in com.google.android.gms.persistent
+E/ActivityManager( 2837): PID: 3329
+E/ActivityManager( 2837): Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager( 2837): ErrorId: 8e8567a1-de50-412c-a27a-c13dfc8f8efe
+E/ActivityManager( 2837): Frozen: false
+E/ActivityManager( 2837): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager( 2837): ----- Output from /proc/pressure/memory -----
+E/ActivityManager( 2837): some avg10=0.68 avg60=1.52 avg300=0.73 total=3047976
+E/ActivityManager( 2837): full avg10=0.18 avg60=0.06 avg300=0.00 total=263361
+E/ActivityManager( 2837): ----- End output from /proc/pressure/memory -----
+E/ActivityManager( 2837): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager( 2837): some avg10=90.80 avg60=71.09 avg300=26.01 total=92071313
+E/ActivityManager( 2837): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager( 2837): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager( 2837): ----- Output from /proc/pressure/io -----
+E/ActivityManager( 2837): some avg10=15.52 avg60=16.59 avg300=6.91 total=25623045
+E/ActivityManager( 2837): full avg10=0.00 avg60=0.87 avg300=0.84 total=3931799
+E/ActivityManager( 2837): ----- End output from /proc/pressure/io -----
+E/ActivityManager( 2837): 
+E/ActivityManager( 2837): CPU usage from 87ms to 6597ms later (2026-12-25 19:59:10.436 to 2026-12-25 19:59:16.946):
+E/ActivityManager( 2837):   27% 4179/com.google.android.tts: 24% user + 2.2% kernel / faults: 19148 minor 9 major
+E/ActivityManager( 2837):   20% 2837/system_server: 16% user + 4.3% kernel / faults: 11681 minor 4 major
+E/ActivityManager( 2837):   14% 3216/com.google.android.apps.nexuslauncher: 7.2% user + 6.8% kernel / faults: 27095 minor 10 major
+E/ActivityManager( 2837):   13% 492/android.hardware.graphics.composer3-service.ranchu: 0.3% user + 13% kernel / faults: 1 minor
+E/ActivityManager( 2837):   12% 3512/com.google.android.inputmethod.latin: 8% user + 4.7% kernel / faults: 6302 minor
+E/ActivityManager( 2837):   12% 3329/com.google.android.gms.persistent: 9.9% user + 2.3% kernel / faults: 11130 minor 41 major
+E/ActivityManager( 2837):   8% 3710/com.google.android.gms: 6.9% user + 1.1% kernel / faults: 4099 minor 22 major
+E/ActivityManager( 2837):   5.8% 3707/com.google.android.googlequicksearchbox:search: 4.5% user + 1.2% kernel / faults: 4369 minor 23 major
+E/ActivityManager( 2837):   5.6% 521/surfaceflinger: 0.9% user + 4.7% kernel / faults: 16 minor
+E/ActivityManager( 2837):   5.4% 620/logcat: 0.6% user + 4.8% kernel
+E/ActivityManager( 2837): 100% TOTAL: 57% user + 39% kernel + 2% irq + 1.3% softirq
+E/ActivityManager( 2837): CPU usage from 136676ms to 136676ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager( 2837): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager( 2837): Unable to freeze binder for 3574: -11
+E/ActivityManager( 2837): Unable to freeze binder for 5150: -11
+E/ActivityManager( 2837): Unable to freeze binder for 5459: -11
+E/ActivityManager( 2837): Unable to freeze binder for 5550: -11
+E/ActivityManager( 2837): Unable to freeze binder for 6833: -11
