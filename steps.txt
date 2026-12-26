@@ -1,0 +1,17 @@
+--------- beginning of main
+12-26 09:58:19.234 I/TestRunner( 5903): run started: 7 tests
+12-26 09:58:19.236 I/TestRunner( 5903): started: b_looks(com.uruj.launcher.TourTest)
+12-26 09:58:53.484 I/TestRunner( 5903): finished: b_looks(com.uruj.launcher.TourTest)
+12-26 09:58:55.576 I/TestRunner( 5903): started: e_apps(com.uruj.launcher.TourTest)
+12-26 09:59:25.161 I/TestRunner( 5903): finished: e_apps(com.uruj.launcher.TourTest)
+12-26 09:59:26.007 I/TestRunner( 5903): started: n_movePieces(com.uruj.launcher.TourTest)
+12-26 09:59:41.770 I/TestRunner( 5903): finished: n_movePieces(com.uruj.launcher.TourTest)
+12-26 09:59:43.321 I/TestRunner( 5903): started: p_lists(com.uruj.launcher.TourTest)
+12-26 10:00:48.568 I/TestRunner( 5903): finished: p_lists(com.uruj.launcher.TourTest)
+12-26 10:00:50.123 I/TestRunner( 5903): started: u_ring(com.uruj.launcher.TourTest)
+12-26 10:02:56.041 I/TestRunner( 5903): finished: u_ring(com.uruj.launcher.TourTest)
+12-26 10:02:56.659 I/TestRunner( 5903): started: v_edgePanel(com.uruj.launcher.TourTest)
+12-26 10:04:00.816 I/TestRunner( 5903): finished: v_edgePanel(com.uruj.launcher.TourTest)
+12-26 10:04:01.513 I/TestRunner( 5903): started: y_explore(com.uruj.launcher.TourTest)
+12-26 10:06:44.012 I/TestRunner( 5903): finished: y_explore(com.uruj.launcher.TourTest)
+12-26 10:06:45.439 I/TestRunner( 5903): run finished: 7 tests, 0 failed, 0 ignored
