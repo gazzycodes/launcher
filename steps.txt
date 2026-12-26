@@ -1,0 +1,59 @@
+--------- beginning of main
+12-26 10:32:21.568 I/TestRunner( 6260): run started: 3 tests
+12-26 10:32:21.570 I/TestRunner( 6260): started: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 10:32:21.753 I/Tour    ( 6260): bubbles: 
+12-26 10:32:36.446 I/Tour    ( 6260): good two that wait and one that runs: Some tunes, 2 notifications
+12-26 10:32:41.840 I/Tour    ( 6260): good the page doesn't say two
+12-26 10:32:41.849 I/Tour    ( 6260): good no time
+12-26 10:32:41.856 I/Tour    ( 6260): good no reason
+12-26 10:32:41.864 I/Tour    ( 6260): good it doesn't say silent
+12-26 10:32:41.890 I/Tour    ( 6260): good what runs can't be cleared, the others can: 2
+12-26 10:32:43.111 I/Tour    ( 6260): good no details
+12-26 10:32:43.578 I/Tour    ( 6260): good the details give words away
+12-26 10:32:44.737 I/Tour    ( 6260): good clearing one
+12-26 10:32:46.822 I/Tour    ( 6260): good clearing both
+12-26 10:32:48.621 I/Tour    ( 6260): good all cleared: Some tunes, missed notifications
+12-26 10:32:54.048 I/Tour    ( 6260): good forgetting it
+12-26 10:32:55.864 I/Tour    ( 6260): good forgotten: Some tunes
+12-26 10:33:05.451 I/Tour    ( 6260): good one that can be answered: Some tunes, 1 notification
+12-26 10:33:18.381 I/Tour    ( 6260): answered: nothing
+12-26 10:33:21.085 I/Tour    ( 6260): Android's own shade shows it: true
+12-26 10:33:21.449 I/Tour    ( 6260): good the badge goes by what Android tells of the shade: Some tunes
+12-26 10:33:29.970 I/Tour    ( 6260): still there: false
+12-26 10:33:33.774 I/Tour    ( 6260): good after clearing
+12-26 10:33:35.868 I/TestRunner( 6260): finished: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 10:33:36.580 I/TestRunner( 6260): started: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 10:33:36.708 I/Tour    ( 6260): bubbles: 
+12-26 10:33:48.626 I/Tour    ( 6260): good one: Some tunes, 1 notification
+12-26 10:33:53.621 I/Tour    ( 6260): good holding it doesn't say 1 notification waits
+12-26 10:33:53.627 I/Tour    ( 6260): good holding it doesn't say Used 42m today\.
+12-26 10:33:53.637 I/Tour    ( 6260): good holding it doesn't say Grew .* in 5 days\.
+12-26 10:33:55.249 I/Tour    ( 6260): good Why doesn't lead to the page
+12-26 10:33:56.868 I/Tour    ( 6260): good back doesn't lead to the menu
+12-26 10:34:00.609 I/Tour    ( 6260): good the list doesn't say how many apps
+12-26 10:34:03.879 I/Tour    ( 6260): good a search doesn't say found
+12-26 10:34:23.385 I/Tour    ( 6260): good after the words
+12-26 10:34:25.359 I/TestRunner( 6260): finished: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 10:34:26.058 I/TestRunner( 6260): started: d_whyItWent(com.uruj.launcher.ThirteenTest)
+12-26 10:34:26.229 I/Tour    ( 6260): bubbles: 
+12-26 10:34:39.939 I/Tour    ( 6260): NOW swiped away in the shade
+12-26 10:34:41.895 I/Tour    ( 6946): WENT null/1 reason 2
+12-26 10:34:48.536 I/Tour    ( 6260): NOW clear all
+12-26 10:34:50.084 I/Tour    ( 6260): the button: true
+12-26 10:34:51.472 I/Tour    ( 6946): WENT null/3 reason 2
+12-26 10:34:51.560 I/Tour    ( 6946): WENT null/2 reason 2
+12-26 10:34:54.764 I/Tour    ( 6260): NOW tapped
+12-26 10:34:56.564 I/Tour    ( 6946): WENT null/6 reason 1
+12-26 10:35:03.872 I/Tour    ( 6260): NOW taken away by its app
+12-26 10:35:03.887 I/Tour    ( 6946): WENT null/3 reason 8
+12-26 10:35:09.009 I/Tour    ( 6260): NOW all taken away by its app
+12-26 10:35:09.023 I/Tour    ( 6946): WENT null/4 reason 9
+12-26 10:35:14.678 I/Tour    ( 6260): NOW a whole group swiped away
+12-26 10:35:20.069 I/Tour    ( 6946): WENT null/11 of group g reason 2
+12-26 10:35:20.071 I/Tour    ( 6946): WENT null/12 of group g reason 12
+12-26 10:35:20.076 I/Tour    ( 6946): WENT null/13 of group g reason 12
+12-26 10:35:20.076 I/Tour    ( 6946): WENT null/14 of group g reason 12
+12-26 10:35:26.940 I/Tour    ( 6260): NOW cleared by the launcher
+12-26 10:35:26.943 I/Tour    ( 6946): WENT null/5 reason 10
+12-26 10:35:33.928 I/TestRunner( 6260): finished: d_whyItWent(com.uruj.launcher.ThirteenTest)
+12-26 10:35:34.662 I/TestRunner( 6260): run finished: 3 tests, 0 failed, 0 ignored
