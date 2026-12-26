@@ -1,0 +1,122 @@
+--------- beginning of main
+12-26 08:38:56.972 I/TestRunner( 6361): run started: 1 tests
+12-26 08:38:56.973 I/TestRunner( 6361): started: e_ring(com.uruj.launcher.ThirteenTest)
+12-26 08:38:57.236 I/Tour    ( 6361): bubbles: 
+12-26 08:39:12.908 I/Tour    ( 6361): good three chats: Some tunes, 3 notifications
+12-26 08:39:18.781 I/Tour    ( 6361): good holding it doesn't say 3 notifications wait: [3 notifications wait, Why?]
+12-26 08:39:25.208 I/Tour    ( 6361): good one swiped away, two are left: Some tunes, 2 notifications
+12-26 08:39:30.440 I/Tour    ( 6361): good holding it doesn't say 2 notifications wait\. 3 came since you last opened it, the newest today, .*: [2 notifications wait. 3 came since you last opened it, the newest today, 8:39 AM, Why?]
+12-26 08:39:36.110 I/Tour    ( 6361): good all cleared: Some tunes, missed notifications
+12-26 08:39:41.806 I/Tour    ( 6361): good holding it doesn't say 3 came since you last opened it, the newest today, .*: [3 came since you last opened it, the newest today, 8:39 AM, Why?]
+12-26 08:39:43.643 I/Tour    ( 6361): good a new one: Some tunes, 1 notification
+12-26 08:39:44.591 I/Tour    ( 6361): good an old chat again: Some tunes, 2 notifications
+12-26 08:39:50.658 I/Tour    ( 6361): good holding it doesn't say 2 notifications wait\. 5 came since you last opened it, .*: [2 notifications wait. 5 came since you last opened it, the newest today, 8:39 AM, Why?]
+12-26 08:39:56.341 I/Tour    ( 6361): good cleared again: Some tunes, missed notifications
+12-26 08:40:01.665 I/Tour    ( 6361): good holding it doesn't say 5 came since you last opened it, .*: [5 came since you last opened it, the newest today, 8:39 AM, Why?]
+12-26 08:40:08.812 I/Tour    ( 6361): BAD the ring doesn't lead to the guide
+12-26 08:40:13.503 I/Tour    ( 6361): BAD back doesn't lead to the menu
+12-26 08:40:18.968 I/Tour    ( 6361): good opened from elsewhere, and nobody tells: Some tunes, missed notifications
+12-26 08:40:19.838 I/Tour    ( 6361): good one waits while: Some tunes, 1 notification
+12-26 08:40:24.443 I/Tour    ( 6361): good opened from home: number and ring are gone: Some tunes
+12-26 08:40:26.463 I/Tour    ( 6361): the notification is still in the shade: true
+12-26 08:40:32.464 I/Tour    ( 6361): good the page doesn't say why
+12-26 08:40:38.787 I/Tour    ( 6361): good cleared after it was opened: nothing was missed: Some tunes
+12-26 08:40:44.417 I/Tour    ( 6361): good two missed: Some tunes, missed notifications
+12-26 08:40:48.440 I/Tour    ( 6361): good opened from elsewhere, and Android tells: Some tunes
+12-26 08:40:49.344 I/Tour    ( 6361): good a new one after that: Some tunes, 1 notification
+12-26 08:40:53.147 I/Tour    ( 6361): good its number goes, too: Some tunes
+12-26 08:40:53.749 I/Tour    ( 6361): good something new in the same chat: Some tunes, 1 notification
+12-26 08:40:58.964 I/Tour    ( 6361): good holding it doesn't say 1 notification waits: [1 notification waits, Why?]
+12-26 08:41:04.763 I/Tour    ( 6361): good missed: Some tunes, missed notifications
+12-26 08:41:05.275 I/Tour    ( 6361): good the ring is switched off: Some tunes
+12-26 08:41:05.786 I/Tour    ( 6361): good and on: Some tunes, missed notifications
+12-26 08:41:09.970 I/Tour    ( 6361): good the switch does nothing
+12-26 08:41:46.218 E/TestRunner( 6361): failed: e_ring(com.uruj.launcher.ThirteenTest)
+12-26 08:41:46.219 E/TestRunner( 6361): ----- begin exception -----
+12-26 08:41:46.219 E/TestRunner( 6361): java.lang.AssertionError: "Let it know what you open" isn't on screen
+12-26 08:41:46.219 E/TestRunner( 6361): 	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at com.uruj.launcher.Tidy.reach(TidyTest.kt:30)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at com.uruj.launcher.Tidy.reach$default(TidyTest.kt:29)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at com.uruj.launcher.ThirteenTest.e_ring(ThirteenTest.kt:100)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 08:41:46.219 E/TestRunner( 6361): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-26 08:41:46.221 E/TestRunner( 6361): ----- end exception -----
+12-26 08:41:46.225 E/TestRunner( 6361): failed: e_ring(com.uruj.launcher.ThirteenTest)
+12-26 08:41:46.225 E/TestRunner( 6361): ----- begin exception -----
+12-26 08:41:46.225 E/TestRunner( 6361): java.lang.AssertionError: 
+12-26 08:41:46.225 E/TestRunner( 6361): the ring doesn't lead to the guide
+12-26 08:41:46.225 E/TestRunner( 6361): back doesn't lead to the menu
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 08:41:46.225 E/TestRunner( 6361): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-26 08:41:46.225 E/TestRunner( 6361): ----- end exception -----
+12-26 08:41:46.226 I/TestRunner( 6361): finished: e_ring(com.uruj.launcher.ThirteenTest)
+12-26 08:41:48.231 I/TestRunner( 6361): run finished: 1 tests, 2 failed, 0 ignored
