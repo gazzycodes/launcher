@@ -1,0 +1,60 @@
+E/ActivityManager(  520):    +0% 3000/gads-5: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3001/gads-6: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3002/gads-7: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3003/gads-8: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3004/gads-9: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3005/gads-10: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3006/gads-11: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3007/gads-12: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3008/gads-13: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3009/gads-14: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3010/gads-15: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3011/gads-16: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3012/gads-17: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3013/gads-18: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3014/gads-19: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3015/gads-20: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3016/gads-21: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3017/gads-22: 0% user + 0% kernel
+E/ActivityManager(  520):    +0% 3052/Thread-28: 0% user + 0% kernel
+E/ActivityManager(  520):   1.2% 1/init: 1.2% user + 0% kernel / faults: 2 minor
+E/ActivityManager(  520):   1.2% 19/kworker/0:1-sock_diag_events: 0% user + 1.2% kernel
+E/ActivityManager(  520):   1.3% 336/zygote64: 0% user + 1.3% kernel / faults: 73 minor
+E/ActivityManager(  520):   1.3% 376/android.hardware.sensors-service.multihal: 0% user + 1.3% kernel
+E/ActivityManager(  520):   1.3% 400/surfaceflinger: 0% user + 1.3% kernel / faults: 1 minor
+E/ActivityManager(  520):     1.3% 425/RenderEngine: 0% user + 1.3% kernel
+E/ActivityManager(  520):   1.3% 469/media.extractor: 1.3% user + 0% kernel / faults: 39 minor
+E/ActivityManager(  520):     1.3% 895/binder:469_2: 1.3% user + 0% kernel
+E/ActivityManager(  520):   1.3% 545/kworker/1:22H-kblockd: 0% user + 1.3% kernel
+E/ActivityManager(  520):   1.3% 849/com.android.systemui: 1.3% user + 0% kernel / faults: 76 minor
+E/ActivityManager(  520):     1.3% 849/ndroid.systemui: 1.3% user + 0% kernel
+E/ActivityManager(  520):   2.4% 851/com.google.android.permissioncontroller: 2.4% user + 0% kernel / faults: 86 minor
+E/ActivityManager(  520):     4.8% 1030/RoleControllerS: 2.4% user + 2.4% kernel
+E/ActivityManager(  520):   2.6% 1489/com.google.android.gms: 0% user + 2.6% kernel / faults: 43 minor 1 major
+E/ActivityManager(  520):   2.6% 1555/com.google.android.inputmethod.latin: 2.6% user + 0% kernel / faults: 62 minor
+E/ActivityManager(  520):    +0% 2984/Primes-2: 0% user + 0% kernel
+E/ActivityManager(  520):   2.2% 1624/com.google.android.providers.media.module: 2.2% user + 0% kernel / faults: 47 minor
+E/ActivityManager(  520):   2.2% 1671/com.android.emulator.multidisplay: 2.2% user + 0% kernel / faults: 582 minor
+E/ActivityManager(  520):   3% 2579/com.google.android.contacts: 0% user + 3% kernel / faults: 210 minor
+E/ActivityManager(  520):     3% 2906/BG Thread #3: 0% user + 3% kernel
+E/ActivityManager(  520):   3.1% 2763/com.google.android.documentsui: 0% user + 3.1% kernel / faults: 1 minor
+E/ActivityManager(  520):  +0% 2926/com.google.android.webview:webview_service: 0% user + 0% kernel
+E/ActivityManager(  520):  +0% 2952/abb: 0% user + 0% kernel
+E/ActivityManager(  520):  +0% 2992/<pre-initialized>: 0% user + 0% kernel
+E/ActivityManager(  520): 100% TOTAL: 45% user + 52% kernel + 0.6% irq + 1.3% softirq
+E/ActivityManager(  520): Unable to freeze binder for 2880: -11
+E/ActivityManager(  520): Unable to freeze binder for 4141: -11
+--------- beginning of main
+E/ActivityManager(  520): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1059:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  520): java.lang.Throwable
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  520): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  520): Cannot find package for uid: 1013
+E/ActivityManager(  520): Unable to freeze binder for 4304: -11
+E/ActivityManager(  520): Unable to freeze binder for 6034: -11
