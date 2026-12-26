@@ -1,0 +1,156 @@
+java.lang.AssertionError: 
+the access was taken away: it should say Some tunes and says Some tunes, 2 notifications. Android has: 0x037b1c74: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=0 tag=0|com.uruj.launcher.debug.test|g:Aggregate_AlertingSection importance=4 key=0 | 0x0a9875e3: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10217: Notificati | 0x02f4fe99: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10217: Notificati
+right after Android let go: it should say Some tunes, 2 notifications and says Some tunes, 3 notifications. Android has: 0x037b1c74: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=0 tag=0|com.uruj.launcher.debug.test|g:Aggregate_AlertingSection importance=4 key=0 | 0x07ea9fff: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=3 tag=null importance=4 key=0|com.uruj.launcher.debug.test|3|null|10217: Notificati | 0x0a9875e3: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10217: Notificati | 0x02f4fe99: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10217: Notificati
+settings still say that numbers show
+the page doesn't ask for access
+page com.uruj.launcher.Panel$None@75ebe87 over null at 0.0
+  Window #0 Window{c8bbffc u0 ScreenDecorOverlayBottom}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN FLAG_SLIPPERY
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    isVisible=true
+  Window #1 Window{1e8e346 u0 ScreenDecorOverlay}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN FLAG_SLIPPERY
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    isVisible=true
+  Window #2 Window{ec15347 u0 EdgeBackGestureHandler0}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+      pfl=SHOW_FOR_ALL_USERS EXCLUDE_FROM_SCREEN_MAGNIFICATION FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    isVisible=false
+  Window #3 Window{28db5ce u0 Taskbar}:
+      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED FLAG_SLIPPERY
+      pfl=NO_MOVE_ANIMATION
+          fl=NOT_FOCUSABLE FLAG_SLIPPERY
+          pfl=NO_MOVE_ANIMATION
+          fl=NOT_FOCUSABLE FLAG_SLIPPERY
+          pfl=NO_MOVE_ANIMATION
+          fl=NOT_FOCUSABLE FLAG_SLIPPERY
+          pfl=NO_MOVE_ANIMATION
+          fl=NOT_FOCUSABLE FLAG_SLIPPERY
+          pfl=NO_MOVE_ANIMATION
+    isVisible=true
+  Window #4 Window{ab1d3b7 u0 NotificationShade}:
+      fl=NOT_FOCUSABLE TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=OPTIMIZE_MEASURE COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+    isVisible=false
+  Window #5 Window{2dd9acb u0 StatusBar}:
+      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+    isVisible=true
+  Window #6 Window{64b2a8e u0 ShellDropTarget}:
+      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
+    isVisible=false
+  Window #7 Window{c8b024a u0 InputMethod}:
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=OPTOUT_EDGE_TO_EDGE FIT_INSETS_CONTROLLED
+    isVisible=false
+  Window #8 Window{b2295d u0 com.uruj.launcher.debug/com.uruj.launcher.MainActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION EDGE_TO_EDGE_ENFORCED FORCE_DRAW_STATUS_BAR_BACKGROUND FIT_INSETS_CONTROLLED
+    isVisible=true
+  Window #9 Window{216dc5a u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION OPTIMIZE_MEASURE EDGE_TO_EDGE_ENFORCED FORCE_DRAW_STATUS_BAR_BACKGROUND FIT_INSETS_CONTROLLED
+    isVisible=false
+  Window #10 Window{f5a48c8 u0 com.android.systemui.wallpapers.ImageWallpaper}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
+      pfl=WANTS_OFFSET_NOTIFICATIONS SHOW_FOR_ALL_USERS
+    isVisible=true
+Input Method Manager Service state:
+  mSystemReady=true
+  mInteractive=true
+  mConcurrentMultiUserModeEnabled=false
+  mCurrentImeUserId=0
+  mStylusIds=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  mMenuControllerNew:
+    isShowing: false
+  mClientController:
+    ClientState{bbd05ab mUid=10181 mPid=1280 mSelfReportedDisplayId=0}:
+      client=com.android.server.inputmethod.IInputMethodClientInvoker@84d61b6
+      fallbackInputConnection=com.android.internal.inputmethod.IRemoteInputConnection$Stub$Proxy@57c3eb7
+      sessionRequested=false
+      sessionRequestedForAccessibility=false
+      curSession=SessionState{uid=10181 pid=1280 method=f182ce2 session=3c42873 channel=ClientState{bbd05ab mUid=10181 mPid=1280 mSelfReportedDisplayId=0} userId=0}
+      selfReportedDisplayId=0
+      uid=10181
+      pid=1280
+    ClientState{98ca624 mUid=10184 mPid=1016 mSelfReportedDisplayId=0}:
+      client=com.android.server.inputmethod.IInputMethodClientInvoker@f59e58d
+      fallbackInputConnection=com.android.internal.inputmethod.IRemoteInputConnection$Stub$Proxy@545e342
+      sessionRequested=false
+      sessionRequestedForAccessibility=false
+      curSession=null
+      selfReportedDisplayId=0
+      uid=10184
+      pid=1016
+    ClientState{10c0f53 mUid=10095 mPid=1647 mSelfReportedDisplayId=0}:
+      client=com.android.server.inputmethod.IInputMethodClientInvoker@c000090
+      fallbackInputConnection=com.android.internal.inputmethod.IRemoteInputConnection$Stub$Proxy@b8c4d89
+      sessionRequested=false
+      sessionRequestedForAccessibility=false
+      curSession=null
+      selfReportedDisplayId=0
+      uid=10095
+      pid=1647
+    ClientState{b52f18e mUid=10151 mPid=1509 mSelfReportedDisplayId=0}:
+      client=com.android.server.inputmethod.IInputMethodClientInvoker@9be4daf
+      fallbackInputConnection=com.android.internal.inputmethod.IRemoteInputConnection$Stub$Proxy@60c95bc
+      sessionRequested=false
+      sessionRequestedForAccessibility=false
+      curSession=null
+      selfReportedDisplayId=0
+      uid=10151
+      pid=1509
+    ClientState{4436bf mUid=10216 mPid=4824 mSelfReportedDisplayId=0}:
+      client=com.android.server.inputmethod.IInputMethodClientInvoker@4633945
+      fallbackInputConnection=com.android.internal.inputmethod.IRemoteInputConnection$Stub$Proxy@a10989a
+      sessionRequested=false
+      sessionRequestedForAccessibility=true
+      curSession=SessionState{uid=10216 pid=4824 method=f182ce2 session=ba370d5 channel=ClientState{4436bf mUid=10216 mPid=4824 mSelfReportedDisplayId=0} userId=0}
+      selfReportedDisplayId=0
+      uid=10216
+      pid=4824
+  mUserDataRepository:
+    userId=0
+      unlocked=true
+      hasMainConnection=true
+      isVisibleBound=false
+      boundToMethod=true
+      curClient=ClientState{4436bf mUid=10216 mPid=4824 mSelfReportedDisplayId=0}
+      curEditorInfo:
+        inputType=0x0 imeOptions=0x0 privateImeOptions=null
+        actionLabel=null actionId=0
+        initialSelStart=-1 initialSelEnd=-1 initialToolType=0 initialCapsMode=0x0
+        hintText=null label=null
+        packageName=com.uruj.launcher.debug autofillId=0 fieldId=0 fieldName=null
+        hintLocales=null
+        supportedHandwritingGestureTypes=(none)
+        supportedHandwritingGesturePreviewTypes=(none)
+        isStylusHandwritingEnabled=false
+        writingToolsEnabled=true
+        contentMimeTypes=null
+      imeBindingState:
+        mFocusedWindow=android.os.BinderProxy@8ef5734
+        mFocusedWindowSoftInputMode=STATE_ALWAYS_HIDDEN|ADJUST_RESIZE
+        mFocusedWindowClient=ClientState{4436bf mUid=10216 mPid=4824 mSelfReportedDisplayId=0}
+      enabledSession=SessionState{uid=10216 pid=4824 method=f182ce2 session=ba370d5 channel=ClientState{4436bf mUid=10216 mPid=4824 mSelfReportedDisplayId=0} userId=0}
+      inFullscreenMode=false
+      imeDrawsNavBar=true
+      switchingController:
+        mSwitchingAwareRotationList:
+          rank=0 item=ImeSubtypeListItem{mImeName=Gboard mSubtypeName=English (US) mSubtypeIndex=144 mIsSystemLocale=false mIsSystemLanguage=false}
+        mSwitchingUnawareRotationList:
+        mRotationList:
+          Static order:
+            i=0 item=ImeSubtypeListItem{mImeName=Gboard mSubtypeName=English (US) mSubtypeIndex=144 mIsSystemLocale=false mIsSystemLanguage=false}
+          Recency order:
+            i=0 item=ImeSubtypeListItem{mImeName=Gboard mSubtypeName=English (US) mSubtypeIndex=144 mIsSystemLocale=false mIsSystemLanguage=false}
+        mHardwareRotationList:
