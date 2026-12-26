@@ -1,0 +1,63 @@
+--------- beginning of main
+12-26 07:50:23.339 I/TestRunner( 6064): run started: 1 tests
+12-26 07:50:23.340 I/TestRunner( 6064): started: a_bubbles(com.uruj.launcher.ThirteenTest)
+12-26 07:50:23.471 I/Tour    ( 6064): bubbles: 
+12-26 07:50:38.653 I/Tour    ( 6064): posted: Asha flags 0x1000 bubble true can true hidden false clearable true
+12-26 07:50:39.192 I/Tour    ( 6064): good a chat in a bubble, still in the shade: Some tunes, 1 notification
+12-26 07:50:39.220 I/Tour    ( 6064): a bubble: Asha from com.uruj.launcher.debug.test and 1 more Rect(0, 378 - 150, 536)
+12-26 07:50:46.258 I/Tour    ( 6064): good it is still in the shade
+12-26 07:50:47.167 I/Tour    ( 6064): swiped away while the bubble stays: Asha flags 0x1008 bubble true can true hidden true clearable true
+12-26 07:50:54.749 I/Tour    ( 6064): BAD swiped away while the bubble stays: it should say Some tunes and says Some tunes, 1 notification
+12-26 07:50:56.172 I/Tour    ( 6064): a new message: Asha flags 0x1000 bubble true can true hidden false clearable true
+12-26 07:50:57.759 I/Tour    ( 6064): in the shade: true
+12-26 07:50:59.133 I/Tour    ( 6064): good a new message: Some tunes, 1 notification
+12-26 07:51:04.415 I/Tour    ( 6064): the bubble was thrown away: Asha flags 0x0 bubble false can true hidden false clearable true
+12-26 07:51:04.421 I/Tour    ( 6064): good the bubble is gone, the notification isn't: Some tunes, 1 notification
+12-26 07:51:11.012 I/Tour    ( 6064): good it is still in the shade, too
+12-26 07:51:11.921 I/Tour    ( 6064): and swiped away: Asha flags 0x8 bubble false can true hidden true clearable true
+12-26 07:51:19.547 I/Tour    ( 6064): BAD neither a bubble nor in the shade: it should say Some tunes and says Some tunes, 1 notification
+12-26 07:51:22.453 I/Tour    ( 6064): good after the bubbles
+12-26 07:51:25.611 E/TestRunner( 6064): failed: a_bubbles(com.uruj.launcher.ThirteenTest)
+12-26 07:51:25.611 E/TestRunner( 6064): ----- begin exception -----
+12-26 07:51:25.611 E/TestRunner( 6064): java.lang.AssertionError: 
+12-26 07:51:25.611 E/TestRunner( 6064): swiped away while the bubble stays: it should say Some tunes and says Some tunes, 1 notification
+12-26 07:51:25.611 E/TestRunner( 6064): neither a bubble nor in the shade: it should say Some tunes and says Some tunes, 1 notification
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 07:51:25.611 E/TestRunner( 6064): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-26 07:51:25.612 E/TestRunner( 6064): ----- end exception -----
+12-26 07:51:25.612 I/TestRunner( 6064): finished: a_bubbles(com.uruj.launcher.ThirteenTest)
+12-26 07:51:25.874 I/TestRunner( 6064): run finished: 1 tests, 1 failed, 0 ignored
