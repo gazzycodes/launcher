@@ -1,0 +1,60 @@
+E/ActivityManager(  553):     2.7% 1134/binder:553_A: 2.7% user + 0% kernel
+E/ActivityManager(  553):     2.7% 1790/binder:553_15: 2.7% user + 0% kernel
+E/ActivityManager(  553):   23% 903/com.android.systemui: 20% user + 2.9% kernel / faults: 384 minor
+E/ActivityManager(  553):     20% 918/Jit thread pool: 17% user + 2.9% kernel
+E/ActivityManager(  553):     2.9% 903/ndroid.systemui: 2.9% user + 0% kernel
+E/ActivityManager(  553):     2.9% 919/HeapTaskDaemon: 2.9% user + 0% kernel
+E/ActivityManager(  553):   18% 1349/com.google.android.inputmethod.latin: 9.3% user + 9.3% kernel / faults: 527 minor
+E/ActivityManager(  553):     9.3% 1686/Light-P0-2: 3.1% user + 6.2% kernel
+E/ActivityManager(  553):     6.2% 2260/.google.com/...: 6.2% user + 0% kernel
+E/ActivityManager(  553):     3.1% 1634/sp-control-1: 0% user + 3.1% kernel
+E/ActivityManager(  553):    +0% 2308/b dl.google.com: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2309/tqb TaskRunner: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2310/tqb TaskRunner: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2311/tqb TaskRunner: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2313/Okio Watchdog: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2316/www.gstatic.com: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2317/tqb TaskRunner: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2318/tqb TaskRunner: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2319/tqb TaskRunner: 0% user + 0% kernel
+E/ActivityManager(  553):   12% 1214/com.google.android.gms.persistent: 9.2% user + 3% kernel / faults: 589 minor 5 major
+E/ActivityManager(  553):     3% 1217/Jit thread pool: 3% user + 0% kernel
+E/ActivityManager(  553):   8.3% 484/logcat: 0% user + 8.3% kernel
+E/ActivityManager(  553):   5% 144/logd: 2.5% user + 2.5% kernel / faults: 216 minor
+E/ActivityManager(  553):     2.5% 159/logd.auditd: 0% user + 2.5% kernel
+E/ActivityManager(  553):   5.4% 406/android.hardware.graphics.composer3-service.ranchu: 0% user + 5.4% kernel
+E/ActivityManager(  553):     5.4% 420/binder:406_1: 0% user + 5.4% kernel
+E/ActivityManager(  553):   6.7% 1441/com.google.android.gms: 6.7% user + 0% kernel / faults: 146 minor
+E/ActivityManager(  553):     3.3% 1444/Jit thread pool: 3.3% user + 0% kernel
+E/ActivityManager(  553):   7.6% 1892/com.google.android.partnersetup: 3.8% user + 3.8% kernel / faults: 34 minor
+E/ActivityManager(  553):   2.4% 1/init: 0% user + 2.4% kernel
+E/ActivityManager(  553):   2.4% 26/ksoftirqd/1: 0% user + 2.4% kernel
+E/ActivityManager(  553):   2.4% 38/kworker/1:1-virtio_vsock: 0% user + 2.4% kernel
+E/ActivityManager(  553):   2.4% 75/kworker/1:2H-kblockd: 0% user + 2.4% kernel
+E/ActivityManager(  553):   2.6% 196/kworker/u5:1-blk_crypto_wq: 0% user + 2.6% kernel
+E/ActivityManager(  553):   2.7% 429/surfaceflinger: 0% user + 2.7% kernel
+E/ActivityManager(  553):     5.5% 498/binder:429_3: 2.7% user + 2.7% kernel
+E/ActivityManager(  553):     2.7% 462/app: 0% user + 2.7% kernel
+E/ActivityManager(  553):   2.9% 980/com.android.networkstack.process: 2.9% user + 0% kernel / faults: 25 minor
+E/ActivityManager(  553):   3% 1069/com.android.phone: 3% user + 0% kernel / faults: 95 minor
+E/ActivityManager(  553):     3% 1075/Jit thread pool: 0% user + 3% kernel
+E/ActivityManager(  553):     3% 1077/ReferenceQueueD: 3% user + 0% kernel
+E/ActivityManager(  553):   3% 1344/com.google.android.apps.wellbeing: 0% user + 3% kernel / faults: 75 minor
+E/ActivityManager(  553):   3.6% 1489/com.google.android.googlequicksearchbox:search: 3.6% user + 0% kernel / faults: 95 minor 1 major
+E/ActivityManager(  553):   3.8% 1637/android.process.acore: 0% user + 3.8% kernel / faults: 92 minor
+E/ActivityManager(  553):     3.8% 1637/d.process.acore: 0% user + 3.8% kernel
+E/ActivityManager(  553):   3.8% 2107/com.google.android.devicelockcontroller: 3.8% user + 0% kernel / faults: 459 minor
+E/ActivityManager(  553):    +0% 2323/firebase-instal: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2324/Firebase Backgr: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2342/OkHttp Connecti: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2350/Okio Watchdog: 0% user + 0% kernel
+E/ActivityManager(  553):   3.8% 2226/com.google.android.tts: 3.8% user + 0% kernel / faults: 130 minor 3 major
+E/ActivityManager(  553):    +0% 2325/SharedPreferenc: 0% user + 0% kernel
+E/ActivityManager(  553):    +0% 2336/GoogleApiHandle: 0% user + 0% kernel
+E/ActivityManager(  553):  +0% 2338/abb: 0% user + 0% kernel
+E/ActivityManager(  553): 100% TOTAL: 56% user + 41% kernel + 2.4% softirq
+E/ActivityManager(  553): Unable to freeze binder for 2107: -11
+E/ActivityManager(  553): Unable to freeze binder for 2512: -11
+E/ActivityManager(  553): Unable to freeze binder for 3009: -11
+E/ActivityManager(  553): Unable to freeze binder for 3195: -11
+E/ActivityManager(  553): Unable to freeze binder for 4300: -11
