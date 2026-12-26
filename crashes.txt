@@ -1,0 +1,42 @@
+--------- beginning of main
+E/ActivityManager(  633): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager(  633): java.lang.Throwable
+E/ActivityManager(  633): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager(  633): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  633): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  633): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  633): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  633): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  633): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  633): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  633): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  633): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  633): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  633): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  633): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  633): Unable to freeze binder for 3388: -11
+E/ActivityManager(  633): Error in reading cgroup procs from ProcessRecord{605e7cf 1759:com.google.android.googlequicksearchbox:search/u0a146}
+E/ActivityManager(  633): java.io.IOException: read failed: ENODEV (No such device)
+E/ActivityManager(  633): 	at libcore.io.IoBridge.read(IoBridge.java:614)
+E/ActivityManager(  633): 	at java.io.FileInputStream.read(FileInputStream.java:353)
+E/ActivityManager(  633): 	at com.android.server.am.PhantomProcessList$Injector.readCgroupProcs(PhantomProcessList.java:610)
+E/ActivityManager(  633): 	at com.android.server.am.PhantomProcessList.lookForPhantomProcessesLocked(PhantomProcessList.java:171)
+E/ActivityManager(  633): 	at com.android.server.am.PhantomProcessList.setProcessGroupForPhantomProcessOfApp(PhantomProcessList.java:535)
+E/ActivityManager(  633): 	at com.android.server.am.OomAdjuster.lambda$new$0(OomAdjuster.java:527)
+E/ActivityManager(  633): 	at com.android.server.am.OomAdjuster.$r8$lambda$uOb2fkEfiodlL-R7ljyXmiY1wCQ(OomAdjuster.java:0)
+E/ActivityManager(  633): 	at com.android.server.am.OomAdjuster$$ExternalSyntheticLambda0.handleMessage(R8$$SyntheticClass:0)
+E/ActivityManager(  633): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/ActivityManager(  633): 	at android.os.Looper.loopOnce(Looper.java:248)
+E/ActivityManager(  633): 	at android.os.Looper.loop(Looper.java:338)
+E/ActivityManager(  633): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+E/ActivityManager(  633): 	at com.android.server.ServiceThread.run(ServiceThread.java:49)
+E/ActivityManager(  633): Caused by: android.system.ErrnoException: read failed: ENODEV (No such device)
+E/ActivityManager(  633): 	at libcore.io.Linux.readBytes(Native Method)
+E/ActivityManager(  633): 	at libcore.io.Linux.read(Linux.java:229)
+E/ActivityManager(  633): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:618)
+E/ActivityManager(  633): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+E/ActivityManager(  633): 	at libcore.io.IoBridge.read(IoBridge.java:604)
+E/ActivityManager(  633): 	... 12 more
+E/ActivityManager(  633): Unable to freeze binder for 3476: -11
+E/ActivityManager(  633): Unable to freeze binder for 4694: -11
