@@ -1,0 +1,9 @@
+--------- beginning of main
+12-26 09:40:07.094 I/TestRunner( 6250): run started: 2 tests
+12-26 09:40:07.095 I/TestRunner( 6250): started: c_rewind(com.uruj.launcher.TenTest)
+12-26 09:41:05.977 I/Tour    ( 6250): good home from the past
+12-26 09:41:17.814 I/TestRunner( 6250): finished: c_rewind(com.uruj.launcher.TenTest)
+12-26 09:41:18.268 I/TestRunner( 6250): started: b_loose(com.uruj.launcher.TenTest)
+12-26 09:45:33.217 I/Tour    ( 6250): good after everything lay around
+12-26 09:45:33.272 I/TestRunner( 6250): finished: b_loose(com.uruj.launcher.TenTest)
+12-26 09:45:33.621 I/TestRunner( 6250): run finished: 2 tests, 0 failed, 0 ignored
