@@ -1,0 +1,61 @@
+--------- beginning of main
+12-26 04:33:15.826 I/TestRunner( 5897): run started: 1 tests
+12-26 04:33:15.827 I/TestRunner( 5897): started: b_everyPlace(com.uruj.launcher.TwelveTest)
+12-26 04:33:31.418 I/Tour    ( 5897): good home, layout 0, names 0: Some tunes, 3 notifications
+12-26 04:33:32.743 I/Tour    ( 5897): good home, layout 0, names 1: Some tunes, 3 notifications
+12-26 04:33:33.963 I/Tour    ( 5897): good home, layout 1, names 0: Some tunes, 3 notifications
+12-26 04:33:35.643 I/Tour    ( 5897): good home, layout 1, names 1: Some tunes, 3 notifications
+12-26 04:33:36.839 I/Tour    ( 5897): good home, layout 2, names 0: Some tunes, 3 notifications
+12-26 04:33:38.035 I/Tour    ( 5897): good home, layout 2, names 1: Some tunes, 3 notifications
+12-26 04:33:39.955 I/Tour    ( 5897): good home, layout 3, names 0: Some tunes, 3 notifications
+12-26 04:33:41.704 I/Tour    ( 5897): good home, layout 3, names 1: Some tunes, 3 notifications
+12-26 04:33:43.099 I/Tour    ( 5897): good home, layout 4, names 0: Some tunes, 3 notifications
+12-26 04:33:44.462 I/Tour    ( 5897): good home, layout 4, names 1: Some tunes, 3 notifications
+12-26 04:33:45.660 I/Tour    ( 5897): good home, layout 5, names 0: Some tunes, 3 notifications
+12-26 04:33:46.857 I/Tour    ( 5897): good home, layout 5, names 1: Some tunes, 3 notifications
+12-26 04:33:48.268 I/Tour    ( 5897): good home, layout 6, names 0: Some tunes, 3 notifications
+12-26 04:33:50.126 I/Tour    ( 5897): good home, layout 6, names 1: Some tunes, 3 notifications
+12-26 04:33:51.833 I/Tour    ( 5897): good home, layout 7, names 0: Some tunes, 3 notifications
+12-26 04:33:53.572 I/Tour    ( 5897): good home, layout 7, names 1: Some tunes, 3 notifications
+12-26 04:33:54.771 I/Tour    ( 5897): good home, layout 8, names 0: Some tunes, 3 notifications
+12-26 04:33:55.964 I/Tour    ( 5897): good home, layout 8, names 1: Some tunes, 3 notifications
+12-26 04:33:57.184 I/Tour    ( 5897): good home, layout 9, names 0: Some tunes, 3 notifications
+12-26 04:33:58.404 I/Tour    ( 5897): good home, layout 9, names 1: Some tunes, 3 notifications
+12-26 04:33:59.641 I/Tour    ( 5897): good home, layout 10, names 0: Some tunes, 3 notifications
+12-26 04:34:00.921 I/Tour    ( 5897): good home, layout 10, names 1: Some tunes, 3 notifications
+12-26 04:34:02.136 I/Tour    ( 5897): good home, layout 11, names 0: Some tunes, 3 notifications
+12-26 04:34:03.354 I/Tour    ( 5897): good home, layout 11, names 1: Some tunes, 3 notifications
+12-26 04:34:04.560 I/Tour    ( 5897): good ready look 0: Some tunes, 3 notifications
+12-26 04:34:06.233 I/Tour    ( 5897): good ready look 1: Some tunes, 3 notifications
+12-26 04:34:07.446 I/Tour    ( 5897): good ready look 2: Some tunes, 3 notifications
+12-26 04:34:09.993 I/Tour    ( 5897): good ready look 3: Some tunes, 3 notifications
+12-26 04:34:11.325 I/Tour    ( 5897): good ready look 4: Some tunes, 3 notifications
+12-26 04:34:13.757 I/Tour    ( 5897): good ready look 5: Some tunes, 3 notifications
+12-26 04:34:15.500 I/Tour    ( 5897): good ready look 6: Some tunes, 3 notifications
+12-26 04:34:17.035 I/Tour    ( 5897): good ready look 7: Some tunes, 3 notifications
+12-26 04:34:19.718 I/Tour    ( 5897): good ready look 8: Some tunes, 3 notifications
+12-26 04:34:21.513 I/Tour    ( 5897): good ready look 9: Some tunes, 3 notifications
+12-26 04:34:23.158 I/Tour    ( 5897): good ready look 10: Some tunes, 3 notifications
+12-26 04:34:26.990 I/Tour    ( 5897): good the list of layout 0 says Some tunes, 3 notifications
+12-26 04:34:31.780 I/Tour    ( 5897): good the list of layout 1 says Some tunes, 3 notifications
+12-26 04:34:38.454 I/Tour    ( 5897): good the list of layout 2 says Some tunes, 3 notifications
+12-26 04:34:44.805 I/Tour    ( 5897): good the list of layout 3 says Some tunes, 3 notifications
+12-26 04:34:51.218 I/Tour    ( 5897): good the list of layout 4 says Some tunes, 3 notifications
+12-26 04:34:56.076 I/Tour    ( 5897): good the list of layout 5 says Some tunes, 3 notifications
+12-26 04:35:01.103 I/Tour    ( 5897): good the list of layout 6 says Some tunes, 3 notifications
+12-26 04:35:05.856 I/Tour    ( 5897): good the list of layout 7 says Some tunes, 3 notifications
+12-26 04:35:10.730 I/Tour    ( 5897): good the list of layout 8 says Some tunes, 3 notifications
+12-26 04:35:15.627 I/Tour    ( 5897): good the list of layout 9 says Some tunes, 3 notifications
+12-26 04:35:20.442 I/Tour    ( 5897): good the list of layout 10 says Some tunes, 3 notifications
+12-26 04:35:30.783 I/Tour    ( 5897): good a search result says Some tunes, 3 notifications
+12-26 04:35:33.918 I/Tour    ( 5897): good a folder: Daily, 3 notifications
+12-26 04:35:36.141 I/Tour    ( 5897): good a folder, one more: Daily, 4 notifications
+12-26 04:35:37.618 I/Tour    ( 5897): good the app in an open folder doesn't say 4
+12-26 04:35:38.278 I/Tour    ( 5897): good the app in an open folder doesn't follow
+12-26 04:35:38.885 I/Tour    ( 5897): good a folder, one less: Daily, 3 notifications
+12-26 04:35:40.124 I/Tour    ( 5897): good no dot
+12-26 04:35:41.114 I/Tour    ( 5897): good badges off: Some tunes
+12-26 04:35:41.623 I/Tour    ( 5897): good badges on again: Some tunes, 3 notifications
+12-26 04:35:45.861 I/Tour    ( 5897): good after every place
+12-26 04:35:47.065 I/TestRunner( 5897): finished: b_everyPlace(com.uruj.launcher.TwelveTest)
+12-26 04:35:48.327 I/TestRunner( 5897): run finished: 1 tests, 0 failed, 0 ignored
