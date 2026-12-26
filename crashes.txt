@@ -1,0 +1,49 @@
+--------- beginning of crash
+E/AndroidRuntime( 6261): FATAL EXCEPTION: main
+E/AndroidRuntime( 6261): Process: com.uruj.launcher.debug.test, PID: 6261
+E/AndroidRuntime( 6261): java.lang.RuntimeException: Unable to start receiver com.uruj.launcher.Poster: java.lang.IllegalArgumentException: Icon resource must reside in shortcut owner package
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutService.injectValidateIconResPackage(ShortcutService.java:1558)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutService.saveIconAndFixUpShortcutLocked(ShortcutService.java:1514)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutPackage.forceReplaceShortcutInner(ShortcutPackage.java:360)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutPackage.pushDynamicShortcut(ShortcutPackage.java:450)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutService.lambda$pushDynamicShortcut$9$ShortcutService(ShortcutService.java:2231)
+E/AndroidRuntime( 6261): 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4317)
+E/AndroidRuntime( 6261): 	at android.app.ActivityThread.access$1600(ActivityThread.java:247)
+E/AndroidRuntime( 6261): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2064)
+E/AndroidRuntime( 6261): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/AndroidRuntime( 6261): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/AndroidRuntime( 6261): 	at android.os.Looper.loop(Looper.java:288)
+E/AndroidRuntime( 6261): 	at android.app.ActivityThread.main(ActivityThread.java:7839)
+E/AndroidRuntime( 6261): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime( 6261): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/AndroidRuntime( 6261): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+E/AndroidRuntime( 6261): Caused by: java.lang.IllegalArgumentException: Icon resource must reside in shortcut owner package
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutService.injectValidateIconResPackage(ShortcutService.java:1558)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutService.saveIconAndFixUpShortcutLocked(ShortcutService.java:1514)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutPackage.forceReplaceShortcutInner(ShortcutPackage.java:360)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutPackage.pushDynamicShortcut(ShortcutPackage.java:450)
+E/AndroidRuntime( 6261): 	at com.android.server.pm.ShortcutService.lambda$pushDynamicShortcut$9$ShortcutService(ShortcutService.java:2231)
+E/AndroidRuntime( 6422): FATAL EXCEPTION: main
+E/AndroidRuntime( 6422): Process: com.uruj.launcher.debug.test, PID: 6422
+E/AndroidRuntime( 6422): java.lang.RuntimeException: Unable to start receiver com.uruj.launcher.Poster: java.lang.IllegalArgumentException: Icon resource must reside in shortcut owner package
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutService.injectValidateIconResPackage(ShortcutService.java:1558)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutService.saveIconAndFixUpShortcutLocked(ShortcutService.java:1514)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutPackage.forceReplaceShortcutInner(ShortcutPackage.java:360)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutPackage.pushDynamicShortcut(ShortcutPackage.java:450)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutService.lambda$pushDynamicShortcut$9$ShortcutService(ShortcutService.java:2231)
+E/AndroidRuntime( 6422): 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4317)
+E/AndroidRuntime( 6422): 	at android.app.ActivityThread.access$1600(ActivityThread.java:247)
+E/AndroidRuntime( 6422): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2064)
+E/AndroidRuntime( 6422): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/AndroidRuntime( 6422): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/AndroidRuntime( 6422): 	at android.os.Looper.loop(Looper.java:288)
+E/AndroidRuntime( 6422): 	at android.app.ActivityThread.main(ActivityThread.java:7839)
+E/AndroidRuntime( 6422): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime( 6422): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/AndroidRuntime( 6422): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+E/AndroidRuntime( 6422): Caused by: java.lang.IllegalArgumentException: Icon resource must reside in shortcut owner package
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutService.injectValidateIconResPackage(ShortcutService.java:1558)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutService.saveIconAndFixUpShortcutLocked(ShortcutService.java:1514)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutPackage.forceReplaceShortcutInner(ShortcutPackage.java:360)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutPackage.pushDynamicShortcut(ShortcutPackage.java:450)
+E/AndroidRuntime( 6422): 	at com.android.server.pm.ShortcutService.lambda$pushDynamicShortcut$9$ShortcutService(ShortcutService.java:2231)
