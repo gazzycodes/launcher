@@ -1,0 +1,72 @@
+
+com.uruj.launcher.OldSave:.
+
+Time: 17.9
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 3
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 34.917
+
+OK (1 test)
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 13.285
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 10
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 31.478
+
+OK (1 test)
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 14.551
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 12
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 29.44
+
+OK (1 test)
+
+
+it was stopped while away
+ok: home after Android stopped the launcher, from a chat
+ok: home after it crashed once
+
+com.uruj.launcher.RestartTest:.
+
+Time: 19.228
+
+OK (1 test)
+
+
+ok: home after the phone restarted
+FAIL: and home again
+
+com.uruj.launcher.RestartTest:.
+
+Time: 19.813
+
+OK (1 test)
+
+
