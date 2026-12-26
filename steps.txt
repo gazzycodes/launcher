@@ -1,0 +1,22 @@
+--------- beginning of main
+--------- beginning of system
+12-26 04:58:37.515 I/TestRunner( 5679): run started: 2 tests
+12-26 04:58:37.524 I/TestRunner( 5679): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-26 04:58:49.696 I/Tour    ( 5679): lit 41 ms after the charger
+12-26 04:58:52.225 I/Tour    ( 5679): c0-charging 328:0/0 617:0/4 912:0/14 1082:0/18 1228:0/21 1381:0/25 1607:0/34 1719:1/38 1934:24/46 2158:45/53 2246:65/56 2399:67/61 2529:70/64 
+12-26 04:58:54.329 I/Tour    ( 5679): sound mode 1
+12-26 04:58:58.991 I/Tour    ( 5679): c1-ringing 122:100/164 240:88/168 387:73/172 504:59/175 692:58/181 895:91/192 1002:93/197 1168:94/202 1334:95/207 1529:99/214 1678:100/219 1802:100/223 1997:70/230 2212:61/236 2374:88/243 2569:93/251 2664:94/254 2803:98/257 2906:99/259 2987:99/261 3157:100/265 3355:100/271 3535:65/277 3624:65/278 3774:70/285 3923:86/288 4073:94/293 4197:95/298 4469:96/311 4661:100/317 
+12-26 04:59:02.599 I/Tour    ( 5679): asleep after 240 ms, gone 1390 ms later
+12-26 04:59:05.778 I/Tour    ( 5679): good after the screen went off
+12-26 04:59:05.948 I/TestRunner( 5679): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-26 04:59:07.986 I/TestRunner( 5679): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-26 04:59:40.190 I/Tour    ( 5679): locked true, secure true
+12-26 04:59:45.486 I/Tour    ( 5679): d0-dark 314:0/400 509:0/400 764:0/400 885:0/400 1301:0/400 1461:100/400 1707:100/400 1844:100/400 2038:100/400 2124:100/400 2293:100/400 2410:100/400 2530:100/400 2678:100/400 2842:100/400 2981:100/400 3220:100/400 3387:100/400 3507:100/400 3699:100/400 3846:0/400 4119:off 0/400 4351:off -1/400 4460:off -1/400 4820:off -1/400 5083:off -1/400 
+12-26 04:59:50.382 I/Tour    ( 5679): dark again after 4 s: true
+12-26 05:00:05.965 I/Tour    ( 5679): battery saver true
+12-26 05:00:24.294 I/Tour    ( 5679): good after lights in the dark
+12-26 05:00:24.593 I/Tour    ( 5679): asleep: false
+12-26 05:00:32.263 I/Tour    ( 5679): gone 827 ms after the first touch, by touch true
+12-26 05:00:46.224 I/Tour    ( 5679): good touched while they shine
+12-26 05:00:46.329 I/TestRunner( 5679): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-26 05:00:48.410 I/TestRunner( 5679): run finished: 2 tests, 0 failed, 0 ignored
