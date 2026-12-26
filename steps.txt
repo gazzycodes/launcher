@@ -1,0 +1,22 @@
+--------- beginning of main
+--------- beginning of system
+12-26 09:32:53.027 I/TestRunner( 5501): run started: 2 tests
+12-26 09:32:53.058 I/TestRunner( 5501): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-26 09:33:05.565 I/Tour    ( 5501): lit 50 ms after the charger
+12-26 09:33:08.020 I/Tour    ( 5501): c0-charging 301:0/0 700:0/4 965:0/6 1203:0/8 1445:0/12 1727:0/17 1887:0/21 2030:11/24 2271:22/29 2455:64/32 
+12-26 09:33:10.278 I/Tour    ( 5501): sound mode 1
+12-26 09:33:14.946 I/Tour    ( 5501): c1-ringing 145:97/98 354:100/103 534:100/108 712:75/111 834:59/115 968:61/117 1092:90/119 1228:90/123 1458:92/130 1567:95/131 1772:99/137 1914:100/139 2103:100/143 2239:89/148 2465:89/154 2670:90/160 2866:91/166 3039:95/170 3231:99/176 3446:100/181 3572:97/184 3701:97/186 3860:71/189 4034:78/194 4270:94/199 4470:93/204 4668:99/209 
+12-26 09:33:19.381 I/Tour    ( 5501): asleep after 515 ms, gone 1767 ms later
+12-26 09:33:22.656 I/Tour    ( 5501): good after the screen went off
+12-26 09:33:22.663 I/TestRunner( 5501): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-26 09:33:24.700 I/TestRunner( 5501): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-26 09:33:57.724 I/Tour    ( 5501): locked true, secure true
+12-26 09:34:03.277 I/Tour    ( 5501): d0-dark 476:0/292 840:0/292 1141:0/292 1660:0/292 1980:100/292 2294:100/292 2569:100/292 2745:100/292 2956:100/292 3152:100/292 3408:100/292 3559:100/292 3713:100/292 3855:100/292 4039:0/292 4217:off 0/292 4435:off 0/292 4570:off 0/292 4889:off -1/292 5298:off -1/292 
+12-26 09:34:07.945 I/Tour    ( 5501): dark again after 3 s: true
+12-26 09:34:24.349 I/Tour    ( 5501): battery saver true
+12-26 09:34:43.983 I/Tour    ( 5501): good after lights in the dark
+12-26 09:34:44.322 I/Tour    ( 5501): asleep: false
+12-26 09:34:53.584 I/Tour    ( 5501): gone 2317 ms after the first touch, by touch true
+12-26 09:35:09.439 I/Tour    ( 5501): good touched while they shine
+12-26 09:35:09.534 I/TestRunner( 5501): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-26 09:35:11.566 I/TestRunner( 5501): run finished: 2 tests, 0 failed, 0 ignored
