@@ -1,0 +1,60 @@
+E/ActivityManager(  522):     3.7% 1299/highpool[2]: 3.7% user + 0% kernel
+E/ActivityManager(  522):     3.7% 1308/GoogleApiHandle: 3.7% user + 0% kernel
+E/ActivityManager(  522):   7.8% 1754/com.google.android.googlequicksearchbox:search: 7.8% user + 0% kernel / faults: 804 minor 30 major
+E/ActivityManager(  522):     3.9% 1754/earchbox:search: 3.9% user + 0% kernel
+E/ActivityManager(  522):     3.9% 1924/Primes-1: 3.9% user + 0% kernel
+E/ActivityManager(  522):    +0% 1989/earchbox:search: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1990/earchbox:search: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1991/earchbox:search: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1992/BG Thread #1: 0% user + 0% kernel
+E/ActivityManager(  522):   7.8% 1759/com.google.android.youtube: 7.8% user + 0% kernel / faults: 330 minor 57 major
+E/ActivityManager(  522):     7.8% 1759/android.youtube: 7.8% user + 0% kernel
+E/ActivityManager(  522):    +0% 1965/Blocking Thread: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1967/BG Thread #0: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1979/Scheduler Threa: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1986/BG Thread #1: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1997/BG Thread #1: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1998/android.youtube: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2000/android.youtube: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2004/android.youtube: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2005/android.youtube: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2006/android.youtube: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2007/android.youtube: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2009/android.youtube: 0% user + 0% kernel
+E/ActivityManager(  522):   7.8% 1799/android.process.media: 7.8% user + 0% kernel / faults: 310 minor 14 major
+E/ActivityManager(  522):     3.9% 1799/d.process.media: 3.9% user + 0% kernel
+E/ActivityManager(  522):   3.5% 24/kworker/1:1-kdmflush: 0% user + 3.5% kernel
+E/ActivityManager(  522):   3.5% 92/kswapd0: 0% user + 3.5% kernel
+E/ActivityManager(  522):   3.6% 237/apexd: 0% user + 3.6% kernel
+E/ActivityManager(  522):     3.6% 289/Binder:237_1: 0% user + 3.6% kernel
+E/ActivityManager(  522):   3.6% 322/netd: 0% user + 3.6% kernel / faults: 71 minor
+E/ActivityManager(  522):   3.6% 363/android.hardware.graphics.composer@2.3-service: 0% user + 3.6% kernel
+E/ActivityManager(  522):     7.3% 1192/HwBinder:363_2: 0% user + 7.3% kernel
+E/ActivityManager(  522):   3.7% 435/adbd: 0% user + 3.7% kernel / faults: 1996 minor
+E/ActivityManager(  522):    +0% 1960/shell svc 1958: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1971/shell svc 1969: 0% user + 0% kernel
+E/ActivityManager(  522):   3.7% 456/logcat: 0% user + 3.7% kernel
+E/ActivityManager(  522):   3.6% 528/kworker/1:3H-kblockd: 0% user + 3.6% kernel
+E/ActivityManager(  522):   3.6% 766/wpa_supplicant: 0% user + 3.6% kernel / faults: 5 minor 2 major
+E/ActivityManager(  522):   3.7% 1336/com.google.android.cellbroadcastreceiver: 0% user + 3.7% kernel / faults: 108 minor
+E/ActivityManager(  522):   3.7% 1473/com.google.android.apps.wellbeing: 3.7% user + 0% kernel / faults: 79 minor 1 major
+E/ActivityManager(  522):   3.8% 1514/android.process.acore: 3.8% user + 0% kernel / faults: 251 minor
+E/ActivityManager(  522):     7.6% 1785/Worker-1: 7.6% user + 0% kernel
+E/ActivityManager(  522):   3.8% 1564/com.google.android.googlequicksearchbox:interactor: 3.8% user + 0% kernel / faults: 230 minor 19 major
+E/ActivityManager(  522):     3.8% 1564/hbox:interactor: 3.8% user + 0% kernel
+E/ActivityManager(  522):    +0% 1988/hbox:interactor: 0% user + 0% kernel
+E/ActivityManager(  522):   3.8% 1627/com.google.android.sdksetup: 0% user + 3.8% kernel / faults: 53 minor
+E/ActivityManager(  522):   3.9% 1629/com.google.process.gservices: 0% user + 3.9% kernel / faults: 18 minor
+E/ActivityManager(  522):    +0% 1993/Binder:1629_5: 0% user + 0% kernel
+E/ActivityManager(  522):   3.9% 1753/com.google.android.apps.youtube.music: 3.9% user + 0% kernel / faults: 487 minor 1 major
+E/ActivityManager(  522):    +0% 1966/ThreadPoolServi: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 1996/BG Thread #8: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2001/BG Thread #9: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2002/s.youtube.music: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2003/s.youtube.music: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2008/BG Thread #9: 0% user + 0% kernel
+E/ActivityManager(  522):    +0% 2015/ScionFrontendAp: 0% user + 0% kernel
+E/ActivityManager(  522):  +0% 1958/sh: 0% user + 0% kernel
+E/ActivityManager(  522):  +0% 1964/cmd: 0% user + 0% kernel
+E/ActivityManager(  522):  +0% 1969/abb: 0% user + 0% kernel
+E/ActivityManager(  522): 100% TOTAL: 50% user + 45% kernel + 1.8% irq + 1.8% softirq
