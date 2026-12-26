@@ -1,0 +1,50 @@
+--------- beginning of main
+12-26 06:06:47.036 I/TestRunner( 5052): run started: 1 tests
+12-26 06:06:47.037 I/TestRunner( 5052): started: b_everyPlace(com.uruj.launcher.TwelveTest)
+12-26 06:07:02.508 I/Tour    ( 5052): good home, layout 0, names 0: Some tunes, 3 notifications
+12-26 06:07:04.249 I/Tour    ( 5052): good home, layout 0, names 1: Some tunes, 3 notifications
+12-26 06:07:05.946 I/Tour    ( 5052): good home, layout 1, names 0: Some tunes, 3 notifications
+12-26 06:07:07.149 I/Tour    ( 5052): good home, layout 1, names 1: Some tunes, 3 notifications
+12-26 06:07:08.919 I/Tour    ( 5052): good home, layout 2, names 0: Some tunes, 3 notifications
+12-26 06:07:10.650 I/Tour    ( 5052): good home, layout 2, names 1: Some tunes, 3 notifications
+12-26 06:07:12.674 I/Tour    ( 5052): good home, layout 3, names 0: Some tunes, 3 notifications
+12-26 06:07:14.391 I/Tour    ( 5052): good home, layout 3, names 1: Some tunes, 3 notifications
+12-26 06:07:15.592 I/Tour    ( 5052): good home, layout 4, names 0: Some tunes, 3 notifications
+12-26 06:07:16.797 I/Tour    ( 5052): good home, layout 4, names 1: Some tunes, 3 notifications
+12-26 06:07:17.997 I/Tour    ( 5052): good home, layout 5, names 0: Some tunes, 3 notifications
+12-26 06:07:19.814 I/Tour    ( 5052): good home, layout 5, names 1: Some tunes, 3 notifications
+12-26 06:07:21.541 I/Tour    ( 5052): good home, layout 6, names 0: Some tunes, 3 notifications
+12-26 06:07:23.306 I/Tour    ( 5052): good home, layout 6, names 1: Some tunes, 3 notifications
+12-26 06:07:24.506 I/Tour    ( 5052): good home, layout 7, names 0: Some tunes, 3 notifications
+12-26 06:07:26.255 I/Tour    ( 5052): good home, layout 7, names 1: Some tunes, 3 notifications
+12-26 06:07:27.456 I/Tour    ( 5052): good home, layout 8, names 0: Some tunes, 3 notifications
+12-26 06:07:28.678 I/Tour    ( 5052): good home, layout 8, names 1: Some tunes, 3 notifications
+12-26 06:07:29.873 I/Tour    ( 5052): good home, layout 9, names 0: Some tunes, 3 notifications
+12-26 06:07:31.074 I/Tour    ( 5052): good home, layout 9, names 1: Some tunes, 3 notifications
+12-26 06:07:32.277 I/Tour    ( 5052): good home, layout 10, names 0: Some tunes, 3 notifications
+12-26 06:07:34.076 I/Tour    ( 5052): good home, layout 10, names 1: Some tunes, 3 notifications
+12-26 06:07:35.274 I/Tour    ( 5052): good home, layout 11, names 0: Some tunes, 3 notifications
+12-26 06:07:36.486 I/Tour    ( 5052): good home, layout 11, names 1: Some tunes, 3 notifications
+12-26 06:07:38.100 I/Tour    ( 5052): good ready look 0: Some tunes, 3 notifications
+12-26 06:07:39.752 I/Tour    ( 5052): good ready look 1: Some tunes, 3 notifications
+12-26 06:07:40.972 I/Tour    ( 5052): good ready look 2: Some tunes, 3 notifications
+12-26 06:07:43.236 I/Tour    ( 5052): good ready look 3: Some tunes, 3 notifications
+12-26 06:07:44.562 I/Tour    ( 5052): good ready look 4: Some tunes, 3 notifications
+12-26 06:07:46.310 I/Tour    ( 5052): good ready look 5: Some tunes, 3 notifications
+12-26 06:07:48.074 I/Tour    ( 5052): good ready look 6: Some tunes, 3 notifications
+12-26 06:07:49.371 I/Tour    ( 5052): good ready look 7: Some tunes, 3 notifications
+12-26 06:07:51.409 I/Tour    ( 5052): good ready look 8: Some tunes, 3 notifications
+12-26 06:07:52.599 I/Tour    ( 5052): good ready look 9: Some tunes, 3 notifications
+12-26 06:07:53.793 I/Tour    ( 5052): good ready look 10: Some tunes, 3 notifications
+12-26 06:08:00.779 I/Tour    ( 5052): good the list of layout 0 says Some tunes, 3 notifications
+12-26 06:08:05.694 I/Tour    ( 5052): good the list of layout 1 says Some tunes, 3 notifications
+12-26 06:08:12.402 I/Tour    ( 5052): good the list of layout 2 says Some tunes, 3 notifications
+12-26 06:08:19.898 I/Tour    ( 5052): good the list of layout 3 says Some tunes, 3 notifications
+12-26 06:08:27.088 I/Tour    ( 5052): good the list of layout 4 says Some tunes, 3 notifications
+12-26 06:08:32.113 I/Tour    ( 5052): good the list of layout 5 says Some tunes, 3 notifications
+12-26 06:08:37.155 I/Tour    ( 5052): good the list of layout 6 says Some tunes, 3 notifications
+12-26 06:08:42.064 I/Tour    ( 5052): good the list of layout 7 says Some tunes, 3 notifications
+12-26 06:08:46.948 I/Tour    ( 5052): good the list of layout 8 says Some tunes, 3 notifications
+12-26 06:08:51.757 I/Tour    ( 5052): good the list of layout 9 says Some tunes, 3 notifications
+12-26 06:08:56.674 I/Tour    ( 5052): good the list of layout 10 says Some tunes, 3 notifications
+12-26 06:09:07.580 I/Tour    ( 5052): good a search result says Some tunes, 3 notifications
