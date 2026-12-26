@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds three older releases with the key this machine uses for tests, so an update from them can be tried for real.
 set -eu
-for n in 3 10 11; do
+for n in 3 10 12; do
   git fetch -q --depth 1 origin "refs/tags/build-$n:refs/tags/build-$n"; git worktree add -q "../old$n" "build-$n"
   cp tools/e2e/old/OldSave.kt "../old$n/app/src/androidTest/kotlin/com/uruj/launcher/"
   [ $n = 3 ] || sed -i 's#/\*MORE\*/#store.update { it.copy(prefs = it.prefs.copy(edgeItems = listOf(k[3], "tool:torch", k[4]), edgeLine = 80, ringKind = 3, ringColor = 0xff8800, shade = true)) }#' "../old$n/app/src/androidTest/kotlin/com/uruj/launcher/OldSave.kt"
