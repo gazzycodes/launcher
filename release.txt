@@ -1,0 +1,12 @@
+ok lib/arm64-v8a/libandroidx.graphics.path.so segments 16384 at 0
+ok lib/x86_64/libandroidx.graphics.path.so segments 16384 at 0
+ok: it is the home screen
+ok: two stops in a row bring the simple home
+    // Injection Failed
+Events injected: 2500
+## Network stats: elapsed time=98574ms (0ms mobile, 0ms wifi, 98574ms not connected)
+ok: no stop during the monkey run
+frames drawn in 15 idle seconds: 13
+           TOTAL PSS:    45029            TOTAL RSS:   159024       TOTAL SWAP PSS:      247
+ok: Google Play's version is the home screen
+ok: Google Play's version kept running
