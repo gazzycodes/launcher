@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TenTest:.
+Error in b_loose(com.uruj.launcher.TenTest):
+java.lang.AssertionError: nothing moves any more
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TenTest.b_loose(TenTest.kt:38)
+
+
+Time: 132.463
+There was 1 failure:
+1) b_loose(com.uruj.launcher.TenTest)
+java.lang.AssertionError: nothing moves any more
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.uruj.launcher.TenTest.b_loose(TenTest.kt:38)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
