@@ -1,0 +1,29 @@
+
+com.uruj.launcher.TwelveTest:.
+Error in a_everyWayToPost(com.uruj.launcher.TwelveTest):
+java.lang.AssertionError: 
+all cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+all cleared again: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+cleared, too: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+all of that cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 125.538
+There was 1 failure:
+1) a_everyWayToPost(com.uruj.launcher.TwelveTest)
+java.lang.AssertionError: 
+all cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+all cleared again: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+cleared, too: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+all of that cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+

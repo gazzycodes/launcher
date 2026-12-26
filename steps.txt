@@ -1,0 +1,99 @@
+--------- beginning of main
+--------- beginning of system
+12-26 08:39:59.177 I/TestRunner( 5681): run started: 2 tests
+12-26 08:39:59.198 I/TestRunner( 5681): started: c_whatAndroidDoes(com.uruj.launcher.TwelveTest)
+12-26 08:40:12.963 I/Tour    ( 5681): good two: Some tunes, 2 notifications
+12-26 08:40:13.929 I/Tour    ( 5681): good the access was taken away: Some tunes
+12-26 08:40:14.974 I/Tour    ( 5681): good taken up again: Some tunes, 3 notifications
+12-26 08:40:16.499 I/Tour    ( 5681): good right after Android let go: Some tunes, 3 notifications
+12-26 08:40:16.499 I/Tour    ( 5681): connected after it was let go: false
+12-26 08:40:20.595 I/Tour    ( 5681): good home asks for the connection again: Some tunes, 2 notifications
+12-26 08:40:20.595 I/Tour    ( 5681): good still not connected
+12-26 08:40:24.924 I/Tour    ( 5681): good posted while away: Some tunes, 3 notifications
+12-26 08:40:30.146 I/Tour    ( 5681): good changed while the screen was off: Some tunes, 1 notification
+12-26 08:40:31.937 I/Tour    ( 5681): good one goes while two come: Some tunes, 2 notifications
+12-26 08:40:32.588 I/Tour    ( 5681): good the app was stopped, and what it had told is out of sight: Some tunes, missed notifications
+12-26 08:40:33.617 I/Tour    ( 5681): good and posts again: Some tunes, 1 notification
+12-26 08:40:35.528 I/Tour    ( 5681): good 25 updates of one notification drew home 13 times
+12-26 08:40:35.741 I/Tour    ( 5681): good after 25 updates: Some tunes, 1 notification
+12-26 08:40:36.609 I/Tour    ( 5681): good access was taken away: Some tunes
+12-26 08:40:40.026 I/Tour    ( 5681): good settings still say that numbers show
+12-26 08:40:40.856 I/Tour    ( 5681): good the page doesn't ask for access
+12-26 08:40:43.879 I/Tour    ( 5681): good after the access went
+12-26 08:40:44.979 I/TestRunner( 5681): finished: c_whatAndroidDoes(com.uruj.launcher.TwelveTest)
+12-26 08:40:45.778 I/TestRunner( 5681): started: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 08:40:59.582 I/Tour    ( 5681): good one: Some tunes, 1 notification
+12-26 08:41:00.634 I/Tour    ( 5681): good the same one again: Some tunes, 1 notification
+12-26 08:41:01.550 I/Tour    ( 5681): good a second: Some tunes, 2 notifications
+12-26 08:41:08.179 I/Tour    ( 5681): BAD all cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:41:09.127 I/Tour    ( 5681): good only the heading of a group: Some tunes, 1 notification
+12-26 08:41:09.889 I/Tour    ( 5681): good then what belongs under it: Some tunes, 3 notifications
+12-26 08:41:10.985 I/Tour    ( 5681): good one of those goes: Some tunes, 2 notifications
+12-26 08:41:17.610 I/Tour    ( 5681): BAD all cleared again: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:41:18.437 I/Tour    ( 5681): good a silent one: Some tunes, 1 notification
+12-26 08:41:19.428 I/Tour    ( 5681): good a silent group: Some tunes, 3 notifications
+12-26 08:41:26.032 I/Tour    ( 5681): BAD cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:41:26.936 I/Tour    ( 5681): good one that stands for six: Some tunes, 6 notifications
+12-26 08:41:28.153 I/Tour    ( 5681): good and now for two: Some tunes, 2 notifications
+12-26 08:41:34.798 I/Tour    ( 5681): BAD cleared, too: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:41:35.724 I/Tour    ( 5681): good one that can't be swiped away: Some tunes, 1 notification
+12-26 08:41:36.704 I/Tour    ( 5681): good one that says something runs: Some tunes, 1 notification
+12-26 08:41:37.694 I/Tour    ( 5681): good a service: Some tunes, 1 notification
+12-26 08:41:38.933 I/Tour    ( 5681): good a missed call: Some tunes, 2 notifications
+12-26 08:41:39.973 I/Tour    ( 5681): good it is gone: Some tunes, 1 notification
+12-26 08:41:40.971 I/Tour    ( 5681): good a download at 40 percent: Some tunes, 1 notification
+12-26 08:41:41.715 I/Tour    ( 5681): good the download is done: Some tunes, 2 notifications
+12-26 08:41:48.256 I/Tour    ( 5681): BAD all of that cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:41:49.592 I/Tour    ( 5681): good six loose ones, which Android puts under a heading of its own: Some tunes, 6 notifications
+12-26 08:41:50.661 I/Tour    ( 5681): good one of the six goes: Some tunes, 5 notifications
+12-26 08:41:52.086 I/Tour    ( 5681): good cleared once more: Some tunes
+12-26 08:41:55.774 I/Tour    ( 5681): good very many: Some tunes, 99+ notifications
+12-26 08:42:00.535 I/Tour    ( 5681): good and none: Some tunes
+12-26 08:42:02.242 I/Tour    ( 5681): good after everything was posted
+12-26 08:42:04.216 E/TestRunner( 5681): failed: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 08:42:04.216 E/TestRunner( 5681): ----- begin exception -----
+12-26 08:42:04.216 E/TestRunner( 5681): java.lang.AssertionError: 
+12-26 08:42:04.216 E/TestRunner( 5681): all cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:42:04.216 E/TestRunner( 5681): all cleared again: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:42:04.216 E/TestRunner( 5681): cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:42:04.216 E/TestRunner( 5681): cleared, too: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:42:04.216 E/TestRunner( 5681): all of that cleared: it should say Some tunes and says Some tunes, missed notifications. Android has: 
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 08:42:04.216 E/TestRunner( 5681): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+12-26 08:42:04.216 E/TestRunner( 5681): ----- end exception -----
+12-26 08:42:04.218 I/TestRunner( 5681): finished: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 08:42:04.715 I/TestRunner( 5681): run finished: 2 tests, 1 failed, 0 ignored
