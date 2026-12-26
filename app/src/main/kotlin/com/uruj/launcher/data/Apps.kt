@@ -34,6 +34,8 @@ class App(val component: ComponentName, val user: UserHandle, label: CharSequenc
     val pkg: String = component.packageName
     val key = "$pkg/${component.className}#$serial"
     val name: String = label?.toString()?.trim()?.ifEmpty { null } ?: pkg
+    /** Its package and profile, as waiting notifications are counted. */
+    val whose = com.uruj.launcher.core.Waits.key(pkg, if (main) 0L else serial)
     val system get() = flags and ApplicationInfo.FLAG_SYSTEM != 0
 }
 

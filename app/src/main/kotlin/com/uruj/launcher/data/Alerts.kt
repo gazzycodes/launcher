@@ -8,9 +8,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import com.uruj.launcher.core.Posted
+import com.uruj.launcher.core.Waits
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** One notification as the launcher's own shade shows it. It lives in memory only, for as long as Android shows it. */
@@ -21,30 +25,49 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
     override fun hashCode() = key.hashCode()
 }
 
-/** Knows which apps have a notification waiting, for the badges. What notifications say is only looked at while the launcher's own shade, Peek or news on large apps is switched on, or for the ring's card when that is asked for, and is never kept. */
+/**
+ * Knows which apps have a notification waiting, for the badges. It keeps a short record of each one, without its words, so nothing has to be asked again when
+ * another app updates its own. What notifications say is only looked at while the launcher's own shade, Peek or news on large apps is switched on, or for the
+ * ring's card when that is asked for, and is never kept.
+ */
 class Alerts : NotificationListenerService() {
-    override fun onListenerConnected() { me = this; read(); catchUp() }
+    private val here = LinkedHashMap<String, Posted>(); private val hand = Handler(Looper.getMainLooper()); private val tell = Runnable { publish() }
+    override fun onListenerConnected() { me = this; on.value = true; read(); catchUp() }
     /** After a pause, or when Rewind is switched on: what waits now is written down, and what went meanwhile is closed. */
-    private fun catchUp() { if (!Diary.on) return; val all = runCatching { activeNotifications?.filterNotNull() }.getOrNull() ?: return; Diary.sync(this, all.map { it.key }.toSet()); all.forEach { keep(it) } }
-    private fun keep(s: StatusBarNotification) { if (Diary.on && s.packageName != packageName && !s.sums && !quiet(s.key)) Diary.came(this, note(s), Diary.secret(s.notification)) }
-    override fun onListenerDisconnected() { me = null; live.value = emptyMap(); notes.value = emptyList() }
+    private fun catchUp() { if (!Diary.on) return; val all = active() ?: return; Diary.sync(this, all.map { it.key }.toSet()); all.forEach { keep(it) } }
+    private fun keep(s: StatusBarNotification) { if (!Diary.on || s.packageName == packageName) return; val p = here[s.key] ?: post(s, null); if (p.held || p.least || p.made) return; if (!p.heading) return Diary.came(this, note(s), Diary.secret(s.notification))
+        // the heading of a group often comes a moment before what belongs under it. One that is still alone is the notification itself
+        hand.postDelayed({ here[s.key]?.let { if (Waits.why(it, here.values.toList()) != Waits.Why.HEADING) Diary.came(this, note(s), Diary.secret(s.notification)) } }, 1500) }
+    /** Android lets go of this now and then and takes it back a moment later. Only when it stays away, or someone took the access away, do the numbers go. */
+    override fun onListenerDisconnected() { if (me === this) me = null; on.value = false; hand.removeCallbacks(tell); hand.postDelayed({ if (me == null) { rows.value = emptyList(); live.value = emptyMap(); notes.value = emptyList() } }, if (allowed(this)) 12_000 else 200) }
     /** Something new that Android itself would sound or show: not a quiet one, not an update that asked not to alert again, and nothing Do not disturb holds back. */
-    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { read(); n?.let { keep(it) }; if (n == null || !rings || !n.isClearable || n.sums || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
+    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { turns++; if (n == null) return read(); val now = post(n, r); val was = here.put(n.key, now); if (was != now || words) soon(); keep(n); if (!rings || !n.isClearable || now.runs || now.heading || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
         val loud = runCatching { val x = Ranking(); (r ?: currentRanking).getRanking(n.key, x) && x.matchesInterruptionFilter() && x.importance >= android.app.NotificationManager.IMPORTANCE_DEFAULT && !(Build.VERSION.SDK_INT >= 28 && x.isSuspended) }.getOrDefault(true); if (loud) arrived.tryEmit(n.notification.color and 0xffffff) }
     private val seen = HashMap<String, Long>()
-    override fun onNotificationRemoved(n: StatusBarNotification?) { n?.let { seen.remove(it.key); Diary.went(this, it.key) }; read() }; override fun onNotificationRankingUpdate(r: RankingMap?) { if (words) read() }
-    private fun read() {
-        val all = runCatching { activeNotifications?.filterNotNull() }.getOrNull() ?: emptyList()
-        live.value = all.filter { it.isClearable && !it.sums }.groupBy { it.packageName }.mapValues { (_, l) -> l.sumOf { it.notification.number.coerceIn(1, 999) } }
-        notes.value = if (!words) emptyList() else runCatching { all.filter { s -> s.packageName != packageName && (!s.sums || all.none { it !== s && it.groupKey == s.groupKey }) && !quiet(s.key) }.map { note(it) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() }.sortedWith(compareBy({ it.stays }, { -it.at })) }.getOrDefault(emptyList())
-    }
+    override fun onNotificationRemoved(n: StatusBarNotification?) { turns++; if (n == null) return read(); seen.remove(n.key); Diary.went(this, n.key); if (here.remove(n.key) != null || words) soon() }
+    /** Android moved something: an app was paused, a channel made quiet, Do not disturb began. */
+    override fun onNotificationRankingUpdate(r: RankingMap?) { var new = false; for ((k, p) in here) { val n = rank(p, k, r); if (n != p) { here[k] = n; new = true } }; if (new || words) soon() }
+    private fun active(): List<StatusBarNotification>? = runCatching { activeNotifications?.filterNotNull() }.getOrNull()
+    /** Everything afresh. When Android doesn't answer, what was known stays. */
+    private fun read() { val all = active() ?: return; here.clear(); for (s in all) here[s.key] = post(s, null); publish(all) }
+    /** The same, asked away from the screen's own thread. If something came or went meanwhile, that is newer, and it is asked once more. */
+    private suspend fun again() { repeat(3) { val n = turns; val all = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { active() } ?: return; if (me !== this) return; if (n == turns) { here.clear(); for (s in all) here[s.key] = post(s, null); return publish(all) } } }
+    private var turns = 0
+    /** Apps often change several at once, and some every second. They are told together. */
+    private fun soon() { hand.removeCallbacks(tell); hand.postDelayed(tell, 70) }
+    private fun publish(all: List<StatusBarNotification>? = null) { val now = here.values.filter { it.pkg != packageName }; val r = Waits.rows(now); rows.value = r; live.value = r.filter { it.n > 0 }.associate { Waits.key(it.pkg, it.user) to it.n }
+        notes.value = if (!words) emptyList() else (all ?: active())?.let { l -> runCatching { l.filter { s -> s.packageName != packageName && (here[s.key] ?: post(s, null)).let { p -> Waits.why(p, now) !in HIDDEN } }.map { note(it) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() }.sortedWith(compareBy({ it.stays }, { -it.at })) }.getOrNull() } ?: notes.value }
+    /** The short record of one notification. */
+    private fun post(s: StatusBarNotification, r: RankingMap?): Posted { val n = s.notification; val e = n.extras; val top = e?.getInt(Notification.EXTRA_PROGRESS_MAX, 0) ?: 0
+        val busy = e != null && (e.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false) || (top > 0 && e.getInt(Notification.EXTRA_PROGRESS, 0) < top))
+        return rank(Posted(s.key, s.packageName, serial(s.user), s.groupKey ?: s.key, n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.flags and MADE != 0, n.number, n.flags and RUNNING != 0 || busy || n.category in RUNS, s.plays), s.key, r) }
+    private fun rank(p: Posted, key: String, r: RankingMap?): Posted = runCatching { val x = Ranking(); if (!(r ?: currentRanking).getRanking(key, x)) p else p.copy(least = x.importance <= android.app.NotificationManager.IMPORTANCE_MIN, held = (Build.VERSION.SDK_INT >= 28 && (x.isSuspended || x.suppressedVisualEffects and UNSEEN != 0))) }.getOrDefault(p)
+    private val serials = HashMap<android.os.UserHandle, Long>()
+    private fun serial(u: android.os.UserHandle) = if (u == android.os.Process.myUserHandle()) 0L else serials.getOrPut(u) { runCatching { getSystemService(android.os.UserManager::class.java)!!.getSerialNumberForUser(u) }.getOrDefault(0L).coerceAtLeast(0L) }
     /** One app with something waiting: how much, and the newest of it. */
     class Wait(val pkg: String, val user: android.os.UserHandle, val n: Int, val key: String, val open: PendingIntent?, val stays: Boolean, val title: String, val text: String)
-    private fun waiting(say: Boolean): List<Wait> { val all = activeNotifications?.filterNotNull() ?: return emptyList(); return all.filter { s -> s.isClearable && s.packageName != packageName && !s.plays && (!s.sums || all.none { it !== s && it.groupKey == s.groupKey && !it.sums }) && !quiet(s.key) }.groupBy { it.packageName to it.user }.map { (_, l) -> val s = l.maxByOrNull { it.postTime }!!; val t = if (say) note(s) else null
-        s.postTime to Wait(s.packageName, s.user, l.sumOf { it.notification.number.coerceIn(1, 999) }, s.key, s.notification.contentIntent, s.notification.flags and Notification.FLAG_AUTO_CANCEL == 0, t?.title ?: "", t?.text?.substringAfterLast('\n') ?: "") }.sortedByDescending { it.first }.map { it.second } }
-    private val StatusBarNotification.sums get() = notification.flags and Notification.FLAG_GROUP_SUMMARY != 0
-    /** Android keeps these out of sight too. */
-    private fun quiet(key: String): Boolean = runCatching { val r = Ranking(); currentRanking.getRanking(key, r) && (r.importance <= 1 || (Build.VERSION.SDK_INT >= 28 && r.isSuspended)) }.getOrDefault(false)
+    private fun waiting(say: Boolean): List<Wait> { val all = active() ?: return emptyList(); val now = here.values.toList(); return all.filter { s -> s.packageName != packageName && here[s.key]?.let { Waits.counts(it, now) } == true }.groupBy { it.packageName to it.user }.map { (k, l) -> val s = l.maxByOrNull { it.postTime }!!; val t = if (say) note(s) else null
+        s.postTime to Wait(s.packageName, s.user, live.value[Waits.key(k.first, serial(k.second))] ?: l.size, s.key, s.notification.contentIntent, s.notification.flags and Notification.FLAG_AUTO_CANCEL == 0, t?.title ?: "", t?.text?.substringAfterLast('\n') ?: "") }.sortedByDescending { it.first }.map { it.second } }
     private fun note(s: StatusBarNotification): Note { val n = s.notification; val e = n.extras ?: Bundle(); fun t(k: String) = e.getCharSequence(k)?.toString()?.trim() ?: ""
         val lines = e.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString("\n") { it.toString() }?.trim() ?: ""
         val talk = runCatching { @Suppress("DEPRECATION") e.getParcelableArray(Notification.EXTRA_MESSAGES)?.mapNotNull { m -> (m as? Bundle)?.let { b -> val who = b.getCharSequence("sender")?.toString() ?: ""; b.getCharSequence("text")?.toString()?.let { if (who.isEmpty()) it else "$who: $it" } } }?.takeLast(4)?.joinToString("\n") }.getOrNull() ?: ""
@@ -55,7 +78,21 @@ class Alerts : NotificationListenerService() {
 
     companion object {
         private var me: Alerts? = null
-        /** Package to how many things wait: what each notification says it stands for, or one. */
+        /** Whether Android is telling us right now. */
+        val on = MutableStateFlow(false)
+        /** Every app that has something in the shade: how much of it counts, and why the rest doesn't. */
+        val rows = MutableStateFlow<List<Waits.Row>>(emptyList())
+        private val HIDDEN = setOf(Waits.Why.HEADING, Waits.Why.HELD, Waits.Why.LEAST)
+        /** A heading that Android put over notifications of an app that didn't group them itself. */
+        private const val MADE = 0x400
+        /** Ongoing, a service in the foreground, or a transfer someone started. Since Android 13 those can be swiped away, but they still only say that something runs. */
+        private const val RUNNING = Notification.FLAG_ONGOING_EVENT or Notification.FLAG_FOREGROUND_SERVICE or 0x8000
+        /** What says so by its kind alone. Not calls and downloads: a missed call and a finished file are of those kinds, too, and they wait. */
+        private val RUNS = setOf(Notification.CATEGORY_SERVICE, Notification.CATEGORY_NAVIGATION, Notification.CATEGORY_TRANSPORT, "stopwatch", "location_sharing")
+        private const val UNSEEN = android.app.NotificationManager.Policy.SUPPRESSED_EFFECT_BADGE or android.app.NotificationManager.Policy.SUPPRESSED_EFFECT_NOTIFICATION_LIST
+        /** Home is back: looks once at everything, in case something was missed. When Android has stopped telling us although it may, it is asked to begin again. */
+        suspend fun look(c: Context) { val m = me; if (m != null) m.again() else if (allowed(c)) runCatching { NotificationListenerService.requestRebind(name(c)) } }
+        /** Package and profile ([Waits.key]) to how many things wait. */
         val live = MutableStateFlow<Map<String, Int>>(emptyMap())
         /** What waits, for the launcher's own shade. Empty while that is off. */
         val notes = MutableStateFlow<List<Note>>(emptyList())

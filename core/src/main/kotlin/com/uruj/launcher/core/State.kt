@@ -131,6 +131,12 @@ data class Prefs(
     val badges: Int = 2,
     /** A small moon on apps left alone for two weeks. */
     val moons: Boolean = true,
+    /** A level under each icon: how much that app was used today, next to the one used most. */
+    val levels: Boolean = true,
+    /** A small arrow on apps that take much more storage than days ago. Off until someone asks for it. */
+    val growth: Boolean = false,
+    /** Apps whose waiting notifications aren't shown on their icon, as [Waits.key] says it. */
+    val badgeOut: Set<String> = emptySet(),
     /** The launcher's own notification shade, on home and over other apps. */
     val shade: Boolean = false,
     /** What an app leaves behind on home: 0 a box to press for another app, 1 its empty place, 2 nothing, and the others move up. */
@@ -143,7 +149,7 @@ data class Prefs(
     val rewind: Boolean = false, val rewindOut: Set<String> = emptySet(),
 ) {
     /** These settings, with how things look and what they hold taken from [o]. For undo. */
-    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, edgeSlide = o.edgeSlide, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, wallDim = o.wallDim, gaps = o.gaps, grow = o.grow, loose = o.loose)
+    fun dressed(o: Prefs) = copy(edge = o.edge, edgeLeft = o.edgeLeft, edgeAt = o.edgeAt, edgeItems = o.edgeItems, edgeLine = o.edgeLine, edgeSlide = o.edgeSlide, ring = o.ring, ringSize = o.ringSize, ringDown = o.ringDown, ringKind = o.ringKind, ringTint = o.ringTint, ringBattery = o.ringBattery, ringRests = o.ringRests, ringColor = o.ringColor, ringWide = o.ringWide, ringMove = o.ringMove, ringCalls = o.ringCalls, ringNotes = o.ringNotes, ringPower = o.ringPower, spot = o.spot, lights = o.lights, lightKind = o.lightKind, lightWhere = o.lightWhere, lightTint = o.lightTint, lightColor = o.lightColor, lightWide = o.lightWide, lightMove = o.lightMove, lightNotes = o.lightNotes, lightCalls = o.lightCalls, lightPower = o.lightPower, lightLocked = o.lightLocked, shade = o.shade, gestures = o.gestures, badges = o.badges, moons = o.moons, levels = o.levels, growth = o.growth, badgeOut = o.badgeOut, wallDim = o.wallDim, gaps = o.gaps, grow = o.grow, loose = o.loose)
     /** What is in the edge panel. With [extras], the tools that need the accessibility service are there from the start. */
     fun edge(home: List<String>, extras: Boolean = false) = edgeItems ?: (home.filter { !it.startsWith(HomeState.FOLDER) && !it.startsWith(HomeState.GAP) }.take(6) + if (extras) listOf("tool:shot", "tool:quick", "tool:lock") else listOf("tool:quick", "tool:torch", "tool:sound"))
     companion object { const val BOX = 0; const val EMPTY = 1; const val CLOSE = 2; const val EDGE_MOST = 24; val DEFAULT_GESTURES = mapOf("up" to "apps", "down" to "notifications", "double" to "lock", "left" to "board", "right" to "none", "hold" to "style", "clock" to "alarms") }

@@ -17,10 +17,10 @@ class Art(val mono: Bitmap?, val full: Bitmap?) {
         val low = part(.04f); val high = part(.96f); val base = if (up >= 0) (if (rim - low > .12f) low else rim) else (if (high - rim > .12f) high else rim); Triple(base, up >= 0, (if (up >= 0) part(.97f) - base else base - part(.03f)).coerceIn(.2f, 1f)) }
 }
 /** One thing on the home screen, with what the phone said about it. Shares are 0..1; null = not known. [badge] is null for none, empty for a dot, else a number. */
-class Item(val key: String, val name: String, val art: Art?, val own: Own?, val used: Float? = null, val grew: Float? = null, val idleDays: Int? = null, val alerts: Boolean = false, val frozen: Boolean = false, val members: List<Art?> = emptyList(), val meta: String = "", val badge: String? = null, val resting: Boolean = false,
-    /** The font and size of the name, where it has its own. */ val face: Int? = null, val text: Int? = null, /** A place without an app: it may be waiting for one, or its app is away for a moment. */ val gap: Boolean = false, val away: Boolean = false, /** What it has to show where it is large enough. */ val news: News? = null, /** Two apps made into something new, and a person's picture where it is one. */ val fused: Boolean = false, val photo: Bitmap? = null) {
+class Item(val key: String, val name: String, val art: Art?, val own: Own?, val used: Float? = null, /** It takes much more storage than days ago, and someone wants to see that. */ val grew: Boolean = false, val idleDays: Int? = null, val alerts: Boolean = false, val frozen: Boolean = false, val members: List<Art?> = emptyList(), val meta: String = "", val badge: String? = null, val resting: Boolean = false,
+    /** The font and size of the name, where it has its own. */ val face: Int? = null, val text: Int? = null, /** A place without an app: it may be waiting for one, or its app is away for a moment. */ val gap: Boolean = false, val away: Boolean = false, /** What it has to show where it is large enough. */ val news: News? = null, /** Two apps made into something new, and a person's picture where it is one. */ val fused: Boolean = false, val photo: Bitmap? = null, /** What the level under its icon shows, null for none. */ val level: Float? = null) {
     /** The same with another size, while someone drags its edge. */
-    fun sized(n: Int) = Item(key, name, art, (own ?: Own()).copy(size = n, push = true), used, grew, idleDays, alerts, frozen, members, meta, badge, resting, face, text, gap, away, news, fused, photo)
+    fun sized(n: Int) = Item(key, name, art, (own ?: Own()).copy(size = n, push = true), used, grew, idleDays, alerts, frozen, members, meta, badge, resting, face, text, gap, away, news, fused, photo, level)
     /** What fits into a tile of that size, or null when it has nothing to say or no room for it. */
     fun room(q: Derived, w: Double, h: Double): Grow.Room? = news?.let { Grow.room(w, h, q.textSize * (text ?: 32) / 32, it.kind, it.acts.size, it.cover != null) }
     companion object { fun waiting(b: String) = if (b.isEmpty()) "new notification" else if (b == "1") "1 notification" else "$b notifications" }
@@ -102,7 +102,7 @@ class HomePainter(val pen: Pen) {
         b[AL] = if (item.away) .3f else if (item.gap) .62f else if (item.frozen) .38f else 1f; b[PA] = if (s.plate != null) 1f else 0f; b[GA] = if (s.glyph != null) 1f else 0f; b[NA] = if (n != null) 1f else 0f
         val shape = if (s.band) Shape(0.0, 0.0, 0.0) else o.shape?.let { Engine.shape(it / 127.0) } ?: q.shape; val m = min(pw, ph); val r = min(min(shape.r, if (s.tile) .4 else 1.0).toFloat() * m, if (s.grow > 0) 26f else m)
         if (s.hex) { b[RX] = pw / 2; b[RY] = ph / 4; b[RC] = shape.c.toFloat(); b[RR] = 0f } else { b[RX] = min(pw / 2, r); b[RY] = min(ph / 2, r); b[RC] = shape.c.toFloat(); b[RR] = shape.round.toFloat() }
-        b[LIVE] = if (q.living > .05 && s.plate != null && !s.band && !s.tile && !s.hex && !item.gap && !item.away && q.layout != 6 && (q.layout != Grid.LAYOUT || s.w >= 56)) min(1f, (q.living * 1.3).toFloat()) else 0f
+        b[LIVE] = if (q.living > .05 && s.plate != null && !s.band && !s.tile && !s.hex && !item.gap && !item.away && q.layout != 6 && (q.layout != Grid.LAYOUT || s.w >= 56)) (q.living * 1.3).toFloat().coerceIn(.7f, 1f) else 0f
         val full = (o.icon ?: q.icon) == 7 || (item.art?.mono == null && item.art?.full != null && item.members.isEmpty()); b[FULL] = if (full && item.members.isEmpty() && item.art?.full != null) 1f else 0f
         paint(v.cb, q, i, s, o); b[LA] = if (v.cb[1] >= 0 && s.plate != null) 1f else 0f; if (v.cb[1] < 0) v.cb[1] = v.cb[0].coerceAtLeast(0); if (v.cb[0] < 0) { b[PA] = 0f; v.cb[0] = q.bg }
         if (b[FULL] == 1f && !s.band && !s.tile && !s.hex && !((o.icon ?: q.icon) != 7 && s.name?.inside == true)) { b[PA] = 0f; if ((o.icon ?: q.icon) == 7) b[LA] = 0f }
@@ -172,7 +172,7 @@ class HomePainter(val pen: Pen) {
                 if (full < 1) { pen.alpha = a * ga * (1 - full); if (mono != null) pen.symbol(mono, gx, gy, gs, col(2)) else letter(q, i, gx, gy, gs, col(2)) }
             }
         }
-        val lv = ease(v, LIVE, u); if (lv > 0) { pen.alpha = a * lv; val cx = px + pw / 2; val cy = py + ph / 2; val R = max(pw, ph) / 2 + 3.5f; i.used?.let { pen.arc(cx, cy, R, it, q.accent, 2f) }; i.grew?.let { pen.arc(cx, cy, R + 3.4f, it, q.second, 2f) } }
+        val lv = ease(v, LIVE, u); if (lv > 0 && i.level != null) level(q, px + pw / 2, py + ph + 4.6f, (pw * .62f).coerceIn(18f, 44f), i.level, a * lv)
         val onIcon = ga > .5f && v.slot.meta == null; val bare = onIcon && pa + la + full <= 0
         if (i.badge != null && onIcon) {
             pen.alpha = a; val r = (gs * .15f).coerceIn(4f, 7f); val wide = i.badge.isNotEmpty(); val rr = if (wide) r * 1.3f else r
@@ -180,7 +180,8 @@ class HomePainter(val pen: Pen) {
             badge(q, i.badge, dx, dy, rr, if (v.slot.band) null else q.bg, col(0))
         }
         if (i.resting && !i.frozen && onIcon && !v.slot.band) { pen.alpha = a; val r = (gs * .2f).coerceIn(5.5f, 8.5f); val dx = if (bare) ease(v, GX, t) + gs + r * .3f else if (v.slot.hex) px + pw * .82f else if (v.slot.tile) px + pw - 13f else px + pw - ease(v, RX, t) * .293f - r * .2f; val dy = if (bare) ease(v, GY, t) + gs else if (v.slot.hex) py + ph * .8f else if (v.slot.tile) (if (i.badge == null) py + 13f else py + 30f) else py + ph - ease(v, RY, t) * .293f - r * .2f; moon(q, dx, dy, r) }
-        val na = ease(v, NA, u) * (if (up && over != null) 0f else if (far == null || v.slot.name?.inside == true || v.slot.plate == null) 1f else (1 - hypot(far[0], far[1]) / 24f).coerceIn(0f, 1f)); if (na > 0) { pen.alpha = a * na; val s = v.slot.name; val big = s?.big == true; val name = called(q, i); val face = face(q, i, big); val max = s?.w?.toFloat() ?: 90f; val nx = ease(v, NX, t); val ny = ease(v, NY, t); val ns = ease(v, NS, t); pen.label(name, nx, ny, ns, col(3), s?.align ?: 'm', face, max)
+        if (i.grew && !i.frozen && onIcon && !v.slot.band) { pen.alpha = a; val r = (gs * .2f).coerceIn(5.5f, 8.5f); val x0 = if (bare) ease(v, GX, t) - r * .3f else if (v.slot.hex) px + pw * .18f else if (v.slot.tile) px + pw - 13f else px + ease(v, RX, t) * .293f + r * .2f; val y0 = if (bare) ease(v, GY, t) + gs else if (v.slot.hex) py + ph * .8f else if (v.slot.tile) py + 13f + (if (i.badge != null) 17f else 0f) + (if (i.resting) 17f else 0f) else py + ph - ease(v, RY, t) * .293f - r * .2f; arrow(q, x0, y0, r) }
+        val na = ease(v, NA, u) * (if (up && over != null) 0f else if (far == null || v.slot.name?.inside == true || v.slot.plate == null) 1f else (1 - hypot(far[0], far[1]) / 24f).coerceIn(0f, 1f)); if (na > 0) { pen.alpha = a * na; val s = v.slot.name; val big = s?.big == true; val name = called(q, i); val face = face(q, i, big); /* on a band the badge stands between the name and the icon, so a long name leaves it room */ val max = (s?.w?.toFloat() ?: 90f).let { if (v.slot.band && i.badge != null && onIcon && s != null) min(it, ease(v, GX, t) - s.x.toFloat() - (gs * .15f).coerceIn(4f, 7f) * (if (i.badge.length > 1) 6.4f else 4.4f)) else it }; val nx = ease(v, NX, t); val ny = ease(v, NY, t); val ns = ease(v, NS, t); pen.label(name, nx, ny, ns, col(3), s?.align ?: 'm', face, max)
             if (i.badge != null && !onIcon && s != null) { val tw = pen.width(name, face, ns).coerceAtMost(max); val r = if (i.badge.isEmpty()) 4f else 7.5f; badge(q, i.badge, if (s.align == 'e') nx - tw - r - 8 else nx + tw + r + 8, ny + ns * .6f, r, null, q.bg) } }
         if (i.news != null && v.slot.grow > 0 || v.was != null && u < .5f) { c.save(); if (u < 1f) c.clipPath(z); val w = v.was; if (w != null && u < .5f) say(q, w.first, w.second, i, a * (1 - u * 2), col(0), col(2)) else if (i.news != null && v.slot.grow > 0 && !v.going) say(q, i.news, v.slot, i, if (w != null || u < 1f && v.a[AL] < .5f) a * (u * 2 - 1).coerceAtLeast(0f) else a, col(0), col(2)); c.restore() }
         val meta = v.slot.meta; if (meta != null && far == null && !v.going && i.meta.isNotEmpty()) { pen.alpha = a * u; pen.label(i.meta, meta.x.toFloat(), meta.y.toFloat(), meta.size.toFloat(), if ((i.used ?: 0f) > .6f) q.accent else q.muted, 'e', pen.words(q), meta.w.toFloat()) }
@@ -200,13 +201,17 @@ class HomePainter(val pen: Pen) {
         val f = r * 1.45f; val face = pen.type.face("Hanken Grotesk", 700); val w = max(r * 2, pen.width(t, face, f) + r * 1.05f); edge?.let { pen.rect(x - w / 2 - 1.6f, y - r - 1.6f, w + 3.2f, r * 2 + 3.2f, it, r + 1.6f) }; pen.rect(x - w / 2, y - r, w, r * 2, fill, r); pen.label(t, x, y - f * .6f, f, Engine.textOn(fill, q), 'm', face)
     }
     private val zm = Path(); private val dashes = android.graphics.DashPathEffect(floatArrayOf(4f, 4f), 0f)
+    /** How much an app was used today, as a level that fills from the left. It is grey, and it shows its whole length, so it can't be taken for something that waits. */
+    private fun level(q: Derived, x: Float, y: Float, w: Float, share: Float, a: Float) { val h = 2.6f; pen.alpha = a * .2f; pen.rect(x - w / 2, y - h / 2, w, h, q.ink, if (q.roundCaps) h / 2 else 0f); pen.alpha = a * .72f; pen.rect(x - w / 2, y - h / 2, max(h, w * share.coerceIn(0f, 1f)), h, q.ink, if (q.roundCaps) h / 2 else 0f) }
+    /** The mark of an app that takes much more storage than days ago. */
+    private fun arrow(q: Derived, x: Float, y: Float, r: Float) { pen.dot(x, y, r + 1.4f, q.bg); pen.dot(x, y, r, Engine.mix(q.bg, q.ink, .16)); val k = r * .5f; pen.stroke(x, y + k, x, y - k, q.ink, 1.5f, true); pen.stroke(x - k * .75f, y - k * .25f, x, y - k, q.ink, 1.5f, true); pen.stroke(x + k * .75f, y - k * .25f, x, y - k, q.ink, 1.5f, true) }
     /** The mark of an app left alone for a while: asleep, not switched off. */
     private fun moon(q: Derived, x: Float, y: Float, r: Float) {
         pen.dot(x, y, r + 1.4f, q.bg); pen.dot(x, y, r, Engine.mix(q.bg, q.ink, .16)); val k = r * .62f; zm.reset(); zm.addCircle(x, y, k, Path.Direction.CW); val c = Path(); c.addCircle(x + k * .55f, y - k * .42f, k * .84f, Path.Direction.CW); zm.op(c, Path.Op.DIFFERENCE); pen.path(zm, q.ink)
     }
     /** One app anywhere, drawn by the same rules as on home. The canvas starts at the slot's own corner. */
-    fun cell(canvas: Canvas, scale: Float, q: Derived, i: Item, n: Int, s: Slot) {
-        val v = Vis(i); v.slot = s.copy(x = 0.0, y = 0.0); aim(v, q, i, n, v.slot, 1.06f); v.b.copyInto(v.a); v.cb.copyInto(v.ca); pen.c = canvas; canvas.save(); canvas.scale(scale, scale); item(q, v, 1f, 1f); canvas.restore(); pen.alpha = 1f
+    fun cell(canvas: Canvas, scale: Float, q: Derived, i: Item, n: Int, s: Slot, /** Shows its level in a look that leaves it out. */ all: Boolean = false) {
+        val v = Vis(i); v.slot = s.copy(x = 0.0, y = 0.0); aim(v, q, i, n, v.slot, 1.06f); if (all) v.b[LIVE] = 1f; v.b.copyInto(v.a); v.cb.copyInto(v.ca); pen.c = canvas; canvas.save(); canvas.scale(scale, scale); item(q, v, 1f, 1f); canvas.restore(); pen.alpha = 1f
     }
     /** What stands behind and beside the apps of one row in the list of all apps. */
     fun behind(canvas: Canvas, scale: Float, q: Derived, r: ListRow) {

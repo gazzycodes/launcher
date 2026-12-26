@@ -12,5 +12,5 @@ object Meet { class Word(val title: String, val text: String)
         "edge" to Word("There is a panel at the edge", "Pull the thin line inwards and tap what you want. Hold the panel to choose what is in it."),
     )
     /** Once, on home, for someone whose launcher was updated to this. */
-    const val NEWS = "news11"; val news = Word("Home can be locked now", "Hold an empty spot and press the lock, and nothing on home moves by accident. The camera ring opens what waits for you, and the edge panel stays open until you tap.")
+    const val NEWS = "news12"; val news = Word("The marks on icons are clearer", "A coloured number counts what waits in the shade. The rings are gone: a small grey bar under an icon shows how much you used it today. Settings, Icons and badges has a switch for each.")
     const val GUIDE = "guide" }

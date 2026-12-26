@@ -188,7 +188,6 @@ class Phone(private val ctx: Context) {
         fun span(ms: Long): String { val m = ms / 60_000; return if (m < 1) "0m" else if (m < 60) "${m}m" else if (m % 60 == 0L) "${m / 60}h" else "${m / 60}h ${m % 60}m" }
         fun size(b: Long): String { val g = b / 1e9; return if (g >= 10) "${Math.round(g)} GB" else if (g >= 1) String.format(Locale.getDefault(), "%.1f GB", g) else if (b >= 1_000_000) "${b / 1_000_000} MB" else "${b / 1000} KB" }
         /** Growth as a share of a ring: 1 MB barely shows, 1 GB fills it. */
-        fun grewShare(kb: Long) = (log10(1 + kb / 1024.0) / 3).toFloat().coerceIn(0f, 1f)
     }
 }
 
