@@ -1,0 +1,23 @@
+
+com.uruj.launcher.TourTest:.
+Error in t_waysHome(com.uruj.launcher.TourTest):
+java.lang.AssertionError: "app list" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.openList(TourTest.kt:184)
+	at com.uruj.launcher.TourTest.t_waysHome(TourTest.kt:200)
+.
+
+Time: 155.91
+There was 1 failure:
+1) t_waysHome(com.uruj.launcher.TourTest)
+java.lang.AssertionError: "app list" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.openList(TourTest.kt:184)
+	at com.uruj.launcher.TourTest.t_waysHome(TourTest.kt:200)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
