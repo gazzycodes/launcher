@@ -1,0 +1,60 @@
+E/ActivityManager(  577): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  577): some avg10=87.90 avg60=42.46 avg300=11.38 total=38046722
+E/ActivityManager(  577): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  577): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  577): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  577): some avg10=30.09 avg60=13.84 avg300=3.83 total=13035741
+E/ActivityManager(  577): full avg10=0.29 avg60=1.87 avg300=0.77 total=2849841
+E/ActivityManager(  577): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  577): 
+E/ActivityManager(  577): CPU usage from 28390ms to -14ms ago (2026-12-26 10:26:24.897 to 2026-12-26 10:26:53.300):
+E/ActivityManager(  577):   46% 518/surfaceflinger: 1.8% user + 44% kernel / faults: 2546 minor
+E/ActivityManager(  577):   27% 577/system_server: 21% user + 6.3% kernel / faults: 66031 minor 513 major
+E/ActivityManager(  577):   8.1% 486/android.hardware.graphics.composer3-service.ranchu: 0.9% user + 7.1% kernel / faults: 22 minor
+E/ActivityManager(  577):   3.7% 612/logcat: 0.2% user + 3.5% kernel / faults: 6 minor
+E/ActivityManager(  577):   1.3% 470/android.hardware.graphics.allocator-service.ranchu: 0% user + 1.3% kernel
+E/ActivityManager(  577):   1.3% 205/logd: 0.4% user + 0.8% kernel / faults: 1412 minor
+E/ActivityManager(  577):   1% 207/servicemanager: 0.2% user + 0.8% kernel / faults: 13 minor
+E/ActivityManager(  577):   0.8% 76/kworker/1:2H-kverityd: 0% user + 0.8% kernel
+E/ActivityManager(  577):   0.8% 1/init: 0.1% user + 0.7% kernel / faults: 890 minor
+E/ActivityManager(  577):   0.7% 231/kworker/1:2-virtio_vsock: 0% user + 0.7% kernel
+E/ActivityManager(  577): 99% TOTAL: 32% user + 65% kernel + 0.2% iowait + 1.1% irq + 0.4% softirq
+E/ActivityManager(  577): CPU usage from 67942ms to 67942ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  577): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  577): ANR in com.google.android.gms.persistent
+E/ActivityManager(  577): PID: 1405
+E/ActivityManager(  577): Reason: Process ProcessRecord{4f62ddb 1405:com.google.android.gms.persistent/u0a146} failed to complete startup
+E/ActivityManager(  577): ErrorId: 8f886dbd-c814-4cfb-a8c0-d1b8ccb5cd68
+E/ActivityManager(  577): Frozen: false
+E/ActivityManager(  577): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  577): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  577): some avg10=3.29 avg60=2.00 avg300=0.52 total=1719667
+E/ActivityManager(  577): full avg10=0.01 avg60=0.03 avg300=0.00 total=144970
+E/ActivityManager(  577): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  577): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  577): some avg10=89.37 avg60=45.68 avg300=12.48 total=40455186
+E/ActivityManager(  577): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  577): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  577): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  577): some avg10=32.59 avg60=15.34 avg300=4.28 total=14191382
+E/ActivityManager(  577): full avg10=0.19 avg60=1.74 avg300=0.75 total=2849841
+E/ActivityManager(  577): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  577): 
+E/ActivityManager(  577): CPU usage from 31016ms to 2612ms ago (2026-12-26 10:26:24.897 to 2026-12-26 10:26:53.300):
+E/ActivityManager(  577):   46% 518/surfaceflinger: 1.8% user + 44% kernel / faults: 2546 minor
+E/ActivityManager(  577):   27% 577/system_server: 21% user + 6.3% kernel / faults: 66031 minor 513 major
+E/ActivityManager(  577):   8.1% 486/android.hardware.graphics.composer3-service.ranchu: 0.9% user + 7.1% kernel / faults: 22 minor
+E/ActivityManager(  577):   3.7% 612/logcat: 0.2% user + 3.5% kernel / faults: 6 minor
+E/ActivityManager(  577):   1.3% 470/android.hardware.graphics.allocator-service.ranchu: 0% user + 1.3% kernel
+E/ActivityManager(  577):   1.3% 205/logd: 0.4% user + 0.8% kernel / faults: 1412 minor
+E/ActivityManager(  577):   1% 207/servicemanager: 0.2% user + 0.8% kernel / faults: 13 minor
+E/ActivityManager(  577):   0.8% 76/kworker/1:2H-kverityd: 0% user + 0.8% kernel
+E/ActivityManager(  577):   0.8% 1/init: 0.1% user + 0.7% kernel / faults: 890 minor
+E/ActivityManager(  577):   0.7% 231/kworker/1:2-virtio_vsock: 0% user + 0.7% kernel
+E/ActivityManager(  577): 99% TOTAL: 32% user + 65% kernel + 0.2% iowait + 1.1% irq + 0.4% softirq
+E/ActivityManager(  577): CPU usage from 70568ms to 70568ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  577): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  577): Unable to freeze binder for 2486: -11
+E/ActivityManager(  577): Unable to freeze binder for 3576: -11
+E/ActivityManager(  577): Unable to freeze binder for 3651: -11
+E/ActivityManager(  577): Unable to freeze binder for 5230: -11
