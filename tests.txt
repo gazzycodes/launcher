@@ -1,0 +1,25 @@
+
+com.uruj.launcher.ThirteenTest:
+Error in a_bubbles(com.uruj.launcher.ThirteenTest):
+java.lang.AssertionError: 
+the bubble is gone, the notification isn't: it should say Some tunes, 1 notification and says null
+neither a bubble nor in the shade: it should say Some tunes, missed notifications and says null
+after the bubbles: com.android.systemui is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 79.772
+There was 1 failure:
+1) a_bubbles(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: 
+the bubble is gone, the notification isn't: it should say Some tunes, 1 notification and says null
+neither a bubble nor in the shade: it should say Some tunes, missed notifications and says null
+after the bubbles: com.android.systemui is in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
