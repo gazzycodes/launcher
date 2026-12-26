@@ -1,0 +1,62 @@
+--------- beginning of system
+--------- beginning of main
+E/ActivityManager( 2009): PID: 3446
+E/ActivityManager( 2009): Reason: Broadcast of Intent { act=com.google.android.apps.gsa.smartspace.ENABLE_UPDATE flg=0x10000010 pkg=com.google.android.googlequicksearchbox cmp=com.google.android.googlequicksearchbox/com.google.android.apps.gsa.broadcastreceiver.external.PixelLauncherBroadcastReceiver }
+E/ActivityManager( 2009): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager( 2009): CPU usage from 12058ms to 0ms ago (2026-12-26 08:07:51.039 to 2026-12-26 08:08:03.097):
+E/ActivityManager( 2009):   40% 1962/surfaceflinger: 2.3% user + 38% kernel / faults: 28 minor
+E/ActivityManager( 2009):   30% 2009/system_server: 22% user + 7.4% kernel / faults: 8435 minor
+E/ActivityManager( 2009):   16% 2172/com.google.android.gms.persistent: 12% user + 3.8% kernel / faults: 19832 minor 2 major
+E/ActivityManager( 2009):   16% 2532/com.google.android.gms: 13% user + 3% kernel / faults: 25551 minor 22 major
+E/ActivityManager( 2009):   6% 2976/com.google.android.inputmethod.latin: 5.1% user + 0.9% kernel / faults: 14547 minor 56 major
+E/ActivityManager( 2009):   3.3% 2315/com.android.systemui: 1% user + 2.2% kernel / faults: 2968 minor
+E/ActivityManager( 2009):   2.9% 3293/com.google.android.apps.photos: 2.4% user + 0.5% kernel / faults: 2671 minor 70 major
+E/ActivityManager( 2009):   1.9% 2794/com.google.process.gservices: 0.9% user + 0.9% kernel / faults: 1835 minor
+E/ActivityManager( 2009):   1.4% 1600/android.hardware.sensors@1.0-service: 0.1% user + 1.2% kernel
+E/ActivityManager( 2009):   1.4% 3086/android.process.acore: 1.3% user + 0% kernel / faults: 407 minor
+E/ActivityManager( 2009):   1% 1832/android.hardware.graphics.composer@2.1-service: 0.2% user + 0.8% kernel / faults: 8 minor
+E/ActivityManager( 2009):   1% 2294/com.android.phone: 0.7% user + 0.3% kernel / faults: 409 minor
+E/ActivityManager( 2009):   0.9% 1726/kworker/u5:2: 0% user + 0.9% kernel
+E/ActivityManager( 2009):   0.8% 1532/logd: 0.1% user + 0.6% kernel / faults: 84 minor
+E/ActivityManager( 2009):   0.6% 6/kworker/u4:0: 0% user + 0.6% kernel
+E/ActivityManager( 2009):   0.5% 769/kworker/u4:2: 0% user + 0.5% kernel
+E/ActivityManager( 2009):   0.1% 796/hwrng: 0% user + 0.1% kernel
+E/ActivityManager( 2009):   0.5% 1731/jbd2/dm-1-8: 0% user + 0.5% kernel
+E/ActivityManager( 2009):   0.2% 16/kworker/u4:1: 0% user + 0.2% kernel
+E/ActivityManager( 2009):   0.4% 1717/kworker/u5:0: 0% user + 0.4% kernel
+E/ActivityManager( 2009):   0.4% 1719/dmcrypt_write: 0% user + 0.4% kernel
+E/ActivityManager( 2009):   0.4% 1938/audioserver: 0.4% user + 0% kernel / faults: 71 minor
+E/ActivityManager( 2009):   0.4% 1613/logcat: 0% user + 0.4% kernel / faults: 5 minor
+E/ActivityManager( 2009):   0.1% 1725/kworker/u5:1: 0% user + 0.1% kernel
+E/ActivityManager( 2009):   0.4% 2656/com.google.android.dialer: 0.2% user + 0.1% kernel / faults: 1062 minor
+E/ActivityManager( 2009):   0.3% 1526/kworker/0:1H: 0% user + 0.3% kernel
+E/ActivityManager( 2009):   0.1% 1871/dhcpclient: 0% user + 0.1% kernel
+E/ActivityManager( 2009):   0.3% 2948/com.google.process.gapps: 0% user + 0.2% kernel / faults: 165 minor
+E/ActivityManager( 2009):   0.3% 3143/android.process.media: 0.3% user + 0% kernel / faults: 305 minor 1 major
+E/ActivityManager( 2009):   0.2% 1533/servicemanager: 0% user + 0.2% kernel
+E/ActivityManager( 2009):   0.2% 3340/zygote64: 0.1% user + 0% kernel / faults: 1596 minor 15 major
+E/ActivityManager( 2009):   0% 3/ksoftirqd/0: 0% user + 0% kernel
+E/ActivityManager( 2009):   0.1% 1596/android.hardware.graphics.allocator@2.0-service: 0% user + 0.1% kernel / faults: 23 minor
+E/ActivityManager( 2009):   0.1% 1620/adbd: 0% user + 0.1% kernel / faults: 2237 minor
+E/ActivityManager( 2009):   0.1% 1771/kworker/1:2: 0% user + 0.1% kernel
+E/ActivityManager( 2009):   0.1% 1963/zygote64: 0% user + 0.1% kernel / faults: 767 minor
+E/ActivityManager( 2009):   0.1% 1964/zygote: 0% user + 0.1% kernel / faults: 508 minor
+E/ActivityManager( 2009):   0.1% 1967/netd: 0% user + 0.1% kernel / faults: 225 minor
+E/ActivityManager( 2009):   0.1% 2697/com.android.cellbroadcastreceiver: 0.1% user + 0% kernel / faults: 464 minor
+E/ActivityManager( 2009):   0.1% 3252/com.google.android.partnersetup: 0.1% user + 0% kernel / faults: 135 minor
+E/ActivityManager( 2009):   0% 7/rcu_preempt: 0% user + 0% kernel
+E/ActivityManager( 2009):   0% 868/kworker/0:1: 0% user + 0% kernel
+E/ActivityManager( 2009):   0% 1523/kworker/1:1H: 0% user + 0% kernel
+E/ActivityManager( 2009):   0% 1534/hwservicemanager: 0% user + 0% kernel / faults: 56 minor
+E/ActivityManager( 2009):   0% 1607/lmkd: 0% user + 0% kernel
+E/ActivityManager( 2009):   0% 1751/keystore: 0% user + 0% kernel / faults: 40 minor
+E/ActivityManager( 2009):   0% 1759/statsd: 0% user + 0% kernel
+E/ActivityManager( 2009):   0% 1968/wificond: 0% user + 0% kernel / faults: 2 minor
+E/ActivityManager( 2009):   0% 2383/com.google.android.setupwizard: 0% user + 0% kernel / faults: 29 minor
+E/ActivityManager( 2009):   0% 2814/com.android.printspooler: 0% user + 0% kernel / faults: 81 minor
+E/ActivityManager( 2009):  +0% 3364/com.google.android.gm: 0% user + 0% kernel
+E/ActivityManager( 2009):  +0% 3415/com.android.managedprovisioning: 0% user + 0% kernel
+E/ActivityManager( 2009):  +0% 3446/com.google.android.googlequicksearchbox:search: 0% user + 0% kernel
+E/ActivityManager( 2009):  +0% 3454/com.google.android.apps.nexuslauncher: 0% user + 0% kernel
+E/ActivityManager( 2009):  +0% 3532/com.google.android.apps.messaging: 0% user + 0% kernel
+E/ActivityManager( 2009):  +0% 3556/com.google.android.you
