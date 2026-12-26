@@ -1,0 +1,103 @@
+--------- beginning of main
+12-26 05:25:56.740 I/TestRunner( 5908): run started: 1 tests
+12-26 05:25:56.741 I/TestRunner( 5908): started: b_everyPlace(com.uruj.launcher.TwelveTest)
+12-26 05:26:12.401 I/Tour    ( 5908): good home, layout 0, names 0: Some tunes, 3 notifications
+12-26 05:26:13.660 I/Tour    ( 5908): good home, layout 0, names 1: Some tunes, 3 notifications
+12-26 05:26:14.878 I/Tour    ( 5908): good home, layout 1, names 0: Some tunes, 3 notifications
+12-26 05:26:16.130 I/Tour    ( 5908): good home, layout 1, names 1: Some tunes, 3 notifications
+12-26 05:26:17.841 I/Tour    ( 5908): good home, layout 2, names 0: Some tunes, 3 notifications
+12-26 05:26:19.552 I/Tour    ( 5908): good home, layout 2, names 1: Some tunes, 3 notifications
+12-26 05:26:20.788 I/Tour    ( 5908): good home, layout 3, names 0: Some tunes, 3 notifications
+12-26 05:26:22.043 I/Tour    ( 5908): good home, layout 3, names 1: Some tunes, 3 notifications
+12-26 05:26:23.252 I/Tour    ( 5908): good home, layout 4, names 0: Some tunes, 3 notifications
+12-26 05:26:24.480 I/Tour    ( 5908): good home, layout 4, names 1: Some tunes, 3 notifications
+12-26 05:26:25.709 I/Tour    ( 5908): good home, layout 5, names 0: Some tunes, 3 notifications
+12-26 05:26:27.475 I/Tour    ( 5908): good home, layout 5, names 1: Some tunes, 3 notifications
+12-26 05:26:29.236 I/Tour    ( 5908): good home, layout 6, names 0: Some tunes, 3 notifications
+12-26 05:26:30.561 I/Tour    ( 5908): good home, layout 6, names 1: Some tunes, 3 notifications
+12-26 05:26:32.331 I/Tour    ( 5908): good home, layout 7, names 0: Some tunes, 3 notifications
+12-26 05:26:33.550 I/Tour    ( 5908): good home, layout 7, names 1: Some tunes, 3 notifications
+12-26 05:26:35.286 I/Tour    ( 5908): good home, layout 8, names 0: Some tunes, 3 notifications
+12-26 05:26:36.502 I/Tour    ( 5908): good home, layout 8, names 1: Some tunes, 3 notifications
+12-26 05:26:37.744 I/Tour    ( 5908): good home, layout 9, names 0: Some tunes, 3 notifications
+12-26 05:26:39.474 I/Tour    ( 5908): good home, layout 9, names 1: Some tunes, 3 notifications
+12-26 05:26:40.742 I/Tour    ( 5908): good home, layout 10, names 0: Some tunes, 3 notifications
+12-26 05:26:41.960 I/Tour    ( 5908): good home, layout 10, names 1: Some tunes, 3 notifications
+12-26 05:26:43.707 I/Tour    ( 5908): good home, layout 11, names 0: Some tunes, 3 notifications
+12-26 05:26:45.465 I/Tour    ( 5908): good home, layout 11, names 1: Some tunes, 3 notifications
+12-26 05:26:46.678 I/Tour    ( 5908): good ready look 0: Some tunes, 3 notifications
+12-26 05:26:47.888 I/Tour    ( 5908): good ready look 1: Some tunes, 3 notifications
+12-26 05:26:49.697 I/Tour    ( 5908): good ready look 2: Some tunes, 3 notifications
+12-26 05:26:52.558 I/Tour    ( 5908): good ready look 3: Some tunes, 3 notifications
+12-26 05:26:53.892 I/Tour    ( 5908): good ready look 4: Some tunes, 3 notifications
+12-26 05:26:56.292 I/Tour    ( 5908): good ready look 5: Some tunes, 3 notifications
+12-26 05:26:57.544 I/Tour    ( 5908): good ready look 6: Some tunes, 3 notifications
+12-26 05:27:01.253 I/Tour    ( 5908): good ready look 7: Some tunes, 3 notifications
+12-26 05:27:02.461 I/Tour    ( 5908): good ready look 8: Some tunes, 3 notifications
+12-26 05:27:04.298 I/Tour    ( 5908): good ready look 9: Some tunes, 3 notifications
+12-26 05:27:06.040 I/Tour    ( 5908): good ready look 10: Some tunes, 3 notifications
+12-26 05:27:10.284 I/Tour    ( 5908): good the list of layout 0 says Some tunes, 3 notifications
+12-26 05:27:15.294 I/Tour    ( 5908): good the list of layout 1 says Some tunes, 3 notifications
+12-26 05:27:21.618 I/Tour    ( 5908): good the list of layout 2 says Some tunes, 3 notifications
+12-26 05:27:28.918 I/Tour    ( 5908): good the list of layout 3 says Some tunes, 3 notifications
+12-26 05:27:35.823 I/Tour    ( 5908): good the list of layout 4 says Some tunes, 3 notifications
+12-26 05:27:40.757 I/Tour    ( 5908): good the list of layout 5 says Some tunes, 3 notifications
+12-26 05:27:45.752 I/Tour    ( 5908): good the list of layout 6 says Some tunes, 3 notifications
+12-26 05:27:50.738 I/Tour    ( 5908): good the list of layout 7 says Some tunes, 3 notifications
+12-26 05:27:55.749 I/Tour    ( 5908): good the list of layout 8 says Some tunes, 3 notifications
+12-26 05:28:01.208 I/Tour    ( 5908): good the list of layout 9 says Some tunes, 3 notifications
+12-26 05:28:06.187 I/Tour    ( 5908): good the list of layout 10 says Some tunes, 3 notifications
+12-26 05:28:15.224 I/Tour    ( 5908): good a search result says Some tunes, 3 notifications
+12-26 05:28:45.823 I/Tour    ( 5908): BAD the row for this hour says null
+12-26 05:28:49.204 I/Tour    ( 5908): good a folder: Daily, 3 notifications
+12-26 05:28:51.613 I/Tour    ( 5908): good a folder, one more: Daily, 4 notifications
+12-26 05:28:53.117 I/Tour    ( 5908): good the app in an open folder doesn't say 4
+12-26 05:28:53.967 I/Tour    ( 5908): good the app in an open folder doesn't follow
+12-26 05:28:54.577 I/Tour    ( 5908): good a folder, one less: Daily, 3 notifications
+12-26 05:28:55.332 I/Tour    ( 5908): good no dot
+12-26 05:28:57.184 I/Tour    ( 5908): good badges off: Some tunes
+12-26 05:28:57.704 I/Tour    ( 5908): good badges on again: Some tunes, 3 notifications
+12-26 05:29:02.005 I/Tour    ( 5908): good after every place
+12-26 05:29:04.453 E/TestRunner( 5908): failed: b_everyPlace(com.uruj.launcher.TwelveTest)
+12-26 05:29:04.455 E/TestRunner( 5908): ----- begin exception -----
+12-26 05:29:04.455 E/TestRunner( 5908): java.lang.AssertionError: 
+12-26 05:29:04.455 E/TestRunner( 5908): the row for this hour says null
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 05:29:04.455 E/TestRunner( 5908): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-26 05:29:04.455 E/TestRunner( 5908): ----- end exception -----
+12-26 05:29:04.458 I/TestRunner( 5908): finished: b_everyPlace(com.uruj.launcher.TwelveTest)
+12-26 05:29:05.645 I/TestRunner( 5908): run finished: 1 tests, 1 failed, 0 ignored
