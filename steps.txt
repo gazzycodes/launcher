@@ -1,0 +1,73 @@
+--------- beginning of system
+--------- beginning of main
+12-26 07:52:23.467 I/TestRunner( 5612): run started: 2 tests
+12-26 07:52:23.494 I/TestRunner( 5612): started: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 07:52:23.556 I/Tour    ( 5612): bubbles: Unknown command: set_bubbles
+12-26 07:52:38.156 I/Tour    ( 5612): good two that wait and one that runs: Some tunes, 2 notifications
+12-26 07:52:43.591 I/Tour    ( 5612): good the page doesn't say two
+12-26 07:52:43.602 I/Tour    ( 5612): good no time
+12-26 07:52:43.613 I/Tour    ( 5612): good no reason
+12-26 07:52:47.097 I/Tour    ( 5612): BAD it doesn't say silent
+12-26 07:52:47.113 I/Tour    ( 5612): good what runs can't be cleared, the others can: 2
+12-26 07:52:47.590 I/Tour    ( 5612): good clearing one
+12-26 07:52:48.830 I/Tour    ( 5612): good clearing both
+12-26 07:52:51.002 I/Tour    ( 5612): good all cleared: Some tunes
+12-26 07:53:00.772 I/Tour    ( 5612): good one that can be answered: Some tunes, 1 notification
+12-26 07:53:14.080 I/Tour    ( 5612): answered: nothing
+12-26 07:53:20.616 I/Tour    ( 5612): still there: false
+12-26 07:53:24.282 I/Tour    ( 5612): good after clearing
+12-26 07:53:27.632 E/TestRunner( 5612): failed: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 07:53:27.632 E/TestRunner( 5612): ----- begin exception -----
+12-26 07:53:27.632 E/TestRunner( 5612): java.lang.AssertionError: 
+12-26 07:53:27.632 E/TestRunner( 5612): it doesn't say silent
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 07:53:27.632 E/TestRunner( 5612): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+12-26 07:53:27.632 E/TestRunner( 5612): ----- end exception -----
+12-26 07:53:27.634 I/TestRunner( 5612): finished: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 07:53:28.106 I/TestRunner( 5612): started: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 07:53:28.254 I/Tour    ( 5612): bubbles: Unknown command: set_bubbles
+12-26 07:53:40.571 I/Tour    ( 5612): good one: Some tunes, 1 notification
+12-26 07:53:45.576 I/Tour    ( 5612): good holding it doesn't say 1 notification waits
+12-26 07:53:45.585 I/Tour    ( 5612): good holding it doesn't say Used 42m today\.
+12-26 07:53:45.594 I/Tour    ( 5612): good holding it doesn't say Grew .* in 5 days\.
+12-26 07:53:47.192 I/Tour    ( 5612): good Why doesn't lead to the page
+12-26 07:53:48.582 I/Tour    ( 5612): good back doesn't lead to the menu
+12-26 07:53:52.099 I/Tour    ( 5612): good the list doesn't say how many apps
+12-26 07:53:55.275 I/Tour    ( 5612): good a search doesn't say found
+12-26 07:54:13.815 I/Tour    ( 5612): good after the words
+12-26 07:54:15.791 I/TestRunner( 5612): finished: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 07:54:16.537 I/TestRunner( 5612): run finished: 2 tests, 1 failed, 0 ignored
