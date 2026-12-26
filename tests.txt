@@ -1,0 +1,21 @@
+
+com.uruj.launcher.ThirteenTest:
+Error in b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest):
+java.lang.AssertionError: 
+the badge goes by the shade: it should say Some tunes, 1 notification and says Some tunes
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+..
+
+Time: 198.484
+There was 1 failure:
+1) b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: 
+the badge goes by the shade: it should say Some tunes, 1 notification and says Some tunes
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
