@@ -205,7 +205,7 @@ class HomePainter(val pen: Pen) {
     private fun badge(q: Derived, t: String, x: Float, y: Float, r: Float, edge: Int?, under: Int, strong: Float = 1f, a: Float = 1f) {
         val fill = intArrayOf(q.accent, q.second, q.ink, q.bg).firstOrNull { Engine.contrast(it, under) > 2.2 } ?: Engine.textOn(under, q)
         // the same place and colour as a number, but empty: what it stood for is out of sight
-        if (t == HOLLOW) { edge?.let { pen.dot(x, y, r + 1.4f, it) }; pen.alpha = a * strong; pen.ring(x, y, r - 1.1f, fill, 2.2f); pen.alpha = a; return }
+        if (t == HOLLOW) { edge?.let { pen.dot(x, y, r + 1.4f, it) }; /* it is seen through, so it has to stand out from what it is drawn on */ val ink = if (edge == null) fill else intArrayOf(fill, q.accent, q.second, q.ink).firstOrNull { Engine.contrast(it, edge) > 2.2 } ?: Engine.textOn(edge, q); pen.alpha = a * strong; pen.ring(x, y, r - 1.1f, ink, 2.2f); pen.alpha = a; return }
         if (t.isEmpty()) { edge?.let { pen.dot(x, y, r + 1.6f, it) }; pen.dot(x, y, r, fill); return }
         val f = r * 1.45f; val face = pen.type.face("Hanken Grotesk", 700); val w = max(r * 2, pen.width(t, face, f) + r * 1.05f); edge?.let { pen.rect(x - w / 2 - 1.6f, y - r - 1.6f, w + 3.2f, r * 2 + 3.2f, it, r + 1.6f) }; pen.rect(x - w / 2, y - r, w, r * 2, fill, r); pen.label(t, x, y - f * .6f, f, Engine.textOn(fill, q), 'm', face)
     }
