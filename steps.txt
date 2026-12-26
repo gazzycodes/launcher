@@ -1,0 +1,27 @@
+--------- beginning of main
+12-26 05:33:51.837 I/TestRunner( 4382): run started: 2 tests
+12-26 05:33:51.838 I/TestRunner( 4382): started: e_workProfile(com.uruj.launcher.TwelveTest)
+12-26 05:34:08.529 I/Tour    ( 4382): a second profile: Success: created user id 10
+12-26 05:34:11.564 I/Tour    ( 4382): Package com.uruj.launcher.debug.test installed for user: 10
+12-26 05:34:16.589 I/Tour    ( 4382): in the list: [com.uruj.launcher.debug.test#0, com.uruj.launcher.debug.test#10]
+12-26 05:34:23.248 I/Tour    ( 4382): counted: {android#0=1, com.uruj.launcher.debug.test#0=1, com.uruj.launcher.debug.test#10=3}
+12-26 05:34:23.248 I/Tour    ( 4382): good work and own app: {android#0=1, com.uruj.launcher.debug.test#0=1, com.uruj.launcher.debug.test#10=3}
+12-26 05:34:25.086 I/TestRunner( 4382): finished: e_workProfile(com.uruj.launcher.TwelveTest)
+12-26 05:34:26.482 I/TestRunner( 4382): started: d_pages(com.uruj.launcher.TwelveTest)
+12-26 05:34:45.609 I/Tour    ( 4382): good the app isn't on the page
+12-26 05:34:45.614 I/Tour    ( 4382): good the page doesn't say what it counts
+12-26 05:34:47.625 I/Tour    ( 4382): good the page doesn't follow
+12-26 05:34:48.818 I/Tour    ( 4382): good leaving it out does nothing
+12-26 05:34:50.148 I/Tour    ( 4382): good left out: Some tunes
+12-26 05:35:01.307 I/Tour    ( 4382): good counted again: Some tunes, 2 notifications
+12-26 05:35:03.124 I/Tour    ( 4382): good look 0: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 05:35:05.077 I/Tour    ( 4382): good look 1: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 05:35:06.490 I/Tour    ( 4382): good look 2: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 05:35:07.894 I/Tour    ( 4382): good look 3: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 05:35:09.909 I/Tour    ( 4382): good look 4: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 05:35:14.658 I/Tour    ( 4382): good one switch changes another
+12-26 05:35:16.673 I/Tour    ( 4382): good the arrow: [(Phone, true), (Some tunes, false), (Messages, false), (Camera, false), (Chrome, false), (Maps, false)]
+12-26 05:35:24.092 I/Tour    ( 4382): good the bar can't be switched off alone
+12-26 05:35:27.328 I/Tour    ( 4382): good nothing says that Android is silent
+12-26 05:35:31.886 I/TestRunner( 4382): finished: d_pages(com.uruj.launcher.TwelveTest)
+12-26 05:35:32.839 I/TestRunner( 4382): run finished: 2 tests, 0 failed, 0 ignored
