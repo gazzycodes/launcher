@@ -1,0 +1,45 @@
+--------- beginning of system
+E/ActivityManager(  558): ANR in com.google.android.as
+E/ActivityManager(  558): PID: 1459
+E/ActivityManager(  558): Reason: No response to onStartJob
+E/ActivityManager(  558): ErrorId: 4a89169c-20e7-4c17-9cd3-062d7ae10de6
+E/ActivityManager(  558): Frozen: false
+E/ActivityManager(  558): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  558): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  558): some avg10=27.11 avg60=6.68 avg300=1.48 total=4771077
+E/ActivityManager(  558): full avg10=0.28 avg60=0.11 avg300=0.02 total=181661
+E/ActivityManager(  558): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  558): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  558): some avg10=82.86 avg60=35.01 avg300=8.94 total=28682231
+E/ActivityManager(  558): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  558): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  558): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  558): some avg10=14.17 avg60=5.72 avg300=1.49 total=5001320
+E/ActivityManager(  558): full avg10=0.05 avg60=0.25 avg300=0.08 total=419771
+E/ActivityManager(  558): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  558): 
+E/ActivityManager(  558): CPU usage from 17920ms to -118ms ago (2026-12-26 05:17:09.649 to 2026-12-26 05:17:27.688):
+E/ActivityManager(  558):   41% 558/system_server: 31% user + 9.8% kernel / faults: 52812 minor 424 major
+E/ActivityManager(  558):   15% 398/android.hardware.graphics.composer3-service.ranchu: 0.4% user + 14% kernel / faults: 16 minor
+E/ActivityManager(  558):   6.1% 479/logcat: 0.4% user + 5.6% kernel / faults: 2 minor
+E/ActivityManager(  558):   5.8% 427/surfaceflinger: 0.9% user + 4.8% kernel / faults: 2536 minor
+E/ActivityManager(  558):   2.4% 141/logd: 0.9% user + 1.4% kernel / faults: 1639 minor
+E/ActivityManager(  558):   1.9% 1/init: 0.3% user + 1.5% kernel / faults: 891 minor
+E/ActivityManager(  558):   1.5% 144/servicemanager: 0.3% user + 1.2% kernel / faults: 10 minor
+E/ActivityManager(  558):   1.5% 43/kworker/1:1H-kblockd: 0% user + 1.5% kernel
+E/ActivityManager(  558):   1.3% 44/kswapd0: 0% user + 1.3% kernel
+E/ActivityManager(  558):   0.6% 385/android.hardware.graphics.allocator@3.0-service.ranchu: 0% user + 0.6% kernel
+E/ActivityManager(  558): 99% TOTAL: 54% user + 43% kernel + 0% iowait + 1.3% irq + 0.7% softirq
+E/ActivityManager(  558): CPU usage from 50238ms to 50238ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  558): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  558): Unable to freeze binder for 2400: -11
+E/ActivityManager(  558): Unable to freeze binder for 3083: -11
+E/ActivityManager(  558): Unable to freeze binder for 3250: -11
+E/ActivityManager(  558): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{4e83245 1098:com.android.settings/1000}
+E/ActivityManager(  558): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{4e83245 1098:com.android.settings/1000}
+E/ActivityManager(  558): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{4e83245 1098:com.android.settings/1000}
+E/ActivityManager(  558): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{4e83245 1098:com.android.settings/1000}
+E/ActivityManager(  558): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{4e83245 1098:com.android.settings/1000}
+E/ActivityManager(  558): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{4e83245 1098:com.android.settings/1000}
+E/ActivityManager(  558): Timeout waiting for provider com.google.android.apps.wellbeing/10142 for provider com.google.android.apps.wellbeing.api caller=ProcessRecord{5384efc 4628:com.google.android.deskclock/u0a148}
+E/ActivityManager(  558): Unable to freeze binder for 4317: -11
