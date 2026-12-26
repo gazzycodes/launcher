@@ -1,0 +1,7 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+F/libc    ( 6353): Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 6354 (Binder:6353_1), pid 6353 (cmd)
