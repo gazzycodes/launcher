@@ -1,0 +1,30 @@
+--------- beginning of crash
+E/AndroidRuntime( 2206): FATAL EXCEPTION: Blocking Thread #2
+E/AndroidRuntime( 2206): Process: com.google.android.gm, PID: 2206
+E/AndroidRuntime( 2206): android.os.RemoteException: The com.google.android.gms.auth.accounts provider is not available.
+E/AndroidRuntime( 2206): 	at odo.l(PG:7)
+E/AndroidRuntime( 2206): 	at xeb.a(PG:2)
+E/AndroidRuntime( 2206): 	at xao.h(PG:7)
+E/AndroidRuntime( 2206): 	at xaj.b(PG:3)
+E/AndroidRuntime( 2206): 	at xaj.a(Unknown Source:10)
+E/AndroidRuntime( 2206): 	at xal.b(PG:3)
+E/AndroidRuntime( 2206): 	at baxk.hR(PG:2)
+E/AndroidRuntime( 2206): 	at bbcl.run(PG:8)
+E/AndroidRuntime( 2206): 	at bbcy.f(PG:15)
+E/AndroidRuntime( 2206): 	at bbbc.d(PG:8)
+E/AndroidRuntime( 2206): 	at xam.a(PG:4)
+E/AndroidRuntime( 2206): 	at afrd.a(PG:5)
+E/AndroidRuntime( 2206): 	at aszn.a(PG:2)
+E/AndroidRuntime( 2206): 	at awot.c(PG:2)
+E/AndroidRuntime( 2206): 	at awov.run(PG:9)
+E/AndroidRuntime( 2206): 	at vfy.run(PG:4)
+E/AndroidRuntime( 2206): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+E/AndroidRuntime( 2206): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+E/AndroidRuntime( 2206): 	at vfn.run(Unknown Source:7)
+E/AndroidRuntime( 2206): 	at ffv.run(PG:5)
+E/AndroidRuntime( 2206): 	at java.lang.Thread.run(Thread.java:920)
+--------- beginning of system
+E/ActivityManager(  524): Timeout waiting for provider com.google.android.gms/10102 for provider com.google.android.gms.auth.accounts caller=ProcessRecord{bbc35b7 1465:com.google.android.apps.wellbeing/u0a100}
+E/ActivityManager(  524): Timeout waiting for provider com.google.android.gms/10102 for provider com.google.android.gms.auth.accounts caller=ProcessRecord{1fbcc8e 1415:com.google.android.inputmethod.latin/u0a113}
+E/ActivityManager(  524): Timeout waiting for provider com.google.android.gms/10102 for provider com.google.android.gms.auth.accounts caller=ProcessRecord{c0e7f0a 1777:com.google.android.googlequicksearchbox:search/u0a101}
+E/ActivityManager(  524): Timeout waiting for provider com.google.android.gms/10102 for provider com.google.android.gms.auth.accounts caller=ProcessRecord{b183492 2206:com.google.android.gm/u0a121}
