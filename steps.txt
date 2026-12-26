@@ -1,0 +1,36 @@
+--------- beginning of main
+12-26 05:33:21.921 I/TestRunner( 5816): run started: 3 tests
+12-26 05:33:21.922 I/TestRunner( 5816): started: b_typingInTheList(com.uruj.launcher.DayTest)
+12-26 05:33:46.809 I/Tour    ( 5816): good typing in the list, home button
+12-26 05:33:49.696 I/Tour    ( 5816): good typing in the list, home button again
+12-26 05:33:57.039 I/Tour    ( 5816): good typing in the list, back
+12-26 05:34:10.686 I/Tour    ( 5816): good typing in the list, recent apps and then home
+12-26 05:34:31.072 I/Tour    ( 5816): that swipe ended in the recent apps
+12-26 05:34:38.553 I/Tour    ( 5816): good typing in the list, swipe home
+12-26 05:34:48.319 I/Tour    ( 5816): good typing in the list, swipe home twice
+12-26 05:34:58.596 I/TestRunner( 5816): finished: b_typingInTheList(com.uruj.launcher.DayTest)
+12-26 05:34:59.110 I/TestRunner( 5816): started: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-26 05:35:17.369 I/Tour    ( 5816): good button: home after a searched app
+12-26 05:35:20.211 I/Tour    ( 5816): good button: home again
+12-26 05:35:24.816 I/Tour    ( 5816): good button: home after an app without a keyboard
+12-26 05:35:31.011 I/Tour    ( 5816): good button: home after a chat
+12-26 05:35:37.123 I/Tour    ( 5816): good button: home after a chat whose keyboard was closed
+12-26 05:35:41.796 I/Tour    ( 5816): good button: screen off and on
+12-26 05:36:05.377 I/Tour    ( 5816): good swipe: home after a searched app
+12-26 05:36:09.517 I/Tour    ( 5816): good swipe: home again
+12-26 05:36:18.780 I/Tour    ( 5816): that swipe ended in the recent apps
+12-26 05:36:26.179 I/Tour    ( 5816): good swipe: home after an app without a keyboard
+12-26 05:36:35.677 I/Tour    ( 5816): that swipe ended in the recent apps
+12-26 05:36:43.401 I/Tour    ( 5816): good swipe: home after a chat
+12-26 05:36:51.326 I/Tour    ( 5816): good swipe: home after a chat whose keyboard was closed
+12-26 05:36:56.352 I/Tour    ( 5816): good swipe: screen off and on
+12-26 05:37:06.586 I/TestRunner( 5816): finished: c2_everyAppAfterASearch(com.uruj.launcher.DayTest)
+12-26 05:37:07.153 I/TestRunner( 5816): started: h_theirPhone(com.uruj.launcher.DayTest)
+12-26 05:37:16.299 I/Tour    ( 5816): good dark mode on
+12-26 05:37:19.166 I/Tour    ( 5816): good dark mode off
+12-26 05:37:25.969 I/Tour    ( 5816): good dark mode while typing
+12-26 05:37:48.362 I/Tour    ( 5816): good text size back to normal
+12-26 05:38:02.902 I/Tour    ( 5816): good display size back to normal
+12-26 05:38:36.570 I/Tour    ( 5816): good language back
+12-26 05:38:36.689 I/TestRunner( 5816): finished: h_theirPhone(com.uruj.launcher.DayTest)
+12-26 05:38:37.257 I/TestRunner( 5816): run finished: 3 tests, 0 failed, 0 ignored
