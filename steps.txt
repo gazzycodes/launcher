@@ -1,0 +1,129 @@
+--------- beginning of main
+12-26 04:40:45.269 I/TestRunner( 5766): run started: 2 tests
+12-26 04:40:45.270 I/TestRunner( 5766): started: c_whatAndroidDoes(com.uruj.launcher.TwelveTest)
+12-26 04:41:01.266 I/Tour    ( 5766): good two: Some tunes, 2 notifications
+12-26 04:41:07.818 I/Tour    ( 5766): BAD the app is paused: it should say Some tunes and says Some tunes, 2 notifications. Android has: 0x065ac918: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.uruj.launcher.debug.test|2147483 | 0x0199f5d7: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10193: Notificati | 0x09f341ad: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:41:08.681 I/Tour    ( 5766): good and goes on: Some tunes, 2 notifications
+12-26 04:41:10.341 I/Tour    ( 5766): good one goes and comes, 0: Some tunes, 2 notifications
+12-26 04:41:11.936 I/Tour    ( 5766): good one goes and comes, 1: Some tunes, 2 notifications
+12-26 04:41:13.767 I/Tour    ( 5766): good one goes and comes, 2: Some tunes, 2 notifications
+12-26 04:41:15.469 I/Tour    ( 5766): good one goes and comes, 3: Some tunes, 2 notifications
+12-26 04:41:17.358 I/Tour    ( 5766): good one goes and comes, 4: Some tunes, 2 notifications
+12-26 04:41:19.074 I/Tour    ( 5766): good one goes and comes, 5: Some tunes, 2 notifications
+12-26 04:41:21.357 E/TestRunner( 5766): failed: c_whatAndroidDoes(com.uruj.launcher.TwelveTest)
+12-26 04:41:21.360 E/TestRunner( 5766): ----- begin exception -----
+12-26 04:41:21.360 E/TestRunner( 5766): java.lang.AssertionError: 
+12-26 04:41:21.360 E/TestRunner( 5766): the app is paused: it should say Some tunes and says Some tunes, 2 notifications. Android has: 0x065ac918: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.uruj.launcher.debug.test|2147483 | 0x0199f5d7: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10193: Notificati | 0x09f341ad: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 04:41:21.360 E/TestRunner( 5766): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-26 04:41:21.360 E/TestRunner( 5766): ----- end exception -----
+12-26 04:41:21.364 I/TestRunner( 5766): finished: c_whatAndroidDoes(com.uruj.launcher.TwelveTest)
+12-26 04:41:23.410 I/TestRunner( 5766): started: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 04:41:38.339 I/Tour    ( 5766): good one: Some tunes, 1 notification
+12-26 04:41:39.083 I/Tour    ( 5766): good the same one again: Some tunes, 1 notification
+12-26 04:41:40.703 I/Tour    ( 5766): good a second: Some tunes, 2 notifications
+12-26 04:41:41.816 I/Tour    ( 5766): good all cleared: Some tunes
+12-26 04:41:47.981 I/Tour    ( 5766): BAD only the heading of a group: it should say Some tunes, 1 notification and says Some tunes. Android has: 0x00f33173: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:41:49.516 I/Tour    ( 5766): good then what belongs under it: Some tunes, 3 notifications
+12-26 04:41:50.561 I/Tour    ( 5766): good one of those goes: Some tunes, 2 notifications
+12-26 04:41:51.708 I/Tour    ( 5766): good all cleared again: Some tunes
+12-26 04:41:52.785 I/Tour    ( 5766): good a silent one: Some tunes, 1 notification
+12-26 04:41:54.035 I/Tour    ( 5766): good a silent group: Some tunes, 3 notifications
+12-26 04:41:55.158 I/Tour    ( 5766): good cleared: Some tunes
+12-26 04:41:56.276 I/Tour    ( 5766): good one that stands for six: Some tunes, 6 notifications
+12-26 04:41:57.511 I/Tour    ( 5766): good and now for two: Some tunes, 2 notifications
+12-26 04:41:58.631 I/Tour    ( 5766): good cleared, too: Some tunes
+12-26 04:42:04.697 I/Tour    ( 5766): BAD one that can't be swiped away: it should say Some tunes, 1 notification and says Some tunes. Android has: 0x055123bd: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:42:10.790 I/Tour    ( 5766): BAD one that says something runs: it should say Some tunes, 1 notification and says Some tunes. Android has: 0x07ad3762: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.uruj.launcher.debug.test|2147483 | 0x04024829: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10193: Notificati | 0x055123bd: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:42:11.543 I/Tour    ( 5766): good a service: Some tunes, 1 notification
+12-26 04:42:12.297 I/Tour    ( 5766): good a missed call: Some tunes, 2 notifications
+12-26 04:42:13.309 I/Tour    ( 5766): good it is gone: Some tunes, 1 notification
+12-26 04:42:19.476 I/Tour    ( 5766): BAD a download at 40 percent: it should say Some tunes, 1 notification and says Some tunes, 2 notifications. Android has: 0x07ad3762: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.uruj.launcher.debug.test|2147483 | 0x0b9c477a: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=4 tag=null importance=4 key=0|com.uruj.launcher.debug.test|4|null|10193: Notificati | 0x07924921: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=3 tag=null importance=4 key=0|com.uruj.launcher.debug.test|3|null|10193: Notificati | 0x04024829: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10193: Notificati | 0x055123bd: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:42:20.202 I/Tour    ( 5766): good the download is done: Some tunes, 2 notifications
+12-26 04:42:21.382 I/Tour    ( 5766): good all of that cleared: Some tunes
+12-26 04:42:23.410 I/Tour    ( 5766): good six loose ones, which Android puts under a heading of its own: Some tunes, 6 notifications
+12-26 04:42:24.425 I/Tour    ( 5766): good one of the six goes: Some tunes, 5 notifications
+12-26 04:42:25.571 I/Tour    ( 5766): good cleared once more: Some tunes
+12-26 04:42:28.361 I/Tour    ( 5766): good very many: Some tunes, 99+ notifications
+12-26 04:42:29.767 I/Tour    ( 5766): good and none: Some tunes
+12-26 04:42:31.086 I/Tour    ( 5766): good after everything was posted
+12-26 04:42:33.770 E/TestRunner( 5766): failed: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 04:42:33.772 E/TestRunner( 5766): ----- begin exception -----
+12-26 04:42:33.772 E/TestRunner( 5766): java.lang.AssertionError: 
+12-26 04:42:33.772 E/TestRunner( 5766): only the heading of a group: it should say Some tunes, 1 notification and says Some tunes. Android has: 0x00f33173: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:42:33.772 E/TestRunner( 5766): one that can't be swiped away: it should say Some tunes, 1 notification and says Some tunes. Android has: 0x055123bd: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:42:33.772 E/TestRunner( 5766): one that says something runs: it should say Some tunes, 1 notification and says Some tunes. Android has: 0x07ad3762: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.uruj.launcher.debug.test|2147483 | 0x04024829: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10193: Notificati | 0x055123bd: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:42:33.772 E/TestRunner( 5766): a download at 40 percent: it should say Some tunes, 1 notification and says Some tunes, 2 notifications. Android has: 0x07ad3762: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.uruj.launcher.debug.test|2147483 | 0x0b9c477a: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=4 tag=null importance=4 key=0|com.uruj.launcher.debug.test|4|null|10193: Notificati | 0x07924921: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=3 tag=null importance=4 key=0|com.uruj.launcher.debug.test|3|null|10193: Notificati | 0x04024829: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=2 tag=null importance=4 key=0|com.uruj.launcher.debug.test|2|null|10193: Notificati | 0x055123bd: pkg=com.uruj.launcher.debug.test user=UserHandle{0} id=1 tag=null importance=4 key=0|com.uruj.launcher.debug.test|1|null|10193: Notificati
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 04:42:33.772 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 04:42:33.774 E/TestRunner( 5766): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 04:42:33.774 E/TestRunner( 5766): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 04:42:33.774 E/TestRunner( 5766): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 04:42:33.774 E/TestRunner( 5766): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 04:42:33.774 E/TestRunner( 5766): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 04:42:33.774 E/TestRunner( 5766): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 04:42:33.774 E/TestRunner( 5766): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+12-26 04:42:33.774 E/TestRunner( 5766): ----- end exception -----
+12-26 04:42:33.776 I/TestRunner( 5766): finished: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 04:42:35.795 I/TestRunner( 5766): run finished: 2 tests, 2 failed, 0 ignored
