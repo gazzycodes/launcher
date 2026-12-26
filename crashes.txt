@@ -1,0 +1,49 @@
+--------- beginning of system
+E/ActivityManager(  523): ANR in com.google.android.gms.persistent
+E/ActivityManager(  523): PID: 1405
+E/ActivityManager(  523): Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  523): ErrorId: a57f3544-453d-4eba-92dc-eeb50a09bf20
+E/ActivityManager(  523): Frozen: false
+E/ActivityManager(  523): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  523): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  523): some avg10=14.75 avg60=4.31 avg300=0.98 total=3194400
+E/ActivityManager(  523): full avg10=0.19 avg60=0.10 avg300=0.02 total=188406
+E/ActivityManager(  523): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  523): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  523): some avg10=76.38 avg60=28.68 avg300=7.03 total=22183598
+E/ActivityManager(  523): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  523): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  523): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  523): some avg10=17.89 avg60=6.76 avg300=1.66 total=5276367
+E/ActivityManager(  523): full avg10=0.23 avg60=0.33 avg300=0.09 total=449956
+E/ActivityManager(  523): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  523): 
+E/ActivityManager(  523): CPU usage from 5791ms to -10ms ago (2026-12-26 05:31:10.214 to 2026-12-26 05:31:16.014):
+E/ActivityManager(  523):   37% 523/system_server: 27% user + 9.7% kernel / faults: 24527 minor 11 major
+E/ActivityManager(  523):   14% 1085/com.google.android.apps.nexuslauncher: 7.8% user + 6.7% kernel / faults: 29073 minor 32 major
+E/ActivityManager(  523):   12% 390/android.hardware.graphics.composer3-service.ranchu: 0.3% user + 12% kernel / faults: 3 minor
+E/ActivityManager(  523):   11% 1744/com.google.android.googlequicksearchbox:search: 8.6% user + 2.9% kernel / faults: 18390 minor 84 major
+E/ActivityManager(  523):   10% 1709/com.google.android.apps.youtube.music: 9.2% user + 1.2% kernel / faults: 16158 minor 125 major
+E/ActivityManager(  523):   9% 1462/com.google.android.gms: 7.2% user + 1.7% kernel / faults: 6524 minor 4456 major
+E/ActivityManager(  523):   8.3% 1519/com.google.android.inputmethod.latin: 7.2% user + 1% kernel / faults: 6004 minor 6 major
+E/ActivityManager(  523):   7.1% 1405/com.google.android.gms.persistent: 5.7% user + 1.3% kernel / faults: 8560 minor 20 major
+E/ActivityManager(  523):   6% 1615/com.google.android.as: 4.3% user + 1.7% kernel / faults: 10150 minor 4 major
+E/ActivityManager(  523):   5.9% 403/surfaceflinger: 1.2% user + 4.6% kernel / faults: 111 minor
+E/ActivityManager(  523): 99% TOTAL: 62% user + 35% kernel + 0% iowait + 1.3% softirq
+E/ActivityManager(  523): CPU usage from 40320ms to 40320ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  523): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  523): Unable to freeze binder for 3937: -11
+E/ActivityManager(  523): Unable to freeze binder for 3832: -11
+--------- beginning of main
+E/ActivityManager(  523): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1053:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  523): java.lang.Throwable
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  523): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  523): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  523): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/ActivityManager(  523): Cannot find package for uid: 1013
+E/ActivityManager(  523): Unable to freeze binder for 5779: -11
