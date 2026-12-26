@@ -17,7 +17,10 @@ import java.util.regex.Pattern
     private fun check(ok: Boolean, why: String) { if (!ok) { shot("bad-" + why.filter { it.isLetterOrDigit() }.take(40)); say("BAD $why"); wrong += why } else say("good $why") }
     private val RING = -1
     private fun words(n: Int) = "Some tunes" + if (n == RING) ", missed notifications" else if (n == 0) "" else if (n == 1) ", 1 notification" else ", $n notifications"
-    private fun says(n: Int, why: String, ms: Long = 6000) { val p = By.desc(Pattern.compile("Some tunes(, .*)?")).pkg(pkg); val end = System.currentTimeMillis() + ms; var x: String?; do { x = look(p, 800)?.contentDescription; if (x == words(n)) { say("good $why: $x"); return }; Thread.sleep(150) } while (System.currentTimeMillis() < end); check(false, "$why: it should say ${words(n)} and says $x") }
+    private fun says(n: Int, why: String, ms: Long = 6000) { val p = By.desc(Pattern.compile("Some tunes(, .*)?")).pkg(pkg); val end = System.currentTimeMillis() + ms; var x: String?; do { x = look(p, 800)?.contentDescription; if (x == words(n)) { say("good $why: $x"); return }; Thread.sleep(150) } while (System.currentTimeMillis() < end)
+        // while a bubble is touched, Android 14 and newer show only the bubble to whoever looks at the screen. Then the icon itself is asked
+        if (x == null && sdk >= 34) { val i = app.desk.items(s, listOf(key)).first(); x = "Some tunes" + com.uruj.launcher.draw.Item.marks(i.badge, i.left); if (x == words(n)) { say("good $why, by the icon itself: $x"); return } }
+        check(false, "$why: it should say ${words(n)} and says $x") }
     /** What Android tells us about that app, bubbles and all. */
     private fun told(): String { val me = Alerts::class.java.getDeclaredField("me").apply { isAccessible = true }.get(null) as? android.service.notification.NotificationListenerService ?: return "not connected"; val r = me.currentRanking
         return me.activeNotifications.filter { it.packageName == them }.joinToString(" | ") { s -> val x = android.service.notification.NotificationListenerService.Ranking(); r.getRanking(s.key, x); "${s.tag} flags 0x${Integer.toHexString(s.notification.flags)}" + if (sdk >= 29) " bubble ${s.notification.flags and Notification.FLAG_BUBBLE != 0} can ${x.canBubble()} hidden ${s.notification.bubbleMetadata?.isNotificationSuppressed} clearable ${s.isClearable}" else "" }.ifEmpty { "nothing" } }
@@ -41,7 +44,7 @@ import java.util.regex.Pattern
         post("--es bubble Asha --ei say 2"); Thread.sleep(900); state("a new message"); shade(); say("in the shade: ${shown("Words 2") != null}"); fold(); says(1, "a new message")
         // the bubble is thrown away first, then the notification: nothing of it can be seen any more
         /* the first touch only closes what Android has to say about bubbles */ dev.click((w * .5f).toInt(), (h * .55f).toInt()); Thread.sleep(1200); button(); Thread.sleep(600); val b = bubble(); if (b != null) { val r = b.visibleBounds; Finger(r.exactCenterX(), r.exactCenterY()).to(w * .5f, h * .6f, 500).to(w * .5f, h * .93f, 500).hold(500).up(); Thread.sleep(1800) }; shot("a-thrown"); state("the bubble was thrown away"); says(1, "the bubble is gone, the notification isn't"); shade(); shot("a-thrown-shade"); away("Words 2"); shot("a-thrown-swiped"); check(shown("Words 2") == null, "it is still in the shade, too"); fold(); state("and swiped away"); shot("a-both"); says(RING, "neither a bubble nor in the shade")
-        button(); clean("after the bubbles") }
+        post("--ez clear true"); Thread.sleep(900); button(); clean("after the bubbles") }
 
     private fun counts() { list(); tag("Settings").click(); tag("Icons and badges").click(); Thread.sleep(600); reach("What it counts right now").click(); tag("counts"); Thread.sleep(900) }
     private fun clears() = look(By.res("counts Some tunes"), 3000)?.findObjects(By.res("Clear")) ?: emptyList()
