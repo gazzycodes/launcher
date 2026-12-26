@@ -44,7 +44,7 @@ import kotlin.math.abs
 /** Opens what a notification points to, from wherever the shade is. */
 fun PendingIntent.go() = runCatching { if (Build.VERSION.SDK_INT >= 34) send(ActivityOptions.makeBasic().apply { pendingIntentBackgroundActivityStartMode = ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED }.toBundle()) else send() }.isSuccess
 /** Opens what [to] points to. Some notifications and players name nothing that opens, and then it is the app itself, so that a tap never does nothing. */
-fun Desk.follow(to: PendingIntent?, pkg: String, user: android.os.UserHandle): Boolean = to?.go() == true || apps.all.value?.firstOrNull { it.pkg == pkg && it.user == user && !it.frozen }?.let { apps.open(it, null) } == true
+fun Desk.follow(to: PendingIntent?, pkg: String, user: android.os.UserHandle): Boolean = (to?.go() == true && true.also { com.uruj.launcher.data.Alerts.opened(pkg, user) }) || apps.all.value?.firstOrNull { it.pkg == pkg && it.user == user && !it.frozen }?.let { apps.open(it, null) } == true
 private fun ago(at: Long): String { val m = (System.currentTimeMillis() - at) / 60_000; return if (m < 1) "now" else if (m < 60) "${m}m" else if (m < 24 * 60) "${m / 60}h" else "${m / 1440}d" }
 
 /** The launcher's own notification shade, in the look. It is the same one on home and over other apps. */
