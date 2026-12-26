@@ -1,0 +1,13 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+F/libc    ( 5920): Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x130 in tid 5921 (Binder:5920_1), pid 5920 (cmd)
+E/ActivityManager( 2042): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2042): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2042): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2042): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2042): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 2042): applyOptionsLocked: Unknown animationType=0
