@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TwelveTest:
+Error in b_everyPlace(com.uruj.launcher.TwelveTest):
+java.lang.AssertionError: 
+the row for this hour says null
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 160.171
+There was 1 failure:
+1) b_everyPlace(com.uruj.launcher.TwelveTest)
+java.lang.AssertionError: 
+the row for this hour says null
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
