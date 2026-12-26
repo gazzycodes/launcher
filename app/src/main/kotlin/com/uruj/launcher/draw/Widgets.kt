@@ -35,7 +35,8 @@ object Widgets {
         if (b.panel) pen.shape(0f, 0f, w, h, q.shape, if (q.icon <= 1) null else q.surface, if (q.icon == 1 || q.icon == 6) ink(q, .4) else null, maxR = corner)
         val value = if (r.missing) "Allow" else r.value; val share = r.share ?: 0f
         when {
-            b.kind == "num" -> pen.text(if (r.missing) "" else r.value + r.unit, if (b.align == 'e') w else 0f, 14f, 15 * ts, mu, b.align, tx, w)
+            b.kind == "num" -> if (!r.missing) { // it says what it is, and gets a little smaller for that. Only where there is no room at all the number stands alone
+                val v = r.value + r.unit.let { if (it.length > 1) " $it" else it }; val t = (if (v.startsWith(r.label)) v else "${r.label} $v").let { if (q.layout == 10) it.lowercase() else it }; val room = if (b.align == 'e') w + 30 else w; val z = min(1f, room / pen.width(t, tx, 15 * ts)); pen.text(if (z >= .72f) t else v, if (b.align == 'e') w else 0f, 14f, 15 * ts * (if (z >= .72f) z else 1f), mu, b.align, tx, room + 1) }
             b.kind == "stat" -> {
                 val vw = pen.width(value, tx, 18 * ts); pen.text(value, 0f, 15f, 18 * ts, if (r.missing) q.accent else q.ink, 's', tx, w - 6); if (!r.missing && r.unit.isNotEmpty() && vw < w - 22) pen.text(r.unit, vw + 3, 15f, 11 * ts, mu, 's', tx, w - vw - 8)
                 pen.text(r.label, 0f, 33f, 12 * ts, mu, 's', tx, w - 6); pen.rect(w - 2, 2f, 1f, h - 10, ink(q, .25))

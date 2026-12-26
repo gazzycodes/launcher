@@ -17,6 +17,9 @@ class WaitsTest {
     @Test fun whatRunsDoesntWait() { assertEquals(0, n(p("1", runs = true))); assertEquals(0, n(p("1", plays = true))); assertEquals(0, n(p("1", least = true))); assertEquals(0, n(p("1", held = true))); assertEquals(1, n(p("1", runs = true), p("2"))) }
     /** A group in which only something that runs is left still has its heading, and that says nothing new. */
     @Test fun aHeadingOverWhatRuns() = assertEquals(0, n(p("h", group = "g", heading = true), p("1", group = "g", runs = true)))
+    /** Chats in bubbles: swiped away in the shade, but Android keeps them. */
+    @Test fun whatIsOnlyKeptForABubble() { assertEquals(0, n(p("1").copy(tucked = true))); assertEquals(1, n(p("1").copy(tucked = true), p("2"))); assertEquals("its heading says nothing by itself", 0, n(p("h", group = "g", heading = true), p("1", group = "g").copy(tucked = true)))
+        assertEquals(mapOf(Waits.Why.TUCKED to 1), Waits.rows(listOf(p("1").copy(tucked = true))).single().rest); assertEquals("cleared, and kept by Android", 0, n(p("1").copy(passed = true))); assertEquals(Waits.Why.PASSED, Waits.why(p("1").copy(passed = true), emptyList())) }
     @Test fun oneTotalOnEachCountsOnce() { assertEquals(5, n(p("h", group = "g", heading = true, number = 5), p("1", group = "g", number = 5), p("2", group = "g", number = 5))); assertEquals(3, n(p("1", group = "g", number = 3), p("2", group = "g", number = 3), p("3", group = "g", number = 3))); assertEquals("two that each say two", 2, n(p("1", group = "g", number = 2), p("2", group = "g", number = 2))) }
     @Test fun silly() { assertEquals(1, n(p("1", number = -4))); assertEquals(Waits.MOST, n(p("1", number = Int.MAX_VALUE), p("2", number = Int.MAX_VALUE))) }
     @Test fun profilesAreApart() { val l = Waits.live(listOf(p("1"), p("2", user = 10), p("3", user = 10))); assertEquals(mapOf("a#0" to 1, "a#10" to 2), l)

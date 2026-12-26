@@ -12,5 +12,5 @@ object Meet { class Word(val title: String, val text: String)
         "edge" to Word("There is a panel at the edge", "Pull the thin line inwards and tap what you want. Hold the panel to choose what is in it."),
     )
     /** Once, on home, for someone whose launcher was updated to this. */
-    const val NEWS = "news12"; val news = Word("The marks on icons are clearer", "A coloured number counts what waits in the shade. The rings are gone: a small grey bar under an icon shows how much you used it today. Settings, Icons and badges has a switch for each.")
+    const val NEWS = "news13"; val news = Word("Every mark says what it is", "A coloured number counts notifications in your shade, not unread messages. The grey bar shows how much you used an app today. Hold any icon and it tells you what its own marks mean.")
     const val GUIDE = "guide" }

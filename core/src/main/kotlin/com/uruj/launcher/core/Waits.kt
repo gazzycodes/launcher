@@ -11,20 +11,24 @@ data class Posted(
     /** It is about something that is running now: a service, a download, a call, a route. */ val runs: Boolean = false, val plays: Boolean = false,
     /** Android keeps it folded away at the very end of the shade. */ val least: Boolean = false,
     /** Android hides it: its app is paused, or Do not disturb keeps it out of sight. */ val held: Boolean = false,
+    /** It belongs to a chat bubble and was swiped away. Android keeps it for the bubble, and doesn't show it in the shade any more. */ val tucked: Boolean = false,
+    /** Someone cleared it here, and Android kept it all the same. */ val passed: Boolean = false,
 )
 
 /** What waits for someone, the same rule wherever it is counted: on icons, in folders, in lists, on the ring's card and in the shade. */
 object Waits {
     /** Why a notification does or doesn't count. */
-    enum class Why { COUNTS, HEADING, RUNS, PLAYS, LEAST, HELD }
+    enum class Why { COUNTS, HEADING, RUNS, PLAYS, LEAST, HELD, TUCKED, PASSED }
     class Row(val pkg: String, val user: Long, val n: Int, /** What else it has in the shade that isn't counted. */ val rest: Map<Why, Int>)
 
     fun why(p: Posted, all: List<Posted>): Why = when {
         p.held -> Why.HELD
+        p.tucked -> Why.TUCKED
         p.made || (p.heading && all.any { it !== p && !it.heading && it.pkg == p.pkg && it.user == p.user && it.group == p.group }) -> Why.HEADING
         p.plays -> Why.PLAYS
         p.runs -> Why.RUNS
         p.least -> Why.LEAST
+        p.passed -> Why.PASSED
         else -> Why.COUNTS }
     /** The heading of a group is left out when what it stands for is there too. One that came alone is the notification itself. */
     fun counts(p: Posted, all: List<Posted>) = why(p, all) == Why.COUNTS

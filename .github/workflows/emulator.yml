@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0, walk1, walk2, walk3, walk4, tidy0, tidy1, tidy2, nine0, nine1, ten0, ten1, eleven0, eleven1, eleven2, eleven3, twelve0, twelve1, twelve2, thirteen0, open0, day0, day1, day2, edge0, edge1, edge2, rush0, rush1, rush2, update, release] }
+      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0, walk1, walk2, walk3, walk4, tidy0, tidy1, tidy2, nine0, nine1, ten0, ten1, eleven0, eleven1, eleven2, eleven3, twelve0, twelve1, twelve2, thirteen0, thirteen1, open0, day0, day1, day2, edge0, edge1, edge2, rush0, rush1, rush2, update, release] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

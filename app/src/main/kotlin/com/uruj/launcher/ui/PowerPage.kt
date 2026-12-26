@@ -30,7 +30,7 @@ class PowerActions(val page: (String) -> Unit, val get: () -> Unit, val openShiz
             if (ready && changes.isNotEmpty()) Row(Modifier.padding(16.dp, 8.dp)) { Pill("Put everything back", a.undoAll, enabled = busy == null) }
             if (ready) {
                 if (p.canColour) { Part("Colours"); Card { Switch("Phone follows my look", "The shade, the keyboard and many apps take your look's colour. Works on most phones with Android 12 or newer", follow) { a.follow(it) } } }
-                Part("Apps"); Card { Go("Frozen apps", "Frozen apps can't run at all until you open them", frozen.size.takeIf { it > 0 }?.toString()) { a.page("frozen") }; Go("Clear every app's cache", "Frees space. Nothing you saved is lost") { a.run("Clearing caches") { p.clearCaches() } } }
+                Part("Apps"); Card { Go("Frozen apps", "Frozen apps can't run at all until you open them", frozen.size.takeIf { it > 0 }?.let { if (it == 1) "1 app" else "$it apps" }) { a.page("frozen") }; Go("Clear every app's cache", "Frees space. Nothing you saved is lost") { a.run("Clearing caches") { p.clearCaches() } } }
                 Part("Screen and status bar"); Card { Go("Status bar icons", "Pick which ones show", p.hiddenIcons().size.takeIf { it > 0 }?.let { "$it hidden" }) { a.page("bar") }
                 p.tweaks.forEach { t -> Switch(t.label, t.why, changes.any { it.id == t.id }) { on -> a.run(t.label) { p.tweak(t, on) } } } }
             } else if (changes.isNotEmpty()) { Part("Still in force"); changes.forEach { Note(it.label) }; Note("To put these back, start Shizuku first. A frozen app can also be turned on in Android's settings, under Apps.") }

@@ -37,13 +37,13 @@ class Alerts : NotificationListenerService() {
     override fun onListenerConnected() { me = this; since = android.os.SystemClock.elapsedRealtime(); on.value = true; read(); catchUp() }
     /** After a pause, or when Rewind is switched on: what waits now is written down, and what went meanwhile is closed. */
     private fun catchUp() { if (!Diary.on) return; val all = active() ?: return; Diary.sync(this, all.map { it.key }.toSet()); all.forEach { keep(it) } }
-    private fun keep(s: StatusBarNotification) { if (!Diary.on || s.packageName == packageName) return; val p = here[s.key] ?: post(s, null); if (p.held || p.least || p.made) return; if (!p.heading) return Diary.came(this, note(s), Diary.secret(s.notification))
+    private fun keep(s: StatusBarNotification) { if (!Diary.on || s.packageName == packageName) return; val p = here[s.key] ?: post(s, null); if (p.tucked) return Diary.went(this, s.key); if (p.held || p.least || p.made) return; if (!p.heading) return Diary.came(this, note(s), Diary.secret(s.notification))
         // the heading of a group often comes a moment before what belongs under it. One that is still alone is the notification itself
         hand.postDelayed({ here[s.key]?.let { if (Waits.why(it, here.values.toList()) != Waits.Why.HEADING) Diary.came(this, note(s), Diary.secret(s.notification)) } }, 1500) }
     /** Android lets go of this now and then and takes it back a moment later. Only when it stays away, or someone took the access away, do the numbers go. */
     override fun onListenerDisconnected() { if (me === this) me = null; on.value = false; hand.removeCallbacks(tell); due = false; hand.removeCallbacks(sure); for (ms in listOf(200L, 1500L, 4000L, 12_000L)) hand.postDelayed({ if (me == null && (ms == 12_000L || !allowed(this))) { rows.value = emptyList(); live.value = emptyMap(); notes.value = emptyList() } }, ms) }
     /** Something new that Android itself would sound or show: not a quiet one, not an update that asked not to alert again, and nothing Do not disturb holds back. */
-    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { turns++; if (n == null) return read(); val now = post(n, r); val was = here.put(n.key, now); if (was != now || words) soon(); if (was == null) check(); keep(n); if (!rings || !n.isClearable || now.runs || now.heading || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
+    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { turns++; if (n == null) return read(); val now = post(n, r); val was = here.put(n.key, now); if (was != now || words) soon(); if (was == null) check(); keep(n); if (!rings || !n.isClearable || now.runs || now.heading || now.tucked || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
         val loud = runCatching { val x = Ranking(); (r ?: currentRanking).getRanking(n.key, x) && x.matchesInterruptionFilter() && x.importance >= android.app.NotificationManager.IMPORTANCE_DEFAULT && !(Build.VERSION.SDK_INT >= 28 && x.isSuspended) }.getOrDefault(true); if (loud) arrived.tryEmit(n.notification.color and 0xffffff) }
     private val seen = HashMap<String, Long>()
     override fun onNotificationRemoved(n: StatusBarNotification?) { turns++; if (n == null) return read(); seen.remove(n.key); Diary.went(this, n.key); check(); if (here.remove(n.key) != null || words) soon() }
@@ -67,8 +67,29 @@ class Alerts : NotificationListenerService() {
     /** The short record of one notification. */
     private fun post(s: StatusBarNotification, r: RankingMap?): Posted { val n = s.notification; val e = n.extras; val top = e?.getInt(Notification.EXTRA_PROGRESS_MAX, 0) ?: 0
         val busy = e != null && (e.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false) || (top > 0 && e.getInt(Notification.EXTRA_PROGRESS, 0) < top))
-        return rank(Posted(s.key, s.packageName, serial(s.user), s.groupKey ?: s.key, n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.flags and MADE != 0, n.number, n.flags and RUNNING != 0 || busy || n.category in RUNS, s.plays), s.key, r) }
-    private fun rank(p: Posted, key: String, r: RankingMap?): Posted = runCatching { val x = Ranking(); if (!(r ?: currentRanking).getRanking(key, x)) p else p.copy(least = x.importance <= android.app.NotificationManager.IMPORTANCE_MIN, held = (Build.VERSION.SDK_INT >= 28 && (x.isSuspended || x.suppressedVisualEffects and UNSEEN != 0))) }.getOrDefault(p)
+        return rank(Posted(s.key, s.packageName, serial(s.user), s.groupKey ?: s.key, n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.flags and MADE != 0, n.number, n.flags and RUNNING != 0 || busy || n.category in RUNS, s.plays, passed = mark(s) in passed), s.key, r, n, s.isClearable) }
+    private fun rank(p: Posted, key: String, r: RankingMap?, n: Notification? = null, goes: Boolean = false): Posted = runCatching { val x = Ranking(); if (!(r ?: currentRanking).getRanking(key, x)) p else p.copy(least = x.importance <= android.app.NotificationManager.IMPORTANCE_MIN, held = (Build.VERSION.SDK_INT >= 28 && (x.isSuspended || x.suppressedVisualEffects and UNSEEN != 0)), tucked = if (n == null) p.tucked else goes && tucked(n, x)) }.getOrDefault(p)
+    /**
+     * A chat that is in a bubble, or was: swiping its notification away takes it out of the shade, but Android keeps it for as long as it remembers the bubble, and
+     * tells nobody that it went. It only marks it. An app can set the same mark by itself, which means nothing while its chats may not bubble.
+     */
+    private fun tucked(n: Notification, x: Ranking) = Build.VERSION.SDK_INT >= 29 && n.bubbleMetadata?.isNotificationSuppressed == true && (n.flags and Notification.FLAG_BUBBLE != 0 || x.canBubble())
+    /** A notification at this moment, without anything it says or whom it is from. When its app changes it, it is another one. */
+    private fun mark(s: StatusBarNotification) = Integer.toHexString("${s.key} ${s.postTime}".hashCode())
+    private val passed by lazy { HashSet(book.getStringSet("passed", emptySet())!!) }; private val book by lazy { getSharedPreferences("alerts", 0) }
+    /** Clears one, the way a swipe does. When Android keeps it, it isn't counted any more until its app changes it. Says whether it is gone. */
+    private suspend fun away(key: String): Boolean { runCatching { cancelNotification(key) }; repeat(8) { kotlinx.coroutines.delay(200); if (key !in here) return true }
+        val all = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { active() } ?: return false; val s = all.firstOrNull { it.key == key }; if (s != null) { passed.retainAll(all.map { mark(it) }.toSet()); passed += mark(s); book.edit().putStringSet("passed", HashSet(passed)).apply() }; read(); return s == null }
+    /** One notification for the page that says what is counted: when it came and what kind it is. Never what it says. */
+    class Piece(val key: String, val pkg: String, val user: Long, val at: Long, val why: Waits.Why, val kind: List<String>, val goes: Boolean)
+    private suspend fun pieces(): List<Piece> { val all = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { active() } ?: return emptyList(); val now = all.filter { it.packageName != packageName }.map { it to (here[it.key] ?: post(it, null)) }; val l = now.map { it.second }
+        return now.mapNotNull { (s, p) -> val why = Waits.why(p, l); if (why == Waits.Why.HEADING) null else Piece(s.key, p.pkg, p.user, s.postTime, why, kind(s, p), s.notification.flags and Notification.FLAG_ONGOING_EVENT == 0) }.sortedByDescending { it.at } }
+    private fun kind(s: StatusBarNotification, p: Posted): List<String> { val n = s.notification; val x = Ranking(); val has = runCatching { currentRanking.getRanking(s.key, x) }.getOrDefault(false); val f = n.flags; val out = ArrayList<String>()
+        // the name of the kind, as the app wrote it for Android's settings. A single chat has one named after the person: then it stays unsaid
+        val ch = if (has) x.channel else null; val chat = Build.VERSION.SDK_INT >= 30 && has && x.isConversation
+        if (chat) out += "A chat" else ch?.name?.toString()?.trim()?.takeIf { it.isNotEmpty() && ch.id != android.app.NotificationChannel.DEFAULT_CHANNEL_ID && (Build.VERSION.SDK_INT < 30 || ch.conversationId == null) }?.let { out += "\"${it.take(40)}\"" }
+        if (Build.VERSION.SDK_INT >= 29 && f and Notification.FLAG_BUBBLE != 0) out += "in a bubble"; if (f and 0x10000 != 0) out += "kept since you answered it"; if (p.heading) out += "the heading of a group"; if (has && x.importance < android.app.NotificationManager.IMPORTANCE_DEFAULT) out += "silent"; if (!s.isClearable) out += "can't be swiped away"; if (p.number > 1) out += "says it stands for ${p.number}"
+        return out }
     private val serials = HashMap<android.os.UserHandle, Long>()
     private fun serial(u: android.os.UserHandle) = if (u == android.os.Process.myUserHandle()) 0L else serials.getOrPut(u) { runCatching { getSystemService(android.os.UserManager::class.java)!!.getSerialNumberForUser(u) }.getOrDefault(0L).coerceAtLeast(0L) }
     /** One app with something waiting: how much, and the newest of it. */
@@ -92,7 +113,7 @@ class Alerts : NotificationListenerService() {
         private var since = 0L
         /** Every app that has something in the shade: how much of it counts, and why the rest doesn't. */
         val rows = MutableStateFlow<List<Waits.Row>>(emptyList())
-        private val HIDDEN = setOf(Waits.Why.HEADING, Waits.Why.HELD, Waits.Why.LEAST)
+        private val HIDDEN = setOf(Waits.Why.HEADING, Waits.Why.HELD, Waits.Why.LEAST, Waits.Why.TUCKED)
         /** A heading that Android put over notifications of an app that didn't group them itself. */
         private const val MADE = 0x400
         /** Ongoing, a service in the foreground, or a transfer someone started. Since Android 13 those can be swiped away, but they still only say that something runs. */
@@ -112,6 +133,8 @@ class Alerts : NotificationListenerService() {
         @Volatile var rings = false
         fun words(on: Boolean) { if (words == on) return; words = on; me?.read() ?: run { notes.value = emptyList() } }
         fun diary() { me?.catchUp() }
+        suspend fun clear(key: String): Boolean = me?.away(key) ?: false
+        suspend fun pieces(): List<Piece> = me?.pieces() ?: emptyList()
         fun dismiss(key: String) { runCatching { me?.cancelNotification(key) } }
         /** What the notification of the player [pkg] opens, and whose app it is. */
         fun player(pkg: String): Pair<PendingIntent?, android.os.UserHandle> = runCatching { me?.activeNotifications?.firstOrNull { it.packageName == pkg && it.notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true } }.getOrNull().let { it?.notification?.contentIntent to (it?.user ?: android.os.Process.myUserHandle()) }
