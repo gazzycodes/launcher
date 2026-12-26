@@ -1,0 +1,8 @@
+
+com.uruj.launcher.ElevenTest:.
+
+Time: 271.584
+
+OK (1 test)
+
+
