@@ -1,0 +1,142 @@
+java.lang.AssertionError: "Got it" isn't on screen
+page Setting(page=counts, from=Hold(key=com.uruj.launcher.debug.test/com.uruj.launcher.Front#0, home=true, answer=null), trail=[]) over null at 0.0
+  Window #0 Window{9e2a544 u0 pip-dismiss-overlay}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+      pfl=SHOW_FOR_ALL_USERS USE_BLAST FIT_INSETS_CONTROLLED
+    mFrame=[0,1744][1080,2400] last=[0,1744][1080,2400]
+    isVisible=false
+  Window #1 Window{83bf512 u0 NavigationBar0}:
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED FLAG_SLIPPERY
+      pfl=COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    mFrame=[0,2274][1080,2400] last=[0,2274][1080,2400]
+    isVisible=true
+  Window #2 Window{a9b9b79 u0 NotificationShade}:
+      fl=NOT_FOCUSABLE TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=COLOR_SPACE_AGNOSTIC USE_BLAST BEHAVIOR_CONTROLLED FIT_INSETS_CONTROLLED
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=false
+  Window #3 Window{9731917 u0 StatusBar}:
+      fl=NOT_FOCUSABLE SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED
+    mFrame=[0,0][1080,63] last=[0,0][1080,63]
+    isVisible=true
+  Window #4 Window{feb7c3b u0 ShellDropTarget}:
+      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION USE_BLAST FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=false
+  Window #5 Window{e575581 u0 InputMethod}:
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=USE_BLAST FIT_INSETS_CONTROLLED
+    mFrame=[0,63][1080,2400] last=[0,63][1080,2400]
+    isVisible=false
+  Window #6 Window{9720909 u0 com.uruj.launcher.debug/com.uruj.launcher.MainActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST APPEARANCE_CONTROLLED FIT_INSETS_CONTROLLED
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=true
+  Window #7 Window{25df7a0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST APPEARANCE_CONTROLLED FIT_INSETS_CONTROLLED
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=false
+  Window #8 Window{b2d29d2 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST FIT_INSETS_CONTROLLED
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=false
+  Window #9 Window{ff80328 u0 com.android.systemui.ImageWallpaper}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
+      pfl=WANTS_OFFSET_NOTIFICATIONS USE_BLAST
+    mFrame=[0,0][2913,2400] last=[0,0][2913,2400]
+    isVisible=true
+Current Input Method Manager state:
+  Input Methods: mMethodMapUpdateCount=7
+  InputMethod #0:
+    mId=com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService mSettingsActivityName=com.google.android.apps.search.transcription.voiceime.settings.VoiceImeSettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=false mInlineSuggestionsEnabled=false mSuppressesSpellChecker=false mShowInInputMethodPicker=false
+    mIsDefaultResId=0x0
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.google.android.voicesearch.ime.VoiceInputMethodService
+        packageName=com.google.android.googlequicksearchbox
+        labelRes=0x7f14129c nonLocalizedLabel=null icon=0x0 banner=0x0
+        processName=com.google.android.googlequicksearchbox:search
+        enabled=true exported=true directBootAware=false
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=com.google.android.apps.gsa.binaries.velvet.app.VelvetRoot_Application
+          packageName=com.google.android.googlequicksearchbox
+          labelRes=0x7f140149 nonLocalizedLabel=null icon=0x7f100007 banner=0x0
+          className=com.google.android.apps.gsa.binaries.velvet.app.VelvetRoot_Application
+          processName=com.google.android.googlequicksearchbox
+          taskAffinity=com.google.android.googlequicksearchbox
+          uid=10102 flags=0x38dbbe45 privateFlags=0x8c080418 theme=0x7f15084d
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/product/priv-app/Velvet/Velvet.apk
+          seinfo=default:privapp:targetSdkVersion=30
+          seinfoUser=:complete
+          dataDir=/data/user/0/com.google.android.googlequicksearchbox
+          deviceProtectedDataDir=/data/user_de/0/com.google.android.googlequicksearchbox
+          credentialProtectedDataDir=/data/user/0/com.google.android.googlequicksearchbox
+          sharedLibraryFiles=[/system/framework/org.apache.http.legacy.jar]
+          enabled=true minSdkVersion=23 targetSdkVersion=30 versionCode=301154575 targetSandboxVersion=1
+          manageSpaceActivityName=com.google.android.apps.gsa.managespace.VelvetManageSpaceActivity
+          supportsRtl=true
+          fullBackupContent=true
+          crossProfile=true
+          networkSecurityConfigRes=0x7f170065
+          HiddenApiEnforcementPolicy=2
+          usesNonSdkApi=false
+          allowsPlaybackCapture=true
+          nativeHeapZeroInitialized=0
+  InputMethod #1:
+    mId=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME mSettingsActivityName=com.google.android.apps.inputmethod.latin.preference.SettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=true mInlineSuggestionsEnabled=true mSuppressesSpellChecker=false mShowInInputMethodPicker=true
+    mIsDefaultResId=0x7f05003b
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.android.inputmethod.latin.LatinIME
+        packageName=com.google.android.inputmethod.latin
+        labelRes=0x7f1303a7 nonLocalizedLabel=null icon=0x0 banner=0x0
+        enabled=true exported=true directBootAware=true
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=com.google.android.apps.inputmethod.latin.ImeLatinApp
+          packageName=com.google.android.inputmethod.latin
+          labelRes=0x7f1303a7 nonLocalizedLabel=null icon=0x7f100003 banner=0x0
+          className=com.google.android.apps.inputmethod.latin.ImeLatinApp
+          processName=com.google.android.inputmethod.latin
+          taskAffinity=com.google.android.inputmethod.latin
+          uid=10114 flags=0x20cabe45 privateFlags=0x8c081110 theme=0x7f140012
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk
+          seinfo=default:targetSdkVersion=31
+          seinfoUser=:complete
+          dataDir=/data/user/0/com.google.android.inputmethod.latin
+          deviceProtectedDataDir=/data/user_de/0/com.google.android.inputmethod.latin
+          credentialProtectedDataDir=/data/user/0/com.google.android.inputmethod.latin
+          enabled=true minSdkVersion=23 targetSdkVersion=31 versionCode=60780720 targetSandboxVersion=1
+          supportsRtl=true
+          fullBackupContent=true
+          crossProfile=true
+          HiddenApiEnforcementPolicy=2
+          usesNonSdkApi=false
+          allowsPlaybackCapture=true
+          nativeHeapZeroInitialized=0
+  InputMethod #2:
+    mId=com.google.android.tts/com.google.android.apps.search.transcription.voiceime.standalone.VoiceInputMethodService mSettingsActivityName=com.google.android.apps.search.transcription.voiceime.settings.VoiceImeSettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=false mInlineSuggestionsEnabled=false mSuppressesSpellChecker=false mShowInInputMethodPicker=true
+    mIsDefaultResId=0x0
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.google.android.apps.search.transcription.voiceime.standalone.VoiceInputMethodService
+        packageName=com.google.android.tts
+        labelRes=0x7f130106 nonLocalizedLabel=null icon=0x0 banner=0x0
+        processName=com.google.android.tts:search
+        enabled=true exported=true directBootAware=false
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
