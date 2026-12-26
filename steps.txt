@@ -1,0 +1,27 @@
+--------- beginning of main
+--------- beginning of system
+12-26 09:44:45.093 I/TestRunner( 5589): run started: 3 tests
+12-26 09:44:45.108 I/TestRunner( 5589): started: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-26 09:45:00.685 I/Tour    ( 5589): good home after list, home, taken
+12-26 09:45:07.899 I/Tour    ( 5589): good home after list, back, taken
+12-26 09:45:15.335 I/Tour    ( 5589): good home after list, home, lifted
+12-26 09:45:22.320 I/Tour    ( 5589): good home after list, back, lifted
+12-26 09:45:29.731 I/Tour    ( 5589): good home after board, home, taken
+12-26 09:45:36.958 I/Tour    ( 5589): good home after board, back, taken
+12-26 09:45:44.076 I/Tour    ( 5589): good home after board, home, lifted
+12-26 09:45:51.390 I/Tour    ( 5589): good home after board, back, lifted
+12-26 09:45:58.964 I/Tour    ( 5589): good home after shade, home, taken
+12-26 09:46:05.974 I/Tour    ( 5589): good home after shade, back, taken
+12-26 09:46:12.868 I/Tour    ( 5589): good home after shade, home, lifted
+12-26 09:46:19.871 I/Tour    ( 5589): good home after shade, back, lifted
+12-26 09:46:25.323 I/Tour    ( 5589): good home after half a pull, taken
+12-26 09:46:30.526 I/Tour    ( 5589): good home after half a pull, lifted
+12-26 09:46:30.685 I/TestRunner( 5589): finished: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-26 09:46:32.749 I/TestRunner( 5589): started: aa_longScreenshots(com.uruj.launcher.RushTest)
+12-26 09:46:34.776 I/TestRunner( 5589): finished: aa_longScreenshots(com.uruj.launcher.RushTest)
+12-26 09:46:36.797 I/TestRunner( 5589): started: b_sheets(com.uruj.launcher.RushTest)
+12-26 09:46:54.025 I/Tour    ( 5589): good home after the sheet of a held app
+12-26 09:47:01.838 I/Tour    ( 5589): good home after the dials
+12-26 09:47:11.520 I/Tour    ( 5589): good home after a settings page
+12-26 09:47:11.581 I/TestRunner( 5589): finished: b_sheets(com.uruj.launcher.RushTest)
+12-26 09:47:13.633 I/TestRunner( 5589): run finished: 3 tests, 0 failed, 0 ignored
