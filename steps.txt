@@ -1,0 +1,36 @@
+--------- beginning of main
+12-26 10:41:08.869 I/TestRunner( 5099): run started: 1 tests
+12-26 10:41:08.869 I/TestRunner( 5099): started: e_ring(com.uruj.launcher.ThirteenTest)
+12-26 10:41:09.171 I/Tour    ( 5099): bubbles: 
+12-26 10:41:25.322 I/Tour    ( 5099): good three chats: Some tunes, 3 notifications
+12-26 10:41:31.523 I/Tour    ( 5099): good holding it doesn't say 3 notifications wait: [3 notifications wait, Why?]
+12-26 10:41:34.595 I/Tour    ( 5099): good one swiped away, two are left: Some tunes, 2 notifications
+12-26 10:41:39.936 I/Tour    ( 5099): good holding it doesn't say 2 notifications wait\. 3 came since you last opened it, the newest today, .*: [2 notifications wait. 3 came since you last opened it, the newest today, 10:41 AM, Why?]
+12-26 10:41:46.736 I/Tour    ( 5099): good all cleared: Some tunes, missed notifications
+12-26 10:41:52.939 I/Tour    ( 5099): good holding it doesn't say 3 came since you last opened it, the newest today, .*: [3 came since you last opened it, the newest today, 10:41 AM, Why?]
+12-26 10:41:55.102 I/Tour    ( 5099): good a new one: Some tunes, 1 notification
+12-26 10:41:56.855 I/Tour    ( 5099): good an old chat again: Some tunes, 2 notifications
+12-26 10:42:02.597 I/Tour    ( 5099): good holding it doesn't say 2 notifications wait\. 5 came since you last opened it, .*: [2 notifications wait. 5 came since you last opened it, the newest today, 10:41 AM, Why?]
+12-26 10:42:09.442 I/Tour    ( 5099): good cleared again: Some tunes, missed notifications
+12-26 10:42:14.760 I/Tour    ( 5099): good holding it doesn't say 5 came since you last opened it, .*: [5 came since you last opened it, the newest today, 10:41 AM, Why?]
+12-26 10:42:19.451 I/Tour    ( 5099): good the ring doesn't lead to the guide
+12-26 10:42:21.971 I/Tour    ( 5099): good back doesn't lead to the menu
+12-26 10:42:26.459 I/Tour    ( 5099): good opened from elsewhere, and nobody tells: Some tunes, missed notifications
+12-26 10:42:27.604 I/Tour    ( 5099): good one waits while: Some tunes, 1 notification
+12-26 10:42:33.185 I/Tour    ( 5099): good opened from home: number and ring are gone: Some tunes
+12-26 10:42:35.343 I/Tour    ( 5099): the notification is still in the shade: true
+12-26 10:42:42.025 I/Tour    ( 5099): good the page doesn't say why
+12-26 10:42:48.188 I/Tour    ( 5099): good cleared after it was opened: nothing was missed: Some tunes
+12-26 10:42:54.888 I/Tour    ( 5099): good two missed: Some tunes, missed notifications
+12-26 10:42:58.749 I/Tour    ( 5099): good opened from elsewhere, and Android tells: Some tunes
+12-26 10:42:59.852 I/Tour    ( 5099): good a new one after that: Some tunes, 1 notification
+12-26 10:43:04.380 I/Tour    ( 5099): good its number goes, too: Some tunes
+12-26 10:43:05.211 I/Tour    ( 5099): good something new in the same chat: Some tunes, 1 notification
+12-26 10:43:10.497 I/Tour    ( 5099): good holding it doesn't say 1 notification waits: [1 notification waits, Why?]
+12-26 10:43:16.564 I/Tour    ( 5099): good missed: Some tunes, missed notifications
+12-26 10:43:17.073 I/Tour    ( 5099): good the ring is switched off: Some tunes
+12-26 10:43:17.586 I/Tour    ( 5099): good and on: Some tunes, missed notifications
+12-26 10:43:22.324 I/Tour    ( 5099): good the switch does nothing
+12-26 10:43:33.017 I/Tour    ( 5099): good after the four steps
+12-26 10:43:35.509 I/TestRunner( 5099): finished: e_ring(com.uruj.launcher.ThirteenTest)
+12-26 10:43:37.070 I/TestRunner( 5099): run finished: 1 tests, 0 failed, 0 ignored
