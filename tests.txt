@@ -1,0 +1,88 @@
+
+com.uruj.launcher.OldSave:.
+
+Time: 13.751
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 3
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 30.292
+
+OK (1 test)
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 12.573
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 10
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 28.417
+
+OK (1 test)
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 12.394
+
+OK (1 test)
+
+
+ok: home is back by itself after the update from build 12
+
+com.uruj.launcher.UpdateTest:.
+
+Time: 27.868
+
+OK (1 test)
+
+
+it was stopped while away
+ok: home after Android stopped the launcher, from a chat
+ok: home after it crashed once
+
+com.uruj.launcher.RestartTest:.
+
+Time: 17.928
+
+OK (1 test)
+
+
+FAIL: home after the phone restarted
+FAIL: and home again
+
+com.uruj.launcher.RestartTest:
+Error in b_after(com.uruj.launcher.RestartTest):
+java.lang.AssertionError: 
+the count didn't outlive the restart
+it should say Some tunes and says Some tunes, missed notifications
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 47.177
+There was 1 failure:
+1) b_after(com.uruj.launcher.RestartTest)
+java.lang.AssertionError: 
+the count didn't outlive the restart
+it should say Some tunes and says Some tunes, missed notifications
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+FAIL: b_after the restart

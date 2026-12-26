@@ -1,0 +1,23 @@
+
+com.uruj.launcher.RestartTest:
+Error in b_after(com.uruj.launcher.RestartTest):
+java.lang.AssertionError: 
+the count didn't outlive the restart
+it should say Some tunes and says Some tunes, missed notifications
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 47.177
+There was 1 failure:
+1) b_after(com.uruj.launcher.RestartTest)
+java.lang.AssertionError: 
+the count didn't outlive the restart
+it should say Some tunes and says Some tunes, missed notifications
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
