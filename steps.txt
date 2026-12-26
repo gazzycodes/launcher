@@ -1,0 +1,21 @@
+--------- beginning of main
+12-26 10:36:27.696 I/TestRunner( 5027): run started: 2 tests
+12-26 10:36:27.697 I/TestRunner( 5027): started: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-26 10:36:40.902 I/Tour    ( 5027): lit 45 ms after the charger
+12-26 10:36:43.453 I/Tour    ( 5027): c0-charging 219:0/1 822:0/4 1065:0/4 2131:0/8 2551:0/11 
+12-26 10:36:45.328 I/Tour    ( 5027): sound mode 1
+12-26 10:36:50.132 I/Tour    ( 5027): c1-ringing 201:0/43 575:0/49 839:100/56 1044:100/60 1345:63/66 1559:88/69 1853:92/76 2031:95/80 2249:100/86 2459:100/90 2743:63/96 2982:81/102 3174:85/106 3499:94/112 3745:100/117 4064:100/124 4210:63/127 4473:87/133 4795:92/139 
+12-26 10:36:54.918 I/Tour    ( 5027): asleep after 110 ms, gone 2004 ms later
+12-26 10:36:58.292 I/Tour    ( 5027): good after the screen went off
+12-26 10:36:58.459 I/TestRunner( 5027): finished: c_chargeAndCalls(com.uruj.launcher.EdgeTest)
+12-26 10:36:59.265 I/TestRunner( 5027): started: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-26 10:37:29.925 I/Tour    ( 5027): locked true, secure true
+12-26 10:37:35.242 I/Tour    ( 5027): d0-dark 241:-1/216 481:-1/216 902:-1/216 1278:-1/216 1507:0/216 1734:0/216 1952:0/216 2078:100/216 2263:100/216 2440:100/216 2573:100/216 2706:100/216 2832:100/216 2984:100/216 3081:100/216 3199:100/216 3314:100/216 3459:100/216 3588:100/216 3737:100/216 3842:100/216 3988:100/216 4159:100/216 4356:100/216 4469:100/216 4622:42/216 4846:off 0/216 5056:off 0/216 
+12-26 10:37:40.171 I/Tour    ( 5027): dark again after 3 s: true
+12-26 10:37:56.493 I/Tour    ( 5027): battery saver true
+12-26 10:38:15.531 I/Tour    ( 5027): good after lights in the dark
+12-26 10:38:15.699 I/Tour    ( 5027): asleep: false
+12-26 10:38:24.011 I/Tour    ( 5027): gone 1526 ms after the first touch, by touch true
+12-26 10:38:37.641 I/Tour    ( 5027): good touched while they shine
+12-26 10:38:37.799 I/TestRunner( 5027): finished: d_darkPhone(com.uruj.launcher.EdgeTest)
+12-26 10:38:38.512 I/TestRunner( 5027): run finished: 2 tests, 0 failed, 0 ignored
