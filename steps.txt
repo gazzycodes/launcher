@@ -1,0 +1,79 @@
+--------- beginning of main
+12-26 08:39:52.723 I/TestRunner( 4933): run started: 1 tests
+12-26 08:39:52.724 I/TestRunner( 4933): started: f_howItWent(com.uruj.launcher.ThirteenTest)
+12-26 08:39:53.081 I/Tour    ( 4933): bubbles: 
+12-26 08:40:10.244 I/Tour    ( 4933): good its app took one back: Some tunes, 1 notification
+12-26 08:40:11.098 I/Tour    ( 4933): good and the other: it was dealt with: Some tunes
+12-26 08:40:12.309 I/Tour    ( 4933): good one that ends by itself: Some tunes, 1 notification
+12-26 08:40:14.494 I/Tour    ( 4933): good its time ran out: Some tunes, missed notifications
+12-26 08:40:15.102 I/Tour    ( 4933): good forgotten: Some tunes
+12-26 08:40:16.334 I/Tour    ( 4933): good one to tap: Some tunes, 1 notification
+12-26 08:40:23.428 I/Tour    ( 4933): good tapped in the shade: Some tunes
+12-26 08:40:25.774 I/Tour    ( 4933): good a group: Some tunes, 3 notifications
+12-26 08:40:34.613 I/Tour    ( 4933): good a whole group swiped away: Some tunes, missed notifications
+12-26 08:40:40.267 I/Tour    ( 4933): good holding it doesn't say 3 came since you last opened it, .*: [3 came since you last opened it, the newest today, 8:40 AM, Why?]
+12-26 08:40:41.811 I/Tour    ( 4933): good Android can't tell that this one was read: Some tunes, missed notifications
+12-26 08:40:43.000 I/Tour    ( 4933): good a new one: Some tunes, 1 notification
+12-26 08:40:43.859 I/Tour    ( 4933): good taken back, and the ring is as before: Some tunes, missed notifications
+12-26 08:40:44.773 I/Tour    ( 4933): good seven hours later: Some tunes, missed notifications
+12-26 08:40:46.180 I/Tour    ( 4933): good twenty hours later: Some tunes, missed notifications
+12-26 08:40:51.912 I/Tour    ( 4933): good holding it doesn't say 3 came since you last opened it, the newest yesterday, .*: [3 came since you last opened it, the newest yesterday, 12:40 PM, Why?]
+12-26 08:40:54.106 I/Tour    ( 4933): good a new one on the next day: Some tunes, 1 notification
+12-26 08:40:59.303 I/Tour    ( 4933): good holding it doesn't say 1 notification waits\. 4 came since you last opened it, the newest today, .*: [1 notification waits. 4 came since you last opened it, the newest today, 8:40 AM, Why?]
+12-26 08:41:05.078 I/Tour    ( 4933): good cleared: the ring is fresh again: Some tunes, missed notifications
+12-26 08:41:06.475 I/Tour    ( 4933): good a day later it is gone: Some tunes
+12-26 08:41:19.721 I/Tour    ( 4933): BAD two wait, one was missed: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+12-26 08:41:21.740 I/Tour    ( 4933): good no access, no marks: Some tunes
+12-26 08:41:31.898 I/Tour    ( 4933): BAD access again: one is left: it should say Some tunes, 1 notification and says Some tunes, missed notifications
+12-26 08:41:40.649 I/Tour    ( 4933): BAD holding it doesn't say 1 notification waits\. 3 came since you last opened it, .*: [3 came since you last opened it, the newest today, 8:41 AM, Why?]
+12-26 08:41:42.515 I/Tour    ( 4933): good the rest was missed: Some tunes, missed notifications
+12-26 08:41:42.515 I/Tour    ( 4933): kept: {since=1faf2bb2f48b6f32 com.uruj.launcher.debug.test#0 1798274466493 1798274466492 1 1798274470310
+12-26 08:41:42.515 I/Tour    ( 4933): 2760d1117cbbaf11 com.uruj.launcher.debug.test#0 1798274466495 1798274466494 1 1798274470311
+12-26 08:41:42.515 I/Tour    ( 4933): 17fd86536c5b2f53 com.uruj.launcher.debug.test#0 1798274466491 1798274466490 1 1798274470304}
+12-26 08:41:42.515 I/Tour    ( 4933): good words are kept
+12-26 08:41:45.399 I/Tour    ( 4933): good after every way
+12-26 08:41:49.074 E/TestRunner( 4933): failed: f_howItWent(com.uruj.launcher.ThirteenTest)
+12-26 08:41:49.074 E/TestRunner( 4933): ----- begin exception -----
+12-26 08:41:49.074 E/TestRunner( 4933): java.lang.AssertionError: 
+12-26 08:41:49.074 E/TestRunner( 4933): two wait, one was missed: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+12-26 08:41:49.074 E/TestRunner( 4933): access again: one is left: it should say Some tunes, 1 notification and says Some tunes, missed notifications
+12-26 08:41:49.074 E/TestRunner( 4933): holding it doesn't say 1 notification waits\. 3 came since you last opened it, .*: [3 came since you last opened it, the newest today, 8:41 AM, Why?]
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 08:41:49.074 E/TestRunner( 4933): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+12-26 08:41:49.074 E/TestRunner( 4933): ----- end exception -----
+12-26 08:41:49.075 I/TestRunner( 4933): finished: f_howItWent(com.uruj.launcher.ThirteenTest)
+12-26 08:41:49.844 I/TestRunner( 4933): run finished: 1 tests, 1 failed, 0 ignored

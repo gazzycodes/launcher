@@ -1,0 +1,25 @@
+
+com.uruj.launcher.ThirteenTest:
+Error in f_howItWent(com.uruj.launcher.ThirteenTest):
+java.lang.AssertionError: 
+two wait, one was missed: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+access again: one is left: it should say Some tunes, 1 notification and says Some tunes, missed notifications
+holding it doesn't say 1 notification waits\. 3 came since you last opened it, .*: [3 came since you last opened it, the newest today, 8:41 AM, Why?]
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 117.121
+There was 1 failure:
+1) f_howItWent(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: 
+two wait, one was missed: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+access again: one is left: it should say Some tunes, 1 notification and says Some tunes, missed notifications
+holding it doesn't say 1 notification waits\. 3 came since you last opened it, .*: [3 came since you last opened it, the newest today, 8:41 AM, Why?]
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
