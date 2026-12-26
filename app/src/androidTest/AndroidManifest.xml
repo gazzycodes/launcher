@@ -3,7 +3,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application>
-        <activity android:name="com.uruj.launcher.Typer" android:exported="true" android:label="Some chat" android:resizeableActivity="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden" android:windowSoftInputMode="stateAlwaysVisible|adjustResize" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+        <activity android:name="com.uruj.launcher.Typer" android:exported="true" android:label="Some chat" android:resizeableActivity="true" android:allowEmbedded="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden" android:windowSoftInputMode="stateAlwaysVisible|adjustResize" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
         <activity-alias android:name="com.uruj.launcher.Front" android:targetActivity="com.uruj.launcher.Typer" android:enabled="false" android:exported="true" android:label="Some tunes"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
         <receiver android:name="com.uruj.launcher.Poster" android:exported="true" />
     </application>
