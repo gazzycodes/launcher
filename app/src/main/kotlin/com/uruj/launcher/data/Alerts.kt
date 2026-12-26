@@ -34,7 +34,7 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
  */
 class Alerts : NotificationListenerService() {
     private val here = LinkedHashMap<String, Posted>(); private val hand = Handler(Looper.getMainLooper()); private val tell = Runnable { due = false; publish() }
-    override fun onListenerConnected() { me = this; on.value = true; read(); catchUp() }
+    override fun onListenerConnected() { me = this; since = android.os.SystemClock.elapsedRealtime(); on.value = true; read(); catchUp() }
     /** After a pause, or when Rewind is switched on: what waits now is written down, and what went meanwhile is closed. */
     private fun catchUp() { if (!Diary.on) return; val all = active() ?: return; Diary.sync(this, all.map { it.key }.toSet()); all.forEach { keep(it) } }
     private fun keep(s: StatusBarNotification) { if (!Diary.on || s.packageName == packageName) return; val p = here[s.key] ?: post(s, null); if (p.held || p.least || p.made) return; if (!p.heading) return Diary.came(this, note(s), Diary.secret(s.notification))
@@ -87,6 +87,9 @@ class Alerts : NotificationListenerService() {
         private var me: Alerts? = null
         /** Whether Android is telling us right now. */
         val on = MutableStateFlow(false)
+        /** Whether what is told now is news. Right after Android begins to tell, it is what waited already. */
+        val fresh get() = android.os.SystemClock.elapsedRealtime() - since > 2500
+        private var since = 0L
         /** Every app that has something in the shade: how much of it counts, and why the rest doesn't. */
         val rows = MutableStateFlow<List<Waits.Row>>(emptyList())
         private val HIDDEN = setOf(Waits.Why.HEADING, Waits.Why.HELD, Waits.Why.LEAST)
