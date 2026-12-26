@@ -1,0 +1,35 @@
+--------- beginning of main
+12-26 10:31:05.148 I/TestRunner( 5095): run started: 1 tests
+12-26 10:31:05.149 I/TestRunner( 5095): started: f_howItWent(com.uruj.launcher.ThirteenTest)
+12-26 10:31:05.331 I/Tour    ( 5095): bubbles: 
+12-26 10:31:22.373 I/Tour    ( 5095): good its app took one back: Some tunes, 1 notification
+12-26 10:31:23.282 I/Tour    ( 5095): good and the other: it was dealt with: Some tunes
+12-26 10:31:24.487 I/Tour    ( 5095): good one that ends by itself: Some tunes, 1 notification
+12-26 10:31:26.634 I/Tour    ( 5095): good its time ran out: Some tunes, missed notifications
+12-26 10:31:27.215 I/Tour    ( 5095): good forgotten: Some tunes
+12-26 10:31:28.445 I/Tour    ( 5095): good one to tap: Some tunes, 1 notification
+12-26 10:31:35.116 I/Tour    ( 5095): good tapped in the shade: Some tunes
+12-26 10:31:37.472 I/Tour    ( 5095): good a group: Some tunes, 3 notifications
+12-26 10:31:46.095 I/Tour    ( 5095): good a whole group swiped away: Some tunes, missed notifications
+12-26 10:31:51.651 I/Tour    ( 5095): good holding it doesn't say 3 came since you last opened it, .*: [3 came since you last opened it, the newest today, 10:31 AM, Why?]
+12-26 10:31:53.187 I/Tour    ( 5095): good Android can't tell that this one was read: Some tunes, missed notifications
+12-26 10:31:54.270 I/Tour    ( 5095): good a new one: Some tunes, 1 notification
+12-26 10:31:55.137 I/Tour    ( 5095): good taken back, and the ring is as before: Some tunes, missed notifications
+12-26 10:31:56.049 I/Tour    ( 5095): good seven hours later: Some tunes, missed notifications
+12-26 10:31:57.870 I/Tour    ( 5095): good twenty hours later: Some tunes, missed notifications
+12-26 10:32:03.714 I/Tour    ( 5095): good holding it doesn't say 3 came since you last opened it, the newest yesterday, .*: [3 came since you last opened it, the newest yesterday, 2:31 PM, Why?]
+12-26 10:32:05.861 I/Tour    ( 5095): good a new one on the next day: Some tunes, 1 notification
+12-26 10:32:11.104 I/Tour    ( 5095): good holding it doesn't say 1 notification waits\. 4 came since you last opened it, the newest today, .*: [1 notification waits. 4 came since you last opened it, the newest today, 10:32 AM, Why?]
+12-26 10:32:17.045 I/Tour    ( 5095): good cleared: the ring is fresh again: Some tunes, missed notifications
+12-26 10:32:18.450 I/Tour    ( 5095): good a day later it is gone: Some tunes
+12-26 10:32:21.171 I/Tour    ( 5095): good two wait, one was missed: Some tunes, 2 notifications
+12-26 10:32:23.194 I/Tour    ( 5095): good no access, no marks: Some tunes
+12-26 10:32:24.551 I/Tour    ( 5095): good access again: one is left: Some tunes, 1 notification
+12-26 10:32:29.811 I/Tour    ( 5095): good holding it doesn't say 1 notification waits\. 3 came since you last opened it, .*: [1 notification waits. 3 came since you last opened it, the newest today, 10:32 AM, Why?]
+12-26 10:32:31.612 I/Tour    ( 5095): good the rest was missed: Some tunes, missed notifications
+12-26 10:32:31.613 I/Tour    ( 5095): kept: {since=2760d1117cbbaf11 com.uruj.launcher.debug.test#0 1798281138468 1798281138467 1 1798281139679
+12-26 10:32:31.613 I/Tour    ( 5095): 17fd86536c5b2f53 com.uruj.launcher.debug.test#0 1798281138465 1798281138463 1 1798281143725}
+12-26 10:32:31.613 I/Tour    ( 5095): good words are kept
+12-26 10:32:34.574 I/Tour    ( 5095): good after every way
+12-26 10:32:36.629 I/TestRunner( 5095): finished: f_howItWent(com.uruj.launcher.ThirteenTest)
+12-26 10:32:38.382 I/TestRunner( 5095): run finished: 1 tests, 0 failed, 0 ignored
