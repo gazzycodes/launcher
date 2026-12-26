@@ -1,0 +1,60 @@
+--------- beginning of main
+--------- beginning of system
+12-26 10:26:10.818 I/TestRunner( 5579): run started: 3 tests
+12-26 10:26:10.820 I/TestRunner( 5579): started: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 10:26:11.018 I/Tour    ( 5579): bubbles: Unknown command: set_bubbles
+12-26 10:26:26.065 I/Tour    ( 5579): good two that wait and one that runs: Some tunes, 2 notifications
+12-26 10:26:31.757 I/Tour    ( 5579): good the page doesn't say two
+12-26 10:26:31.775 I/Tour    ( 5579): good no time
+12-26 10:26:31.790 I/Tour    ( 5579): good no reason
+12-26 10:26:31.807 I/Tour    ( 5579): good it doesn't say silent
+12-26 10:26:31.843 I/Tour    ( 5579): good what runs can't be cleared, the others can: 2
+12-26 10:26:33.181 I/Tour    ( 5579): good no details
+12-26 10:26:33.608 I/Tour    ( 5579): good the details give words away
+12-26 10:26:35.895 I/Tour    ( 5579): good clearing one
+12-26 10:26:37.077 I/Tour    ( 5579): good clearing both
+12-26 10:26:39.543 I/Tour    ( 5579): good all cleared: Some tunes, missed notifications
+12-26 10:26:45.183 I/Tour    ( 5579): good forgetting it
+12-26 10:26:47.100 I/Tour    ( 5579): good forgotten: Some tunes
+12-26 10:26:57.209 I/Tour    ( 5579): good one that can be answered: Some tunes, 1 notification
+12-26 10:27:12.192 I/Tour    ( 5579): answered: nothing
+12-26 10:27:14.735 I/Tour    ( 5579): Android's own shade shows it: true
+12-26 10:27:15.003 I/Tour    ( 5579): good the badge goes by what Android tells of the shade: Some tunes
+12-26 10:27:22.775 I/Tour    ( 5579): still there: false
+12-26 10:27:26.374 I/Tour    ( 5579): good after clearing
+12-26 10:27:28.355 I/TestRunner( 5579): finished: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 10:27:30.376 I/TestRunner( 5579): started: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 10:27:32.426 I/Tour    ( 5579): bubbles: Unknown command: set_bubbles
+12-26 10:27:44.985 I/Tour    ( 5579): good one: Some tunes, 1 notification
+12-26 10:27:49.975 I/Tour    ( 5579): good holding it doesn't say 1 notification waits
+12-26 10:27:49.986 I/Tour    ( 5579): good holding it doesn't say Used 42m today\.
+12-26 10:27:49.997 I/Tour    ( 5579): good holding it doesn't say Grew .* in 5 days\.
+12-26 10:27:51.606 I/Tour    ( 5579): good Why doesn't lead to the page
+12-26 10:27:53.178 I/Tour    ( 5579): good back doesn't lead to the menu
+12-26 10:27:56.925 I/Tour    ( 5579): good the list doesn't say how many apps
+12-26 10:28:00.619 I/Tour    ( 5579): good a search doesn't say found
+12-26 10:28:20.703 I/Tour    ( 5579): good after the words
+12-26 10:28:22.694 I/TestRunner( 5579): finished: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 10:28:24.735 I/TestRunner( 5579): started: d_whyItWent(com.uruj.launcher.ThirteenTest)
+12-26 10:28:26.778 I/Tour    ( 5579): bubbles: Unknown command: set_bubbles
+12-26 10:28:41.194 I/Tour    ( 5579): NOW swiped away in the shade
+12-26 10:28:43.718 I/Tour    ( 6157): WENT null/1 reason 2
+12-26 10:28:50.341 I/Tour    ( 5579): NOW clear all
+12-26 10:28:51.892 I/Tour    ( 5579): the button: true
+12-26 10:28:53.183 I/Tour    ( 6157): WENT null/2 reason 3
+12-26 10:28:53.195 I/Tour    ( 6157): WENT null/3 reason 3
+12-26 10:28:56.545 I/Tour    ( 5579): NOW tapped
+12-26 10:28:58.801 I/Tour    ( 6157): WENT null/6 reason 1
+12-26 10:29:05.892 I/Tour    ( 5579): NOW taken away by its app
+12-26 10:29:05.910 I/Tour    ( 6157): WENT null/3 reason 8
+12-26 10:29:11.028 I/Tour    ( 5579): NOW all taken away by its app
+12-26 10:29:11.043 I/Tour    ( 6157): WENT null/4 reason 9
+12-26 10:29:16.696 I/Tour    ( 5579): NOW a whole group swiped away
+12-26 10:29:23.085 I/Tour    ( 6157): WENT null/11 of group g reason 2
+12-26 10:29:23.100 I/Tour    ( 6157): WENT null/12 of group g reason 12
+12-26 10:29:23.196 I/Tour    ( 6157): WENT null/13 of group g reason 12
+12-26 10:29:23.201 I/Tour    ( 6157): WENT null/14 of group g reason 12
+12-26 10:29:30.020 I/Tour    ( 5579): NOW cleared by the launcher
+12-26 10:29:30.028 I/Tour    ( 6157): WENT null/5 reason 10
+12-26 10:29:37.084 I/TestRunner( 5579): finished: d_whyItWent(com.uruj.launcher.ThirteenTest)
+12-26 10:29:39.126 I/TestRunner( 5579): run finished: 3 tests, 0 failed, 0 ignored
