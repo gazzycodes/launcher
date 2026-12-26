@@ -1,0 +1,15 @@
+--------- beginning of crash
+E/AndroidRuntime( 7148): FATAL EXCEPTION: highpool[3]
+E/AndroidRuntime( 7148): Process: com.google.android.gms.persistent, PID: 7148
+E/AndroidRuntime( 7148): java.lang.NullPointerException: Attempt to read from field 'ddmu aljm.a' on a null object reference
+E/AndroidRuntime( 7148): 	at aljo.a(:com.google.android.gms@225014047@22.50.14 (190800-499278674):8)
+E/AndroidRuntime( 7148): 	at alku.run(:com.google.android.gms@225014047@22.50.14 (190800-499278674):1)
+E/AndroidRuntime( 7148): 	at aalr.c(:com.google.android.gms@225014047@22.50.14 (190800-499278674):6)
+E/AndroidRuntime( 7148): 	at aalr.run(:com.google.android.gms@225014047@22.50.14 (190800-499278674):8)
+E/AndroidRuntime( 7148): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+E/AndroidRuntime( 7148): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+E/AndroidRuntime( 7148): 	at aaqv.run(:com.google.android.gms@225014047@22.50.14 (190800-499278674):0)
+E/AndroidRuntime( 7148): 	at java.lang.Thread.run(Thread.java:920)
+E/AndroidRuntime( 7148): 	Suppressed: cxji: 
+E/AndroidRuntime( 7148): 		at tk_trace.fonts-FontsChimeraProvider_query(Unknown Source:0)
+E/AndroidRuntime( 7148): 		at tk_trace.fonts-FontsChimeraProvider_queryWithSignal(Unknown Source:0)
