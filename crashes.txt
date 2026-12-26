@@ -1,0 +1,50 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 1896): ANR in com.google.android.googlequicksearchbox:search
+E/ActivityManager( 1896): PID: 2675
+E/ActivityManager( 1896): Reason: Broadcast of Intent { act=com.google.android.systemui.smartspace.EXPIRE_EVENT flg=0x10000010 pkg=com.google.android.googlequicksearchbox cmp=com.google.android.googlequicksearchbox/com.google.android.apps.gsa.broadcastreceiver.external.PixelLauncherBroadcastReceiver }
+E/ActivityManager( 1896): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager( 1896): CPU usage from 4352ms to -1224ms ago (2026-12-26 08:07:45.353 to 2026-12-26 08:07:50.931):
+E/ActivityManager( 1896):   47% 1736/surfaceflinger: 3% user + 44% kernel / faults: 18 minor
+E/ActivityManager( 1896):   28% 1896/system_server: 23% user + 4.7% kernel / faults: 3233 minor
+E/ActivityManager( 1896):   26% 2675/com.google.android.googlequicksearchbox:search: 19% user + 6.8% kernel / faults: 17920 minor 66 major
+E/ActivityManager( 1896):   19% 2063/com.google.android.gms.persistent: 15% user + 3.8% kernel / faults: 13393 minor
+E/ActivityManager( 1896):   16% 2428/com.google.android.gms: 12% user + 4.2% kernel / faults: 15916 minor 2 major
+E/ActivityManager( 1896):   15% 2761/com.google.android.apps.nexuslauncher: 7.2% user + 8.4% kernel / faults: 4126 minor
+E/ActivityManager( 1896):   13% 2823/com.google.android.inputmethod.latin: 10% user + 2.8% kernel / faults: 12888 minor 54 major
+E/ActivityManager( 1896):   4.7% 2098/com.android.systemui: 1.2% user + 3.5% kernel / faults: 2172 minor 2 major
+E/ActivityManager( 1896):   4.2% 3069/com.google.android.gm: 3% user + 1.2% kernel / faults: 2493 minor 97 major
+E/ActivityManager( 1896):   3.7% 2868/android.process.acore: 3.3% user + 0.3% kernel / faults: 422 minor
+E/ActivityManager( 1896):   2.2% 2561/com.google.process.gservices: 1.7% user + 0.5% kernel / faults: 1072 minor
+E/ActivityManager( 1896):   1.5% 1716/kworker/u5:0: 0% user + 1.5% kernel
+E/ActivityManager( 1896):   1.5% 1724/kworker/u5:1: 0% user + 1.5% kernel
+E/ActivityManager( 1896):   1.2% 1787/android.hardware.graphics.composer@2.1-service: 0.1% user + 1% kernel
+E/ActivityManager( 1896):   0.8% 600/kworker/u4:2: 0% user + 0.8% kernel
+E/ActivityManager( 1896):   0.8% 1600/android.hardware.sensors@1.0-service: 0% user + 0.8% kernel
+E/ActivityManager( 1896):   0.8% 1718/dmcrypt_write: 0% user + 0.8% kernel
+E/ActivityManager( 1896):   0.7% 1730/jbd2/dm-1-8: 0% user + 0.7% kernel
+E/ActivityManager( 1896):   0.1% 929/kworker/u4:3: 0% user + 0.1% kernel
+E/ActivityManager( 1896):   0.5% 1532/logd: 0% user + 0.5% kernel / faults: 7 minor
+E/ActivityManager( 1896):   0.3% 1523/kworker/0:1H: 0% user + 0.3% kernel
+E/ActivityManager( 1896):   0.3% 1618/adbd: 0% user + 0.3% kernel / faults: 1860 minor
+E/ActivityManager( 1896):   0.1% 1748/netd: 0% user + 0% kernel / faults: 126 minor
+E/ActivityManager( 1896):   0.1% 1869/dhcpclient: 0% user + 0.1% kernel
+E/ActivityManager( 1896):   0.3% 2205/com.android.phone: 0% user + 0.3% kernel / faults: 77 minor
+E/ActivityManager( 1896):   0.3% 2632/com.google.android.apps.restore: 0.3% user + 0% kernel / faults: 71 minor
+E/ActivityManager( 1896):   0.3% 2727/com.google.process.gapps: 0.1% user + 0.1% kernel / faults: 66 minor
+E/ActivityManager( 1896):   0.1% 7/rcu_preempt: 0% user + 0.1% kernel
+E/ActivityManager( 1896):   0.1% 1596/android.hardware.graphics.allocator@2.0-service: 0% user + 0.1% kernel / faults: 3 minor
+E/ActivityManager( 1896):   0% 1604/audioserver: 0% user + 0% kernel / faults: 72 minor
+E/ActivityManager( 1896):   0% 1605/lmkd: 0% user + 0% kernel
+E/ActivityManager( 1896):   0.1% 1608/logcat: 0% user + 0.1% kernel / faults: 2 minor
+E/ActivityManager( 1896):   0.1% 1737/zygote64: 0% user + 0.1% kernel / faults: 307 minor
+E/ActivityManager( 1896):   0.1% 1742/installd: 0% user + 0.1% kernel / faults: 15 minor
+E/ActivityManager( 1896):   0.1% 2271/com.google.android.setupwizard: 0.1% user + 0% kernel / faults: 55 minor
+E/ActivityManager( 1896):   0% 2602/com.google.android.googlequicksearchbox:interactor: 0% user + 0% kernel / faults: 99 minor 1 major
+E/ActivityManager( 1896):  +0% 3225/com.google.android.partnersetup: 0% user + 0% kernel
+E/ActivityManager( 1896):  +0% 3315/com.android.providers.calendar: 0% user + 0% kernel
+E/ActivityManager( 1896): 100% TOTAL: 53% user + 45% kernel + 0.5% softirq
+E/ActivityManager( 1896): CPU usage from 74303ms to 74303ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager( 1896): 0% TOTAL: 0% user + 0% kernel
