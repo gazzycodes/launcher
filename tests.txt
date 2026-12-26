@@ -1,0 +1,21 @@
+
+com.uruj.launcher.ThirteenTest:
+Error in e_ring(com.uruj.launcher.ThirteenTest):
+java.lang.AssertionError: 
+back doesn't lead to the menu
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 141.916
+There was 1 failure:
+1) e_ring(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: 
+back doesn't lead to the menu
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
