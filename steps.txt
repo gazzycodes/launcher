@@ -1,0 +1,35 @@
+--------- beginning of main
+12-26 10:40:51.630 I/TestRunner( 5138): run started: 5 tests
+12-26 10:40:51.630 I/TestRunner( 5138): started: b_notice(com.uruj.launcher.EdgeTest)
+12-26 10:41:17.881 I/Tour    ( 5138): b0-over-app 199:0/1 367:0/1 613:0/3 1047:0/4 1202:0/5 1500:0/6 1858:0/8 2139:0/12 2282:50/15 2631:100/18 3041:100/21 3623:100/24 
+12-26 10:41:26.693 I/Tour    ( 5138): after the swipe com.uruj.launcher.Panel$Board@21dee64 over com.uruj.launcher.Panel$Board@21dee64 at 0.77114165
+12-26 10:41:39.607 I/Tour    ( 5138): Do not disturb: true
+12-26 10:41:51.254 I/Tour    ( 5138): good after notifications
+12-26 10:42:01.537 I/TestRunner( 5138): finished: b_notice(com.uruj.launcher.EdgeTest)
+12-26 10:42:02.818 I/TestRunner( 5138): started: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-26 10:42:08.949 I/Tour    ( 5138): apps 18 here, 18 there
+12-26 10:42:08.960 I/Tour    ( 5138): widgets 34 here, 34 there
+12-26 10:42:08.960 I/Tour    ( 5138): android.intent.action.MAIN 3
+12-26 10:42:08.961 I/Tour    ( 5138): android.intent.action.VIEW 1
+12-26 10:42:08.961 I/Tour    ( 5138): android.media.action.IMAGE_CAPTURE 1
+12-26 10:42:08.969 I/TestRunner( 5138): finished: e_seesEveryApp(com.uruj.launcher.EdgeTest)
+12-26 10:42:10.174 I/TestRunner( 5138): started: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-26 10:42:17.348 I/Tour    ( 5138): setup code 265 letters, picture 900
+12-26 10:42:17.865 I/Tour    ( 5138): setup straight: true in 106 ms
+12-26 10:42:18.330 I/Tour    ( 5138): setup tilted: true in 70 ms
+12-26 10:42:18.776 I/Tour    ( 5138): setup soft: true in 59 ms
+12-26 10:42:19.244 I/Tour    ( 5138): setup dark: true in 67 ms
+12-26 10:42:19.665 I/Tour    ( 5138): setup upside down: true in 31 ms
+12-26 10:42:20.124 I/Tour    ( 5138): look straight: true in 28 ms
+12-26 10:42:20.566 I/Tour    ( 5138): look tilted: true in 46 ms
+12-26 10:42:21.017 I/Tour    ( 5138): look soft: true in 61 ms
+12-26 10:42:21.473 I/Tour    ( 5138): look dark: true in 85 ms
+12-26 10:42:21.884 I/Tour    ( 5138): look upside down: true in 31 ms
+12-26 10:43:37.038 I/Tour    ( 5138): camera: com.android.camera2
+12-26 10:43:43.250 I/Tour    ( 5138): good after scanning
+12-26 10:43:43.259 I/TestRunner( 5138): finished: g_codesFromPictures(com.uruj.launcher.EdgeTest)
+12-26 10:43:43.921 I/TestRunner( 5138): started: h_pro(com.uruj.launcher.EdgeTest)
+12-26 10:45:49.419 I/TestRunner( 5138): finished: h_pro(com.uruj.launcher.EdgeTest)
+12-26 10:45:50.387 I/TestRunner( 5138): started: i_icon(com.uruj.launcher.EdgeTest)
+12-26 10:46:05.287 I/TestRunner( 5138): finished: i_icon(com.uruj.launcher.EdgeTest)
+12-26 10:46:06.117 I/TestRunner( 5138): run finished: 5 tests, 0 failed, 0 ignored
