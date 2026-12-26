@@ -86,8 +86,8 @@ import java.util.regex.Pattern
     private fun clearAll() { shade(); var b: UiObject2? = null; for (n in 0..4) { b = look(By.text(Pattern.compile("(?i)clear all")).pkg("com.android.systemui"), 900) ?: look(By.desc(Pattern.compile("(?i)clear all.*")).pkg("com.android.systemui"), 500); if (b != null) break; Finger(w * .5f, h * .75f).to(w * .5f, h * .35f, 200).hold(60).up(); Thread.sleep(700) }; if (b == null) check(false, "no button that clears everything") else b.click(); Thread.sleep(2200); fold() }
     /** Holding the icon says how many came, and when the newest did. */
     private fun holds(t: String, name: String) { button(); holdOn(spots().getValue(key)); Thread.sleep(700); shot(name); check(reads(t) != null, "holding it doesn't say $t: ${look(By.res("marks"), 600)?.findObjects(By.text(Pattern.compile(".+")))?.map { it.text }}"); button(); Thread.sleep(400) }
-    /** Swipes one away. Android 15 and 16 put all of an app under one heading, and swiping takes them together, so there its time runs out instead. */
-    private fun drop(n: Int) { if (sdk >= 35) { post("--ei plain $n --ei ends 600 --ez once true"); Thread.sleep(1500) } else { shade(); away("Words $n"); fold() } }
+    /** Swipes one away. Since Android 14 all of an app can be under one heading, and swiping takes them together, so there its time runs out instead. */
+    private fun drop(n: Int) { if (sdk >= 34) { post("--ei plain $n --ei ends 600 --ez once true"); Thread.sleep(1500) } else { shade(); away("Words $n"); fold() } }
     private val since = "since you last opened it"
 
     /** The four steps, with several chats of one app: a number, a ring, more of it, and nothing once the app was opened. */
