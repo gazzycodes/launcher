@@ -1,0 +1,2 @@
+ok lib/arm64-v8a/libandroidx.graphics.path.so segments 16384 at 0
+ok lib/x86_64/libandroidx.graphics.path.so segments 16384 at 0
