@@ -1,0 +1,23 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 1983): Sending non-protected broadcast com.android.systemui.demo from system 2158:com.android.systemui/u0a34 pkg com.android.systemui
+E/ActivityManager( 1983): java.lang.Throwable
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:21206)
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:21717)
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:21952)
+E/ActivityManager( 1983): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntent$(IActivityManager.java:10171)
+E/ActivityManager( 1983): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:167)
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+E/ActivityManager( 1983): 	at android.os.Binder.execTransact(Binder.java:731)
+E/ActivityManager( 1983): Sending non-protected broadcast com.android.systemui.demo from system 2158:com.android.systemui/u0a34 pkg com.android.systemui
+E/ActivityManager( 1983): java.lang.Throwable
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:21206)
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:21810)
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:21952)
+E/ActivityManager( 1983): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntent$(IActivityManager.java:10171)
+E/ActivityManager( 1983): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:167)
+E/ActivityManager( 1983): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+E/ActivityManager( 1983): 	at android.os.Binder.execTransact(Binder.java:731)
+E/ActivityManager( 1983): applyOptionsLocked: Unknown animationType=0
