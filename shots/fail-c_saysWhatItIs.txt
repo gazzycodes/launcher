@@ -1,0 +1,132 @@
+java.lang.AssertionError: "Got it" isn't on screen
+page Setting(page=counts, from=Hold(key=com.uruj.launcher.debug.test/com.uruj.launcher.Front#0, home=true, answer=null), trail=[]) over null at 0.0
+  Window #0 Window{eab0823 u0 InputMethod}:
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS}
+    mFrame=[0,63][1080,2400] last=[0,63][1080,2400]
+    isVisible=false
+  Window #1 Window{b9ff641 u0 NavigationBar}:
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED FLAG_SLIPPERY}
+    mFrame=[0,2274][1080,2400] last=[0,2274][1080,2400]
+    isVisible=true
+  Window #2 Window{1262b2b u0 StatusBar}:
+      fl=NOT_FOCUSABLE TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS}
+    mFrame=[0,0][1080,63] last=[0,0][1080,63]
+    isVisible=true
+  Window #3 Window{114355b u0 AssistPreviewPanel}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+    mFrame=[0,2400][1080,2400] last=[0,0][0,0]
+    isVisible=false
+  Window #4 Window{fd63638 u0 DockedStackDivider}:
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED FLAG_SLIPPERY
+      pfl=NO_MOVE_ANIMATION
+    mFrame=[0,0][0,0] last=[0,0][0,0]
+    isVisible=false
+  Window #5 Window{35b24a6 u0 com.uruj.launcher.debug/com.uruj.launcher.MainActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=FORCE_DRAW_STATUS_BAR_BACKGROUND
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=true
+  Window #6 Window{af47d96 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=FORCE_DRAW_STATUS_BAR_BACKGROUND
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=false
+  Window #7 Window{3ac976b u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=FORCE_DRAW_STATUS_BAR_BACKGROUND
+    mFrame=[0,0][1080,2400] last=[0,0][1080,2400]
+    isVisible=false
+  Window #8 Window{7b960e8 u0 com.android.systemui.ImageWallpaper}:
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS LAYOUT_INSET_DECOR}
+    mFrame=[0,0][1243,2400] last=[0,0][1243,2400]
+    isVisible=true
+Current Input Method Manager state:
+  Input Methods: mMethodMapUpdateCount=10 mBindInstantServiceAllowed=false
+  InputMethod #0:
+    mId=com.google.android.apps.inputmethod.hindi/.HindiInputMethodService mSettingsActivityName=com.google.android.apps.inputmethod.hindi.SettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=true
+    mIsDefaultResId=0x7f0a0005
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.google.android.apps.inputmethod.hindi.HindiInputMethodService
+        packageName=com.google.android.apps.inputmethod.hindi
+        labelRes=0x7f1000c7 nonLocalizedLabel=null icon=0x0 banner=0x0
+        enabled=true exported=true directBootAware=true
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=com.google.android.apps.inputmethod.hindi.HindiApp
+          packageName=com.google.android.apps.inputmethod.hindi
+          labelRes=0x7f1000c7 nonLocalizedLabel=null icon=0x7f030001 banner=0x7f020001
+          className=com.google.android.apps.inputmethod.hindi.HindiApp
+          processName=com.google.android.apps.inputmethod.hindi
+          taskAffinity=com.google.android.apps.inputmethod.hindi
+          uid=10044 flags=0x3888be45 privateFlags=0x1100 theme=0x7f110003
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/system/app/GoogleHindiIME/GoogleHindiIME.apk
+          seinfo=default:targetSdkVersion=25
+          seinfoUser=:complete
+          dataDir=/data/user/0/com.google.android.apps.inputmethod.hindi
+          deviceProtectedDataDir=/data/user_de/0/com.google.android.apps.inputmethod.hindi
+          credentialProtectedDataDir=/data/user/0/com.google.android.apps.inputmethod.hindi
+          enabled=true minSdkVersion=17 targetSdkVersion=25 versionCode=3230013 targetSandboxVersion=1
+          supportsRtl=false
+          fullBackupContent=true
+          HiddenApiEnforcementPolicy=3
+  InputMethod #1:
+    mId=com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService mSettingsActivityName=com.google.android.apps.gsa.settingsui.VoiceSearchPreferences mIsVrOnly=false mSupportsSwitchingToNextInputMethod=false
+    mIsDefaultResId=0x0
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.google.android.voicesearch.ime.VoiceInputMethodService
+        packageName=com.google.android.googlequicksearchbox
+        labelRes=0x7f140979 nonLocalizedLabel=null icon=0x0 banner=0x0
+        processName=com.google.android.googlequicksearchbox:search
+        enabled=true exported=true directBootAware=false
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=com.google.android.apps.gsa.binaries.velvet.app.VelvetApplication
+          packageName=com.google.android.googlequicksearchbox
+          labelRes=0x7f14014f nonLocalizedLabel=null icon=0x7f03000a banner=0x0
+          className=com.google.android.apps.gsa.binaries.velvet.app.VelvetApplication
+          processName=com.google.android.googlequicksearchbox
+          taskAffinity=com.google.android.googlequicksearchbox
+          uid=10025 flags=0x38dbbe45 privateFlags=0x418 theme=0x7f15045b
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/system/priv-app/Velvet/Velvet.apk
+          seinfo=default:privapp:targetSdkVersion=26
+          seinfoUser=:complete
+          dataDir=/data/user/0/com.google.android.googlequicksearchbox
+          deviceProtectedDataDir=/data/user_de/0/com.google.android.googlequicksearchbox
+          credentialProtectedDataDir=/data/user/0/com.google.android.googlequicksearchbox
+          sharedLibraryFiles=[/system/framework/org.apache.http.legacy.boot.jar]
+          enabled=true minSdkVersion=21 targetSdkVersion=26 versionCode=300773408 targetSandboxVersion=1
+          manageSpaceActivityName=com.google.android.apps.gsa.managespace.VelvetManageSpaceActivity
+          supportsRtl=true
+          fullBackupContent=true
+          networkSecurityConfigRes=0x7f0a003f
+          HiddenApiEnforcementPolicy=3
+  InputMethod #2:
+    mId=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME mSettingsActivityName=com.google.android.apps.inputmethod.latin.preference.SettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=true
+    mIsDefaultResId=0x7f0a0095
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.android.inputmethod.latin.LatinIME
+        packageName=com.google.android.inputmethod.latin
+        labelRes=0x7f1001d6 nonLocalizedLabel=null icon=0x0 banner=0x0
+        enabled=true exported=true directBootAware=true
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=com.google.android.apps.inputmethod.latin.LatinApp
+          packageName=com.google.android.inputmethod.latin
+          labelRes=0x7f1001d6 nonLocalizedLabel=null icon=0x7f030001 banner=0x0
+          className=com.google.android.apps.inputmethod.latin.LatinApp
+          processName=com.google.android.inputmethod.latin
+          taskAffinity=com.google.android.inputmethod.latin
+          uid=10055 flags=0x28cabe45 privateFlags=0x1110 theme=0x7f110010
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/system/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk

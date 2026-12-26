@@ -1,0 +1,100 @@
+--------- beginning of main
+--------- beginning of system
+12-26 09:24:13.919 I/TestRunner( 5854): run started: 3 tests
+12-26 09:24:13.923 I/TestRunner( 5854): started: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 09:24:14.125 I/Tour    ( 5854): bubbles: Unknown command: set_bubbles
+12-26 09:24:29.858 I/Tour    ( 5854): good two that wait and one that runs: Some tunes, 2 notifications
+12-26 09:24:36.371 I/Tour    ( 5854): good the page doesn't say two
+12-26 09:24:36.401 I/Tour    ( 5854): good no time
+12-26 09:24:36.431 I/Tour    ( 5854): good no reason
+12-26 09:24:36.457 I/Tour    ( 5854): good it doesn't say silent
+12-26 09:24:36.541 I/Tour    ( 5854): good what runs can't be cleared, the others can: 2
+12-26 09:24:37.969 I/Tour    ( 5854): good no details
+12-26 09:24:38.457 I/Tour    ( 5854): good the details give words away
+12-26 09:24:40.352 I/Tour    ( 5854): good clearing one
+12-26 09:24:42.158 I/Tour    ( 5854): good clearing both
+12-26 09:24:44.840 I/Tour    ( 5854): good all cleared: Some tunes, missed notifications
+12-26 09:24:50.912 I/Tour    ( 5854): good forgetting it
+12-26 09:24:53.011 I/Tour    ( 5854): good forgotten: Some tunes
+12-26 09:25:04.734 I/Tour    ( 5854): good one that can be answered: Some tunes, 1 notification
+12-26 09:25:21.703 I/Tour    ( 5854): answered: nothing
+12-26 09:25:24.457 I/Tour    ( 5854): Android's own shade shows it: true
+12-26 09:25:24.726 I/Tour    ( 5854): good the badge goes by what Android tells of the shade: Some tunes
+12-26 09:25:33.389 I/Tour    ( 5854): still there: false
+12-26 09:25:37.220 I/Tour    ( 5854): good after clearing
+12-26 09:25:39.283 I/TestRunner( 5854): finished: b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+12-26 09:25:41.325 I/TestRunner( 5854): started: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 09:25:43.404 I/Tour    ( 5854): bubbles: Unknown command: set_bubbles
+12-26 09:25:56.189 I/Tour    ( 5854): good one: Some tunes, 1 notification
+12-26 09:26:01.368 I/Tour    ( 5854): good holding it doesn't say 1 notification waits
+12-26 09:26:01.385 I/Tour    ( 5854): good holding it doesn't say Used 42m today\.
+12-26 09:26:01.405 I/Tour    ( 5854): good holding it doesn't say Grew .* in 5 days\.
+12-26 09:26:03.155 I/Tour    ( 5854): good Why doesn't lead to the page
+12-26 09:26:04.934 I/Tour    ( 5854): good back doesn't lead to the menu
+12-26 09:26:14.334 E/TestRunner( 5854): failed: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 09:26:14.335 E/TestRunner( 5854): ----- begin exception -----
+12-26 09:26:14.335 E/TestRunner( 5854): java.lang.AssertionError: "Got it" isn't on screen
+12-26 09:26:14.335 E/TestRunner( 5854): 	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at com.uruj.launcher.ThirteenTest.c_saysWhatItIs(ThirteenTest.kt:62)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 09:26:14.335 E/TestRunner( 5854): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+12-26 09:26:14.335 E/TestRunner( 5854): ----- end exception -----
+12-26 09:26:14.338 I/TestRunner( 5854): finished: c_saysWhatItIs(com.uruj.launcher.ThirteenTest)
+12-26 09:26:16.388 I/TestRunner( 5854): started: d_whyItWent(com.uruj.launcher.ThirteenTest)
+12-26 09:26:18.469 I/Tour    ( 5854): bubbles: Unknown command: set_bubbles
+12-26 09:26:32.534 I/Tour    ( 5854): NOW swiped away in the shade
+12-26 09:26:35.158 I/Tour    ( 6416): WENT null/1 reason 2
+12-26 09:26:42.075 I/Tour    ( 5854): NOW clear all
+12-26 09:26:44.005 I/Tour    ( 5854): the button: true
+12-26 09:26:45.462 I/Tour    ( 6416): WENT null/2 reason 3
+12-26 09:26:45.467 I/Tour    ( 6416): WENT null/3 reason 3
+12-26 09:26:48.822 I/Tour    ( 5854): NOW tapped
+12-26 09:26:52.115 I/Tour    ( 6416): WENT null/6 reason 1
+12-26 09:26:57.821 I/Tour    ( 5854): NOW taken away by its app
+12-26 09:26:57.851 I/Tour    ( 6416): WENT null/3 reason 8
+12-26 09:27:02.977 I/Tour    ( 5854): NOW all taken away by its app
+12-26 09:27:03.010 I/Tour    ( 6416): WENT null/4 reason 9
+12-26 09:27:08.714 I/Tour    ( 5854): NOW a whole group swiped away
+12-26 09:27:15.438 I/Tour    ( 6416): WENT null/11 of group g reason 2
+12-26 09:27:15.490 I/Tour    ( 6416): WENT null/12 of group g reason 12
+12-26 09:27:15.497 I/Tour    ( 6416): WENT null/13 of group g reason 12
+12-26 09:27:15.510 I/Tour    ( 6416): WENT null/14 of group g reason 12
+12-26 09:27:22.666 I/Tour    ( 5854): NOW cleared by the launcher
+12-26 09:27:22.680 I/Tour    ( 6416): WENT null/5 reason 10
+12-26 09:27:29.716 I/TestRunner( 5854): finished: d_whyItWent(com.uruj.launcher.ThirteenTest)
+12-26 09:27:31.736 I/TestRunner( 5854): run finished: 3 tests, 1 failed, 0 ignored
