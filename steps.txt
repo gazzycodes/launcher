@@ -1,0 +1,70 @@
+--------- beginning of main
+12-26 09:32:23.234 I/TestRunner( 6433): run started: 2 tests
+12-26 09:32:23.235 I/TestRunner( 6433): started: e_workProfile(com.uruj.launcher.TwelveTest)
+12-26 09:32:36.824 I/Tour    ( 6433): a second profile: Success: created user id 10
+12-26 09:32:38.964 I/Tour    ( 6433): Package com.uruj.launcher.debug.test installed for user: 10
+12-26 09:33:04.253 I/Tour    ( 6433): in the list: [com.uruj.launcher.debug.test#0, com.uruj.launcher.debug.test#10]
+12-26 09:33:10.252 I/Tour    ( 6433): counted: {com.uruj.launcher.debug.test#0=1, com.uruj.launcher.debug.test#10=3}
+12-26 09:33:10.252 I/Tour    ( 6433): good work and own app: {com.uruj.launcher.debug.test#0=1, com.uruj.launcher.debug.test#10=3}
+12-26 09:33:12.269 I/TestRunner( 6433): finished: e_workProfile(com.uruj.launcher.TwelveTest)
+12-26 09:33:13.290 I/TestRunner( 6433): started: d_pages(com.uruj.launcher.TwelveTest)
+12-26 09:33:31.376 I/Tour    ( 6433): good the app isn't on the page
+12-26 09:33:31.410 I/Tour    ( 6433): good the page doesn't say what it counts
+12-26 09:33:32.467 I/Tour    ( 6433): good the page doesn't follow
+12-26 09:33:33.644 I/Tour    ( 6433): good leaving it out does nothing
+12-26 09:33:34.928 I/Tour    ( 6433): good left out: Some tunes
+12-26 09:33:44.277 I/Tour    ( 6433): good counted again: Some tunes, 2 notifications
+12-26 09:33:46.200 I/Tour    ( 6433): good look 0: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 09:33:47.617 I/Tour    ( 6433): good look 1: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 09:33:49.613 I/Tour    ( 6433): good look 2: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 09:33:51.139 I/Tour    ( 6433): good look 3: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 09:33:52.556 I/Tour    ( 6433): good look 4: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+12-26 09:34:01.094 I/Tour    ( 6433): BAD one switch changes another
+12-26 09:34:03.587 I/Tour    ( 6433): BAD the arrow: [(Phone, false), (Some tunes, false), (Messages, false), (Camera, false), (Chrome, false), (Maps, false)]
+12-26 09:34:11.035 I/Tour    ( 6433): BAD the bar can't be switched off alone
+12-26 09:34:14.513 I/Tour    ( 6433): good nothing says that Android is silent
+12-26 09:34:21.254 E/TestRunner( 6433): failed: d_pages(com.uruj.launcher.TwelveTest)
+12-26 09:34:21.254 E/TestRunner( 6433): ----- begin exception -----
+12-26 09:34:21.254 E/TestRunner( 6433): java.lang.AssertionError: 
+12-26 09:34:21.254 E/TestRunner( 6433): one switch changes another
+12-26 09:34:21.254 E/TestRunner( 6433): the arrow: [(Phone, false), (Some tunes, false), (Messages, false), (Camera, false), (Chrome, false), (Maps, false)]
+12-26 09:34:21.254 E/TestRunner( 6433): the bar can't be switched off alone
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.Assert.fail(Assert.java:89)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at com.uruj.launcher.Walk.all(Walk.kt:68)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:80)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-26 09:34:21.254 E/TestRunner( 6433): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-26 09:34:21.254 E/TestRunner( 6433): ----- end exception -----
+12-26 09:34:21.255 I/TestRunner( 6433): finished: d_pages(com.uruj.launcher.TwelveTest)
+12-26 09:34:21.592 I/TestRunner( 6433): run finished: 2 tests, 1 failed, 0 ignored
