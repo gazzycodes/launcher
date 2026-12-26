@@ -1,0 +1,23 @@
+--------- beginning of main
+12-26 10:09:30.223 I/TestRunner( 4212): run started: 7 tests
+12-26 10:09:30.224 I/TestRunner( 4212): started: g_dragToReorder(com.uruj.launcher.TourTest)
+12-26 10:09:42.901 I/TestRunner( 4212): finished: g_dragToReorder(com.uruj.launcher.TourTest)
+12-26 10:09:44.914 I/TestRunner( 4212): started: h_share(com.uruj.launcher.TourTest)
+12-26 10:09:57.332 I/TestRunner( 4212): finished: h_share(com.uruj.launcher.TourTest)
+12-26 10:09:59.352 I/TestRunner( 4212): started: k_scenes(com.uruj.launcher.TourTest)
+12-26 10:10:25.316 I/TestRunner( 4212): finished: k_scenes(com.uruj.launcher.TourTest)
+12-26 10:10:27.358 I/TestRunner( 4212): started: l_power(com.uruj.launcher.TourTest)
+12-26 10:10:46.054 I/Tour    ( 4212): pop-ups
+12-26 10:10:46.215 I/Tour    ( 4212): icons
+12-26 10:10:47.868 I/Tour    ( 4212): colours
+12-26 10:10:59.244 I/Tour    ( 4212): freeze
+12-26 10:11:03.356 I/Tour    ( 4212): limit
+12-26 10:11:03.406 I/Tour    ( 4212): clear all
+12-26 10:11:12.775 I/TestRunner( 4212): finished: l_power(com.uruj.launcher.TourTest)
+12-26 10:11:14.787 I/TestRunner( 4212): started: o_swipes(com.uruj.launcher.TourTest)
+12-26 10:12:02.881 I/TestRunner( 4212): finished: o_swipes(com.uruj.launcher.TourTest)
+12-26 10:12:04.888 I/TestRunner( 4212): started: w_doubleTap(com.uruj.launcher.TourTest)
+12-26 10:13:20.000 I/TestRunner( 4212): finished: w_doubleTap(com.uruj.launcher.TourTest)
+12-26 10:13:20.624 I/TestRunner( 4212): started: za_thumb(com.uruj.launcher.TourTest)
+12-26 10:14:04.347 I/TestRunner( 4212): finished: za_thumb(com.uruj.launcher.TourTest)
+12-26 10:14:05.142 I/TestRunner( 4212): run finished: 7 tests, 0 failed, 0 ignored
