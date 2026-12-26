@@ -13,7 +13,9 @@ import android.os.Looper
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import com.uruj.launcher.core.Left
 import com.uruj.launcher.core.Posted
+import com.uruj.launcher.core.Since
 import com.uruj.launcher.core.Waits
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,26 +36,42 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
  */
 class Alerts : NotificationListenerService() {
     private val here = LinkedHashMap<String, Posted>(); private val hand = Handler(Looper.getMainLooper()); private val tell = Runnable { due = false; publish() }
-    override fun onListenerConnected() { me = this; since = android.os.SystemClock.elapsedRealtime(); on.value = true; read(); catchUp() }
+    override fun onListenerConnected() { me = this; since = android.os.SystemClock.elapsedRealtime(); on.value = true; if (written == null) past = Since.read(book.getString("since", null)); read(); catchUp() }
     /** After a pause, or when Rewind is switched on: what waits now is written down, and what went meanwhile is closed. */
     private fun catchUp() { if (!Diary.on) return; val all = active() ?: return; Diary.sync(this, all.map { it.key }.toSet()); all.forEach { keep(it) } }
     private fun keep(s: StatusBarNotification) { if (!Diary.on || s.packageName == packageName) return; val p = here[s.key] ?: post(s, null); if (p.tucked) return Diary.went(this, s.key); if (p.held || p.least || p.made) return; if (!p.heading) return Diary.came(this, note(s), Diary.secret(s.notification))
         // the heading of a group often comes a moment before what belongs under it. One that is still alone is the notification itself
         hand.postDelayed({ here[s.key]?.let { if (Waits.why(it, here.values.toList()) != Waits.Why.HEADING) Diary.came(this, note(s), Diary.secret(s.notification)) } }, 1500) }
     /** Android lets go of this now and then and takes it back a moment later. Only when it stays away, or someone took the access away, do the numbers go. */
-    override fun onListenerDisconnected() { if (me === this) me = null; on.value = false; hand.removeCallbacks(tell); due = false; hand.removeCallbacks(sure); for (ms in listOf(200L, 1500L, 4000L, 12_000L)) hand.postDelayed({ if (me == null && (ms == 12_000L || !allowed(this))) { rows.value = emptyList(); live.value = emptyMap(); notes.value = emptyList() } }, ms) }
+    override fun onListenerDisconnected() { if (me === this) me = null; on.value = false; hand.removeCallbacks(tell); due = false; hand.removeCallbacks(sure); for (ms in listOf(200L, 1500L, 4000L, 12_000L)) hand.postDelayed({ if (me == null && (ms == 12_000L || !allowed(this))) { rows.value = emptyList(); live.value = emptyMap(); left.value = emptyMap(); notes.value = emptyList() } }, ms) }
     /** Something new that Android itself would sound or show: not a quiet one, not an update that asked not to alert again, and nothing Do not disturb holds back. */
-    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { turns++; if (n == null) return read(); val now = post(n, r); val was = here.put(n.key, now); if (was != now || words) soon(); if (was == null) check(); keep(n); if (!rings || !n.isClearable || now.runs || now.heading || now.tucked || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
+    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { turns++; if (n == null) return read(); val was = here[n.key]; val now = post(n, r).let { if (it.quiet && was != null && !it.runs) it.copy(at = was.at, wrote = was.wrote) else it }; here[n.key] = now; if (was != now || words) soon(); if (was == null) check(); keep(n); if (!rings || !n.isClearable || now.runs || now.heading || now.tucked || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
         val loud = runCatching { val x = Ranking(); (r ?: currentRanking).getRanking(n.key, x) && x.matchesInterruptionFilter() && x.importance >= android.app.NotificationManager.IMPORTANCE_DEFAULT && !(Build.VERSION.SDK_INT >= 28 && x.isSuspended) }.getOrDefault(true); if (loud) arrived.tryEmit(n.notification.color and 0xffffff) }
     private val seen = HashMap<String, Long>()
-    override fun onNotificationRemoved(n: StatusBarNotification?) { turns++; if (n == null) return read(); seen.remove(n.key); Diary.went(this, n.key); check(); if (here.remove(n.key) != null || words) soon() }
+    override fun onNotificationRemoved(n: StatusBarNotification?, r: RankingMap?, reason: Int) { turns++; if (n == null) return read(); seen.remove(n.key); Diary.went(this, n.key); check(); val p = here.remove(n.key); went(n, p, reason); if (p != null || words) soon() }
+    /** The headings that went a moment ago, and why: what was under them goes for the same reason. */
+    private val heads = HashMap<String, Pair<Int, Long>>()
+    private fun went(n: StatusBarNotification, p: Posted?, reason: Int) { val k = Since.sign(n.key); val now = android.os.SystemClock.elapsedRealtime(); val g = n.groupKey ?: n.key; if (n.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) { heads.values.removeAll { now - it.second > 5000 }; heads[g] = reason to now }
+        val why = if (n.key == taken) Since.Went.TAPPED else Since.went(reason, heads[g]?.takeIf { now - it.second < 5000 }?.first); val who = Waits.key(n.packageName, p?.user ?: serial(n.user))
+        // one that went before it was told is told first, or it would be forgotten
+        if (p != null && k !in past.came && Waits.why(p, here.values.toList() + p) == Waits.Why.COUNTS) past = past.here(k, who, p.at, p.wrote, p.quiet)
+        when (why) { Since.Went.MISSED -> past = past.missed(k, System.currentTimeMillis()); Since.Went.SETTLED -> past = past.settled(k); Since.Went.TAPPED -> open(n.packageName, n.user) } }
+    private var taken: String? = null
+    /** Times and counts of what came since each app was opened. They outlive a restart, and nothing else is kept. */
+    private var past = Since(); private var written: Since? = null
+    private fun open(pkg: String, user: android.os.UserHandle, at: Long = System.currentTimeMillis()) { val u = serial(user); val all = if (pkg == dialer()) Waits.CALLING + pkg else setOf(pkg); val was = past; for (p in all) { val w = Waits.key(p, u); past = past.opened(w, maxOf(at, past.came.values.filter { it.who == w && it.at - at in 1..CLOCK }.maxOfOrNull { it.at } ?: 0)) }; if (past !== was) soon() }
+    private fun dialer() = runCatching { getSystemService(android.telecom.TelecomManager::class.java)?.defaultDialerPackage }.getOrNull()
+    /** Writes down what came, by what the shade holds now. */
+    private fun account(all: List<Posted>) { val now = System.currentTimeMillis(); for (p in all) { val k = Since.sign(p.key); when (Waits.why(p, all)) { Waits.Why.COUNTS, Waits.Why.KNOWN -> past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet); Waits.Why.TUCKED, Waits.Why.PASSED -> { if (past.came[k]?.gone.let { it == null || it == 0L }) past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet).missed(k, now) }; Waits.Why.HELD -> {}; else -> past = past.settled(k) } }
+        past = past.trim(now); for (p in all) { val known = past.known(Since.sign(p.key)); if (known != p.known) here[p.key] = p.copy(known = known) }; if (past != written) { written = past; book.edit().putString("since", past.text()).apply() }; left.value = past.left() }
     /** Android moved something: an app was paused, a channel made quiet, Do not disturb began. */
     override fun onNotificationRankingUpdate(r: RankingMap?) { var new = false; for ((k, p) in here) { val n = rank(p, k, r); if (n != p) { here[k] = n; new = true } }; if (new || words) soon() }
     private fun active(): List<StatusBarNotification>? = runCatching { activeNotifications?.filterNotNull() }.getOrNull()
     /** Everything afresh. When Android doesn't answer, what was known stays. */
-    private fun read() { val all = active() ?: return; here.clear(); for (s in all) here[s.key] = post(s, null); publish(all) }
+    private fun read() { val all = active() ?: return; fill(all); publish(all) }
+    private fun fill(all: List<StatusBarNotification>) { val was = HashMap(here); here.clear(); for (s in all) here[s.key] = post(s, null).let { n -> was[s.key]?.let { if (n.quiet && !n.runs) n.copy(at = it.at, wrote = it.wrote) else n } ?: n }; past = past.only(all.map { Since.sign(it.key) }.toSet(), System.currentTimeMillis()) }
     /** The same, asked away from the screen's own thread. If something came or went meanwhile, that is newer, and it is asked once more. */
-    private suspend fun again() { repeat(3) { val n = turns; val all = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { active() } ?: return; if (me !== this) return; if (n == turns) { here.clear(); for (s in all) here[s.key] = post(s, null); return publish(all) } } }
+    private suspend fun again() { repeat(3) { val n = turns; val all = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { active() } ?: return; if (me !== this) return; if (n == turns) { fill(all); return publish(all) } } }
     private var turns = 0
     /** Apps often change several at once, and some every second. They are told together. */
     private fun soon() { if (!due) { due = true; hand.postDelayed(tell, 70) } }
@@ -62,12 +80,12 @@ class Alerts : NotificationListenerService() {
     private val sure: Runnable = Runnable { scope.launch { again() } }; private val scope = kotlinx.coroutines.MainScope()
     private fun check() { hand.removeCallbacks(sure); hand.postDelayed(sure, 1500) }
     override fun onDestroy() { scope.cancel(); super.onDestroy() }
-    private fun publish(all: List<StatusBarNotification>? = null) { val now = here.values.filter { it.pkg != packageName }; val r = Waits.rows(now); rows.value = r; live.value = r.filter { it.n > 0 }.associate { Waits.key(it.pkg, it.user) to it.n }
+    private fun publish(all: List<StatusBarNotification>? = null) { account(here.values.filter { it.pkg != packageName }); val now = here.values.filter { it.pkg != packageName }; val r = Waits.rows(now); rows.value = r; live.value = r.filter { it.n > 0 }.associate { Waits.key(it.pkg, it.user) to it.n }
         notes.value = if (!words) emptyList() else (all ?: active())?.let { l -> runCatching { l.filter { s -> s.packageName != packageName && (here[s.key] ?: post(s, null)).let { p -> Waits.why(p, now) !in HIDDEN } }.map { note(it) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() }.sortedWith(compareBy({ it.stays }, { -it.at })) }.getOrNull() } ?: notes.value }
     /** The short record of one notification. */
     private fun post(s: StatusBarNotification, r: RankingMap?): Posted { val n = s.notification; val e = n.extras; val top = e?.getInt(Notification.EXTRA_PROGRESS_MAX, 0) ?: 0
         val busy = e != null && (e.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false) || (top > 0 && e.getInt(Notification.EXTRA_PROGRESS, 0) < top))
-        return rank(Posted(s.key, s.packageName, serial(s.user), s.groupKey ?: s.key, n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.flags and MADE != 0, n.number, n.flags and RUNNING != 0 || busy || n.category in RUNS, s.plays, passed = mark(s) in passed), s.key, r, n, s.isClearable) }
+        return rank(Posted(s.key, s.packageName, serial(s.user), s.groupKey ?: s.key, n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.flags and MADE != 0, n.number, n.flags and RUNNING != 0 || busy || n.category in RUNS, s.plays, passed = mark(s) in passed).let { if (it.runs || it.plays) it else it.copy(at = s.postTime, wrote = n.`when`.coerceAtLeast(0), quiet = n.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0, known = here[s.key]?.known == true) }, s.key, r, n, s.isClearable) }
     private fun rank(p: Posted, key: String, r: RankingMap?, n: Notification? = null, goes: Boolean = false): Posted = runCatching { val x = Ranking(); if (!(r ?: currentRanking).getRanking(key, x)) p else p.copy(least = x.importance <= android.app.NotificationManager.IMPORTANCE_MIN, held = (Build.VERSION.SDK_INT >= 28 && (x.isSuspended || x.suppressedVisualEffects and UNSEEN != 0)), tucked = if (n == null) p.tucked else goes && tucked(n, x)) }.getOrDefault(p)
     /**
      * A chat that is in a bubble, or was: swiping its notification away takes it out of the shade, but Android keeps it for as long as it remembers the bubble, and
@@ -120,6 +138,8 @@ class Alerts : NotificationListenerService() {
         private val HIDDEN = setOf(Waits.Why.HEADING, Waits.Why.HELD, Waits.Why.LEAST, Waits.Why.TUCKED)
         /** A heading that Android put over notifications of an app that didn't group them itself. */
         private const val MADE = 0x400
+        /** How far a clock may be off without anything being taken for new. */
+        private const val CLOCK = 5000L
         /** Ongoing, a service in the foreground, or a transfer someone started. Since Android 13 those can be swiped away, but they still only say that something runs. */
         private const val RUNNING = Notification.FLAG_ONGOING_EVENT or Notification.FLAG_FOREGROUND_SERVICE or 0x8000
         /** What says so by its kind alone. Not calls and downloads: a missed call and a finished file are of those kinds, too, and they wait. */
@@ -129,6 +149,8 @@ class Alerts : NotificationListenerService() {
         suspend fun look(c: Context) { val m = me; if (m != null) m.again() else if (allowed(c)) runCatching { NotificationListenerService.requestRebind(name(c)) } }
         /** Package and profile ([Waits.key]) to how many things wait. */
         val live = MutableStateFlow<Map<String, Int>>(emptyMap())
+        /** The same apps to what came since they were last opened. */
+        val left = MutableStateFlow<Map<String, Left>>(emptyMap())
         /** What waits, for the launcher's own shade. Empty while that is off. */
         val notes = MutableStateFlow<List<Note>>(emptyList())
         private var words = false
@@ -139,7 +161,16 @@ class Alerts : NotificationListenerService() {
         fun diary() { me?.catchUp() }
         suspend fun clear(key: String): Boolean = me?.away(key) ?: false
         suspend fun pieces(): List<Piece> = me?.pieces() ?: emptyList()
-        fun dismiss(key: String) { runCatching { me?.cancelNotification(key) } }
+        /** Clears one. With [read], because it was opened from here. */
+        fun dismiss(key: String, read: Boolean = false) { runCatching { me?.let { if (read) it.taken = key; it.cancelNotification(key) } } }
+        /** An app was opened from here. */
+        fun opened(pkg: String, user: android.os.UserHandle) { me?.open(pkg, user) }
+        /** From when on somebody has to look up which apps were opened. Null when nothing depends on it. */
+        fun oldest(): Long? = me?.past?.let { p -> p.came.values.filter { it.at > (p.opened[it.who] ?: 0) }.minOfOrNull { it.at } }
+        /** Which apps were in front, and until when, as Android remembers it for whoever has usage access. */
+        fun fronts(all: Map<String, Long>) { val m = me ?: return; for ((p, t) in all) m.open(p, android.os.Process.myUserHandle(), t) }
+        /** Forgets what came for an app, as if it had been opened. */
+        fun forget(whose: String) { val m = me ?: return; m.past = m.past.opened(whose, System.currentTimeMillis()); m.soon() }
         /** What the notification of the player [pkg] opens, and whose app it is. */
         fun player(pkg: String): Pair<PendingIntent?, android.os.UserHandle> = runCatching { me?.activeNotifications?.firstOrNull { it.packageName == pkg && it.notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true } }.getOrNull().let { it?.notification?.contentIntent to (it?.user ?: android.os.Process.myUserHandle()) }
         /** Which apps have something waiting, the newest first, asked for while the ring's card is open. What they say is only looked at with [say], and never kept. */

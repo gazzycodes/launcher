@@ -74,7 +74,7 @@ class Apps(private val ctx: Context, private val scope: CoroutineScope) {
         return runCatching { from()?.let { it.flags and ApplicationInfo.FLAG_INSTALLED == 0 || (it.enabled && la.getActivityList(pkg, u).isEmpty()) } ?: true }.getOrDefault(true)
     }
 
-    fun open(a: App, from: Rect?): Boolean = runCatching { la.startMainActivity(a.component, a.user, from, options(from)); true }.getOrDefault(false)
+    fun open(a: App, from: Rect?): Boolean = runCatching { la.startMainActivity(a.component, a.user, from, options(from)); Alerts.opened(a.pkg, a.user); true }.getOrDefault(false)
     private fun options(from: Rect?): Bundle? = null.takeIf { from == null } ?: ActivityOptions.makeBasic().toBundle()
     fun details(a: App, from: Rect?) = runCatching { la.startAppDetailsActivity(a.component, a.user, from, null) }.isSuccess
     fun uninstall(a: App) = runCatching { ctx.startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:${a.pkg}")).putExtra(Intent.EXTRA_USER, a.user).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
@@ -86,7 +86,7 @@ class Apps(private val ctx: Context, private val scope: CoroutineScope) {
         if (!la.hasShortcutHostPermission()) return emptyList()
         la.getShortcuts(LauncherApps.ShortcutQuery().setPackage(a.pkg).setActivity(a.component).setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED), a.user)?.filter { it.isEnabled }?.distinctBy { it.id }?.sortedBy { it.rank }?.take(4) ?: emptyList()
     }.getOrDefault(emptyList())
-    fun openShortcut(s: ShortcutInfo, from: Rect?) = runCatching { la.startShortcut(s, from, null) }.isSuccess
+    fun openShortcut(s: ShortcutInfo, from: Rect?) = runCatching { la.startShortcut(s, from, null); Alerts.opened(s.`package`, s.userHandle) }.isSuccess
 
     /** A first set of apps for a home screen nobody has arranged yet: the phone's own phone, messages, camera and browser, then what is used most. */
     fun suggest(all: List<App>, used: Map<String, Long>): List<String> {

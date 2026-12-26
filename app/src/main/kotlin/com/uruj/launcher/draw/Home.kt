@@ -18,12 +18,13 @@ class Art(val mono: Bitmap?, val full: Bitmap?) {
 }
 /** One thing on the home screen, with what the phone said about it. Shares are 0..1; null = not known. [badge] is null for none, empty for a dot, else a number. */
 class Item(val key: String, val name: String, val art: Art?, val own: Own?, val used: Float? = null, /** It takes much more storage than days ago, and someone wants to see that. */ val grew: Boolean = false, val idleDays: Int? = null, val alerts: Boolean = false, val frozen: Boolean = false, val members: List<Art?> = emptyList(), val meta: String = "", val badge: String? = null, val resting: Boolean = false,
-    /** The font and size of the name, where it has its own. */ val face: Int? = null, val text: Int? = null, /** A place without an app: it may be waiting for one, or its app is away for a moment. */ val gap: Boolean = false, val away: Boolean = false, /** What it has to show where it is large enough. */ val news: News? = null, /** Two apps made into something new, and a person's picture where it is one. */ val fused: Boolean = false, val photo: Bitmap? = null, /** What the level under its icon shows, null for none. */ val level: Float? = null) {
+    /** The font and size of the name, where it has its own. */ val face: Int? = null, val text: Int? = null, /** A place without an app: it may be waiting for one, or its app is away for a moment. */ val gap: Boolean = false, val away: Boolean = false, /** What it has to show where it is large enough. */ val news: News? = null, /** Two apps made into something new, and a person's picture where it is one. */ val fused: Boolean = false, val photo: Bitmap? = null, /** What the level under its icon shows, null for none. */ val level: Float? = null, /** How strongly a hollow ring shows: something came, is out of sight, and the app wasn't opened since. */ val left: Float? = null) {
     /** The same with another size, while someone drags its edge. */
-    fun sized(n: Int) = Item(key, name, art, (own ?: Own()).copy(size = n, push = true), used, grew, idleDays, alerts, frozen, members, meta, badge, resting, face, text, gap, away, news, fused, photo, level)
+    fun sized(n: Int) = Item(key, name, art, (own ?: Own()).copy(size = n, push = true), used, grew, idleDays, alerts, frozen, members, meta, badge, resting, face, text, gap, away, news, fused, photo, level, left)
     /** What fits into a tile of that size, or null when it has nothing to say or no room for it. */
     fun room(q: Derived, w: Double, h: Double): Grow.Room? = news?.let { Grow.room(w, h, q.textSize * (text ?: 32) / 32, it.kind, it.acts.size, it.cover != null) }
-    companion object { fun waiting(b: String) = if (b.isEmpty()) "new notification" else if (b == "1") "1 notification" else "$b notifications" }
+    companion object { /** What the coloured marks say, for someone who listens. */ fun marks(badge: String?, left: Float?) = if (badge != null) ", " + waiting(badge) else if (left != null) ", missed notifications" else ""
+        fun waiting(b: String) = if (b.isEmpty()) "new notification" else if (b == "1") "1 notification" else "$b notifications" }
 }
 
 /** Everything needed to draw one state of the home screen. */
@@ -174,17 +175,17 @@ class HomePainter(val pen: Pen) {
         }
         val lv = ease(v, LIVE, u); if (lv > 0 && i.level != null) level(q, px + pw / 2, py + ph + 4.6f, (pw * .62f).coerceIn(18f, 44f), i.level, a * lv)
         val onIcon = ga > .5f && v.slot.meta == null; val bare = onIcon && pa + la + full <= 0
-        if (i.badge != null && onIcon) {
-            pen.alpha = a; val r = (gs * .15f).coerceIn(4f, 7f); val wide = i.badge.isNotEmpty(); val rr = pip(gs, wide)
-            val dx = if (v.slot.band) ease(v, GX, t) - badgeWide(i.badge, rr) / 2 - rr else if (bare) ease(v, GX, t) + gs + r * .4f else if (v.slot.hex) px + pw * .82f else px + pw - ease(v, RX, t) * .293f - r * .3f; val dy = if (v.slot.band) ease(v, GY, t) + gs / 2 else if (bare) ease(v, GY, t) else if (v.slot.hex) py + ph * .18f else py + ease(v, RY, t) * .293f + r * .3f
+        val mark = i.badge ?: if (i.left != null) HOLLOW else null; if (mark != null && onIcon) {
+            pen.alpha = a; val r = (gs * .15f).coerceIn(4f, 7f); val wide = mark.isNotEmpty() && mark != HOLLOW; val rr = pip(gs, wide) * (if (mark == HOLLOW) 1.12f else 1f)
+            val dx = if (v.slot.band) ease(v, GX, t) - badgeWide(if (wide) mark else "", rr) / 2 - rr else if (bare) ease(v, GX, t) + gs + r * .4f else if (v.slot.hex) px + pw * .82f else px + pw - ease(v, RX, t) * .293f - r * .3f; val dy = if (v.slot.band) ease(v, GY, t) + gs / 2 else if (bare) ease(v, GY, t) else if (v.slot.hex) py + ph * .18f else py + ease(v, RY, t) * .293f + r * .3f
             // a long number leans in over its own icon, not out over the next one
-            val lean = if (wide && !v.slot.band) (badgeWide(i.badge, rr) / 2 - rr).coerceAtLeast(0f) * .75f else 0f
-            badge(q, i.badge, dx - lean, dy, rr, if (v.slot.band) null else q.bg, col(0))
+            val lean = if (wide && !v.slot.band) (badgeWide(if (wide) mark else "", rr) / 2 - rr).coerceAtLeast(0f) * .75f else 0f
+            badge(q, mark, dx - lean, dy, rr, if (v.slot.band) null else q.bg, col(0), i.left ?: 1f, a)
         }
         if (i.resting && !i.frozen && onIcon && !v.slot.band) { pen.alpha = a; val r = (gs * .2f).coerceIn(5.5f, 8.5f); val dx = if (bare) ease(v, GX, t) + gs + r * .3f else if (v.slot.hex) px + pw * .82f else if (v.slot.tile) px + pw - 13f else px + pw - ease(v, RX, t) * .293f - r * .2f; val dy = if (bare) ease(v, GY, t) + gs else if (v.slot.hex) py + ph * .8f else if (v.slot.tile) (if (i.badge == null) py + 13f else py + 30f) else py + ph - ease(v, RY, t) * .293f - r * .2f; moon(q, dx, dy, r) }
         if (i.grew && !i.frozen && onIcon && !v.slot.band) { pen.alpha = a; val r = (gs * .2f).coerceIn(5.5f, 8.5f); val x0 = if (bare) ease(v, GX, t) - r * .3f else if (v.slot.hex) px + pw * .18f else if (v.slot.tile) px + pw - 13f else px + ease(v, RX, t) * .293f + r * .2f; val y0 = if (bare) ease(v, GY, t) + gs else if (v.slot.hex) py + ph * .8f else if (v.slot.tile) py + 13f + (if (i.badge != null) 17f else 0f) + (if (i.resting) 17f else 0f) else py + ph - ease(v, RY, t) * .293f - r * .2f; arrow(q, x0, y0, r) }
         val na = ease(v, NA, u) * (if (up && over != null) 0f else if (far == null || v.slot.name?.inside == true || v.slot.plate == null) 1f else (1 - hypot(far[0], far[1]) / 24f).coerceIn(0f, 1f)); if (na > 0) { pen.alpha = a * na; val s = v.slot.name; val big = s?.big == true; val name = called(q, i); val face = face(q, i, big); /* on a band the badge stands between the name and the icon, so a long name leaves it room */ val max = (s?.w?.toFloat() ?: 90f).let { if (v.slot.band && i.badge != null && onIcon && s != null) min(it, ease(v, GX, t) - s.x.toFloat() - pip(gs, i.badge.isNotEmpty()) * 2 - badgeWide(i.badge, pip(gs, i.badge.isNotEmpty())) / 2 - 4) else it }; val nx = ease(v, NX, t); val ny = ease(v, NY, t); val ns = ease(v, NS, t); pen.label(name, nx, ny, ns, col(3), s?.align ?: 'm', face, max)
-            if (i.badge != null && !onIcon && s != null) { val tw = pen.width(name, face, ns).coerceAtMost(max); val r = if (i.badge.isEmpty()) 4f else 7.5f; badge(q, i.badge, if (s.align == 'e') nx - tw - r - 8 else nx + tw + r + 8, ny + ns * .6f, r, null, q.bg) } }
+            if (mark != null && !onIcon && s != null) { val tw = pen.width(name, face, ns).coerceAtMost(max); val r = if (mark.isEmpty()) 4f else if (mark == HOLLOW) 4.6f else 7.5f; badge(q, mark, if (s.align == 'e') nx - tw - r - 8 else nx + tw + r + 8, ny + ns * .6f, r, null, q.bg, i.left ?: 1f, a * na) } }
         if (i.news != null && v.slot.grow > 0 || v.was != null && u < .5f) { c.save(); if (u < 1f) c.clipPath(z); val w = v.was; if (w != null && u < .5f) say(q, w.first, w.second, i, a * (1 - u * 2), col(0), col(2)) else if (i.news != null && v.slot.grow > 0 && !v.going) say(q, i.news, v.slot, i, if (w != null || u < 1f && v.a[AL] < .5f) a * (u * 2 - 1).coerceAtLeast(0f) else a, col(0), col(2)); c.restore() }
         val meta = v.slot.meta; if (meta != null && far == null && !v.going && i.meta.isNotEmpty()) { pen.alpha = a * u; pen.label(i.meta, meta.x.toFloat(), meta.y.toFloat(), meta.size.toFloat(), if ((i.used ?: 0f) > .6f) q.accent else q.muted, 'e', pen.words(q), meta.w.toFloat()) }
         c.restore()
@@ -196,12 +197,15 @@ class HomePainter(val pen: Pen) {
         val v = Vis(i); v.slot = Slot(0.0, 0.0, size, size, Box(0.0, 0.0, size, size), Box(size * .24, size * .24, size * .52, size * .52), null); aim(v, q, i, n, v.slot); v.b[LIVE] = 0f; v.b[AL] = 1f; v.b.copyInto(v.a); v.cb.copyInto(v.ca)
         pen.c = canvas; canvas.save(); canvas.scale(scale, scale); item(q, v, 1f, 1f); canvas.restore(); pen.alpha = 1f
     }
+    private val HOLLOW = "o"
     /** How large a badge is on an icon with a symbol of [gs]: large enough to be read at arm's length, small enough to leave the symbol free. */
     private fun pip(gs: Float, number: Boolean) = if (number) (gs * .3f).coerceIn(5.5f, 9.5f) else (gs * .19f).coerceIn(4f, 7f)
     private fun badgeWide(t: String, r: Float) = max(r * 2, pen.width(t, pen.type.face("Hanken Grotesk", 700), r * 1.45f) + r * 1.05f)
     /** A dot, or a number in a pill, that stands out from what is under it. */
-    private fun badge(q: Derived, t: String, x: Float, y: Float, r: Float, edge: Int?, under: Int) {
+    private fun badge(q: Derived, t: String, x: Float, y: Float, r: Float, edge: Int?, under: Int, strong: Float = 1f, a: Float = 1f) {
         val fill = intArrayOf(q.accent, q.second, q.ink, q.bg).firstOrNull { Engine.contrast(it, under) > 2.2 } ?: Engine.textOn(under, q)
+        // the same place and colour as a number, but empty: what it stood for is out of sight
+        if (t == HOLLOW) { edge?.let { pen.dot(x, y, r + 1.4f, it) }; pen.alpha = a * strong; pen.ring(x, y, r - 1.1f, fill, 2.2f); pen.alpha = a; return }
         if (t.isEmpty()) { edge?.let { pen.dot(x, y, r + 1.6f, it) }; pen.dot(x, y, r, fill); return }
         val f = r * 1.45f; val face = pen.type.face("Hanken Grotesk", 700); val w = max(r * 2, pen.width(t, face, f) + r * 1.05f); edge?.let { pen.rect(x - w / 2 - 1.6f, y - r - 1.6f, w + 3.2f, r * 2 + 3.2f, it, r + 1.6f) }; pen.rect(x - w / 2, y - r, w, r * 2, fill, r); pen.label(t, x, y - f * .6f, f, Engine.textOn(fill, q), 'm', face)
     }

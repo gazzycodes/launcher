@@ -116,6 +116,10 @@ class Phone(private val ctx: Context) {
     private fun wifi() = runCatching { val m = ctx.service(ConnectivityManager::class.java); m.getNetworkCapabilities(m.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }.getOrDefault(false)
     /** Looks up which app was in front before home. Needs usage access; without it, scenes that wait for an app stay off. */
     fun left() { before = if (!canUsage()) null else runCatching { val now = System.currentTimeMillis(); val e = us.queryEvents(now - 6 * DateUtils.HOUR_IN_MILLIS, now + 1000); val x = UsageEvents.Event(); var p: String? = null; while (e.hasNextEvent()) { e.getNextEvent(x); if (x.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND && x.packageName != ctx.packageName && x.packageName != "com.android.systemui") p = x.packageName }; p }.getOrNull() }
+    private val LINGER = 8000L
+    /** Until when each app was in front since [from]. Null without usage access. */
+    fun fronts(from: Long): Map<String, Long>? { if (!canUsage()) return null; return runCatching { val now = System.currentTimeMillis(); val e = us.queryEvents(maxOf(from, now - 3 * DateUtils.DAY_IN_MILLIS) - 1000, now + 1000); val x = UsageEvents.Event(); val out = HashMap<String, Long>()
+        while (e.hasNextEvent()) { e.getNextEvent(x); if (x.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND || x.eventType == UsageEvents.Event.MOVE_TO_BACKGROUND) (x.packageName ?: continue).let { /* leaving it a moment after something came isn't having seen it: a call that was missed comes just as its screen closes */ val t = if (x.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) x.timeStamp else x.timeStamp - LINGER; out[it] = maxOf(out[it] ?: 0, t) } }; out - ctx.packageName }.getOrNull() }
     fun canPlace() = can(Manifest.permission.ACCESS_COARSE_LOCATION)
     private var here: Place? = null; private var hereAt = 0L
     /** Where the phone is, asked at most every five minutes, only while home is on screen and only when a scene waits for a place. */

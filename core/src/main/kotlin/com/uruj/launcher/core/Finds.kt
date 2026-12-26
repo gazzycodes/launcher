@@ -24,7 +24,7 @@ object Finds {
         f("Icons", "How they are drawn, and how large", "icon", "icon shape", "icon size", "real icons"),
         f("Icon pack", "Packs made for Nova and similar", "packs", "nova", "third party icons"),
         f("Wallpaper", "Drawn, your photo, or the phone's own", "wall", "background", "photo", "picture"),
-        f("Badges and Peek", "Numbers or dots, and reading without opening", "icons", "notification dots", "unread count", "badge", "moon", "arrow", "bar under icons", "line under icons", "circle around icons", "large apps", "news on large apps"),
+        f("Badges and Peek", "Numbers or dots, and reading without opening", "icons", "notification dots", "unread count", "badge", "moon", "arrow", "bar under icons", "line under icons", "circle around icons", "hollow ring", "empty circle", "missed notifications", "cleared notifications", "large apps", "news on large apps"),
         f("What the badges count", "Every app in the shade, and what isn't counted", "counts", "missing badge", "wrong number", "no badge", "notification count", "badge stays", "stuck badge", "clear badge", "chat bubble", "unread"),
         f("Gestures", "What swipes, taps and holds do", "gestures", "swipe", "double tap", "lock screen", "hold"),
         f("Camera ring", "Style, colour, size, and what it shows", "ring", "notch", "punch hole", "dynamic island", "calls"),

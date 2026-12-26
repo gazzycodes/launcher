@@ -13,12 +13,14 @@ data class Posted(
     /** Android hides it: its app is paused, or Do not disturb keeps it out of sight. */ val held: Boolean = false,
     /** It belongs to a chat bubble and was swiped away. Android keeps it for the bubble, and doesn't show it in the shade any more. */ val tucked: Boolean = false,
     /** Someone cleared it here, and Android kept it all the same. */ val passed: Boolean = false,
+    /** Its app was opened after it came. */ val known: Boolean = false,
+    /** When it came last, when its app wrote it, and whether that was only a change nobody has to be told of. Not for what runs: that changes all the time. */ val at: Long = 0, val wrote: Long = 0, val quiet: Boolean = false,
 )
 
 /** What waits for someone, the same rule wherever it is counted: on icons, in folders, in lists, on the ring's card and in the shade. */
 object Waits {
     /** Why a notification does or doesn't count. */
-    enum class Why { COUNTS, HEADING, RUNS, PLAYS, LEAST, HELD, TUCKED, PASSED }
+    enum class Why { COUNTS, HEADING, RUNS, PLAYS, LEAST, HELD, TUCKED, PASSED, KNOWN }
     class Row(val pkg: String, val user: Long, val n: Int, /** What else it has in the shade that isn't counted. */ val rest: Map<Why, Int>)
 
     fun why(p: Posted, all: List<Posted>): Why = when {
@@ -29,6 +31,7 @@ object Waits {
         p.runs -> Why.RUNS
         p.least -> Why.LEAST
         p.passed -> Why.PASSED
+        p.known -> Why.KNOWN
         else -> Why.COUNTS }
     /** The heading of a group is left out when what it stands for is there too. One that came alone is the notification itself. */
     fun counts(p: Posted, all: List<Posted>) = why(p, all) == Why.COUNTS
@@ -47,9 +50,11 @@ object Waits {
      * their own goes to the same app of the owner, and what Android's own calling parts post goes to [phone], the app that makes calls.
      */
     fun forApps(live: Map<String, Int>, apps: Set<String>, phone: String?): Map<String, Int> { val out = HashMap<String, Int>()
-        for ((k, n) in live) { val pkg = k.substringBeforeLast('#'); val user = k.substringAfterLast('#').toLongOrNull() ?: 0L
-            val to = if (k in apps) k else if (key(pkg, 0) in apps) key(pkg, 0) else if (phone != null && pkg in CALLING) key(phone, user).takeIf { it in apps } ?: key(phone, 0) else k; out[to] = (out[to] ?: 0) + n }
+        for ((k, n) in live) { val to = icon(k, apps, phone); out[to] = (out[to] ?: 0) + n }
         return out }
+    /** The icon that speaks for what [k] posts. */
+    fun icon(k: String, apps: Set<String>, phone: String?): String { val pkg = k.substringBeforeLast('#'); val user = k.substringAfterLast('#').toLongOrNull() ?: 0L
+        return if (k in apps) k else if (key(pkg, 0) in apps) key(pkg, 0) else if (phone != null && pkg in CALLING) key(phone, user).takeIf { it in apps } ?: key(phone, 0) else k }
     val CALLING = setOf("com.android.server.telecom", "com.android.phone", "com.android.incallui")
     fun text(n: Int, kind: Int) = if (n <= 0 || kind == 0) null else if (kind == 1) "" else if (n > 99) "99+" else n.toString()
 }

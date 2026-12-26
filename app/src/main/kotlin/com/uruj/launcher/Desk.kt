@@ -100,7 +100,7 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     private suspend fun awake(): Unit = coroutineScope {
         val f = IntentFilter().apply { listOf(Intent.ACTION_TIME_TICK, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_BATTERY_CHANGED, Intent.ACTION_POWER_CONNECTED, Intent.ACTION_POWER_DISCONNECTED).forEach { addAction(it) } }
         minute.value++; if (Diary.on) Diary.fresh(ctx); try {
-            launch { Alerts.look(ctx); delay(6000); if (Alerts.on.value) { deaf.value = false; return@launch }; Alerts.look(ctx); delay(9000); deaf.value = !Alerts.on.value && Alerts.allowed(ctx); if (deaf.value) { Alerts.on.first { it }; deaf.value = false } }
+            launch { Alerts.look(ctx); fronts(); delay(6000); if (Alerts.on.value) { deaf.value = false; return@launch }; Alerts.look(ctx); delay(9000); deaf.value = !Alerts.on.value && Alerts.allowed(ctx); if (deaf.value) { Alerts.on.first { it }; deaf.value = false } }
             launch(Dispatchers.IO) { phone.left(); moment.value = phone.moment() }; locate(); phone.listenPlugs(true) { scope.launch(Dispatchers.IO) { moment.value = phone.moment() } }
             ctx.registerReceiver(changed, f); phone.listenSteps(true) { scope.launch(Dispatchers.IO) { quick.value = phone.quick() } }
             launch(Dispatchers.IO) { quick.value = phone.quick(); readUsage(); phone.noteSizes(apps.all.value?.map { it.pkg } ?: emptyList()); growth.value = phone.growth() }
@@ -115,12 +115,22 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
     fun refresh() { scope.launch(Dispatchers.IO) { quick.value = phone.quick(); readUsage() } }
 
     // ---- what waits ----
+    /** Apps that were opened from somewhere else have nothing new any more. Only Android knows of them, and tells it with usage access. */
+    private suspend fun fronts() { val from = Alerts.oldest() ?: return; withContext(Dispatchers.IO) { phone.fronts(from) }?.let { Alerts.fronts(it) } }
     /** Notification access is on, and yet Android tells us nothing. Only someone who switches it off and on again can mend that. */
     val deaf = MutableStateFlow(false)
     private var tally: Triple<Any?, Any?, Map<String, Int>>? = null
     /** How much waits for each app, by [App.whose]. The same numbers wherever a badge is drawn. */
     fun waits(): Map<String, Int> { val live = Alerts.live.value; val list = apps.all.value; tally?.let { if (it.first === live && it.second === list) return it.third }
-        val out = Waits.forApps(live, list?.map { it.whose }?.toSet() ?: emptySet(), if (live.keys.any { it.substringBeforeLast('#') in Waits.CALLING }) runCatching { ctx.service(android.telecom.TelecomManager::class.java).defaultDialerPackage }.getOrNull() else null); tally = Triple(live, list, out); return out }
+        val out = Waits.forApps(live, whose(list), if (live.keys.any { it.substringBeforeLast('#') in Waits.CALLING }) dialer() else null); tally = Triple(live, list, out); return out }
+    private fun whose(l: List<App>?) = l?.map { it.whose }?.toSet() ?: emptySet()
+    private fun dialer() = runCatching { ctx.service(android.telecom.TelecomManager::class.java).defaultDialerPackage }.getOrNull()
+    private var rest: Triple<Any?, Any?, Map<String, Left>>? = null
+    /** What came for each app since it was last opened, by [App.whose]. */
+    fun left(): Map<String, Left> { val all = Alerts.left.value; val list = apps.all.value; rest?.let { if (it.first === all && it.second === list) return it.third }
+        val a = whose(list); val d = if (all.keys.any { it.substringBeforeLast('#') in Waits.CALLING }) dialer() else null; val out = HashMap<String, Left>(); for ((k, l) in all) Waits.icon(k, a, d).let { out[it] = out[it]?.with(l) ?: l }; rest = Triple(all, list, out); return out }
+    /** How strongly the hollow ring shows on an app, null for none. A number says more, so it comes first. */
+    fun ring(a: App, p: Prefs): Float? = if (!p.missed || p.badges == 0 || a.whose in p.badgeOut || (waits()[a.whose] ?: 0) > 0) null else left()[a.whose]?.ring(System.currentTimeMillis())
 
     // ---- what large apps have to say ----
     private class Song(val pkg: String, val news: News); private val song = MutableStateFlow<Song?>(null); private val plans = MutableStateFlow<List<News.Row>>(emptyList()); private var cover: Pair<String, Bitmap?>? = null
@@ -172,11 +182,11 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
         fun face(k: String) = s.own[k]?.font ?: names?.font
         fun size(k: String) = s.own[k]?.text ?: names?.text
         fun item(key: String): Item? {
-            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; val left = if (f.fuse == Fuse.SLEEP) Sleep.left() else 0; return Item(key, if (left > 0) "$left min left" else f.name, null, s.own[key], alerts = m.any { many(it) > 0 }, members = m.map { icons.ready(it.key) }, badge = Waits.text(m.distinctBy { it.whose }.sumOf { many(it) }, s.prefs.badges), face = face(key), text = size(key), fused = f.fuse != null, photo = if (f.fuse == Fuse.PERSON) face(f) else null) }
+            val f = s.folders[key]; if (f != null) { val m = f.apps.mapNotNull { all[it] }; val left = if (f.fuse == Fuse.SLEEP) Sleep.left() else 0; return Item(key, if (left > 0) "$left min left" else f.name, null, s.own[key], alerts = m.any { many(it) > 0 }, members = m.map { icons.ready(it.key) }, badge = Waits.text(m.distinctBy { it.whose }.sumOf { many(it) }, s.prefs.badges), left = if (past.value != null || m.any { many(it) > 0 }) null else m.mapNotNull { ring(it, s.prefs) }.maxOrNull(), face = face(key), text = size(key), fused = f.fuse != null, photo = if (f.fuse == Fuse.PERSON) face(f) else null) }
             if (key.startsWith(HomeState.GAP)) return if (places) Item(key, "Add", null, null, gap = true) else null
             val a = all[key] ?: return if (places) Item(key, "", null, s.own[key], away = true) else null; val o = s.own[key]; val used = u?.today?.get(a.pkg); val rest = u?.idle(a); val idle = rest?.first; val grew = g?.second?.get(a.pkg)
             return Item(key, (o?.label ?: a.name) + (if (sayWork && !a.main) " (work)" else ""), icons.ready(key), o, used?.let { (it.toFloat() / top).coerceIn(0f, 1f) }?.takeIf { it > .01f && a.main }, s.prefs.growth && a.main && (grew ?: 0L) > MUCH, idle, many(a) > 0, a.frozen || (sayWork && a.quiet),
-                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "", badge = Waits.text(many(a), s.prefs.badges), resting = s.prefs.moons && living && (idle ?: 0) > 14, face = face(key), text = size(key), news = if (places && (o?.live ?: s.prefs.grow) && !a.frozen) news(a) else null, level = if (!s.prefs.levels || !a.main || used == null || used < 60_000) null else (used.toFloat() / top).coerceIn(0f, 1f))
+                meta = if (u == null || !a.main) "" else if (used != null && used >= 60_000) Phone.span(used) else if (idle != null && idle >= 1) "$idle${if (rest.second) "" else "+"} d ago" else "", badge = Waits.text(many(a), s.prefs.badges), left = if (past.value != null) null else ring(a, s.prefs), resting = s.prefs.moons && living && (idle ?: 0) > 14, face = face(key), text = size(key), news = if (places && (o?.live ?: s.prefs.grow) && !a.frozen) news(a) else null, level = if (!s.prefs.levels || !a.main || used == null || used < 60_000) null else (used.toFloat() / top).coerceIn(0f, 1f))
         }
         return keys.mapNotNull { item(it) }
     }
@@ -186,5 +196,5 @@ class Desk(val ctx: Context, val scope: CoroutineScope) {
 
     fun snap(all: HomeState, look: Look? = null): Snap { val s = all.seen(worn.value); val it = items(s, places = true); return Snap(Engine.derive(look ?: s.look), it, readings(it), now(s), picks.value, s.clockColor, photo.value, s.prefs.wallDim, s.prefs.lockHome && !once.value, s.nudges, s.stretch, s.trims, s.cells, s.prefs.gaps != Prefs.EMPTY) }
     /** A new picture of home whenever anything it shows has changed. The flag says whether to animate: looks fly, readings just update. */
-    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo, once) { s, _, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans, Sleep.until, past) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(Alerts.live) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
+    val snaps: Flow<Pair<Snap, Boolean>> = combine(store.state, worn, picks, photo, once) { s, _, _, _, _ -> s }.combine(combine(apps.all, art, quick, slow, net) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(minute, growth, usage) { _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.notes, song, plans, Sleep.until, past) { _, _, _, _, _ -> 0 }) { s, _ -> s }.combine(combine(Alerts.live, Alerts.left) { _, _ -> 0 }) { s, _ -> s }.conflate().filter { apps.all.value != null }.let { up -> flow { var last: Any? = null; up.collect { s -> val n = snap(s); val key = listOf(look(), s.own, seen.home, s.folders, s.clockColor, picks.value, s.prefs.wallDim, worn.value, s.nudges, s.stretch, s.trims, s.grids, s.prefs.gaps, n.items.map { it.news }); emit(n to (last != null && key != last)); last = key } } }.flowOn(Dispatchers.Default)
 }
