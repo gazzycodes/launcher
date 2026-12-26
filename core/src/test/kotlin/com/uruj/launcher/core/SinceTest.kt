@@ -28,4 +28,6 @@ class SinceTest {
     @Test fun brokenNotes() { assertEquals(Since(), Since.read("nonsense\n! x\na b c d e f")); assertEquals(Since(), Since.read(null)); assertEquals(Since(), Since.read("")) }
     @Test fun iconsOfOthers() { val apps = setOf("a#0", "dial#0"); assertEquals("a#0", Waits.icon("a#10", apps, null)); assertEquals("dial#0", Waits.icon("com.android.server.telecom#0", apps, "dial")) }
     @Test fun knownDoesntCount() { val p = Posted("1", "a", known = true); assertEquals(Waits.Why.KNOWN, Waits.why(p, listOf(p))) }
+    /** The clock was hours ahead when something came and its app was opened, and then it was put right. */
+    @Test fun clockPutBack() { var s = Since().come("a", t + 5 * h).opened(w, t + 5 * h + 9).missed("a", t + 5 * h + 20).trim(t); s = s.come("b", t + 1); assertFalse("what comes now is new", s.known("b")); assertEquals(1, s.of()!!.times); s = s.missed("b", t + 2); assertEquals(1f, s.of()!!.ring(t + 2)!!, 0f); assertNull(s.opened(w, t + 3).trim(t + 3).of()) }
 }

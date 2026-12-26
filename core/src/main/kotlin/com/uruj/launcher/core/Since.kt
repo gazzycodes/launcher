@@ -32,8 +32,8 @@ data class Since(val came: Map<String, Came> = emptyMap(), val opened: Map<Strin
     fun known(k: String) = came[k]?.let { it.at <= (opened[it.who] ?: 0) } == true
     /** Everything that Android has now is [keys]. What else was thought to be there went while nobody looked, for instance when the phone was restarted. */
     fun only(keys: Set<String>, now: Long): Since { var s = this; for ((k, c) in came) if (c.gone == 0L && k !in keys) s = s.missed(k, now); return s }
-    /** Forgets what is older than a day, and apps nothing is known of any more. */
-    fun trim(now: Long): Since { val old = came.values.filter { it.gone > 0 }.groupBy { it.who }.filterValues { l -> l.maxOf { it.gone } <= now - DAY }.keys; val c = if (old.isEmpty()) came else came.filterValues { it.gone == 0L || it.who !in old }; val who = c.values.map { it.who }.toSet(); val o = if (opened.keys.all { it in who }) opened else opened.filterKeys { it in who }; return if (c.size == came.size && o === opened) this else Since(c, o) }
+    /** Forgets what is older than a day, and apps nothing is known of any more. An app opened in the future means that the clock was put back: what comes now is new. */
+    fun trim(now: Long): Since { if (opened.values.any { it > now + 5000 }) return copy(opened = opened.mapValues { minOf(it.value, now) }).trim(now); val old = came.values.filter { it.gone > 0 }.groupBy { it.who }.filterValues { l -> l.maxOf { it.gone } <= now - DAY }.keys; val c = if (old.isEmpty()) came else came.filterValues { it.gone == 0L || it.who !in old }; val who = c.values.map { it.who }.toSet(); val o = if (opened.keys.all { it in who }) opened else opened.filterKeys { it in who }; return if (c.size == came.size && o === opened) this else Since(c, o) }
     fun left(): Map<String, Left> = came.entries.filter { (_, c) -> c.at > (opened[c.who] ?: 0) }.groupBy { it.value.who }.mapValues { (_, l) -> Left(l.sumOf { it.value.times }.coerceAtMost(Waits.MOST), l.maxOf { it.value.at }, l.maxOf { it.value.gone }) }
 
     fun text(): String = (came.map { (k, c) -> "$k ${c.who} ${c.at} ${c.wrote} ${c.times} ${c.gone}" } + opened.map { (w, t) -> "! $w $t" }).joinToString("\n")

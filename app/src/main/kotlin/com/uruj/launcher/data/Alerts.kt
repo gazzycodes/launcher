@@ -59,7 +59,9 @@ class Alerts : NotificationListenerService() {
     private var taken: String? = null
     /** Times and counts of what came since each app was opened. They outlive a restart, and nothing else is kept. */
     private var past = Since(); private var written: Since? = null
-    private fun open(pkg: String, user: android.os.UserHandle, at: Long = System.currentTimeMillis()) { val u = serial(user); val all = if (pkg == dialer()) Waits.CALLING + pkg else setOf(pkg); val was = past; for (p in all) { val w = Waits.key(p, u); past = past.opened(w, maxOf(at, past.came.values.filter { it.who == w && it.at - at in 1..CLOCK }.maxOfOrNull { it.at } ?: 0)) }; if (past !== was) soon() }
+    /** Without [at] it is being opened right now, and that ends everything, even when the clock was put back meanwhile. */
+    private fun open(pkg: String, user: android.os.UserHandle, at: Long? = null) { val u = serial(user); val all = if (pkg == dialer()) Waits.CALLING + pkg else setOf(pkg); val was = past; for (p in all) { val w = Waits.key(p, u); past = past.opened(w, latest(w, at)) }; if (past !== was) soon() }
+    private fun latest(w: String, at: Long?): Long { val t = at ?: System.currentTimeMillis(); return maxOf(t, past.came.values.filter { it.who == w && (at == null || it.at - t <= CLOCK) }.maxOfOrNull { it.at } ?: 0) }
     private fun dialer() = runCatching { getSystemService(android.telecom.TelecomManager::class.java)?.defaultDialerPackage }.getOrNull()
     /** Writes down what came, by what the shade holds now. */
     private fun account(all: List<Posted>) { val now = System.currentTimeMillis(); for (p in all) { val k = Since.sign(p.key); when (Waits.why(p, all)) { Waits.Why.COUNTS, Waits.Why.KNOWN -> past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet); Waits.Why.TUCKED, Waits.Why.PASSED -> { if (p.answered) past = past.settled(k) else if (past.came[k]?.gone.let { it == null || it == 0L }) past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet).missed(k, now) }; Waits.Why.HELD -> {}; else -> past = past.settled(k) } }
@@ -172,7 +174,7 @@ class Alerts : NotificationListenerService() {
         /** Which apps were in front, and until when, as Android remembers it for whoever has usage access. */
         fun fronts(all: Map<String, Long>) { val m = me ?: return; for ((p, t) in all) m.open(p, android.os.Process.myUserHandle(), t) }
         /** Forgets what came for an app, as if it had been opened. */
-        fun forget(whose: String) { val m = me ?: return; m.past = m.past.opened(whose, System.currentTimeMillis()); m.soon() }
+        fun forget(whose: String) { val m = me ?: return; m.past = m.past.opened(whose, m.latest(whose, null)); m.soon() }
         /** What the notification of the player [pkg] opens, and whose app it is. */
         fun player(pkg: String): Pair<PendingIntent?, android.os.UserHandle> = runCatching { me?.activeNotifications?.firstOrNull { it.packageName == pkg && it.notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true } }.getOrNull().let { it?.notification?.contentIntent to (it?.user ?: android.os.Process.myUserHandle()) }
         /** Which apps have something waiting, the newest first, asked for while the ring's card is open. What they say is only looked at with [say], and never kept. */
