@@ -46,6 +46,6 @@ data class Since(val came: Map<String, Came> = emptyMap(), val opened: Map<Strin
          * Why Android says one went, in its own numbers. [head] is why the heading of its group went a moment before, when one did. Tapping it opens its app.
          * Its app takes it back when it was read there or on another device. All the rest only means that it is out of sight.
          */
-        fun went(reason: Int, head: Int? = null): Went = when (reason) { 1 -> Went.TAPPED; 8, 9, 7, 13, 16, 17, 20, 21 -> Went.SETTLED; 12 -> if (head == null || head == 12) Went.MISSED else went(head); else -> Went.MISSED }
+        fun went(reason: Int, head: Int? = null): Went = when (reason) { 1 -> Went.TAPPED; 8, 9, 7, 13, 14, 16, 17, 20, 21 -> Went.SETTLED; 12 -> if (head == null || head == 12) Went.MISSED else went(head); else -> Went.MISSED }
     }
 }

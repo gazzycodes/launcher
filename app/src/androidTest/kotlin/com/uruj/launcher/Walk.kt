@@ -65,7 +65,7 @@ abstract class Walk {
     protected fun atHome() = MainActivity.where.matches(Regex("^\\S*None@\\S* over .*"))
     /** Everything that went wrong, so one fault doesn't hide the next. */
     protected val wrong = mutableListOf<String>()
-    @After fun all() { ui { store.update { it.copy(prefs = Prefs(met = setOf("guide", "news12")), board = emptyList()) } }; if (wrong.isNotEmpty()) fail(wrong.joinToString("\n", "\n")) }
+    @After fun all() { ui { store.update { it.copy(prefs = Prefs(met = setOf("guide", "news13")), board = emptyList()) } }; if (wrong.isNotEmpty()) fail(wrong.joinToString("\n", "\n")) }
     /** What the launcher still draws over everything, apart from the ring and the thin line at the edge. */
     protected fun left(): List<String> = com.uruj.launcher.Above.open()
 

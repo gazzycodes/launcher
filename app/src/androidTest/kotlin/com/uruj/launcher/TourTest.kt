@@ -181,7 +181,7 @@ class TourTest {
         home(); ui { store.update { it.copy(prefs = Prefs()) } }; sh("settings delete secure enabled_accessibility_services"); sh("cmd notification disallow_listener $listener"); Thread.sleep(1500)
     }
     private fun sh(l: String) = dev.executeShellCommand(l).trim()
-    private fun openList() { tag("Apps").click(); tag("app list"); Thread.sleep(500) }
+    private fun openList() { tag("Apps").click(); if (look(By.res("app list"), 4000) == null && has("Apps", 800)) { /* the emulator can hand in a Back press late */ tag("Apps").click() }; tag("app list"); Thread.sleep(500) }
     private fun back(why: String) { assertTrue(why, gone("app list")); assertTrue("$why, and home is there", has("Apps", 9000)); Thread.sleep(400) }
     /** After the phone's own swipe home. An emulator sometimes shows recent apps instead, and then home has to be clean when it comes back. */
     private fun swiped(why: String) { assertTrue(why, gone("app list", 5000)); Thread.sleep(600); var still = 0; for (n in 1..12) { if (dev.currentPackageName == pkg) still++ else { still = 0; home() }; if (still == 4) break; Thread.sleep(500) }; assertTrue("$why, and home is there", has("Apps", 9000)); assertTrue("$why, for good", gone("app list", 600)); Thread.sleep(400) }
@@ -257,7 +257,7 @@ class TourTest {
         // someone else's setup
         val theirs = Setup(ReadyLooks.ALL[8], Prefs(edge = true, ringKind = 4), mapOf(Piece.EDGE to Piece(back = 0x000000)), listOf(Scene("9", "Night", ReadyLooks.ALL[4], from = 1320, to = 360))); val mine = store.state.value.home; tag("Share").click(); down("Share the whole setup").click(); down("Paste a setup code").text = "look: " + Setup.encode(theirs); tag("Load it"); shot("n9-load"); assertEquals("nothing changes before the yes", ReadyLooks.ALL[3], store.state.value.look); down("Load it").click(); Thread.sleep(900); assertEquals(ReadyLooks.ALL[8], store.state.value.look); assertEquals(1, store.state.value.scenes.size); assertEquals("their apps stay", mine, store.state.value.home); ui { store.undo() }; assertEquals(ReadyLooks.ALL[3], store.state.value.look); ui { store.update { it.copy(scenes = emptyList(), prefs = Prefs(met = setOf("pay"))) } }; home()
         // the first time in each place
-        ui { com.uruj.launcher.ui.Meet.quiet = false; store.update { it.copy(prefs = it.prefs.copy(met = setOf("pay", "guide", "news12"))) } }; Thread.sleep(500); tag("Apps").click(); tag("hint"); shot("na-hint-apps"); tag("Got it").click(); assertTrue(gone("hint")); assertTrue(has("app list")); dev.pressBack(); gone("app list"); tag("Apps").click(); tag("app list"); assertFalse("only once", has("hint", 900)); dev.pressBack(); gone("app list")
+        ui { com.uruj.launcher.ui.Meet.quiet = false; store.update { it.copy(prefs = it.prefs.copy(met = setOf("pay", "guide", "news13"))) } }; Thread.sleep(500); tag("Apps").click(); tag("hint"); shot("na-hint-apps"); tag("Got it").click(); assertTrue(gone("hint")); assertTrue(has("app list")); dev.pressBack(); gone("app list"); tag("Apps").click(); tag("app list"); assertFalse("only once", has("hint", 900)); dev.pressBack(); gone("app list")
         tag("Style").click(); tag("hint"); shot("nb-hint-dials"); dev.pressBack(); Thread.sleep(500); tag("Style").click(); tag("Shuffle"); assertFalse("moving on counts too", has("hint", 900)); com.uruj.launcher.ui.Meet.quiet = true; home(); ui { store.update { it.copy(prefs = Prefs()) } }
     }
     /** Sliding to a letter, the row for this hour, and a look inside an app without opening it. */
