@@ -1,0 +1,27 @@
+--------- beginning of main
+12-26 05:39:04.469 I/TestRunner( 4478): run started: 3 tests
+12-26 05:39:04.470 I/TestRunner( 4478): started: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-26 05:39:20.889 I/Tour    ( 4478): good home after list, home, taken
+12-26 05:39:28.367 I/Tour    ( 4478): good home after list, back, taken
+12-26 05:39:35.647 I/Tour    ( 4478): good home after list, home, lifted
+12-26 05:39:42.884 I/Tour    ( 4478): good home after list, back, lifted
+12-26 05:39:50.210 I/Tour    ( 4478): good home after board, home, taken
+12-26 05:39:57.607 I/Tour    ( 4478): good home after board, back, taken
+12-26 05:40:04.314 I/Tour    ( 4478): good home after board, home, lifted
+12-26 05:40:11.538 I/Tour    ( 4478): good home after board, back, lifted
+12-26 05:40:18.852 I/Tour    ( 4478): good home after shade, home, taken
+12-26 05:40:25.707 I/Tour    ( 4478): good home after shade, back, taken
+12-26 05:40:33.044 I/Tour    ( 4478): good home after shade, home, lifted
+12-26 05:40:39.766 I/Tour    ( 4478): good home after shade, back, lifted
+12-26 05:40:45.508 I/Tour    ( 4478): good home after half a pull, taken
+12-26 05:40:50.804 I/Tour    ( 4478): good home after half a pull, lifted
+12-26 05:40:50.977 I/TestRunner( 4478): finished: a_fingerOutlivesHome(com.uruj.launcher.RushTest)
+12-26 05:40:53.085 I/TestRunner( 4478): started: aa_longScreenshots(com.uruj.launcher.RushTest)
+12-26 05:41:46.772 I/Tour    ( 4478): good home after screenshots on the way
+12-26 05:41:46.834 I/TestRunner( 4478): finished: aa_longScreenshots(com.uruj.launcher.RushTest)
+12-26 05:41:48.856 I/TestRunner( 4478): started: b_sheets(com.uruj.launcher.RushTest)
+12-26 05:42:05.729 I/Tour    ( 4478): good home after the sheet of a held app
+12-26 05:42:14.008 I/Tour    ( 4478): good home after the dials
+12-26 05:42:23.357 I/Tour    ( 4478): good home after a settings page
+12-26 05:42:23.374 I/TestRunner( 4478): finished: b_sheets(com.uruj.launcher.RushTest)
+12-26 05:42:25.385 I/TestRunner( 4478): run finished: 3 tests, 0 failed, 0 ignored
