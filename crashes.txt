@@ -1,0 +1,3 @@
+--------- beginning of system
+E/ActivityManager(  522): ProcessRecord{f39d22d 1061:com.google.android.gms.persistent/u0a101} is attached to a previous process
+E/ActivityManager(  522): Already have existing proc ProcessRecord{f39d22d 1061:com.google.android.gms.persistent/u0a101} when adding ProcessRecord{1d9031c 0:com.google.android.gms.persistent/u0a101}
