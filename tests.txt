@@ -1,0 +1,8 @@
+
+com.uruj.launcher.TwelveTest:..
+
+Time: 107.634
+
+OK (2 tests)
+
+
