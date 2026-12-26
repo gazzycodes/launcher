@@ -119,7 +119,7 @@ private fun also(m: Map<com.uruj.launcher.core.Waits.Why, Int>): String = m.entr
         if (alerts && kind == 0) item { Note("Badges are off, so no icon shows these numbers.") }
         items(rows, key = { it.name + it.whose + it.key }) { r -> val img by icon(r.key); val say = when { r.whose == null && r.n > 0 -> "It has no icon in your apps, so no badge can show this"; r.out -> "You left it out, so its icon shows nothing"; else -> "" }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(s.card).background(s.soft).testTag("counts ${r.name}").padding(12.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                Box(Modifier.size(42.dp)) { img?.let { Image(it, null, Modifier.fillMaxSize()) } }
+                Box(Modifier.size(42.dp), Alignment.Center) { val i = img; if (i != null) Image(i, null, Modifier.fillMaxSize()) else if (r.key.isEmpty()) Glyph(Glyphs.BELL, 24.dp, s.dim) }
                 Column(Modifier.weight(1f)) { Text(r.name, size = 17.sp, lines = 1); listOf(if (r.n == 0) "Nothing waits" else if (r.n == 1) "1 waits" else "${r.n} wait", say, also(r.rest)).filter { it.isNotEmpty() }.let { Text(it.joinToString(". "), size = 14.sp, color = s.dim) } }
                 if (r.whose != null && (r.n > 0 || r.out)) Pill(if (r.out) "Count it" else "Leave out", { a.prefs { it.copy(badgeOut = if (r.out) it.badgeOut - r.whose else it.badgeOut + r.whose) } }) } }
     } }
