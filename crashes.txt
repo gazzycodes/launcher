@@ -1,0 +1,39 @@
+--------- beginning of system
+E/ActivityManager(  553): ANR in com.google.android.as
+E/ActivityManager(  553): PID: 1440
+E/ActivityManager(  553): Reason: No response to onStartJob
+E/ActivityManager(  553): ErrorId: 2e3500bf-fe39-4341-b9bf-12bab3771ad0
+E/ActivityManager(  553): Frozen: false
+E/ActivityManager(  553): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  553): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  553): some avg10=24.90 avg60=6.28 avg300=1.39 total=4292531
+E/ActivityManager(  553): full avg10=0.05 avg60=0.02 avg300=0.00 total=158238
+E/ActivityManager(  553): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  553): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  553): some avg10=81.74 avg60=34.04 avg300=8.64 total=28002937
+E/ActivityManager(  553): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  553): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  553): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  553): some avg10=13.63 avg60=6.22 avg300=1.66 total=5518930
+E/ActivityManager(  553): full avg10=0.04 avg60=0.18 avg300=0.06 total=365526
+E/ActivityManager(  553): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  553): 
+E/ActivityManager(  553): CPU usage from 17652ms to 0ms ago (2026-12-26 05:31:07.773 to 2026-12-26 05:31:25.426):
+E/ActivityManager(  553):   42% 553/system_server: 31% user + 10% kernel / faults: 63984 minor 431 major
+E/ActivityManager(  553):   8.7% 395/android.hardware.graphics.composer3-service.ranchu: 0.2% user + 8.5% kernel / faults: 21 minor
+E/ActivityManager(  553):   8.4% 472/logcat: 0.5% user + 7.9% kernel / faults: 3 minor
+E/ActivityManager(  553):   4.5% 425/surfaceflinger: 0.6% user + 3.8% kernel / faults: 2489 minor
+E/ActivityManager(  553):   3% 139/logd: 0.7% user + 2.2% kernel / faults: 1921 minor
+E/ActivityManager(  553):   2.3% 38/kworker/1:1-mm_percpu_wq: 0% user + 2.3% kernel
+E/ActivityManager(  553):   2.2% 28/kworker/1:0H-kverityd: 0% user + 2.2% kernel
+E/ActivityManager(  553):   2% 1/init: 0.3% user + 1.6% kernel / faults: 808 minor
+E/ActivityManager(  553):   1.5% 143/servicemanager: 0.3% user + 1.2% kernel / faults: 9 minor
+E/ActivityManager(  553):   0.7% 43/kswapd0: 0% user + 0.7% kernel
+E/ActivityManager(  553): 100% TOTAL: 57% user + 41% kernel + 0% iowait + 1.2% softirq
+E/ActivityManager(  553): CPU usage from 49085ms to 49085ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  553): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  553): Unable to freeze binder for 2152: -11
+E/ActivityManager(  553): Unable to freeze binder for 2985: -11
+E/ActivityManager(  553): Unable to freeze binder for 3081: -11
+E/ActivityManager(  553): Unable to freeze binder for 3133: -11
+E/ActivityManager(  553): Unable to freeze binder for 4243: -11
