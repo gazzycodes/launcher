@@ -1,0 +1,14 @@
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
+E/ActivityManager( 1976): applyOptionsLocked: Unknown animationType=0
