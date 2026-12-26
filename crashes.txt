@@ -1,0 +1,41 @@
+--------- beginning of crash
+E/AndroidRuntime( 4716): FATAL EXCEPTION: main
+E/AndroidRuntime( 4716): Process: com.google.android.gms, PID: 4716
+E/AndroidRuntime( 4716): etzx: rethrowing exception from highpool[2]
+E/AndroidRuntime( 4716): 	at angb.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):43)
+E/AndroidRuntime( 4716): 	at android.os.Handler.handleCallback(Handler.java:959)
+E/AndroidRuntime( 4716): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+E/AndroidRuntime( 4716): 	at bphk.nR(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+E/AndroidRuntime( 4716): 	at bphk.dispatchMessage(:com.google.android.gms@242335041@24.23.35 (190800-646585959):138)
+E/AndroidRuntime( 4716): 	at android.os.Looper.loopOnce(Looper.java:232)
+E/AndroidRuntime( 4716): 	at android.os.Looper.loop(Looper.java:317)
+E/AndroidRuntime( 4716): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+E/AndroidRuntime( 4716): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime( 4716): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+E/AndroidRuntime( 4716): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+E/AndroidRuntime( 4716): 	Suppressed: emtl: 
+E/AndroidRuntime( 4716): 		at tk_trace.icing-IndexWorkerChimeraService_onStartCommand(Unknown Source:0)
+E/AndroidRuntime( 4716): Caused by: java.lang.IllegalStateException: SharedPreferences in credential encrypted storage are not available until after user (id 10) is unlocked
+E/AndroidRuntime( 4716): 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:632)
+E/AndroidRuntime( 4716): 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:610)
+E/AndroidRuntime( 4716): 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+E/AndroidRuntime( 4716): 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+E/AndroidRuntime( 4716): 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+E/AndroidRuntime( 4716): 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+E/AndroidRuntime( 4716): 	at com.google.android.gms.icing.service.IndexWorkerChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):7)
+E/AndroidRuntime( 4716): 	at com.google.android.gms.icing.service.IndexWorkerChimeraService.d(:com.google.android.gms@242335041@24.23.35 (190800-646585959):130)
+E/AndroidRuntime( 4716): 	at bfxm.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):884)
+E/AndroidRuntime( 4716): 	at bfwk.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):162)
+E/AndroidRuntime( 4716): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/AndroidRuntime( 4716): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/AndroidRuntime( 4716): 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+E/AndroidRuntime( 4716): 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+E/AndroidRuntime( 4716): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/AndroidRuntime( 4716): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/AndroidRuntime( 4716): 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+E/AndroidRuntime( 4716): 	at java.lang.Thread.run(Thread.java:1012)
+--------- beginning of system
+E/ActivityManager(  555): Unable to freeze binder for 2544: -11
+E/ActivityManager(  555): Unable to freeze binder for 3067: -11
+E/ActivityManager(  555): Unable to freeze binder for 3125: -11
+E/ActivityManager(  555): Unable to freeze binder for 4181: -11
