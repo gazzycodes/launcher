@@ -60,7 +60,7 @@ fun features(p: Prefs) = listOf(
     Feature("soon", "What you open around now", "A small row above the search bar with the apps you usually want at this hour. It needs usage access, and nothing is kept.", "apps", "Open the apps", p.soon),
     Feature("scenes", "Scenes", "Home changes by itself: at night, at work, with headphones on, or after an app you just left.", "scenes", "Make one"),
     Feature("widgets", "Widgets that wear your look", "From any app, or our own. Drag an edge to resize them, and put them on home.", "board", "Open widgets"),
-    Feature("icons", "Icons that say something", "A number for what waits in the shade. In grey: a bar for time spent today, and a small moon for apps you stopped using.", "icons", "Icons and badges"),
+    Feature("icons", "Icons that say something", "A number for the notifications in your shade. In grey: a bar for time spent today, and a small moon for apps you stopped using. Hold an icon to read what its own marks mean.", "icons", "Icons and badges"),
     Feature("peek", "Peek into an app", "Hold an app with a badge to read what waits, answer it or clear it, without opening the app.", "icons", "Icons and badges", p.peek),
     Feature("pieces", "Style every piece", "The card, the panel, the shade and all pages: background, blur, colour, shape, size and outline.", "wear pages", "Style the pages"),
     Feature("give", "Give your setup to someone", "All of it as a file or a code, with none of your apps, places or habits in it.", "give", "Share it"),
