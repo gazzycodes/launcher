@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TidyTest:...
+Error in a_placesStay(com.uruj.launcher.TidyTest):
+java.lang.AssertionError: "Put on home" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.TidyTest.a_placesStay(TidyTest.kt:49)
+
+
+Time: 300.699
+There was 1 failure:
+1) a_placesStay(com.uruj.launcher.TidyTest)
+java.lang.AssertionError: "Put on home" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.TidyTest.a_placesStay(TidyTest.kt:49)
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
