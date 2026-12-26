@@ -1,0 +1,6 @@
+--------- beginning of main
+--------- beginning of system
+12-26 04:18:53.133 I/TestRunner( 5671): run started: 2 tests
+12-26 04:18:53.135 I/TestRunner( 5671): started: e_workProfile(com.uruj.launcher.TwelveTest)
+12-26 04:19:06.033 I/Tour    ( 5671): a second profile: Success: created user id 10
+12-26 04:19:06.139 I/Tour    ( 5671): Package com.uruj.launcher.debug.test installed for user: 10
