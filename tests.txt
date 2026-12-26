@@ -1,0 +1,21 @@
+
+com.uruj.launcher.TourTest:.....
+Error in s_shade(com.uruj.launcher.TourTest):
+java.lang.AssertionError: "Reply" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.s_shade(TourTest.kt:176)
+.
+
+Time: 349.572
+There was 1 failure:
+1) s_shade(com.uruj.launcher.TourTest)
+java.lang.AssertionError: "Reply" isn't on screen
+	at com.uruj.launcher.TourTest.tag(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.tag$default(TourTest.kt:29)
+	at com.uruj.launcher.TourTest.s_shade(TourTest.kt:176)
+
+FAILURES!!!
+Tests run: 7,  Failures: 1
+
+
