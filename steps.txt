@@ -1,0 +1,7 @@
+--------- beginning of main
+12-26 10:34:35.194 I/TestRunner( 2834): run started: 1 tests
+12-26 10:34:35.197 I/TestRunner( 2834): started: b_after(com.uruj.launcher.RestartTest)
+12-26 10:34:42.502 I/Tour    ( 2834): good Some tunes, missed notifications
+12-26 10:34:56.809 I/Tour    ( 2834): good Some tunes
+12-26 10:34:57.461 I/TestRunner( 2834): finished: b_after(com.uruj.launcher.RestartTest)
+12-26 10:34:58.522 I/TestRunner( 2834): run finished: 1 tests, 0 failed, 0 ignored
