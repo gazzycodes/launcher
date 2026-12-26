@@ -51,6 +51,9 @@ The same look is always the same code (`core/`), checked against the mockup's ve
 
 ### Stage 2: scenes and living icons
 - Scenes: a different look, and different apps if you want, by time, day, charging, headphones, Wi-Fi or the app you just left. Later by place.
+- The hollow ring: something came since the app was last opened and is out of sight now. It stands where the number stood, in the same colour, and never beside a number. It shows after a swipe, "Clear all", a notification whose time ran out, a restart, a chat that Android keeps hidden, and when notification access was away for a while. It doesn't show when the app took its notification back, since then it was dealt with, nor after a tap on it. It gets weaker by the hour and is gone after a day, or once the app is opened. A folder shows the strongest ring among its apps.
+- Holding an icon says how many came since the app was last opened and when the newest did. An update counts when the app wrote it later than before and doesn't ask Android to stay quiet about it.
+- What is still in the shade after its app was opened doesn't count any more, until something new comes with it. Opening from home, a shortcut or a tapped notification is always known. From recent apps or another app, only Android knows, and tells it with usage access; the page about icons says so. Not known at all: messages unread inside an app, one read on another device after it was cleared here, and apps opened in a work profile from elsewhere.
 - Icons that show what an app does: used today, growing, silent for months, waiting notifications.
 - Shared readings from Tracker Map and Storage X-ray, if they are installed.
 

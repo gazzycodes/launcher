@@ -21,7 +21,7 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 - Pages follow your finger: swipe up for apps, left for widgets, and the other way to send them back. The buttons do the same.
 - The list of all apps is laid out by the look too: words, stripes, stones, tiles, a honeycomb, a console.
 - Widgets from any app, and a set that wears your look. Hold one to move or resize it, or to put it on home.
-- Badges as numbers or dots, or none, with a page that lists every notification behind them. Hold an icon to read what its marks mean. Time spent today shows as a small grey bar under an icon, and each mark has its own switch.
+- Badges as numbers or dots, or none, with a page that lists every notification behind them. Once they are cleared and the app wasn't opened, a hollow ring stays for up to a day. Hold an icon to read what its marks mean. Time spent today shows as a small grey bar under an icon, and each mark has its own switch.
 - Scenes switch the whole home by time, day, place, charging, headphones, Wi-Fi or the app you just left.
 - Over every app: an edge panel with up to 24 apps and tools of your choice, your own notification shade, and a ring round the camera that follows your look, moves during calls and opens a live card where the player, each waiting app, the battery, the next event and the alarm open their own page. Each part of the ring can be changed.
 - Edge lights: light along the edges of the screen for notifications, calls and charging, in your look's colours. If you ask for it, also on a dark, locked phone, without saying who wrote.
@@ -49,7 +49,7 @@ Everything is optional and can be left off.
 
 | Access | What it is for |
 |---|---|
-| Usage access | Most used apps, screen time, how big apps are |
+| Usage access | Most used apps, screen time, how big apps are, and which apps you opened, so their marks go |
 | Notifications | Badges on icons, what is playing, what waits on the ring's card, and the edge lights. If you switch on its own shade, Peek, news on large apps or words on the ring's card, it also shows what your notifications say. That stays in memory while they wait and is never saved |
 | Calendar | Your next event, or the next few on a large calendar app |
 | Physical activity | Steps today |

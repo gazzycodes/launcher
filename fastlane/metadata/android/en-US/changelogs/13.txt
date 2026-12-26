@@ -1,3 +1,4 @@
-A chat that was in a bubble and swiped away no longer keeps a number on its icon.
-Hold an app to read what each of its marks means. The page behind the badges lists every notification, when it came, and clears one that seems stuck.
-Numbers say what they are: how many apps the list holds, and the battery on home.
+A hollow ring takes the number's place once an app's notifications are gone and you haven't opened it. It fades over a day and has its own switch.
+A chat that was in a bubble no longer keeps a number after you swipe it away.
+Hold an app to read what its marks mean. The page behind the badges clears one that seems stuck.
+A new guide card shows the marks in four steps. The app list says how many apps it holds.
