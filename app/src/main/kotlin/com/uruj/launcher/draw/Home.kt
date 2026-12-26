@@ -201,7 +201,7 @@ class HomePainter(val pen: Pen) {
     private fun badgeWide(t: String, r: Float) = max(r * 2, pen.width(t, pen.type.face("Hanken Grotesk", 700), r * 1.45f) + r * 1.05f)
     /** A dot, or a number in a pill, that stands out from what is under it. */
     private fun badge(q: Derived, t: String, x: Float, y: Float, r: Float, edge: Int?, under: Int) {
-        val fill = if (Engine.contrast(q.accent, under) > 1.6) q.accent else if (Engine.contrast(q.second, under) > 1.6) q.second else q.ink
+        val fill = intArrayOf(q.accent, q.second, q.ink, q.bg).firstOrNull { Engine.contrast(it, under) > 2.2 } ?: Engine.textOn(under, q)
         if (t.isEmpty()) { edge?.let { pen.dot(x, y, r + 1.6f, it) }; pen.dot(x, y, r, fill); return }
         val f = r * 1.45f; val face = pen.type.face("Hanken Grotesk", 700); val w = max(r * 2, pen.width(t, face, f) + r * 1.05f); edge?.let { pen.rect(x - w / 2 - 1.6f, y - r - 1.6f, w + 3.2f, r * 2 + 3.2f, it, r + 1.6f) }; pen.rect(x - w / 2, y - r, w, r * 2, fill, r); pen.label(t, x, y - f * .6f, f, Engine.textOn(fill, q), 'm', face)
     }
