@@ -1,0 +1,8 @@
+
+com.uruj.launcher.ThirteenTest:.
+
+Time: 111.467
+
+OK (1 test)
+
+
