@@ -1,0 +1,45 @@
+--------- beginning of crash
+E/AndroidRuntime( 2341): FATAL EXCEPTION: DefaultDispatcher-worker-2
+E/AndroidRuntime( 2341): Process: com.google.android.apps.wallpaper, PID: 2341
+E/AndroidRuntime( 2341): java.util.ConcurrentModificationException
+E/AndroidRuntime( 2341): 	at java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1111)
+E/AndroidRuntime( 2341): 	at java.util.ArrayList$Itr.next(ArrayList.java:1064)
+E/AndroidRuntime( 2341): 	at com.google.android.apps.wallpaper.module.RecentWallpaperUtils$findAndFormatDefaultRecents$2.invokeSuspend(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:64)
+E/AndroidRuntime( 2341): 	at com.google.android.apps.wallpaper.module.RecentWallpaperUtils$findAndFormatDefaultRecents$2.invoke(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:13)
+E/AndroidRuntime( 2341): 	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:5)
+E/AndroidRuntime( 2341): 	at kotlinx.coroutines.BuildersKt.withContext(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:84)
+E/AndroidRuntime( 2341): 	at com.google.android.apps.wallpaper.module.DefaultGoogleWallpaperPreferences.access$initializeDefaults(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:179)
+E/AndroidRuntime( 2341): 	at com.google.android.apps.wallpaper.module.DefaultGoogleWallpaperPreferences$initializeDefaults$1.invokeSuspend(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:12)
+E/AndroidRuntime( 2341): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:8)
+E/AndroidRuntime( 2341): 	at kotlinx.coroutines.DispatchedTask.run(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:113)
+E/AndroidRuntime( 2341): 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:4)
+E/AndroidRuntime( 2341): 	at kotlinx.coroutines.scheduling.TaskImpl.run(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:3)
+E/AndroidRuntime( 2341): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(go/retraceme d6f212a037a92e27b871ef330d2431eb86fce3cd6929ce7659e77740cd8f14d3:91)
+E/AndroidRuntime( 2341): 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@13cec69, Dispatchers.IO]
+--------- beginning of system
+E/ActivityManager(  557): Unable to freeze binder for 1343: -11
+E/ActivityManager(  557): Unable to freeze binder for 2536: -11
+E/ActivityManager(  557): Unable to freeze binder for 3030: -11
+E/ActivityManager(  557): Unable to freeze binder for 3118: -11
+--------- beginning of main
+E/ActivityManager(  557): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_UNPLUGGING from system 905:com.android.systemui/u0a181 pkg com.android.systemui
+E/ActivityManager(  557): java.lang.Throwable
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15245)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:16115)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15311)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16325)
+E/ActivityManager(  557): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2840)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+E/ActivityManager(  557): 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+E/ActivityManager(  557): 	at android.os.Binder.execTransact(Binder.java:1444)
+E/ActivityManager(  557): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_PLUGGING from system 905:com.android.systemui/u0a181 pkg com.android.systemui
+E/ActivityManager(  557): java.lang.Throwable
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15245)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:16115)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15311)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16325)
+E/ActivityManager(  557): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2840)
+E/ActivityManager(  557): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+E/ActivityManager(  557): 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+E/ActivityManager(  557): 	at android.os.Binder.execTransact(Binder.java:1444)
+E/ActivityManager(  557): Unable to freeze binder for 4217: -11
