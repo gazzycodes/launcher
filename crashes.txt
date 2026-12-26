@@ -1,0 +1,54 @@
+--------- beginning of main
+E/ActivityManager(  587): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager(  587): java.lang.Throwable
+E/ActivityManager(  587): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager(  587): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  587): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  587): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  587): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  587): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  587): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  587): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  587): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  587): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  587): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  587): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  587): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  587): ANR in com.google.android.gms.persistent
+E/ActivityManager(  587): PID: 1341
+E/ActivityManager(  587): Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  587): ErrorId: 3b622ed1-f151-431f-a6da-5330e5063a57
+E/ActivityManager(  587): Frozen: false
+E/ActivityManager(  587): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  587): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  587): some avg10=4.51 avg60=2.44 avg300=0.62 total=2117887
+E/ActivityManager(  587): full avg10=0.07 avg60=0.06 avg300=0.01 total=149730
+E/ActivityManager(  587): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  587): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  587): some avg10=87.75 avg60=46.05 avg300=12.86 total=43095299
+E/ActivityManager(  587): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  587): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  587): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  587): some avg10=27.43 avg60=14.56 avg300=4.31 total=14651161
+E/ActivityManager(  587): full avg10=0.08 avg60=2.15 avg300=1.00 total=3806836
+E/ActivityManager(  587): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  587): 
+E/ActivityManager(  587): CPU usage from 6ms to 7696ms later (2026-12-26 06:19:55.405 to 2026-12-26 06:20:03.096):
+E/ActivityManager(  587):   57% 526/surfaceflinger: 2.2% user + 55% kernel / faults: 2099 minor
+E/ActivityManager(  587):   19% 587/system_server: 13% user + 5.5% kernel / faults: 10385 minor 2 major
+E/ActivityManager(  587):   18% 1329/com.google.android.apps.nexuslauncher: 3% user + 15% kernel / faults: 3970 minor 8 major
+E/ActivityManager(  587):   12% 1537/com.google.android.inputmethod.latin: 11% user + 1.1% kernel / faults: 7297 minor 17 major
+E/ActivityManager(  587):   5% 1691/com.google.android.as: 4.1% user + 0.9% kernel / faults: 6868 minor
+E/ActivityManager(  587):   4.2% 1029/com.android.systemui: 1.4% user + 2.7% kernel / faults: 1803 minor
+E/ActivityManager(  587):   3.5% 497/android.hardware.graphics.composer3-service.ranchu: 0.2% user + 3.2% kernel / faults: 2 minor
+E/ActivityManager(  587):   2.9% 1341/com.google.android.gms.persistent: 2.2% user + 0.6% kernel / faults: 1948 minor 13 major
+E/ActivityManager(  587):   2.7% 598/logcat: 0.2% user + 2.5% kernel
+E/ActivityManager(  587):   2.3% 1600/com.google.android.gms: 1.8% user + 0.5% kernel / faults: 1858 minor 23 major
+E/ActivityManager(  587): 98% TOTAL: 32% user + 64% kernel + 0.2% iowait + 1.4% irq + 0.3% softirq
+E/ActivityManager(  587): CPU usage from 79670ms to 79670ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  587): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  587): Unable to freeze binder for 2461: -11
+E/ActivityManager(  587): Unable to freeze binder for 3697: -11
+E/ActivityManager(  587): Unable to freeze binder for 3740: -11
+E/ActivityManager(  587): Unable to freeze binder for 5049: -11
