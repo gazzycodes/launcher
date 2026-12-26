@@ -62,7 +62,7 @@ import java.util.regex.Pattern
         // one comes in the moment another goes: the sum is the same, the number has to follow all the same
         sh("cmd notification post -t Shell tag words"); Thread.sleep(600); post("--ei cancel 3 --ei plain 5 --ei times 2"); says(2, "one goes while two come")
         // an app that is paused keeps nothing in the shade, and has it again afterwards
-        if (sdk >= 29) { ui { Alerts.forget(app.desk.app(key)!!.whose) }; sh("pm suspend $them"); says(0, "the app is paused", 6000); sh("pm unsuspend $them"); says(2, "and goes on", 6000) }
+        if (sdk >= 29) { ui { Alerts.forget(app.desk.app(key)!!.whose) }; says(0, "forgotten, as if it had been opened"); post("--ei plain 5 --ei times 2"); says(2, "two new ones"); sh("pm suspend $them"); says(0, "the app is paused", 6000); sh("pm unsuspend $them"); says(2, "and goes on", 6000) }
         sh("am force-stop $them"); says(RING, "the app was stopped, and what it had told is out of sight"); post("--ei plain 1"); says(1, "and posts again")
         // very many changes in a row cost little
         sh("dumpsys gfxinfo $pkg reset"); for (i in 1..25) sh("am broadcast -n $them/com.uruj.launcher.Poster --ei plain 1 --es title Song$i"); Thread.sleep(500); val n = sh("dumpsys gfxinfo $pkg").lines().first { "Total frames rendered" in it }.filter { it.isDigit() }.toInt(); check(n < 25, "25 updates of one notification drew home $n times"); says(1, "after 25 updates")
