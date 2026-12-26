@@ -1,0 +1,3 @@
+Badges now match what waits in the notification shade, whatever way an app posts. A new page shows what each number counts, and any app can be left out.
+Badges also show in search results and in the row at the foot of the app list.
+The rings around icons are gone: a small grey bar shows today's use. Each mark has its own switch.

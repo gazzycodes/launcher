@@ -6,7 +6,7 @@ Unplain is a home screen for Android. It has no internet permission, so it can't
 ## What it reads, and why
 Everything here is optional, asked for when it's needed, and stays on your phone.
 - The apps on your phone: their names and icons, to show and open them. This is what a home screen is for.
-- Usage access: when apps were opened and for how long, for screen time, "what you open around now", the moons on apps you leave alone, and app sizes. Android keeps this record. Unplain reads it and only keeps a daily note of app sizes, for 15 days.
+- Usage access: when apps were opened and for how long, for screen time, the bar under each icon, "what you open around now", the moons on apps you leave alone, and app sizes. Android keeps this record. Unplain reads it and only keeps a daily note of app sizes, for 15 days.
 - Notifications: how many wait in each app, for badges and the ring's card, and the colour of a new one, for the edge lights. What they say is read only while you use Unplain's own shade, Peek, news on large apps or words on the ring's card, is held in memory while they wait, and isn't saved, unless you switch on Rewind.
 - Rewind, off until you switch it on: it writes down which notifications came today, from whom, their words and when they went, to show home as it was at an hour you pick. That stays on this phone, outside every backup and shared setup, and yesterday's is deleted when a new day starts. Codes for signing in, and anything an app marks as secret, are never written down. You can leave out apps and erase it at any time, and switching it off erases it.
 - The phone's motion sensor: only if you let the pieces of home lie loose, only while home is on screen, and never saved.

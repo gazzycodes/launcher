@@ -44,7 +44,8 @@ The same look is always the same code (`core/`), checked against the mockup's ve
 - Widgets from other apps on their own page or at the top or bottom of home, fitted on four columns and resized by dragging. Our own widgets are drawn in the look. Built-in readings for battery, next event, steps, screen time and storage.
 - Home, all apps and widgets are one surface: a page follows the finger, settles by speed, and is pushed back the same way. Each swipe can do something else instead, and buttons do the same as swipes.
 - The list of all apps has one layout per home layout. Search sits at the thumb, with the best answer right above it.
-- Badges: numbers, dots or off. An app left alone for two weeks gets a small moon, never a grey icon.
+- Badges: numbers, dots or off. They are the only coloured mark on an icon, and they show on home, in folders and in every list. The number is how many of an app's notifications wait in the shade: also silent ones, ones that can't be swiped away, and a group of which only the heading was sent. What only says that something runs (a service, a download, a player, a route) doesn't count, nor what Android itself hides. A page says for each app what counts and what doesn't, and any app can be left out. Android tells a home screen nothing about unread messages whose notification is gone.
+- Facts about an app itself are grey: a bar under the icon for how much it was used today next to the one used most, a small moon for an app left alone for two weeks, and, only if switched on, an arrow for one that grew by more than 50 MB in the last days. Each has its own switch.
 - An icon with no clean symbol shows its real picture in the look's two colours.
 - Gestures, backup and restore, simple home after repeated stops.
 
@@ -167,5 +168,6 @@ Android only lets same-key apps talk like this when all of them are signed with 
 - `core`: rules and share codes, on every build.
 - Emulator run (`.github/workflows/emulator.yml`): the app is used like a person would, with a picture of every screen, then the real build is stopped on purpose, hammered with random taps and measured while idle.
 - An ordinary day, on Android 9, 12, 14, 15 and 16: leaving home and coming back in every usual way, while typing, in full screen, on its side, in a split screen, after a call, a lock or a restart. Home has to be clean each time: no keyboard, no page, card or panel left over.
+- Badges are checked with real notifications of every kind against what Android itself holds: in every look and list, while apps are paused or stopped, the screen is off, and after Android let go of the connection.
 - Updates are tried from older builds that were set up and used. Nothing may be lost.
 - Only a real phone can show: battery over a day, how the brand's own gesture bar behaves, real icon packs, and feel.

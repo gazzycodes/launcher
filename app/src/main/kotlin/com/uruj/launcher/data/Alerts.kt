@@ -15,7 +15,9 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import com.uruj.launcher.core.Posted
 import com.uruj.launcher.core.Waits
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 /** One notification as the launcher's own shade shows it. It lives in memory only, for as long as Android shows it. */
 class Note(val key: String, val pkg: String, val title: String, val text: String, val at: Long, val stays: Boolean, val open: PendingIntent?, val acts: List<Act>, val progress: Float?, val user: android.os.UserHandle = android.os.Process.myUserHandle(), /** What a player shows about itself. */ val media: Boolean = false, /** A conversation: its newest words are at the end. */ val talk: Boolean = false) {
@@ -31,7 +33,7 @@ class Note(val key: String, val pkg: String, val title: String, val text: String
  * ring's card when that is asked for, and is never kept.
  */
 class Alerts : NotificationListenerService() {
-    private val here = LinkedHashMap<String, Posted>(); private val hand = Handler(Looper.getMainLooper()); private val tell = Runnable { publish() }
+    private val here = LinkedHashMap<String, Posted>(); private val hand = Handler(Looper.getMainLooper()); private val tell = Runnable { due = false; publish() }
     override fun onListenerConnected() { me = this; on.value = true; read(); catchUp() }
     /** After a pause, or when Rewind is switched on: what waits now is written down, and what went meanwhile is closed. */
     private fun catchUp() { if (!Diary.on) return; val all = active() ?: return; Diary.sync(this, all.map { it.key }.toSet()); all.forEach { keep(it) } }
@@ -39,12 +41,12 @@ class Alerts : NotificationListenerService() {
         // the heading of a group often comes a moment before what belongs under it. One that is still alone is the notification itself
         hand.postDelayed({ here[s.key]?.let { if (Waits.why(it, here.values.toList()) != Waits.Why.HEADING) Diary.came(this, note(s), Diary.secret(s.notification)) } }, 1500) }
     /** Android lets go of this now and then and takes it back a moment later. Only when it stays away, or someone took the access away, do the numbers go. */
-    override fun onListenerDisconnected() { if (me === this) me = null; on.value = false; hand.removeCallbacks(tell); hand.postDelayed({ if (me == null) { rows.value = emptyList(); live.value = emptyMap(); notes.value = emptyList() } }, if (allowed(this)) 12_000 else 200) }
+    override fun onListenerDisconnected() { if (me === this) me = null; on.value = false; hand.removeCallbacks(tell); due = false; hand.removeCallbacks(sure); for (ms in listOf(200L, 1500L, 4000L, 12_000L)) hand.postDelayed({ if (me == null && (ms == 12_000L || !allowed(this))) { rows.value = emptyList(); live.value = emptyMap(); notes.value = emptyList() } }, ms) }
     /** Something new that Android itself would sound or show: not a quiet one, not an update that asked not to alert again, and nothing Do not disturb holds back. */
-    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { turns++; if (n == null) return read(); val now = post(n, r); val was = here.put(n.key, now); if (was != now || words) soon(); keep(n); if (!rings || !n.isClearable || now.runs || now.heading || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
+    override fun onNotificationPosted(n: StatusBarNotification?, r: RankingMap?) { turns++; if (n == null) return read(); val now = post(n, r); val was = here.put(n.key, now); if (was != now || words) soon(); if (was == null) check(); keep(n); if (!rings || !n.isClearable || now.runs || now.heading || n.packageName == packageName) return; val before = seen.put(n.key, n.postTime); if (before != null && (n.notification.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0 || n.postTime - before < 8000)) return; if (seen.size > 200) seen.clear()
         val loud = runCatching { val x = Ranking(); (r ?: currentRanking).getRanking(n.key, x) && x.matchesInterruptionFilter() && x.importance >= android.app.NotificationManager.IMPORTANCE_DEFAULT && !(Build.VERSION.SDK_INT >= 28 && x.isSuspended) }.getOrDefault(true); if (loud) arrived.tryEmit(n.notification.color and 0xffffff) }
     private val seen = HashMap<String, Long>()
-    override fun onNotificationRemoved(n: StatusBarNotification?) { turns++; if (n == null) return read(); seen.remove(n.key); Diary.went(this, n.key); if (here.remove(n.key) != null || words) soon() }
+    override fun onNotificationRemoved(n: StatusBarNotification?) { turns++; if (n == null) return read(); seen.remove(n.key); Diary.went(this, n.key); check(); if (here.remove(n.key) != null || words) soon() }
     /** Android moved something: an app was paused, a channel made quiet, Do not disturb began. */
     override fun onNotificationRankingUpdate(r: RankingMap?) { var new = false; for ((k, p) in here) { val n = rank(p, k, r); if (n != p) { here[k] = n; new = true } }; if (new || words) soon() }
     private fun active(): List<StatusBarNotification>? = runCatching { activeNotifications?.filterNotNull() }.getOrNull()
@@ -54,7 +56,12 @@ class Alerts : NotificationListenerService() {
     private suspend fun again() { repeat(3) { val n = turns; val all = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { active() } ?: return; if (me !== this) return; if (n == turns) { here.clear(); for (s in all) here[s.key] = post(s, null); return publish(all) } } }
     private var turns = 0
     /** Apps often change several at once, and some every second. They are told together. */
-    private fun soon() { hand.removeCallbacks(tell); hand.postDelayed(tell, 70) }
+    private fun soon() { if (!due) { due = true; hand.postDelayed(tell, 70) } }
+    private var due = false
+    /** When very much happens at once, Android can lose a word of it. So once it is calm again after something came or went, everything is looked at once more. */
+    private val sure: Runnable = Runnable { scope.launch { again() } }; private val scope = kotlinx.coroutines.MainScope()
+    private fun check() { hand.removeCallbacks(sure); hand.postDelayed(sure, 1500) }
+    override fun onDestroy() { scope.cancel(); super.onDestroy() }
     private fun publish(all: List<StatusBarNotification>? = null) { val now = here.values.filter { it.pkg != packageName }; val r = Waits.rows(now); rows.value = r; live.value = r.filter { it.n > 0 }.associate { Waits.key(it.pkg, it.user) to it.n }
         notes.value = if (!words) emptyList() else (all ?: active())?.let { l -> runCatching { l.filter { s -> s.packageName != packageName && (here[s.key] ?: post(s, null)).let { p -> Waits.why(p, now) !in HIDDEN } }.map { note(it) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() }.sortedWith(compareBy({ it.stays }, { -it.at })) }.getOrNull() } ?: notes.value }
     /** The short record of one notification. */

@@ -52,7 +52,7 @@ object Widgets {
             }
             b.type == "weather" -> { // the big tile
                 val cr = min(w * .13f, h * .15f); val f = q.pair(); val dp = pen.display(q); val e = pen.type.edges(value, f.name, f.weight); val z = (q.textSize / plain).toFloat().coerceIn(.5f, 1.6f); val fs = min(h * .42f * z / e.up, (w - 2 * p - (if (w > h * 1.15f) 2 * cr + 12 else 0f)) / e.advance * min(z, 1f))
-                if (r.share != null && !r.missing) { pen.ring(w - p - cr, p + cr, cr - 3, ink(q, .16), 5f); pen.arc(w - p - cr, p + cr, cr - 3, share, q.accent, 5f, rd) } else pen.dot(w - p - cr, p + cr, cr, q.accent)
+                if (r.share != null && !r.missing) { pen.ring(w - p - cr, p + cr, cr - 3, ink(q, .16), 5f); pen.arc(w - p - cr, p + cr, cr - 3, share, q.accent, 5f, rd) } else pen.dot(w - p - cr, p + cr, cr, ink(q, .14)) // an ornament. In the accent colour it would look like something that waits
                 pen.text(value, p - e.l * fs * .5f, h * .5f + e.up * fs * .45f, fs, if (r.missing) q.accent else q.ink, 's', dp); pen.text(listOf(r.label, r.sub).filter { it.isNotEmpty() }.joinToString(", "), p, h - p + 2, 13 * ts, mu, 's', tx, w - 2 * p)
             }
             else -> { // two lines beside a mark, for an event
