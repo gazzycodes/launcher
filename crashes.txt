@@ -1,0 +1,20 @@
+--------- beginning of crash
+E/AndroidRuntime( 6629): FATAL EXCEPTION: main
+E/AndroidRuntime( 6629): Process: com.google.android.apps.maps, PID: 6629
+E/AndroidRuntime( 6629): java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+E/AndroidRuntime( 6629): 	at hx.az(PG:1)
+E/AndroidRuntime( 6629): 	at hx.aD(PG:6)
+E/AndroidRuntime( 6629): 	at hx.au(PG:1)
+E/AndroidRuntime( 6629): 	at hx.an(PG:1)
+E/AndroidRuntime( 6629): 	at hx.as(PG:1)
+E/AndroidRuntime( 6629): 	at fwn.g(PG:1)
+E/AndroidRuntime( 6629): 	at fwx.D(PG:1)
+E/AndroidRuntime( 6629): 	at bxtr.run(PG:1)
+E/AndroidRuntime( 6629): 	at android.os.Handler.handleCallback(Handler.java:938)
+E/AndroidRuntime( 6629): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/AndroidRuntime( 6629): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/AndroidRuntime( 6629): 	at android.os.Looper.loop(Looper.java:288)
+E/AndroidRuntime( 6629): 	at android.app.ActivityThread.main(ActivityThread.java:7839)
+E/AndroidRuntime( 6629): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime( 6629): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/AndroidRuntime( 6629): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
