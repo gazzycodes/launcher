@@ -1,0 +1,21 @@
+
+com.uruj.launcher.ThirteenTest:
+Error in b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest):
+java.lang.AssertionError: 
+forgetting it
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+..
+
+Time: 187.428
+There was 1 failure:
+1) b_clearsWhatIsStuck(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: 
+forgetting it
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
