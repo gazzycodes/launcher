@@ -1,0 +1,54 @@
+--------- beginning of main
+E/ActivityManager(  575): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager(  575): java.lang.Throwable
+E/ActivityManager(  575): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager(  575): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  575): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  575): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  575): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  575): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  575): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  575): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  575): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  575): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  575): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  575): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  575): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  575): Unable to freeze binder for 2512: -11
+E/ActivityManager(  575): ANR in com.google.android.gms.persistent
+E/ActivityManager(  575): PID: 1331
+E/ActivityManager(  575): Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  575): ErrorId: 6f1f9dd2-3f1c-4c6d-960f-3d65ac112af7
+E/ActivityManager(  575): Frozen: false
+E/ActivityManager(  575): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  575): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  575): some avg10=2.55 avg60=1.91 avg300=0.54 total=1981653
+E/ActivityManager(  575): full avg10=0.28 avg60=0.07 avg300=0.01 total=240984
+E/ActivityManager(  575): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  575): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  575): some avg10=89.69 avg60=48.16 avg300=13.30 total=43669186
+E/ActivityManager(  575): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  575): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  575): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  575): some avg10=23.23 avg60=13.80 avg300=3.96 total=13978494
+E/ActivityManager(  575): full avg10=0.07 avg60=1.14 avg300=0.49 total=2001715
+E/ActivityManager(  575): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  575): 
+E/ActivityManager(  575): CPU usage from 38261ms to -1ms ago (2026-12-26 06:11:39.045 to 2026-12-26 06:12:17.307):
+E/ActivityManager(  575):   36% 517/surfaceflinger: 2% user + 33% kernel / faults: 2607 minor
+E/ActivityManager(  575):   24% 575/system_server: 19% user + 5.7% kernel / faults: 102424 minor 543 major
+E/ActivityManager(  575):   9.1% 489/android.hardware.graphics.composer3-service.ranchu: 0.5% user + 8.5% kernel / faults: 23 minor
+E/ActivityManager(  575):   4.1% 587/logcat: 0.1% user + 3.9% kernel / faults: 7 minor
+E/ActivityManager(  575):   1% 471/android.hardware.graphics.allocator-service.ranchu: 0% user + 1% kernel
+E/ActivityManager(  575):   1.1% 200/logd: 0.3% user + 0.7% kernel / faults: 1980 minor
+E/ActivityManager(  575):   0.9% 204/servicemanager: 0% user + 0.9% kernel / faults: 14 minor
+E/ActivityManager(  575):   0.9% 43/kswapd0: 0% user + 0.9% kernel
+E/ActivityManager(  575):   0.8% 1/init: 0% user + 0.7% kernel / faults: 850 minor
+E/ActivityManager(  575):   0.8% 197/kworker/1:2-events_power_efficient: 0% user + 0.8% kernel
+E/ActivityManager(  575): 99% TOTAL: 36% user + 60% kernel + 0.3% iowait + 1.3% irq + 0.6% softirq
+E/ActivityManager(  575): CPU usage from 69044ms to 69044ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  575): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  575): Unable to freeze binder for 3370: -11
+E/ActivityManager(  575): Unable to freeze binder for 3592: -11
+E/ActivityManager(  575): Unable to freeze binder for 5178: -11
