@@ -1,5 +1,5 @@
 # Uses the launcher like a person would, on Android emulators. Started by pushing to the branch "emulator" or by hand.
-# Pictures of every screen go to the branches review-api<N>-<part>, to look over without downloading anything.
+# Pictures of every screen go to the branches probe117-api<N>-<part>, to look over without downloading anything.
 name: Emulator tests
 
 on:
@@ -7,7 +7,7 @@ on:
     inputs:
       apis: { description: "Android versions", default: "[28, 31, 34, 35]" }
   push:
-    branches: [emulator]
+    branches: [probe117]
 
 permissions:
   contents: write
@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [walk0, walk1, walk2, walk3, walk4, tidy0, tidy1, tidy2, nine0, nine1, ten0, ten1, eleven0, eleven1, eleven2, eleven3, twelve0, twelve1, twelve2, thirteen0, thirteen1, open0, day0, day1, day2, edge0, edge1, edge2, rush0, rush1, rush2, update, release] }
+      matrix: { api: "${{ fromJSON(needs.build.outputs.apis) }}", part: [thirteen0, thirteen1, twelve2, walk0, walk1, walk2, walk3, walk4, tidy0, tidy1, tidy2, nine0, nine1, ten0, ten1, eleven0, eleven1, eleven2, eleven3, twelve0, twelve1, open0, day0, day1, day2, edge0, edge1, edge2, rush0, rush1, rush2, update, release] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -62,4 +62,4 @@ jobs:
         run: |
           mkdir -p e2e-out && cd e2e-out && git init -q -b review && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Android API ${{ matrix.api }}, ${{ matrix.part }}, ${{ github.sha }}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:review-api${{ matrix.api }}-${{ matrix.part }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:probe117-api${{ matrix.api }}-${{ matrix.part }}
