@@ -1,0 +1,10 @@
+--------- beginning of main
+12-26 05:01:48.481 I/TestRunner( 6237): run started: 2 tests
+12-26 05:01:48.482 I/TestRunner( 6237): started: f_widgetsLeaveRoom(com.uruj.launcher.ElevenTest)
+12-26 05:04:59.009 I/Tour    ( 6237): good after the widgets
+12-26 05:04:59.032 I/TestRunner( 6237): finished: f_widgetsLeaveRoom(com.uruj.launcher.ElevenTest)
+12-26 05:04:59.587 I/TestRunner( 6237): started: a_secondsStay(com.uruj.launcher.ElevenTest)
+12-26 05:05:46.478 I/Tour    ( 6237): battery saver true: 6 pictures in 6 s
+12-26 05:06:18.569 I/Tour    ( 6237): good after the seconds
+12-26 05:06:18.602 I/TestRunner( 6237): finished: a_secondsStay(com.uruj.launcher.ElevenTest)
+12-26 05:06:18.979 I/TestRunner( 6237): run finished: 2 tests, 0 failed, 0 ignored
