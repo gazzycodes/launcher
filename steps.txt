@@ -1,0 +1,5 @@
+--------- beginning of main
+12-26 06:09:23.555 I/TestRunner( 4984): run started: 1 tests
+12-26 06:09:23.559 I/TestRunner( 4984): started: a_fuse(com.uruj.launcher.TenTest)
+12-26 06:10:21.500 I/TestRunner( 4984): finished: a_fuse(com.uruj.launcher.TenTest)
+12-26 06:10:22.668 I/TestRunner( 4984): run finished: 1 tests, 0 failed, 0 ignored
