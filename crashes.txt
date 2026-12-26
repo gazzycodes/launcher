@@ -1,0 +1,60 @@
+E/ActivityManager(  611): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  611): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  611): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  611): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  611): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  611): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  611): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  611): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  611): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  611): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  611): ANR in com.google.android.gms.persistent
+E/ActivityManager(  611): PID: 1350
+E/ActivityManager(  611): Reason: Broadcast of Intent { act=android.safetycenter.action.REFRESH_SAFETY_SOURCES flg=0x10000010 xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  611): ErrorId: 9286ded4-6cd1-4947-b93e-f78f6f3d7e2c
+E/ActivityManager(  611): Frozen: false
+E/ActivityManager(  611): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  611): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  611): some avg10=1.55 avg60=2.07 avg300=0.61 total=2185740
+E/ActivityManager(  611): full avg10=0.01 avg60=0.05 avg300=0.01 total=208287
+E/ActivityManager(  611): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  611): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  611): some avg10=90.46 avg60=51.57 avg300=14.70 total=47914757
+E/ActivityManager(  611): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  611): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  611): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  611): some avg10=23.14 avg60=15.06 avg300=4.54 total=15280224
+E/ActivityManager(  611): full avg10=0.04 avg60=1.48 avg300=0.71 total=2795342
+E/ActivityManager(  611): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  611): 
+E/ActivityManager(  611): CPU usage from 74ms to 5759ms later (2026-12-26 06:01:56.553 to 2026-12-26 06:02:02.238):
+E/ActivityManager(  611):   50% 517/surfaceflinger: 1.2% user + 49% kernel / faults: 18 minor
+E/ActivityManager(  611):   23% 1288/com.google.android.apps.nexuslauncher: 2% user + 21% kernel / faults: 2462 minor
+E/ActivityManager(  611):   19% 611/system_server: 15% user + 4.1% kernel / faults: 8166 minor 7 major
+E/ActivityManager(  611):   10% 1350/com.google.android.gms.persistent: 8.4% user + 2.5% kernel / faults: 9912 minor 36 major
+E/ActivityManager(  611):   7.3% 2374/com.google.android.tts: 5.8% user + 1.4% kernel / faults: 3927 minor 2 major
+E/ActivityManager(  611):   6% 1743/com.google.android.googlequicksearchbox:search: 4.5% user + 1.4% kernel / faults: 5620 minor 51 major
+E/ActivityManager(  611):   5.6% 1023/com.android.systemui: 3.4% user + 2.1% kernel / faults: 4207 minor 1 major
+E/ActivityManager(  611):   3.2% 1488/com.google.android.inputmethod.latin: 2.3% user + 0.9% kernel / faults: 2246 minor
+E/ActivityManager(  611):   2.6% 583/logcat: 0% user + 2.6% kernel
+E/ActivityManager(  611):   2.3% 483/android.hardware.graphics.composer3-service.ranchu: 0.1% user + 2.1% kernel / faults: 3 minor
+E/ActivityManager(  611): 100% TOTAL: 33% user + 63% kernel + 1.6% irq + 0.6% softirq
+E/ActivityManager(  611): CPU usage from 77158ms to 77158ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  611): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  611): Already have existing proc ProcessRecord{4df3fb6 0:com.google.android.gms.persistent/u0a146} when adding ProcessRecord{d60d571 0:com.google.android.gms.persistent/u0a146}
+E/ActivityManager(  611): Removing process that hasn't been killed: ProcessRecord{4df3fb6 0:com.google.android.gms.persistent/u0a146}
+E/ActivityManager(  611): android.util.Log$TerribleFailure: Removing process that hasn't been killed: ProcessRecord{4df3fb6 0:com.google.android.gms.persistent/u0a146}
+E/ActivityManager(  611): 	at android.util.Log.wtf(Log.java:338)
+E/ActivityManager(  611): 	at android.util.Slog.wtfStack(Slog.java:246)
+E/ActivityManager(  611): 	at com.android.server.am.ProcessList.removeLruProcessLocked(ProcessList.java:2943)
+E/ActivityManager(  611): 	at com.android.server.am.ProcessList.handleDyingAppDeathLocked(ProcessList.java:5522)
+E/ActivityManager(  611): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3421)
+E/ActivityManager(  611): 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1526)
+E/ActivityManager(  611): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:340)
+E/ActivityManager(  611): 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:780)
+E/ActivityManager(  611): Unable to freeze binder for 2455: -11
+E/ActivityManager(  611): Unable to freeze binder for 3511: -11
+E/ActivityManager(  611): Unable to freeze binder for 3578: -11
+E/ActivityManager(  611): Unable to freeze binder for 3644: -11
+E/ActivityManager(  611): Unable to freeze binder for 5032: -11
