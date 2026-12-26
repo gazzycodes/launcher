@@ -1,0 +1,25 @@
+
+com.uruj.launcher.ThirteenTest:
+Error in e_ring(com.uruj.launcher.ThirteenTest):
+java.lang.AssertionError: 
+one swiped away, two are left: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+holding it doesn't say 2 notifications wait\. 3 came since you last opened it, the newest today, .*: [3 came since you last opened it, the newest today, 10:07 AM, Why?]
+no button that clears everything
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 179.474
+There was 1 failure:
+1) e_ring(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: 
+one swiped away, two are left: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+holding it doesn't say 2 notifications wait\. 3 came since you last opened it, the newest today, .*: [3 came since you last opened it, the newest today, 10:07 AM, Why?]
+no button that clears everything
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
