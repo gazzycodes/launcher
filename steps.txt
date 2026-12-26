@@ -1,0 +1,9 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+12-26 09:28:10.760 I/TestRunner( 5027): run started: 1 tests
+12-26 09:28:10.762 I/TestRunner( 5027): started: b_after(com.uruj.launcher.RestartTest)
+12-26 09:28:19.048 I/Tour    ( 5027): good Some tunes, missed notifications
+12-26 09:28:28.364 I/Tour    ( 5027): good Some tunes
+12-26 09:28:28.986 I/TestRunner( 5027): finished: b_after(com.uruj.launcher.RestartTest)
+12-26 09:28:29.848 I/TestRunner( 5027): run finished: 1 tests, 0 failed, 0 ignored

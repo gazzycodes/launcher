@@ -1,0 +1,8 @@
+
+com.uruj.launcher.RestartTest:.
+
+Time: 19.087
+
+OK (1 test)
+
+
