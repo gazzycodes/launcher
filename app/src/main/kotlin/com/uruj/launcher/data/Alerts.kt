@@ -87,7 +87,7 @@ class Alerts : NotificationListenerService() {
     private fun kind(s: StatusBarNotification, p: Posted): List<String> { val n = s.notification; val x = Ranking(); val has = runCatching { currentRanking.getRanking(s.key, x) }.getOrDefault(false); val f = n.flags; val out = ArrayList<String>()
         // the name of the kind, as the app wrote it for Android's settings. A single chat has one named after the person: then it stays unsaid
         val ch = if (has) x.channel else null; val chat = Build.VERSION.SDK_INT >= 30 && has && x.isConversation
-        if (chat) out += "A chat" else ch?.name?.toString()?.trim()?.takeIf { it.isNotEmpty() && ch.id != android.app.NotificationChannel.DEFAULT_CHANNEL_ID && (Build.VERSION.SDK_INT < 30 || ch.conversationId == null) }?.let { out += "\"${it.take(40)}\"" }
+        if (p.user != 0L) out += "in a second profile"; if (chat) out += "A chat" else ch?.name?.toString()?.trim()?.takeIf { it.isNotEmpty() && ch.id != android.app.NotificationChannel.DEFAULT_CHANNEL_ID && (Build.VERSION.SDK_INT < 30 || ch.conversationId == null) }?.let { out += "\"${it.take(40)}\"" }
         if (Build.VERSION.SDK_INT >= 29 && f and Notification.FLAG_BUBBLE != 0) out += "in a bubble"; if (f and 0x10000 != 0) out += "kept since you answered it"; if (p.heading) out += "the heading of a group"; if (has && x.importance < android.app.NotificationManager.IMPORTANCE_DEFAULT) out += "silent"; if (!s.isClearable) out += "can't be swiped away"; if (p.number > 1) out += "says it stands for ${p.number}"
         return out }
     private val serials = HashMap<android.os.UserHandle, Long>()
