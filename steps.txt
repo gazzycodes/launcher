@@ -1,0 +1,8 @@
+--------- beginning of main
+12-26 10:32:20.892 I/TestRunner( 5084): run started: 2 tests
+12-26 10:32:20.893 I/TestRunner( 5084): started: d_familiar(com.uruj.launcher.NineTest)
+12-26 10:33:55.212 I/TestRunner( 5084): finished: d_familiar(com.uruj.launcher.NineTest)
+12-26 10:33:56.213 I/TestRunner( 5084): started: a_sizing(com.uruj.launcher.NineTest)
+12-26 10:34:34.060 I/Tour    ( 5084): good after sizing
+12-26 10:34:40.699 I/TestRunner( 5084): finished: a_sizing(com.uruj.launcher.NineTest)
+12-26 10:34:41.989 I/TestRunner( 5084): run finished: 2 tests, 0 failed, 0 ignored
