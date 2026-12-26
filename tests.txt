@@ -1,0 +1,36 @@
+
+com.uruj.launcher.ThirteenTest:
+Error in e_ring(com.uruj.launcher.ThirteenTest):
+java.lang.AssertionError: 
+one swiped away, two are left: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+holding it doesn't say 2 notifications wait\. 3 came since you last opened it, the newest today, .*: [3 came since you last opened it, the newest today, 8:40 AM, Why?]
+no button that clears everything
+the ring doesn't lead to the guide
+back doesn't lead to the menu
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+
+Time: 215.566
+There were 2 failures:
+1) e_ring(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: "Let it know what you open" isn't on screen
+	at com.uruj.launcher.Walk.tag(Walk.kt:25)
+	at com.uruj.launcher.Walk.tag$default(Walk.kt:25)
+	at com.uruj.launcher.Tidy.reach(TidyTest.kt:30)
+	at com.uruj.launcher.Tidy.reach$default(TidyTest.kt:29)
+	at com.uruj.launcher.ThirteenTest.e_ring(ThirteenTest.kt:100)
+2) e_ring(com.uruj.launcher.ThirteenTest)
+java.lang.AssertionError: 
+one swiped away, two are left: it should say Some tunes, 2 notifications and says Some tunes, missed notifications
+holding it doesn't say 2 notifications wait\. 3 came since you last opened it, the newest today, .*: [3 came since you last opened it, the newest today, 8:40 AM, Why?]
+no button that clears everything
+the ring doesn't lead to the guide
+back doesn't lead to the menu
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.uruj.launcher.Walk.all(Walk.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 2
+
+
