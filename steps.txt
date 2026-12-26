@@ -1,0 +1,21 @@
+--------- beginning of main
+12-26 09:29:50.450 I/TestRunner( 6218): run started: 1 tests
+12-26 09:29:50.451 I/TestRunner( 6218): started: a_bubbles(com.uruj.launcher.ThirteenTest)
+12-26 09:29:50.694 I/Tour    ( 6218): bubbles: 
+12-26 09:30:05.829 I/Tour    ( 6218): posted: Asha flags 0x1000 bubble true can true hidden false clearable true
+12-26 09:30:06.363 I/Tour    ( 6218): good a chat in a bubble, still in the shade: Some tunes, 1 notification
+12-26 09:30:06.396 I/Tour    ( 6218): a bubble: Asha from com.uruj.launcher.debug.test and 1 more Rect(0, 378 - 150, 536)
+12-26 09:30:13.759 I/Tour    ( 6218): good it is still in the shade
+12-26 09:30:14.757 I/Tour    ( 6218): swiped away while the bubble stays: Asha flags 0x1008 bubble true can true hidden true clearable true
+12-26 09:30:15.570 I/Tour    ( 6218): good swiped away while the bubble stays: Some tunes, missed notifications
+12-26 09:30:17.001 I/Tour    ( 6218): a new message: Asha flags 0x1000 bubble true can true hidden false clearable true
+12-26 09:30:18.646 I/Tour    ( 6218): in the shade: true
+12-26 09:30:20.171 I/Tour    ( 6218): good a new message: Some tunes, 1 notification
+12-26 09:30:29.059 I/Tour    ( 6218): the bubble was thrown away: Asha flags 0x0 bubble false can true hidden false clearable true
+12-26 09:30:29.066 I/Tour    ( 6218): good the bubble is gone, the notification isn't: Some tunes, 1 notification
+12-26 09:30:35.493 I/Tour    ( 6218): good it is still in the shade, too
+12-26 09:30:36.404 I/Tour    ( 6218): and swiped away: Asha flags 0x8 bubble false can true hidden true clearable true
+12-26 09:30:37.240 I/Tour    ( 6218): good neither a bubble nor in the shade: Some tunes, missed notifications
+12-26 09:30:40.158 I/Tour    ( 6218): good after the bubbles
+12-26 09:30:42.150 I/TestRunner( 6218): finished: a_bubbles(com.uruj.launcher.ThirteenTest)
+12-26 09:30:42.943 I/TestRunner( 6218): run finished: 1 tests, 0 failed, 0 ignored
