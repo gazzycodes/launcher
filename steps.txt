@@ -1,0 +1,38 @@
+--------- beginning of main
+--------- beginning of system
+12-26 09:29:52.746 I/TestRunner( 5546): run started: 4 tests
+12-26 09:29:52.748 I/TestRunner( 5546): started: a_typingInAnotherApp(com.uruj.launcher.DayTest)
+12-26 09:30:05.357 I/Tour    ( 5546): good typing in a chat, home button
+12-26 09:30:08.126 I/Tour    ( 5546): good typing in a chat, home button again
+12-26 09:30:13.934 I/Tour    ( 5546): good typing in a chat, back
+12-26 09:30:20.395 I/Tour    ( 5546): good typing in a chat, recent apps and then home
+12-26 09:30:20.573 I/TestRunner( 5546): finished: a_typingInAnotherApp(com.uruj.launcher.DayTest)
+12-26 09:30:21.410 I/TestRunner( 5546): started: d_filmSideSplit(com.uruj.launcher.DayTest)
+12-26 09:30:34.015 I/Tour    ( 5546): good a film in full screen, home button
+12-26 09:30:36.777 I/Tour    ( 5546): good a film in full screen, home button again
+12-26 09:30:41.334 I/Tour    ( 5546): good a film in full screen, back
+12-26 09:30:47.230 I/Tour    ( 5546): good a film in full screen, recent apps and then home
+12-26 09:30:53.560 I/Tour    ( 5546): good a game on its side, home button
+12-26 09:31:06.763 I/Tour    ( 5546): good typing on the side, home button
+12-26 09:31:06.772 I/TestRunner( 5546): finished: d_filmSideSplit(com.uruj.launcher.DayTest)
+12-26 09:31:07.667 I/TestRunner( 5546): started: e_lock(com.uruj.launcher.DayTest)
+12-26 09:31:20.436 I/Tour    ( 5546): good locked while on home
+12-26 09:31:28.727 I/Tour    ( 5546): good locked while typing in the list
+12-26 09:31:35.189 I/Tour    ( 5546): good locked while the list is open
+12-26 09:31:43.564 I/Tour    ( 5546): good home after unlocking into the chat
+12-26 09:31:49.513 I/Tour    ( 5546): good locked with half a swipe up
+12-26 09:31:55.662 I/Tour    ( 5546): good locked with half a swipe left
+12-26 09:32:03.137 I/Tour    ( 5546): good locked while pushing the list away
+12-26 09:32:09.559 I/Tour    ( 5546): good locked while an app is held
+12-26 09:32:16.245 I/Tour    ( 5546): good home from a settings page
+12-26 09:32:24.279 I/Tour    ( 5546): good after a call on the lock screen
+12-26 09:32:27.787 I/Tour    ( 5546): good home during a call
+12-26 09:32:27.994 I/TestRunner( 5546): finished: e_lock(com.uruj.launcher.DayTest)
+12-26 09:32:28.679 I/TestRunner( 5546): started: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-26 09:32:41.875 I/Tour    ( 5546): good home from search, time 1
+12-26 09:32:48.296 I/Tour    ( 5546): good home from search, time 2
+12-26 09:32:54.171 I/Tour    ( 5546): good home from search, time 3
+12-26 09:32:58.910 I/Tour    ( 5546): good from a chat
+12-26 09:33:06.184 I/Tour    ( 5546): good home at the end
+12-26 09:33:13.206 I/TestRunner( 5546): finished: j_searchStillTypes(com.uruj.launcher.DayTest)
+12-26 09:33:13.900 I/TestRunner( 5546): run finished: 4 tests, 0 failed, 0 ignored
