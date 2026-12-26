@@ -1,0 +1,55 @@
+--------- beginning of main
+12-26 06:34:05.329 I/TestRunner( 4306): run started: 2 tests
+12-26 06:34:05.331 I/TestRunner( 4306): started: c_whatAndroidDoes(com.uruj.launcher.TwelveTest)
+12-26 06:34:26.153 I/Tour    ( 4306): good two: Some tunes, 2 notifications
+12-26 06:34:28.203 I/Tour    ( 4306): good the access was taken away: Some tunes
+12-26 06:34:29.051 I/Tour    ( 4306): good taken up again: Some tunes, 3 notifications
+12-26 06:34:30.968 I/Tour    ( 4306): good right after Android let go: Some tunes, 3 notifications
+12-26 06:34:30.968 I/Tour    ( 4306): connected after it was let go: false
+12-26 06:34:36.713 I/Tour    ( 4306): good home asks for the connection again: Some tunes, 2 notifications
+12-26 06:34:36.713 I/Tour    ( 4306): good still not connected
+12-26 06:34:42.346 I/Tour    ( 4306): good posted while away: Some tunes, 3 notifications
+12-26 06:34:48.000 I/Tour    ( 4306): good changed while the screen was off: Some tunes, 1 notification
+12-26 06:34:50.657 I/Tour    ( 4306): good one goes while two come: Some tunes, 2 notifications
+12-26 06:34:51.597 I/Tour    ( 4306): good the app is paused: Some tunes
+12-26 06:34:52.439 I/Tour    ( 4306): good and goes on: Some tunes, 2 notifications
+12-26 06:34:53.258 I/Tour    ( 4306): good the app was stopped: Some tunes
+12-26 06:34:54.508 I/Tour    ( 4306): good and posts again: Some tunes, 1 notification
+12-26 06:34:55.633 I/Tour    ( 4306): good 25 updates of one notification drew home 0 times
+12-26 06:34:55.729 I/Tour    ( 4306): good after 25 updates: Some tunes, 1 notification
+12-26 06:34:57.757 I/Tour    ( 4306): good access was taken away: Some tunes
+12-26 06:35:01.731 I/Tour    ( 4306): good settings still say that numbers show
+12-26 06:35:02.513 I/Tour    ( 4306): good the page doesn't ask for access
+12-26 06:35:05.863 I/Tour    ( 4306): good after the access went
+12-26 06:35:06.964 I/TestRunner( 4306): finished: c_whatAndroidDoes(com.uruj.launcher.TwelveTest)
+12-26 06:35:08.067 I/TestRunner( 4306): started: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 06:35:20.541 I/Tour    ( 4306): good one: Some tunes, 1 notification
+12-26 06:35:21.267 I/Tour    ( 4306): good the same one again: Some tunes, 1 notification
+12-26 06:35:23.206 I/Tour    ( 4306): good a second: Some tunes, 2 notifications
+12-26 06:35:24.387 I/Tour    ( 4306): good all cleared: Some tunes
+12-26 06:35:25.612 I/Tour    ( 4306): good only the heading of a group: Some tunes, 1 notification
+12-26 06:35:27.161 I/Tour    ( 4306): good then what belongs under it: Some tunes, 3 notifications
+12-26 06:35:28.258 I/Tour    ( 4306): good one of those goes: Some tunes, 2 notifications
+12-26 06:35:29.463 I/Tour    ( 4306): good all cleared again: Some tunes
+12-26 06:35:30.541 I/Tour    ( 4306): good a silent one: Some tunes, 1 notification
+12-26 06:35:31.887 I/Tour    ( 4306): good a silent group: Some tunes, 3 notifications
+12-26 06:35:33.236 I/Tour    ( 4306): good cleared: Some tunes
+12-26 06:35:34.351 I/Tour    ( 4306): good one that stands for six: Some tunes, 6 notifications
+12-26 06:35:35.643 I/Tour    ( 4306): good and now for two: Some tunes, 2 notifications
+12-26 06:35:36.795 I/Tour    ( 4306): good cleared, too: Some tunes
+12-26 06:35:37.890 I/Tour    ( 4306): good one that can't be swiped away: Some tunes, 1 notification
+12-26 06:35:39.601 I/Tour    ( 4306): good one that says something runs: Some tunes, 1 notification
+12-26 06:35:40.328 I/Tour    ( 4306): good a service: Some tunes, 1 notification
+12-26 06:35:41.144 I/Tour    ( 4306): good a missed call: Some tunes, 2 notifications
+12-26 06:35:42.228 I/Tour    ( 4306): good it is gone: Some tunes, 1 notification
+12-26 06:35:42.950 I/Tour    ( 4306): good a download at 40 percent: Some tunes, 1 notification
+12-26 06:35:43.758 I/Tour    ( 4306): good the download is done: Some tunes, 2 notifications
+12-26 06:35:44.976 I/Tour    ( 4306): good all of that cleared: Some tunes
+12-26 06:35:47.069 I/Tour    ( 4306): good six loose ones, which Android puts under a heading of its own: Some tunes, 6 notifications
+12-26 06:35:48.157 I/Tour    ( 4306): good one of the six goes: Some tunes, 5 notifications
+12-26 06:35:49.353 I/Tour    ( 4306): good cleared once more: Some tunes
+12-26 06:35:50.987 I/Tour    ( 4306): good very many: Some tunes, 99+ notifications
+12-26 06:35:52.977 I/Tour    ( 4306): good and none: Some tunes
+12-26 06:35:54.446 I/Tour    ( 4306): good after everything was posted
+12-26 06:35:55.558 I/TestRunner( 4306): finished: a_everyWayToPost(com.uruj.launcher.TwelveTest)
+12-26 06:35:56.522 I/TestRunner( 4306): run finished: 2 tests, 0 failed, 0 ignored
