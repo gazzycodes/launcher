@@ -1,0 +1,62 @@
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 2005): PID: 2907
+E/ActivityManager( 2005): Reason: Broadcast of Intent { act=com.google.android.systemui.smartspace.EXPIRE_EVENT flg=0x10000010 pkg=com.google.android.googlequicksearchbox cmp=com.google.android.googlequicksearchbox/com.google.android.apps.gsa.broadcastreceiver.external.PixelLauncherBroadcastReceiver }
+E/ActivityManager( 2005): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager( 2005): CPU usage from 13789ms to -1ms ago (2026-12-26 04:56:17.710 to 2026-12-26 04:56:31.500):
+E/ActivityManager( 2005):   74% 1956/surfaceflinger: 5% user + 69% kernel / faults: 121 minor
+E/ActivityManager( 2005):   24% 2005/system_server: 15% user + 9.1% kernel / faults: 21454 minor 8 major
+E/ActivityManager( 2005):   9.1% 2197/com.android.systemui: 3.3% user + 5.7% kernel / faults: 11312 minor 2 major
+E/ActivityManager( 2005):   5.4% 2160/com.google.android.gms.persistent: 4% user + 1.4% kernel / faults: 8189 minor
+E/ActivityManager( 2005):   4.5% 2495/com.google.android.gms: 3.5% user + 0.9% kernel / faults: 5896 minor 15 major
+E/ActivityManager( 2005):   1.8% 1789/android.hardware.graphics.composer@2.1-service: 0.2% user + 1.6% kernel / faults: 29 minor
+E/ActivityManager( 2005):   1.8% 2423/com.android.settings: 0.2% user + 1.5% kernel / faults: 162 minor
+E/ActivityManager( 2005):   1.5% 2300/com.android.phone: 1.3% user + 0.2% kernel / faults: 1745 minor 2 major
+E/ActivityManager( 2005):   1.4% 1600/android.hardware.sensors@1.0-service: 0.2% user + 1.1% kernel
+E/ActivityManager( 2005):   1.2% 1724/kworker/u5:2: 0% user + 1.2% kernel
+E/ActivityManager( 2005):   1.2% 2384/com.google.android.setupwizard: 0.7% user + 0.4% kernel / faults: 870 minor
+E/ActivityManager( 2005):   1.1% 1723/kworker/u5:1: 0% user + 1.1% kernel
+E/ActivityManager( 2005):   0.7% 1716/dmcrypt_write: 0% user + 0.7% kernel
+E/ActivityManager( 2005):   0.2% 1866/dhcpclient: 0% user + 0.2% kernel
+E/ActivityManager( 2005):   0.6% 929/kworker/u4:3: 0% user + 0.6% kernel
+E/ActivityManager( 2005):   0.6% 1596/android.hardware.graphics.allocator@2.0-service: 0% user + 0.6% kernel / faults: 33 minor
+E/ActivityManager( 2005):   0.6% 1621/adbd: 0% user + 0.6% kernel / faults: 7359 minor
+E/ActivityManager( 2005):   0.6% 1729/jbd2/dm-1-8: 0% user + 0.6% kernel
+E/ActivityManager( 2005):   0.5% 1957/zygote64: 0% user + 0.5% kernel / faults: 2585 minor
+E/ActivityManager( 2005):   0.5% 6/kworker/u4:0: 0% user + 0.5% kernel
+E/ActivityManager( 2005):   0.5% 1526/kworker/0:1H: 0% user + 0.5% kernel
+E/ActivityManager( 2005):   0.5% 1532/logd: 0.5% user + 0% kernel / faults: 95 minor
+E/ActivityManager( 2005):   0.5% 1614/logcat: 0.1% user + 0.3% kernel / faults: 5 minor
+E/ActivityManager( 2005):   0.1% 1965/netd: 0% user + 0% kernel / faults: 357 minor
+E/ActivityManager( 2005):   0.1% 3/ksoftirqd/0: 0% user + 0.1% kernel
+E/ActivityManager( 2005):   0.3% 1746/installd: 0% user + 0.2% kernel / faults: 116 minor
+E/ActivityManager( 2005):   0.2% 16/kworker/u4:1: 0% user + 0.2% kernel
+E/ActivityManager( 2005):   0.2% 1533/servicemanager: 0% user + 0.2% kernel
+E/ActivityManager( 2005):   0.2% 1645/kworker/1:2: 0% user + 0.2% kernel
+E/ActivityManager( 2005):   0.1% 2365/wpa_supplicant: 0% user + 0.1% kernel / faults: 6 minor 1 major
+E/ActivityManager( 2005):   0.1% 2645/com.android.carrierconfig: 0.1% user + 0% kernel / faults: 321 minor
+E/ActivityManager( 2005):   0% 7/rcu_preempt: 0% user + 0% kernel
+E/ActivityManager( 2005):   0% 12/ksoftirqd/1: 0% user + 0% kernel
+E/ActivityManager( 2005):   0% 1534/hwservicemanager: 0% user + 0% kernel / faults: 28 minor
+E/ActivityManager( 2005):   0% 1595/android.hardware.gnss@1.0-service: 0% user + 0% kernel / faults: 50 minor
+E/ActivityManager( 2005):   0% 1609/lmkd: 0% user + 0% kernel
+E/ActivityManager( 2005):   0% 1754/statsd: 0% user + 0% kernel / faults: 11 minor
+E/ActivityManager( 2005):   0% 1757/kworker/0:2: 0% user + 0% kernel
+E/ActivityManager( 2005):   0% 1882/hostapd_nohidl: 0% user + 0% kernel / faults: 14 minor
+E/ActivityManager( 2005):   0% 1933/audioserver: 0% user + 0% kernel / faults: 4 minor
+E/ActivityManager( 2005):   0% 1958/zygote: 0% user + 0% kernel / faults: 381 minor
+E/ActivityManager( 2005):   0% 1971/iptables-restore: 0% user + 0% kernel / faults: 38 minor
+E/ActivityManager( 2005):   0% 1975/wificond: 0% user + 0% kernel / faults: 25 minor
+E/ActivityManager( 2005):   0% 2328/com.android.settings:CryptKeeper: 0% user + 0% kernel / faults: 87 minor
+E/ActivityManager( 2005):   0% 2562/com.google.android.deskclock: 0% user + 0% kernel / faults: 137 minor
+E/ActivityManager( 2005):   0% 2601/com.android.cellbroadcastreceiver: 0% user + 0% kernel / faults: 133 minor
+E/ActivityManager( 2005):   0% 2630/com.google.android.ext.services: 0% user + 0% kernel / faults: 290 minor
+E/ActivityManager( 2005):  +0% 2669/com.google.process.gservices: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2674/com.google.android.googlequicksearchbox:interactor: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2715/com.android.se: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2732/android.process.media: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2775/com.google.android.apps.restore: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2803/com.google.process.gapps: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2837/com.google.android.dialer: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2862/com.google.android.apps.nexuslauncher: 0% user + 0% kernel
+E/ActivityManager( 2005):  +0% 2883/com.google.android.inputmethod.latin: 0% user + 0% kernel
