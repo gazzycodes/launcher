@@ -1,0 +1,34 @@
+--------- beginning of main
+12-26 09:50:08.661 I/TestRunner( 4264): run started: 1 tests
+12-26 09:50:08.662 I/TestRunner( 4264): started: g_ringEverywhere(com.uruj.launcher.ThirteenTest)
+12-26 09:50:08.920 I/Tour    ( 4264): bubbles: 
+12-26 09:50:30.013 I/Tour    ( 4264): good missed: Some tunes, missed notifications
+12-26 09:50:31.221 I/Tour    ( 4264): good layout 0: Some tunes, missed notifications
+12-26 09:50:37.126 I/Tour    ( 4264): good the list of layout 0 says Some tunes, missed notifications
+12-26 09:50:40.038 I/Tour    ( 4264): good layout 1: Some tunes, missed notifications
+12-26 09:50:42.845 I/Tour    ( 4264): good the list of layout 1 says Some tunes, missed notifications
+12-26 09:50:45.745 I/Tour    ( 4264): good layout 2: Some tunes, missed notifications
+12-26 09:50:50.706 I/Tour    ( 4264): good the list of layout 2 says Some tunes, missed notifications
+12-26 09:50:54.037 I/Tour    ( 4264): good layout 3: Some tunes, missed notifications
+12-26 09:50:59.083 I/Tour    ( 4264): good the list of layout 3 says Some tunes, missed notifications
+12-26 09:51:01.970 I/Tour    ( 4264): good layout 4: Some tunes, missed notifications
+12-26 09:51:07.073 I/Tour    ( 4264): good the list of layout 4 says Some tunes, missed notifications
+12-26 09:51:10.063 I/Tour    ( 4264): good layout 5: Some tunes, missed notifications
+12-26 09:51:12.837 I/Tour    ( 4264): good the list of layout 5 says Some tunes, missed notifications
+12-26 09:51:15.885 I/Tour    ( 4264): good layout 6: Some tunes, missed notifications
+12-26 09:51:18.577 I/Tour    ( 4264): good the list of layout 6 says Some tunes, missed notifications
+12-26 09:51:21.541 I/Tour    ( 4264): good layout 7: Some tunes, missed notifications
+12-26 09:51:24.303 I/Tour    ( 4264): good the list of layout 7 says Some tunes, missed notifications
+12-26 09:51:27.655 I/Tour    ( 4264): good layout 8: Some tunes, missed notifications
+12-26 09:51:30.525 I/Tour    ( 4264): good the list of layout 8 says Some tunes, missed notifications
+12-26 09:51:33.405 I/Tour    ( 4264): good layout 9: Some tunes, missed notifications
+12-26 09:51:36.384 I/Tour    ( 4264): good the list of layout 9 says Some tunes, missed notifications
+12-26 09:51:39.263 I/Tour    ( 4264): good layout 10: Some tunes, missed notifications
+12-26 09:51:42.109 I/Tour    ( 4264): good the list of layout 10 says Some tunes, missed notifications
+12-26 09:51:44.908 I/Tour    ( 4264): good layout 11: Some tunes, missed notifications
+12-26 09:51:47.593 I/Tour    ( 4264): good the list of layout 11 says Some tunes, missed notifications
+12-26 09:51:50.860 I/Tour    ( 4264): good a folder has no ring
+12-26 09:51:52.439 I/Tour    ( 4264): good in the open folder
+12-26 09:51:56.596 I/Tour    ( 4264): good after every place
+12-26 09:51:58.644 I/TestRunner( 4264): finished: g_ringEverywhere(com.uruj.launcher.ThirteenTest)
+12-26 09:52:00.308 I/TestRunner( 4264): run finished: 1 tests, 0 failed, 0 ignored
