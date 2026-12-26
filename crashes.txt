@@ -1,0 +1,62 @@
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 2011): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager( 2011): CPU usage from 16320ms to 0ms ago (2026-12-26 08:37:42.848 to 2026-12-26 08:37:59.162):
+E/ActivityManager( 2011):   67% 1958/surfaceflinger: 4.6% user + 63% kernel / faults: 184 minor
+E/ActivityManager( 2011):   31% 2011/system_server: 20% user + 10% kernel / faults: 24379 minor 13 major
+E/ActivityManager( 2011):   9.5% 2233/com.android.systemui: 4% user + 5.4% kernel / faults: 10144 minor 4 major
+E/ActivityManager( 2011):   8% 2448/com.android.settings: 1.2% user + 6.7% kernel / faults: 368 minor
+E/ActivityManager( 2011):   6.6% 2539/com.google.android.gms: 4.5% user + 2% kernel / faults: 4755 minor 14 major
+E/ActivityManager( 2011):   4.7% 2331/com.android.phone: 2.7% user + 1.9% kernel / faults: 4389 minor 10 major
+E/ActivityManager( 2011):   4.3% 2196/com.google.android.gms.persistent: 3.3% user + 1% kernel / faults: 6261 minor
+E/ActivityManager( 2011):   1.9% 1864/android.hardware.graphics.composer@2.1-service: 0.1% user + 1.8% kernel / faults: 46 minor
+E/ActivityManager( 2011):   1.3% 1895/audioserver: 0.8% user + 0.5% kernel / faults: 121 minor
+E/ActivityManager( 2011):   1.2% 1601/android.hardware.sensors@1.0-service: 0.1% user + 1.1% kernel
+E/ActivityManager( 2011):   1.1% 1532/logd: 0% user + 1.1% kernel / faults: 115 minor
+E/ActivityManager( 2011):   1.1% 1959/zygote64: 0.3% user + 0.8% kernel / faults: 3347 minor
+E/ActivityManager( 2011):   0.2% 1896/android.hardware.audio@2.0-service: 0% user + 0.1% kernel / faults: 22 minor
+E/ActivityManager( 2011):   0.9% 1//init: 0.2% user + 0.6% kernel / faults: 151 minor
+E/ActivityManager( 2011):   0.8% 1767/jbd2/dm-1-8: 0% user + 0.8% kernel
+E/ActivityManager( 2011):   0.8% 2382/com.google.android.setupwizard: 0.6% user + 0.2% kernel / faults: 804 minor
+E/ActivityManager( 2011):   0.8% 1597/android.hardware.graphics.allocator@2.0-service: 0% user + 0.8% kernel / faults: 35 minor
+E/ActivityManager( 2011):   0.7% 1761/kworker/u5:1: 0% user + 0.7% kernel
+E/ActivityManager( 2011):   0.2% 1784/installd: 0% user + 0.1% kernel / faults: 252 minor
+E/ActivityManager( 2011):   0.6% 1533/servicemanager: 0% user + 0.6% kernel
+E/ActivityManager( 2011):   0.6% 928/kworker/u4:3: 0% user + 0.6% kernel
+E/ActivityManager( 2011):   0.6% 1754/dmcrypt_write: 0% user + 0.6% kernel
+E/ActivityManager( 2011):   0.5% 1762/kworker/u5:2: 0% user + 0.5% kernel
+E/ActivityManager( 2011):   0.4% 1619/adbd: 0% user + 0.4% kernel / faults: 8312 minor
+E/ActivityManager( 2011):   0% 1795/rild: 0% user + 0% kernel / faults: 14 minor 3 major
+E/ActivityManager( 2011):   0.3% 16/kworker/u4:1: 0% user + 0.3% kernel
+E/ActivityManager( 2011):   0.3% 1609/logcat: 0% user + 0.3% kernel / faults: 6 minor
+E/ActivityManager( 2011):   0% 1758/kworker/1:2: 0% user + 0% kernel
+E/ActivityManager( 2011):   0.2% 1970/netd: 0% user + 0.1% kernel / faults: 231 minor
+E/ActivityManager( 2011):   0.1% 7/rcu_preempt: 0.1% user + 0% kernel
+E/ActivityManager( 2011):   0.1% 1523/kworker/0:1H: 0% user + 0.1% kernel
+E/ActivityManager( 2011):   0.1% 798/kworker/0:1: 0% user + 0.1% kernel
+E/ActivityManager( 2011):   0.1% 952/kworker/u4:4: 0% user + 0.1% kernel
+E/ActivityManager( 2011):   0.1% 2293/wpa_supplicant: 0% user + 0.1% kernel / faults: 8 minor 1 major
+E/ActivityManager( 2011):   0% 12/ksoftirqd/1: 0% user + 0% kernel
+E/ActivityManager( 2011):   0% 1526/kworker/1:1H: 0% user + 0% kernel
+E/ActivityManager( 2011):   0% 1596/android.hardware.gnss@1.0-service: 0% user + 0% kernel / faults: 51 minor
+E/ActivityManager( 2011):   0% 1599/android.hardware.health@2.0-service.goldfish: 0% user + 0% kernel
+E/ActivityManager( 2011):   0% 1602/android.hardware.wifi@1.0-service: 0% user + 0% kernel / faults: 13 minor
+E/ActivityManager( 2011):   0% 1604/qemu-props: 0% user + 0% kernel
+E/ActivityManager( 2011):   0% 1606/lmkd: 0% user + 0% kernel
+E/ActivityManager( 2011):   0% 1791/statsd: 0% user + 0% kernel / faults: 10 minor
+E/ActivityManager( 2011):   0% 1947/hostapd_nohidl: 0% user + 0% kernel / faults: 5 minor
+E/ActivityManager( 2011):   0% 1984/iptables-restore: 0% user + 0% kernel / faults: 37 minor
+E/ActivityManager( 2011):  +0% 2613/com.google.android.deskclock: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2637/com.google.android.ext.services: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2672/com.android.cellbroadcastreceiver: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2710/com.google.android.googlequicksearchbox:interactor: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2740/com.android.se: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2759/android.process.media: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2779/com.google.process.gservices: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2804/com.google.android.googlequicksearchbox:search: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2820/com.google.android.apps.nexuslauncher: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2870/com.google.android.apps.restore: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2889/com.google.android.inputmethod.latin: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 2897/com.google.process.gapps: 0% user + 0% kernel
+E/ActivityManager( 2011):  +0% 294
+E/ActivityManager( 2011): applyOptionsLocked: Unknown animationType=0
