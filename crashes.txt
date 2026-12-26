@@ -1,0 +1,71 @@
+--------- beginning of crash
+E/AndroidRuntime( 5606): FATAL EXCEPTION: [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] idle
+E/AndroidRuntime( 5606): Process: com.google.android.gms, PID: 5606
+E/AndroidRuntime( 5606): java.lang.IllegalStateException: SharedPreferences in credential encrypted storage are not available until after user (id 10) is unlocked
+E/AndroidRuntime( 5606): 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:631)
+E/AndroidRuntime( 5606): 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:609)
+E/AndroidRuntime( 5606): 	at atyp.e(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+E/AndroidRuntime( 5606): 	at aubg.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):221)
+E/AndroidRuntime( 5606): 	at atzw.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2425)
+E/AndroidRuntime( 5606): 	at com.google.android.gms.checkin.CheckinIntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):30)
+E/AndroidRuntime( 5606): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+E/AndroidRuntime( 5606): 	at aumo.onHandleIntent(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+E/AndroidRuntime( 5606): 	at vzd.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):64)
+E/AndroidRuntime( 5606): 	at vzc.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):132)
+E/AndroidRuntime( 5606): 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+E/AndroidRuntime( 5606): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+E/AndroidRuntime( 5606): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+E/AndroidRuntime( 5606): 	at java.lang.Thread.run(Thread.java:1119)
+--------- beginning of main
+E/ActivityManager(  626): Sending non-protected broadcast android.intent.action.UPDATE_CT_LOGS from system uid 1000 pkg android
+E/ActivityManager(  626): java.lang.Throwable
+E/ActivityManager(  626): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2145)
+E/ActivityManager(  626): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1646)
+E/ActivityManager(  626): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:807)
+E/ActivityManager(  626): 	at com.android.server.am.BroadcastController.broadcastIntentInPackage(BroadcastController.java:774)
+E/ActivityManager(  626): 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17221)
+E/ActivityManager(  626): 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:674)
+E/ActivityManager(  626): 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:380)
+E/ActivityManager(  626): 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5618)
+E/ActivityManager(  626): 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1116)
+E/ActivityManager(  626): 	at android.app.PendingIntent.send(PendingIntent.java:1082)
+E/ActivityManager(  626): 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5358)
+E/ActivityManager(  626): 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4322)
+E/ActivityManager(  626): 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4598)
+--------- beginning of system
+E/ActivityManager(  626): ANR in com.google.android.gms.persistent
+E/ActivityManager(  626): PID: 1364
+E/ActivityManager(  626): Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  626): ErrorId: 37feb3ce-54ae-433c-92ce-8765dac86ad4
+E/ActivityManager(  626): Frozen: false
+E/ActivityManager(  626): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  626): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  626): some avg10=1.52 avg60=1.27 avg300=0.35 total=1230575
+E/ActivityManager(  626): full avg10=0.01 avg60=0.03 avg300=0.00 total=168227
+E/ActivityManager(  626): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  626): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  626): some avg10=88.96 avg60=45.43 avg300=12.34 total=39440003
+E/ActivityManager(  626): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  626): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  626): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  626): some avg10=28.34 avg60=15.23 avg300=4.28 total=14055938
+E/ActivityManager(  626): full avg10=0.10 avg60=1.57 avg300=0.67 total=2554113
+E/ActivityManager(  626): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  626): 
+E/ActivityManager(  626): CPU usage from 3ms to 5242ms later (2026-12-26 10:33:35.497 to 2026-12-26 10:33:40.737):
+E/ActivityManager(  626):   65% 520/surfaceflinger: 2.7% user + 62% kernel / faults: 7 minor
+E/ActivityManager(  626):   22% 1274/com.google.android.apps.nexuslauncher: 1.6% user + 20% kernel / faults: 3497 minor 9 major
+E/ActivityManager(  626):   18% 626/system_server: 14% user + 3.9% kernel / faults: 8603 minor 4 major
+E/ActivityManager(  626):   5.5% 1663/com.google.android.googlequicksearchbox:search: 4.5% user + 1% kernel / faults: 5744 minor 38 major
+E/ActivityManager(  626):   5% 1364/com.google.android.gms.persistent: 3.9% user + 1% kernel / faults: 3478 minor 19 major
+E/ActivityManager(  626):   4.5% 492/android.hardware.graphics.composer3-service.ranchu: 0% user + 4.5% kernel
+E/ActivityManager(  626):   3.9% 1021/com.android.systemui: 1.6% user + 2.3% kernel / faults: 2753 minor
+E/ActivityManager(  626):   3.9% 1526/com.google.android.gms: 3% user + 0.9% kernel / faults: 2915 minor 3 major
+E/ActivityManager(  626):   3.6% 1529/com.google.android.inputmethod.latin: 3% user + 0.5% kernel / faults: 2528 minor
+E/ActivityManager(  626):   2.8% 1630/com.google.android.as: 2.1% user + 0.7% kernel / faults: 2953 minor 7 major
+E/ActivityManager(  626): 100% TOTAL: 26% user + 71% kernel + 1.1% irq + 0.3% softirq
+E/ActivityManager(  626): CPU usage from 68064ms to 68064ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  626): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  626): Unable to freeze binder for 3643: -11
+E/ActivityManager(  626): Unable to freeze binder for 3710: -11
+E/ActivityManager(  626): Unable to freeze binder for 5146: -11
