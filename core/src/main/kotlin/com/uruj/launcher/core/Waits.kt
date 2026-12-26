@@ -12,7 +12,7 @@ data class Posted(
     /** Android keeps it folded away at the very end of the shade. */ val least: Boolean = false,
     /** Android hides it: its app is paused, or Do not disturb keeps it out of sight. */ val held: Boolean = false,
     /** It belongs to a chat bubble and was swiped away. Android keeps it for the bubble, and doesn't show it in the shade any more. */ val tucked: Boolean = false,
-    /** Someone cleared it here, and Android kept it all the same. */ val passed: Boolean = false,
+    /** Someone cleared it here, and Android kept it all the same. */ val passed: Boolean = false, /** Someone answered it, so nothing about it can have been missed. */ val answered: Boolean = false,
     /** Its app was opened after it came. */ val known: Boolean = false,
     /** When it came last, when its app wrote it, and whether that was only a change nobody has to be told of. Not for what runs: that changes all the time. */ val at: Long = 0, val wrote: Long = 0, val quiet: Boolean = false,
 )

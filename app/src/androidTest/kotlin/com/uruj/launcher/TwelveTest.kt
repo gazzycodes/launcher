@@ -22,7 +22,7 @@ import java.util.regex.Pattern
     /** What Android itself holds for that app, straight from the system. */
     private fun inShade() = sh("dumpsys notification --noredact").lines().filter { "NotificationRecord(" in it && them in it }.map { it.trim().substringAfter("NotificationRecord(").take(150) }.distinct().joinToString(" | ")
     @Before fun begin() { /* a message that slides over the top would cover what is to be tapped */ sh("settings put global heads_up_notifications_enabled 0"); if (sdk >= 33) sh("pm grant $them android.permission.POST_NOTIFICATIONS"); sh("cmd notification allow_listener $listener"); post("--ez front true"); post("--ez clear true"); fresh(ReadyLooks.ALL[6].pin("layout", Grid.LAYOUT).pin("labels", 1), 6); val end = System.currentTimeMillis() + 12000; while (app.desk.apps.all.value!!.none { it.name == "Some tunes" } && System.currentTimeMillis() < end) Thread.sleep(300)
-        key = app.desk.apps.all.value!!.first { it.name == "Some tunes" }.key; ui { store.update { it.copy(home = listOf(it.home[0], key) + it.home.drop(1).filter { k -> k != key }) } }; Thread.sleep(900); remember() }
+        key = app.desk.apps.all.value!!.first { it.name == "Some tunes" }.key; ui { store.update { it.copy(home = listOf(it.home[0], key) + it.home.drop(1).filter { k -> k != key }) } }; ui { Alerts.forget(app.desk.app(key)!!.whose) }; Thread.sleep(900); remember() }
     @After fun end() { sh("settings put global heads_up_notifications_enabled 1"); post("--ez clear true"); post("--ez front false"); sh("am force-stop $them"); sh("cmd notification disallow_listener $listener") }
 
     private val ways = listOf("one" to "--ei plain 1", "the same one again" to "--ei plain 1", "a second" to "--ei plain 2", "all cleared" to "--ez clear true",
@@ -62,7 +62,7 @@ import java.util.regex.Pattern
         // one comes in the moment another goes: the sum is the same, the number has to follow all the same
         sh("cmd notification post -t Shell tag words"); Thread.sleep(600); post("--ei cancel 3 --ei plain 5 --ei times 2"); says(2, "one goes while two come")
         // an app that is paused keeps nothing in the shade, and has it again afterwards
-        if (sdk >= 29) { sh("pm suspend $them"); says(0, "the app is paused", 6000); sh("pm unsuspend $them"); says(2, "and goes on", 6000) }
+        if (sdk >= 29) { ui { Alerts.forget(app.desk.app(key)!!.whose) }; sh("pm suspend $them"); says(0, "the app is paused", 6000); sh("pm unsuspend $them"); says(2, "and goes on", 6000) }
         sh("am force-stop $them"); says(RING, "the app was stopped, and what it had told is out of sight"); post("--ei plain 1"); says(1, "and posts again")
         // very many changes in a row cost little
         sh("dumpsys gfxinfo $pkg reset"); for (i in 1..25) sh("am broadcast -n $them/com.uruj.launcher.Poster --ei plain 1 --es title Song$i"); Thread.sleep(500); val n = sh("dumpsys gfxinfo $pkg").lines().first { "Total frames rendered" in it }.filter { it.isDigit() }.toInt(); check(n < 25, "25 updates of one notification drew home $n times"); says(1, "after 25 updates")

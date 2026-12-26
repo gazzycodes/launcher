@@ -52,7 +52,7 @@ class Alerts : NotificationListenerService() {
     /** The headings that went a moment ago, and why: what was under them goes for the same reason. */
     private val heads = HashMap<String, Pair<Int, Long>>()
     private fun went(n: StatusBarNotification, p: Posted?, reason: Int) { val k = Since.sign(n.key); val now = android.os.SystemClock.elapsedRealtime(); val g = n.groupKey ?: n.key; if (n.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) { heads.values.removeAll { now - it.second > 5000 }; heads[g] = reason to now }
-        val why = if (n.key == taken) Since.Went.TAPPED else Since.went(reason, heads[g]?.takeIf { now - it.second < 5000 }?.first); val who = Waits.key(n.packageName, p?.user ?: serial(n.user))
+        val why = if (n.key == taken) Since.Went.TAPPED else if (n.notification.flags and ANSWERED != 0) Since.Went.SETTLED else Since.went(reason, heads[g]?.takeIf { now - it.second < 5000 }?.first); val who = Waits.key(n.packageName, p?.user ?: serial(n.user))
         // one that went before it was told is told first, or it would be forgotten
         if (p != null && k !in past.came && Waits.why(p, here.values.toList() + p) == Waits.Why.COUNTS) past = past.here(k, who, p.at, p.wrote, p.quiet)
         when (why) { Since.Went.MISSED -> past = past.missed(k, System.currentTimeMillis()); Since.Went.SETTLED -> past = past.settled(k); Since.Went.TAPPED -> open(n.packageName, n.user) } }
@@ -62,7 +62,7 @@ class Alerts : NotificationListenerService() {
     private fun open(pkg: String, user: android.os.UserHandle, at: Long = System.currentTimeMillis()) { val u = serial(user); val all = if (pkg == dialer()) Waits.CALLING + pkg else setOf(pkg); val was = past; for (p in all) { val w = Waits.key(p, u); past = past.opened(w, maxOf(at, past.came.values.filter { it.who == w && it.at - at in 1..CLOCK }.maxOfOrNull { it.at } ?: 0)) }; if (past !== was) soon() }
     private fun dialer() = runCatching { getSystemService(android.telecom.TelecomManager::class.java)?.defaultDialerPackage }.getOrNull()
     /** Writes down what came, by what the shade holds now. */
-    private fun account(all: List<Posted>) { val now = System.currentTimeMillis(); for (p in all) { val k = Since.sign(p.key); when (Waits.why(p, all)) { Waits.Why.COUNTS, Waits.Why.KNOWN -> past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet); Waits.Why.TUCKED, Waits.Why.PASSED -> { if (past.came[k]?.gone.let { it == null || it == 0L }) past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet).missed(k, now) }; Waits.Why.HELD -> {}; else -> past = past.settled(k) } }
+    private fun account(all: List<Posted>) { val now = System.currentTimeMillis(); for (p in all) { val k = Since.sign(p.key); when (Waits.why(p, all)) { Waits.Why.COUNTS, Waits.Why.KNOWN -> past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet); Waits.Why.TUCKED, Waits.Why.PASSED -> { if (p.answered) past = past.settled(k) else if (past.came[k]?.gone.let { it == null || it == 0L }) past = past.here(k, Waits.key(p.pkg, p.user), p.at, p.wrote, p.quiet).missed(k, now) }; Waits.Why.HELD -> {}; else -> past = past.settled(k) } }
         past = past.trim(now); for (p in all) { val known = past.known(Since.sign(p.key)); if (known != p.known) here[p.key] = p.copy(known = known) }; if (past != written) { written = past; book.edit().putString("since", past.text()).apply() }; left.value = past.left() }
     /** Android moved something: an app was paused, a channel made quiet, Do not disturb began. */
     override fun onNotificationRankingUpdate(r: RankingMap?) { var new = false; for ((k, p) in here) { val n = rank(p, k, r); if (n != p) { here[k] = n; new = true } }; if (new || words) soon() }
@@ -85,7 +85,7 @@ class Alerts : NotificationListenerService() {
     /** The short record of one notification. */
     private fun post(s: StatusBarNotification, r: RankingMap?): Posted { val n = s.notification; val e = n.extras; val top = e?.getInt(Notification.EXTRA_PROGRESS_MAX, 0) ?: 0
         val busy = e != null && (e.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false) || (top > 0 && e.getInt(Notification.EXTRA_PROGRESS, 0) < top))
-        return rank(Posted(s.key, s.packageName, serial(s.user), s.groupKey ?: s.key, n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.flags and MADE != 0, n.number, n.flags and RUNNING != 0 || busy || n.category in RUNS, s.plays, passed = mark(s) in passed).let { if (it.runs || it.plays) it else it.copy(at = s.postTime, wrote = n.`when`.coerceAtLeast(0), quiet = n.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0, known = here[s.key]?.known == true) }, s.key, r, n, s.isClearable) }
+        return rank(Posted(s.key, s.packageName, serial(s.user), s.groupKey ?: s.key, n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.flags and MADE != 0, n.number, n.flags and RUNNING != 0 || busy || n.category in RUNS, s.plays, passed = mark(s) in passed, answered = n.flags and ANSWERED != 0).let { if (it.runs || it.plays) it else it.copy(at = s.postTime, wrote = n.`when`.coerceAtLeast(0), quiet = n.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0, known = here[s.key]?.known == true) }, s.key, r, n, s.isClearable) }
     private fun rank(p: Posted, key: String, r: RankingMap?, n: Notification? = null, goes: Boolean = false): Posted = runCatching { val x = Ranking(); if (!(r ?: currentRanking).getRanking(key, x)) p else p.copy(least = x.importance <= android.app.NotificationManager.IMPORTANCE_MIN, held = (Build.VERSION.SDK_INT >= 28 && (x.isSuspended || x.suppressedVisualEffects and UNSEEN != 0)), tucked = if (n == null) p.tucked else goes && tucked(n, x)) }.getOrDefault(p)
     /**
      * A chat that is in a bubble, or was: swiping its notification away takes it out of the shade, but Android keeps it for as long as it remembers the bubble, and
@@ -110,7 +110,7 @@ class Alerts : NotificationListenerService() {
         // the name of the kind, as the app wrote it for Android's settings. A single chat has one named after the person: then it stays unsaid
         val ch = if (has) x.channel else null; val chat = Build.VERSION.SDK_INT >= 30 && has && x.isConversation
         if (p.user != 0L) out += "in a second profile"; if (chat) out += "A chat" else ch?.name?.toString()?.trim()?.takeIf { it.isNotEmpty() && ch.id != android.app.NotificationChannel.DEFAULT_CHANNEL_ID && (Build.VERSION.SDK_INT < 30 || ch.conversationId == null) }?.let { out += "\"${it.take(40)}\"" }
-        if (Build.VERSION.SDK_INT >= 29 && f and Notification.FLAG_BUBBLE != 0) out += "in a bubble"; if (f and 0x10000 != 0) out += "kept since you answered it"; if (p.heading) out += "the heading of a group"; if (has && x.importance < android.app.NotificationManager.IMPORTANCE_DEFAULT) out += "silent"; if (!s.isClearable) out += "can't be swiped away"; if (p.number > 1) out += "says it stands for ${p.number}"
+        if (Build.VERSION.SDK_INT >= 29 && f and Notification.FLAG_BUBBLE != 0) out += "in a bubble"; if (f and ANSWERED != 0) out += "kept since you answered it"; if (p.heading) out += "the heading of a group"; if (has && x.importance < android.app.NotificationManager.IMPORTANCE_DEFAULT) out += "silent"; if (!s.isClearable) out += "can't be swiped away"; if (p.number > 1) out += "says it stands for ${p.number}"
         return out }
     private val serials = HashMap<android.os.UserHandle, Long>()
     private fun serial(u: android.os.UserHandle) = if (u == android.os.Process.myUserHandle()) 0L else serials.getOrPut(u) { runCatching { getSystemService(android.os.UserManager::class.java)!!.getSerialNumberForUser(u) }.getOrDefault(0L).coerceAtLeast(0L) }
@@ -138,6 +138,8 @@ class Alerts : NotificationListenerService() {
         private val HIDDEN = setOf(Waits.Why.HEADING, Waits.Why.HELD, Waits.Why.LEAST, Waits.Why.TUCKED)
         /** A heading that Android put over notifications of an app that didn't group them itself. */
         private const val MADE = 0x400
+        /** Since Android 15 one that was answered stays for a while although its app took it away. */
+        private const val ANSWERED = 0x10000
         /** How far a clock may be off without anything being taken for new. */
         private const val CLOCK = 5000L
         /** Ongoing, a service in the foreground, or a transfer someone started. Since Android 13 those can be swiped away, but they still only say that something runs. */
