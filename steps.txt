@@ -1,0 +1,16 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:21:40.546 I/TestRunner( 5541): run started: 6 tests
+01-01 17:21:40.549 I/TestRunner( 5541): started: a_firstRun(com.urujlabs.unplain.TourTest)
+01-01 17:22:06.615 I/TestRunner( 5541): finished: a_firstRun(com.urujlabs.unplain.TourTest)
+01-01 17:22:07.438 I/TestRunner( 5541): started: d_edit(com.urujlabs.unplain.TourTest)
+01-01 17:22:31.806 I/TestRunner( 5541): finished: d_edit(com.urujlabs.unplain.TourTest)
+01-01 17:22:33.848 I/TestRunner( 5541): started: f_holdAndFolder(com.urujlabs.unplain.TourTest)
+01-01 17:22:46.646 I/TestRunner( 5541): finished: f_holdAndFolder(com.urujlabs.unplain.TourTest)
+01-01 17:22:48.686 I/TestRunner( 5541): started: t_waysHome(com.urujlabs.unplain.TourTest)
+01-01 17:23:46.473 I/TestRunner( 5541): finished: t_waysHome(com.urujlabs.unplain.TourTest)
+01-01 17:23:48.478 I/TestRunner( 5541): started: v_edgePanel(com.urujlabs.unplain.TourTest)
+01-01 17:24:55.233 I/TestRunner( 5541): finished: v_edgePanel(com.urujlabs.unplain.TourTest)
+01-01 17:24:55.678 I/TestRunner( 5541): started: z_pieces(com.urujlabs.unplain.TourTest)
+01-01 17:26:06.595 I/TestRunner( 5541): finished: z_pieces(com.urujlabs.unplain.TourTest)
+01-01 17:26:07.256 I/TestRunner( 5541): run finished: 6 tests, 0 failed, 0 ignored
