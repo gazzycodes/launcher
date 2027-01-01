@@ -1,0 +1,40 @@
+--------- beginning of main
+01-01 18:24:54.096 I/TestRunner( 4180): run started: 4 tests
+01-01 18:24:54.096 I/TestRunner( 4180): started: b_typingInTheList(com.urujlabs.unplain.DayTest)
+01-01 18:25:20.517 I/Tour    ( 4180): good typing in the list, home button
+01-01 18:25:23.537 I/Tour    ( 4180): good typing in the list, home button again
+01-01 18:25:31.654 I/Tour    ( 4180): good typing in the list, back
+01-01 18:25:39.558 I/Tour    ( 4180): good typing in the list, recent apps and then home
+01-01 18:25:56.013 I/Tour    ( 4180): that swipe ended in the recent apps
+01-01 18:25:58.339 I/Tour    ( 4180): good typing in the list, swipe home
+01-01 18:26:07.133 I/Tour    ( 4180): good typing in the list, swipe home twice
+01-01 18:26:17.446 I/TestRunner( 4180): finished: b_typingInTheList(com.urujlabs.unplain.DayTest)
+01-01 18:26:17.970 I/TestRunner( 4180): started: e_lock(com.urujlabs.unplain.DayTest)
+01-01 18:26:28.665 I/Tour    ( 4180): good locked while on home
+01-01 18:26:36.729 I/Tour    ( 4180): good locked while typing in the list
+01-01 18:26:43.046 I/Tour    ( 4180): good locked while the list is open
+01-01 18:26:52.888 I/Tour    ( 4180): good home after unlocking into the chat
+01-01 18:26:59.367 I/Tour    ( 4180): good locked with half a swipe up
+01-01 18:27:06.034 I/Tour    ( 4180): good locked with half a swipe left
+01-01 18:27:13.682 I/Tour    ( 4180): good locked while pushing the list away
+01-01 18:27:20.023 I/Tour    ( 4180): good locked while an app is held
+01-01 18:27:27.291 I/Tour    ( 4180): good home from a settings page
+01-01 18:27:35.520 I/Tour    ( 4180): good after a call on the lock screen
+01-01 18:27:39.620 I/Tour    ( 4180): good home during a call
+01-01 18:27:39.842 I/TestRunner( 4180): finished: e_lock(com.urujlabs.unplain.DayTest)
+01-01 18:27:40.426 I/TestRunner( 4180): started: h_theirPhone(com.urujlabs.unplain.DayTest)
+01-01 18:27:49.866 I/Tour    ( 4180): good dark mode on
+01-01 18:27:52.862 I/Tour    ( 4180): good dark mode off
+01-01 18:28:00.607 I/Tour    ( 4180): good dark mode while typing
+01-01 18:28:23.421 I/Tour    ( 4180): good text size back to normal
+01-01 18:28:38.270 I/Tour    ( 4180): good display size back to normal
+01-01 18:29:13.371 I/Tour    ( 4180): good language back
+01-01 18:29:13.444 I/TestRunner( 4180): finished: h_theirPhone(com.urujlabs.unplain.DayTest)
+01-01 18:29:14.199 I/TestRunner( 4180): started: j_searchStillTypes(com.urujlabs.unplain.DayTest)
+01-01 18:29:26.008 I/Tour    ( 4180): good home from search, time 1
+01-01 18:29:31.643 I/Tour    ( 4180): good home from search, time 2
+01-01 18:29:37.562 I/Tour    ( 4180): good home from search, time 3
+01-01 18:29:43.761 I/Tour    ( 4180): good from a chat
+01-01 18:29:50.240 I/Tour    ( 4180): good home at the end
+01-01 18:29:57.504 I/TestRunner( 4180): finished: j_searchStillTypes(com.urujlabs.unplain.DayTest)
+01-01 18:29:58.094 I/TestRunner( 4180): run finished: 4 tests, 0 failed, 0 ignored
