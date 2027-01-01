@@ -1,0 +1,126 @@
+
+com.uruj.launcher.OldSave:.
+
+Time: 15.384
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 41.3
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 47.691
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 38.466
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 21.461
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 35.56
+
+OK (1 test)
+
+
+
+com.uruj.launcher.OldSave:.
+
+Time: 14.395
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 34.312
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 43.704
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 38.601
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 21.013
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 34.142
+
+OK (1 test)
+
+
+it was still running while away
+ok: home after Android stopped the launcher, from a chat
+ok: home after it crashed once
+ok: home after the phone restarted
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 8.154
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.RestartTest:.
+
+Time: 19.938
+
+OK (1 test)
+
+
+ok: home after another restart
+ok: and home again
+
+com.urujlabs.unplain.RestartTest:.
+
+Time: 18.165
+
+OK (1 test)
+
+
