@@ -1,0 +1,7 @@
+--------- beginning of main
+01-01 17:43:51.114 I/TestRunner( 4318): run started: 2 tests
+01-01 17:43:51.114 I/TestRunner( 4318): started: h_share(com.urujlabs.unplain.TourTest)
+01-01 17:44:04.967 I/TestRunner( 4318): finished: h_share(com.urujlabs.unplain.TourTest)
+01-01 17:44:06.095 I/TestRunner( 4318): started: n_movePieces(com.urujlabs.unplain.TourTest)
+01-01 17:44:19.709 I/TestRunner( 4318): finished: n_movePieces(com.urujlabs.unplain.TourTest)
+01-01 17:44:21.098 I/TestRunner( 4318): run finished: 2 tests, 0 failed, 0 ignored
