@@ -1,0 +1,20 @@
+--------- beginning of system
+--------- beginning of main
+01-01 17:21:04.570 I/TestRunner( 5369): run started: 2 tests
+01-01 17:21:04.606 I/TestRunner( 5369): started: b_notice(com.urujlabs.unplain.EdgeTest)
+01-01 17:21:18.847 I/Tour    ( 5369): b0-over-app 233:0/0 408:0/3 572:0/4 844:0/8 1122:0/11 1268:0/12 1397:50/15 1543:100/20 1728:100/25 1903:100/33 2108:100/40 2286:100/44 2404:100/48 2502:100/52 2626:100/58 2727:100/61 2951:100/68 3171:100/75 3305:100/78 3452:64/85 
+01-01 17:21:25.713 I/Tour    ( 5369): after the swipe com.urujlabs.unplain.Panel$Board@2c35922 over com.urujlabs.unplain.Panel$Board@2c35922 at 0.771142
+01-01 17:21:38.923 I/Tour    ( 5369): Do not disturb: false
+01-01 17:21:53.723 I/Tour    ( 5369): good after notifications
+01-01 17:21:53.727 I/TestRunner( 5369): finished: b_notice(com.urujlabs.unplain.EdgeTest)
+01-01 17:21:54.196 I/TestRunner( 5369): started: d_darkPhone(com.urujlabs.unplain.EdgeTest)
+01-01 17:22:24.335 I/Tour    ( 5369): locked true, secure true
+01-01 17:22:29.676 I/Tour    ( 5369): d0-dark 369:0/828 504:-1/828 701:0/828 989:0/828 1239:100/828 1366:100/828 1572:100/828 1784:100/828 1963:100/828 2097:100/828 2292:100/828 2479:100/828 2707:100/828 2833:100/828 3001:100/828 3214:100/828 3359:100/828 3471:100/828 3667:0/828 3966:off 0/828 4157:off -1/828 4452:off -1/828 4676:off -1/828 4928:off -1/828 5149:off -1/828 
+01-01 17:22:34.506 I/Tour    ( 5369): dark again after 4 s: true
+01-01 17:22:49.969 I/Tour    ( 5369): battery saver true
+01-01 17:23:07.798 I/Tour    ( 5369): good after lights in the dark
+01-01 17:23:08.045 I/Tour    ( 5369): asleep: false
+01-01 17:23:16.413 I/Tour    ( 5369): gone 1555 ms after the first touch, by touch true
+01-01 17:23:30.492 I/Tour    ( 5369): good touched while they shine
+01-01 17:23:30.512 I/TestRunner( 5369): finished: d_darkPhone(com.urujlabs.unplain.EdgeTest)
+01-01 17:23:30.978 I/TestRunner( 5369): run finished: 2 tests, 0 failed, 0 ignored
