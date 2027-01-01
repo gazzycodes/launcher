@@ -1,0 +1,27 @@
+--------- beginning of main
+01-01 18:24:30.904 I/TestRunner( 5091): run started: 3 tests
+01-01 18:24:30.905 I/TestRunner( 5091): started: a_fingerOutlivesHome(com.urujlabs.unplain.RushTest)
+01-01 18:24:48.665 I/Tour    ( 5091): good home after list, home, taken
+01-01 18:24:56.204 I/Tour    ( 5091): good home after list, back, taken
+01-01 18:25:04.502 I/Tour    ( 5091): good home after list, home, lifted
+01-01 18:25:12.322 I/Tour    ( 5091): good home after list, back, lifted
+01-01 18:25:19.648 I/Tour    ( 5091): good home after board, home, taken
+01-01 18:25:26.797 I/Tour    ( 5091): good home after board, back, taken
+01-01 18:25:35.108 I/Tour    ( 5091): good home after board, home, lifted
+01-01 18:25:42.363 I/Tour    ( 5091): good home after board, back, lifted
+01-01 18:25:50.620 I/Tour    ( 5091): good home after shade, home, taken
+01-01 18:25:58.903 I/Tour    ( 5091): good home after shade, back, taken
+01-01 18:26:06.840 I/Tour    ( 5091): good home after shade, home, lifted
+01-01 18:26:14.822 I/Tour    ( 5091): good home after shade, back, lifted
+01-01 18:26:20.603 I/Tour    ( 5091): good home after half a pull, taken
+01-01 18:26:26.393 I/Tour    ( 5091): good home after half a pull, lifted
+01-01 18:26:26.689 I/TestRunner( 5091): finished: a_fingerOutlivesHome(com.urujlabs.unplain.RushTest)
+01-01 18:26:27.823 I/TestRunner( 5091): started: aa_longScreenshots(com.urujlabs.unplain.RushTest)
+01-01 18:27:25.686 I/Tour    ( 5091): good home after screenshots on the way
+01-01 18:27:26.049 I/TestRunner( 5091): finished: aa_longScreenshots(com.urujlabs.unplain.RushTest)
+01-01 18:27:26.797 I/TestRunner( 5091): started: b_sheets(com.urujlabs.unplain.RushTest)
+01-01 18:27:43.874 I/Tour    ( 5091): good home after the sheet of a held app
+01-01 18:27:52.054 I/Tour    ( 5091): good home after the dials
+01-01 18:28:02.307 I/Tour    ( 5091): good home after a settings page
+01-01 18:28:02.540 I/TestRunner( 5091): finished: b_sheets(com.urujlabs.unplain.RushTest)
+01-01 18:28:03.582 I/TestRunner( 5091): run finished: 3 tests, 0 failed, 0 ignored
