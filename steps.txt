@@ -1,0 +1,7 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:31:51.055 I/TestRunner( 5651): run started: 1 tests
+01-01 17:31:51.057 I/TestRunner( 5651): started: a_bubbles(com.urujlabs.unplain.ThirteenTest)
+01-01 17:31:51.233 I/Tour    ( 5651): bubbles: Unknown command: set_bubbles
+01-01 17:32:05.883 I/TestRunner( 5651): finished: a_bubbles(com.urujlabs.unplain.ThirteenTest)
+01-01 17:32:07.936 I/TestRunner( 5651): run finished: 1 tests, 0 failed, 0 ignored
