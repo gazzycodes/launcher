@@ -1,0 +1,9 @@
+--------- beginning of main
+01-01 17:37:45.827 I/TestRunner( 6407): run started: 2 tests
+01-01 17:37:45.828 I/TestRunner( 6407): started: e_onePiece(com.urujlabs.unplain.TidyTest)
+01-01 17:41:44.338 I/TestRunner( 6407): finished: e_onePiece(com.urujlabs.unplain.TidyTest)
+01-01 17:41:45.023 I/TestRunner( 6407): started: f_seconds(com.urujlabs.unplain.TidyTest)
+01-01 17:42:50.730 I/Tour    ( 6407): in battery saver: 6 pictures in 6 s
+01-01 17:43:37.450 I/Tour    ( 6407): without seconds: [1, 0] pictures in 5 s, twice
+01-01 17:43:37.581 I/TestRunner( 6407): finished: f_seconds(com.urujlabs.unplain.TidyTest)
+01-01 17:43:38.300 I/TestRunner( 6407): run finished: 2 tests, 0 failed, 0 ignored
