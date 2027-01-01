@@ -1,0 +1,67 @@
+--------- beginning of main
+01-01 17:55:19.220 I/TestRunner( 6337): run started: 1 tests
+01-01 17:55:19.221 I/TestRunner( 6337): started: b_everyPlace(com.urujlabs.unplain.TwelveTest)
+01-01 17:55:33.859 I/Tour    ( 6337): good home, layout 0, names 0: Some tunes, 3 notifications
+01-01 17:55:35.047 I/Tour    ( 6337): good home, layout 0, names 1: Some tunes, 3 notifications
+01-01 17:55:36.222 I/Tour    ( 6337): good home, layout 1, names 0: Some tunes, 3 notifications
+01-01 17:55:37.912 I/Tour    ( 6337): good home, layout 1, names 1: Some tunes, 3 notifications
+01-01 17:55:39.088 I/Tour    ( 6337): good home, layout 2, names 0: Some tunes, 3 notifications
+01-01 17:55:40.268 I/Tour    ( 6337): good home, layout 2, names 1: Some tunes, 3 notifications
+01-01 17:55:41.485 I/Tour    ( 6337): good home, layout 3, names 0: Some tunes, 3 notifications
+01-01 17:55:42.682 I/Tour    ( 6337): good home, layout 3, names 1: Some tunes, 3 notifications
+01-01 17:55:43.855 I/Tour    ( 6337): good home, layout 4, names 0: Some tunes, 3 notifications
+01-01 17:55:45.043 I/Tour    ( 6337): good home, layout 4, names 1: Some tunes, 3 notifications
+01-01 17:55:46.271 I/Tour    ( 6337): good home, layout 5, names 0: Some tunes, 3 notifications
+01-01 17:55:47.985 I/Tour    ( 6337): good home, layout 5, names 1: Some tunes, 3 notifications
+01-01 17:55:49.716 I/Tour    ( 6337): good home, layout 6, names 0: Some tunes, 3 notifications
+01-01 17:55:51.377 I/Tour    ( 6337): good home, layout 6, names 1: Some tunes, 3 notifications
+01-01 17:55:52.552 I/Tour    ( 6337): good home, layout 7, names 0: Some tunes, 3 notifications
+01-01 17:55:53.745 I/Tour    ( 6337): good home, layout 7, names 1: Some tunes, 3 notifications
+01-01 17:55:54.949 I/Tour    ( 6337): good home, layout 8, names 0: Some tunes, 3 notifications
+01-01 17:55:56.136 I/Tour    ( 6337): good home, layout 8, names 1: Some tunes, 3 notifications
+01-01 17:55:57.332 I/Tour    ( 6337): good home, layout 9, names 0: Some tunes, 3 notifications
+01-01 17:55:58.511 I/Tour    ( 6337): good home, layout 9, names 1: Some tunes, 3 notifications
+01-01 17:55:59.692 I/Tour    ( 6337): good home, layout 10, names 0: Some tunes, 3 notifications
+01-01 17:56:00.897 I/Tour    ( 6337): good home, layout 10, names 1: Some tunes, 3 notifications
+01-01 17:56:02.096 I/Tour    ( 6337): good home, layout 11, names 0: Some tunes, 3 notifications
+01-01 17:56:03.273 I/Tour    ( 6337): good home, layout 11, names 1: Some tunes, 3 notifications
+01-01 17:56:04.812 I/Tour    ( 6337): good ready look 0: Some tunes, 3 notifications
+01-01 17:56:05.995 I/Tour    ( 6337): good ready look 1: Some tunes, 3 notifications
+01-01 17:56:07.183 I/Tour    ( 6337): good ready look 2: Some tunes, 3 notifications
+01-01 17:56:09.501 I/Tour    ( 6337): good ready look 3: Some tunes, 3 notifications
+01-01 17:56:10.942 I/Tour    ( 6337): good ready look 4: Some tunes, 3 notifications
+01-01 17:56:12.293 I/Tour    ( 6337): good ready look 5: Some tunes, 3 notifications
+01-01 17:56:14.639 I/Tour    ( 6337): good ready look 6: Some tunes, 3 notifications
+01-01 17:56:17.293 I/Tour    ( 6337): good ready look 7: Some tunes, 3 notifications
+01-01 17:56:19.370 I/Tour    ( 6337): good ready look 8: Some tunes, 3 notifications
+01-01 17:56:21.070 I/Tour    ( 6337): good ready look 9: Some tunes, 3 notifications
+01-01 17:56:22.651 I/Tour    ( 6337): good ready look 10: Some tunes, 3 notifications
+01-01 17:56:26.658 I/Tour    ( 6337): good the list of layout 0 says Some tunes, 3 notifications
+01-01 17:56:31.441 I/Tour    ( 6337): good the list of layout 1 says Some tunes, 3 notifications
+01-01 17:56:37.882 I/Tour    ( 6337): good the list of layout 2 says Some tunes, 3 notifications
+01-01 17:56:44.083 I/Tour    ( 6337): good the list of layout 3 says Some tunes, 3 notifications
+01-01 17:56:50.493 I/Tour    ( 6337): good the list of layout 4 says Some tunes, 3 notifications
+01-01 17:56:55.236 I/Tour    ( 6337): good the list of layout 5 says Some tunes, 3 notifications
+01-01 17:56:59.895 I/Tour    ( 6337): good the list of layout 6 says Some tunes, 3 notifications
+01-01 17:57:04.810 I/Tour    ( 6337): good the list of layout 7 says Some tunes, 3 notifications
+01-01 17:57:09.416 I/Tour    ( 6337): good the list of layout 8 says Some tunes, 3 notifications
+01-01 17:57:14.067 I/Tour    ( 6337): good the list of layout 9 says Some tunes, 3 notifications
+01-01 17:57:18.800 I/Tour    ( 6337): good the list of layout 10 says Some tunes, 3 notifications
+01-01 17:57:26.894 I/Tour    ( 6337): good a search result says Some tunes, 3 notifications
+01-01 17:57:32.821 I/Tour    ( 6337): round 1: other apps were opened
+01-01 17:57:40.088 I/Tour    ( 6337): round 2: other apps were opened
+01-01 17:57:47.394 I/Tour    ( 6337): round 3: other apps were opened
+01-01 17:57:52.386 I/Tour    ( 6337): good it was opened, so nothing waits any more: Some tunes
+01-01 17:57:53.214 I/Tour    ( 6337): good and something new does: Some tunes, 3 notifications
+01-01 17:57:55.426 I/Tour    ( 6337): good the row for this hour doesn't say 3
+01-01 17:57:58.799 I/Tour    ( 6337): good a folder: Daily, 3 notifications
+01-01 17:58:01.225 I/Tour    ( 6337): good a folder, one more: Daily, 4 notifications
+01-01 17:58:02.667 I/Tour    ( 6337): good the app in an open folder doesn't say 4
+01-01 17:58:03.354 I/Tour    ( 6337): good the app in an open folder doesn't follow
+01-01 17:58:03.947 I/Tour    ( 6337): good a folder, one less: Daily, 3 notifications
+01-01 17:58:05.164 I/Tour    ( 6337): good no dot
+01-01 17:58:06.426 I/Tour    ( 6337): good badges off: Some tunes
+01-01 17:58:06.937 I/Tour    ( 6337): good badges on again: Some tunes, 3 notifications
+01-01 17:58:11.094 I/Tour    ( 6337): good after every place
+01-01 17:58:12.222 I/TestRunner( 6337): finished: b_everyPlace(com.urujlabs.unplain.TwelveTest)
+01-01 17:58:13.603 I/TestRunner( 6337): run finished: 1 tests, 0 failed, 0 ignored
