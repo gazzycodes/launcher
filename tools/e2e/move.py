@@ -33,7 +33,9 @@ def need(**k):
 def down(id, pkg=None):
     for _ in range(16):
         n = find(id, None, pkg)
-        if n and n.box[3] < H * .93: return n
+        if n and n.box[3] < H * .9:
+            time.sleep(1); m = find(id, None, pkg) # it may still have been gliding
+            return m or n
         sh(f'input swipe {W // 2} {int(H * .68)} {W // 2} {int(H * .42)} 400'); time.sleep(.6)
     shot('missing'); print('FAIL: can\'t be scrolled to:', id); sys.exit(1)
 def home(): sh('input keyevent HOME'); time.sleep(2.2)

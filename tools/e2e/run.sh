@@ -19,7 +19,7 @@ for n in 10 13; do F="from$n-"; adb shell rm -f /sdcard/Download/unplain-backup*
   adb install -r -g -t $A/old$n/app-debug.apk && adb install -r -t $A/old$n/app-debug-androidTest.apk || code=1
   timeout 200 adb shell am instrument -w -e class $O.OldSave $W.test/androidx.test.runner.AndroidJUnitRunner | tee -a e2e-out/tests.txt | grep -q '^OK (' || { note "FAIL: build $n couldn't be set up"; code=1; }; for i in $(seq 8); do adb shell cmd package set-home-activity $W/$O.MainActivity 2>&1 | grep -q Success && break; sleep 4; done; adb uninstall $W.test >/dev/null; adb shell input keyevent HOME; sleep 3; pic "old$n-home"
   adb install -t $A/open/debug/app-open-debug.apk && adb install -t $A/androidTest/open/debug/app-open-debug-androidTest.apk || { note "FAIL: it doesn't install beside build $n"; code=1; }
-  adb shell mkdir -p /sdcard/Android/data/$D/files; adb shell cp /sdcard/Android/data/$W/files/old.json /sdcard/Android/data/$D/files/old.json || { adb pull /sdcard/Android/data/$W/files/old.json e2e-out/old$n.json; adb push e2e-out/old$n.json /sdcard/Android/data/$D/files/old.json; }
+  adb pull /sdcard/Android/data/$W/files/old.json e2e-out/old$n.json >/dev/null; adb push e2e-out/old$n.json /data/local/tmp/old.json >/dev/null; adb shell chmod 644 /data/local/tmp/old.json
   for t in a_findsTheOldOne b_bringsTheSetup c_looksAround d_fillsTheSpots e_lettingGo; do one "MoveTest#$t"; done
   adb shell pm list packages | grep -q "package:$W\$" && { note "FAIL: build $n is still there"; code=1; adb uninstall $W; }
   [ $n != 13 ] && { adb uninstall $D; adb uninstall $D.test; } >/dev/null

@@ -136,6 +136,8 @@ class MainActivity : ComponentActivity() {
     private var shown = false; private var shownAt = 0L
     override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; home.seen(true); widgets.listen(true); check(); alone(); if (panel is Panel.None) quietly() }
     // while this window is still in front, a keyboard of ours can be put away for certain. An app that opens next then starts without it
+    /** Android's small questions never cover this window whole, so there is no start after them, and the way home would stay shut. */
+    override fun onResume() { super.onResume(); if (started) window.decorView.postDelayed({ if (hasWindowFocus()) away = false }, 300) }
     override fun onPause() { super.onPause(); if (started && panel is Panel.All && keysShown()) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }
     override fun onStop() { super.onStop(); if (!started) return; val held = pull.touched; touch(false); pull.deaf = held; shown = false; desk.visible.value = false; home.seen(false); widgets.listen(false); leave() }
     /** Nobody is looking any more. What was open for a moment is gone when they come back. */
