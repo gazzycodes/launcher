@@ -1,0 +1,18 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+starts with 20 apps
+--- today's build beside it ---
+Performing Streamed Install
+Success
+
+ok: both are on the phone
+ok: build 13 draws its ring and panel
+ok: it finds the old Unplain by itself
+ok: it is the home screen: com.urujlabs.unplain
+ok: Home leads back to the page
+pressed once more: Save a backup
+pressed once more: Save a backup
+pressed once more: Save a backup
+FAIL: not on screen: {'text': 'save'} but ['24-hour clock', 'Accessibility extras', "All of it stays on this phone. The app can't go online at all.", 'Allowed', 'Apps for this hour', 'Apps on home', 'Back', 'Calendar', 'Display over other apps', 'Find a setting', 'Load a backup', 'Lock with a double tap, screenshots, and taps right on the ring. Google Pay and some other payment apps may refuse to pay while it is on', 'Notification badges', 'Off', 'On', 'Only for a scene that waits for a place', 'Rough location', 'Save a backup', 'Screen time, the bar under each icon, what you use most, which apps grew, and marks that go once you opened an app', 'Seconds in the clock', 'Settings', 'Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones', 'Shows the camera ring, the edge lights, the edge panel and your own shade on top of other apps', 'Style', 'Usage access', 'What it may read', 'Your next event on home', 'Your setup', 'android:id/content']
