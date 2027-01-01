@@ -1,0 +1,38 @@
+--------- beginning of system
+E/ActivityManager(  638): ANR in com.google.android.gms.persistent
+E/ActivityManager(  638): PID: 1359
+E/ActivityManager(  638): Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+E/ActivityManager(  638): ErrorId: d8de6e39-ba35-4ab0-acf2-5fd59ff5731d
+E/ActivityManager(  638): Frozen: false
+E/ActivityManager(  638): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager(  638): ----- Output from /proc/pressure/memory -----
+E/ActivityManager(  638): some avg10=4.78 avg60=3.41 avg300=0.90 total=2931844
+E/ActivityManager(  638): full avg10=0.00 avg60=0.01 avg300=0.00 total=139463
+E/ActivityManager(  638): ----- End output from /proc/pressure/memory -----
+E/ActivityManager(  638): ----- Output from /proc/pressure/cpu -----
+E/ActivityManager(  638): some avg10=88.78 avg60=45.64 avg300=12.49 total=41458738
+E/ActivityManager(  638): full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+E/ActivityManager(  638): ----- End output from /proc/pressure/cpu -----
+E/ActivityManager(  638): ----- Output from /proc/pressure/io -----
+E/ActivityManager(  638): some avg10=31.55 avg60=17.33 avg300=4.94 total=16860181
+E/ActivityManager(  638): full avg10=0.09 avg60=1.72 avg300=0.75 total=2849280
+E/ActivityManager(  638): ----- End output from /proc/pressure/io -----
+E/ActivityManager(  638): 
+E/ActivityManager(  638): CPU usage from 32591ms to -28ms ago (2027-01-01 18:28:01.399 to 2027-01-01 18:28:34.018):
+E/ActivityManager(  638):   47% 524/surfaceflinger: 0.9% user + 46% kernel / faults: 2750 minor
+E/ActivityManager(  638):   27% 638/system_server: 20% user + 6.5% kernel / faults: 75870 minor 521 major
+E/ActivityManager(  638):   9.2% 489/android.hardware.graphics.composer3-service.ranchu: 0% user + 9.2% kernel / faults: 29 minor
+E/ActivityManager(  638):   3.6% 590/logcat: 0.1% user + 3.5% kernel / faults: 7 minor
+E/ActivityManager(  638):   1.7% 28/kworker/1:0H-kverityd: 0% user + 1.7% kernel
+E/ActivityManager(  638):   0.9% 466/android.hardware.graphics.allocator-service.ranchu: 0% user + 0.9% kernel
+E/ActivityManager(  638):   1.2% 205/logd: 0.3% user + 0.8% kernel / faults: 1543 minor
+E/ActivityManager(  638):   1% 207/servicemanager: 0.1% user + 0.9% kernel / faults: 14 minor
+E/ActivityManager(  638):   0.8% 1/init: 0% user + 0.7% kernel / faults: 882 minor
+E/ActivityManager(  638):   0.6% 43/kswapd0: 0% user + 0.6% kernel
+E/ActivityManager(  638): 100% TOTAL: 31% user + 66% kernel + 0% iowait + 1.4% softirq
+E/ActivityManager(  638): CPU usage from 71708ms to 71708ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager(  638): 0% TOTAL: 0% user + 0% kernel
+E/ActivityManager(  638): Unable to freeze binder for 3772: -11
+E/ActivityManager(  638): Unable to freeze binder for 3812: -11
+E/ActivityManager(  638): Unable to freeze binder for 6182: -11
+E/ActivityManager(  638): Unable to freeze binder for 5165: -11
