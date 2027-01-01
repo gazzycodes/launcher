@@ -1,0 +1,8 @@
+
+com.urujlabs.unplain.TourTest:......
+
+Time: 312.166
+
+OK (6 tests)
+
+
