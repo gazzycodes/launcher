@@ -1,0 +1,54 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:27:25.266 I/TestRunner( 5406): run started: 2 tests
+01-01 17:27:25.267 I/TestRunner( 5406): started: c_whatAndroidDoes(com.urujlabs.unplain.TwelveTest)
+01-01 17:27:39.089 I/Tour    ( 5406): good two: Some tunes, 2 notifications
+01-01 17:27:39.931 I/Tour    ( 5406): good the access was taken away: Some tunes
+01-01 17:27:40.933 I/Tour    ( 5406): good taken up again: Some tunes, 3 notifications
+01-01 17:27:42.447 I/Tour    ( 5406): good right after Android let go: Some tunes, 3 notifications
+01-01 17:27:42.448 I/Tour    ( 5406): connected after it was let go: false
+01-01 17:27:46.124 I/Tour    ( 5406): good home asks for the connection again: Some tunes, 2 notifications
+01-01 17:27:46.124 I/Tour    ( 5406): good still not connected
+01-01 17:27:50.364 I/Tour    ( 5406): good posted while away: Some tunes, 3 notifications
+01-01 17:27:55.470 I/Tour    ( 5406): good changed while the screen was off: Some tunes, 1 notification
+01-01 17:27:57.285 I/Tour    ( 5406): good one goes while two come: Some tunes, 2 notifications
+01-01 17:27:57.981 I/Tour    ( 5406): good the app was stopped, and what it had told is out of sight: Some tunes, missed notifications
+01-01 17:27:58.940 I/Tour    ( 5406): good and posts again: Some tunes, 1 notification
+01-01 17:28:00.307 I/Tour    ( 5406): good 25 updates of one notification drew home 11 times
+01-01 17:28:00.678 I/Tour    ( 5406): good after 25 updates: Some tunes, 1 notification
+01-01 17:28:01.513 I/Tour    ( 5406): good access was taken away: Some tunes
+01-01 17:28:04.928 I/Tour    ( 5406): good settings still say that numbers show
+01-01 17:28:05.670 I/Tour    ( 5406): good the page doesn't ask for access
+01-01 17:28:08.710 I/Tour    ( 5406): good after the access went
+01-01 17:28:09.800 I/TestRunner( 5406): finished: c_whatAndroidDoes(com.urujlabs.unplain.TwelveTest)
+01-01 17:28:10.301 I/TestRunner( 5406): started: a_everyWayToPost(com.urujlabs.unplain.TwelveTest)
+01-01 17:28:23.538 I/Tour    ( 5406): good one: Some tunes, 1 notification
+01-01 17:28:24.250 I/Tour    ( 5406): good the same one again: Some tunes, 1 notification
+01-01 17:28:25.216 I/Tour    ( 5406): good a second: Some tunes, 2 notifications
+01-01 17:28:26.362 I/Tour    ( 5406): good all cleared: Some tunes
+01-01 17:28:27.325 I/Tour    ( 5406): good only the heading of a group: Some tunes, 1 notification
+01-01 17:28:28.058 I/Tour    ( 5406): good then what belongs under it: Some tunes, 3 notifications
+01-01 17:28:29.158 I/Tour    ( 5406): good one of those goes: Some tunes, 2 notifications
+01-01 17:28:30.293 I/Tour    ( 5406): good all cleared again: Some tunes
+01-01 17:28:31.031 I/Tour    ( 5406): good a silent one: Some tunes, 1 notification
+01-01 17:28:31.941 I/Tour    ( 5406): good a silent group: Some tunes, 3 notifications
+01-01 17:28:33.101 I/Tour    ( 5406): good cleared: Some tunes
+01-01 17:28:34.078 I/Tour    ( 5406): good one that stands for six: Some tunes, 6 notifications
+01-01 17:28:35.240 I/Tour    ( 5406): good and now for two: Some tunes, 2 notifications
+01-01 17:28:36.382 I/Tour    ( 5406): good cleared, too: Some tunes
+01-01 17:28:37.355 I/Tour    ( 5406): good one that can't be swiped away: Some tunes, 1 notification
+01-01 17:28:38.331 I/Tour    ( 5406): good one that says something runs: Some tunes, 1 notification
+01-01 17:28:39.235 I/Tour    ( 5406): good a service: Some tunes, 1 notification
+01-01 17:28:40.372 I/Tour    ( 5406): good a missed call: Some tunes, 2 notifications
+01-01 17:28:41.464 I/Tour    ( 5406): good it is gone: Some tunes, 1 notification
+01-01 17:28:42.084 I/Tour    ( 5406): good a download at 40 percent: Some tunes, 1 notification
+01-01 17:28:42.785 I/Tour    ( 5406): good the download is done: Some tunes, 2 notifications
+01-01 17:28:44.090 I/Tour    ( 5406): good all of that cleared: Some tunes
+01-01 17:28:45.259 I/Tour    ( 5406): good six loose ones, which Android puts under a heading of its own: Some tunes, 6 notifications
+01-01 17:28:46.350 I/Tour    ( 5406): good one of the six goes: Some tunes, 5 notifications
+01-01 17:28:47.730 I/Tour    ( 5406): good cleared once more: Some tunes
+01-01 17:28:49.402 I/Tour    ( 5406): good very many: Some tunes, 99+ notifications
+01-01 17:28:50.910 I/Tour    ( 5406): good and none: Some tunes
+01-01 17:28:52.124 I/Tour    ( 5406): good after everything was posted
+01-01 17:28:53.199 I/TestRunner( 5406): finished: a_everyWayToPost(com.urujlabs.unplain.TwelveTest)
+01-01 17:28:53.721 I/TestRunner( 5406): run finished: 2 tests, 0 failed, 0 ignored
