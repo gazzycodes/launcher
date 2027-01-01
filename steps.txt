@@ -1,0 +1,16 @@
+--------- beginning of main
+--------- beginning of system
+01-01 16:09:55.900 I/TestRunner( 5669): run started: 6 tests
+01-01 16:09:55.930 I/TestRunner( 5669): started: c_dialsUndoShuffle(com.urujlabs.unplain.TourTest)
+01-01 16:10:08.707 I/TestRunner( 5669): finished: c_dialsUndoShuffle(com.urujlabs.unplain.TourTest)
+01-01 16:10:10.733 I/TestRunner( 5669): started: j_keepsItsSetup(com.urujlabs.unplain.TourTest)
+01-01 16:10:16.229 I/TestRunner( 5669): finished: j_keepsItsSetup(com.urujlabs.unplain.TourTest)
+01-01 16:10:18.272 I/TestRunner( 5669): started: k_scenes(com.urujlabs.unplain.TourTest)
+01-01 16:10:45.827 I/TestRunner( 5669): finished: k_scenes(com.urujlabs.unplain.TourTest)
+01-01 16:10:47.835 I/TestRunner( 5669): started: p_lists(com.urujlabs.unplain.TourTest)
+01-01 16:11:53.024 I/TestRunner( 5669): finished: p_lists(com.urujlabs.unplain.TourTest)
+01-01 16:11:55.064 I/TestRunner( 5669): started: s_shade(com.urujlabs.unplain.TourTest)
+01-01 16:13:06.279 I/TestRunner( 5669): finished: s_shade(com.urujlabs.unplain.TourTest)
+01-01 16:13:06.660 I/TestRunner( 5669): started: y_explore(com.urujlabs.unplain.TourTest)
+01-01 16:15:01.383 I/TestRunner( 5669): finished: y_explore(com.urujlabs.unplain.TourTest)
+01-01 16:15:01.875 I/TestRunner( 5669): run finished: 6 tests, 0 failed, 0 ignored
