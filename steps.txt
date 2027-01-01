@@ -1,0 +1,33 @@
+--------- beginning of main
+01-01 18:31:31.627 I/TestRunner( 5140): run started: 3 tests
+01-01 18:31:31.627 I/TestRunner( 5140): started: b2_nothingHiddenTakesTheKeys(com.urujlabs.unplain.DayTest)
+01-01 18:31:51.342 I/Tour    ( 5140): good typed, then home
+01-01 18:31:54.470 I/Tour    ( 5140): good the Tab key on home
+01-01 18:31:56.962 I/Tour    ( 5140): good a letter from a real keyboard on home
+01-01 18:32:03.126 I/Tour    ( 5140): good home from an app that was used with keys
+01-01 18:32:07.830 I/TestRunner( 5140): finished: b2_nothingHiddenTakesTheKeys(com.urujlabs.unplain.DayTest)
+01-01 18:32:09.113 I/TestRunner( 5140): started: c_openedFromSearch(com.urujlabs.unplain.DayTest)
+01-01 18:32:27.020 I/Tour    ( 5140): good opened from search, home button
+01-01 18:32:37.851 I/Tour    ( 5140): good opened from search, back
+01-01 18:32:52.042 I/Tour    ( 5140): that swipe ended in the recent apps
+01-01 18:32:59.881 I/Tour    ( 5140): good opened from search, swipe home
+01-01 18:33:21.727 I/Tour    ( 5140): good opened with the keyboard's own button
+01-01 18:33:21.739 I/TestRunner( 5140): finished: c_openedFromSearch(com.urujlabs.unplain.DayTest)
+01-01 18:33:22.582 I/TestRunner( 5140): started: f_everyWayToOpen(com.urujlabs.unplain.DayTest)
+01-01 18:33:36.507 I/Tour    ( 5140): good opened from the list
+01-01 18:33:43.871 I/Tour    ( 5140): good opened from home
+01-01 18:33:53.607 I/Tour    ( 5140): good opened from a folder
+01-01 18:34:07.414 I/Tour    ( 5140): good home with the edge panel open
+01-01 18:34:23.455 I/Tour    ( 5140): good swipe home with the edge panel open
+01-01 18:34:30.142 I/Tour    ( 5140): good home with the ring's card open
+01-01 18:34:34.168 I/Tour    ( 5140): good home pressed on home with the card open
+01-01 18:34:40.586 I/Tour    ( 5140): good home with the shade open
+01-01 18:34:46.713 I/Tour    ( 5140): Android let that swipe pass, so once more
+01-01 18:34:53.461 I/Tour    ( 5140): that swipe ended in the recent apps
+01-01 18:35:02.032 I/Tour    ( 5140): good swipe home with the shade open
+01-01 18:35:11.750 I/Tour    ( 5140): good home while answering in the shade
+01-01 18:35:22.892 I/Tour    ( 5140): good opened from a notification
+01-01 18:35:27.363 I/Tour    ( 5140): good home on home with the shade open
+01-01 18:35:37.918 I/Tour    ( 5140): good a widget on home
+01-01 18:35:37.993 I/TestRunner( 5140): finished: f_everyWayToOpen(com.urujlabs.unplain.DayTest)
+01-01 18:35:38.707 I/TestRunner( 5140): run finished: 3 tests, 0 failed, 0 ignored
