@@ -1,0 +1,76 @@
+--------- beginning of main
+01-01 18:05:12.735 I/TestRunner( 5942): run started: 5 tests
+01-01 18:05:12.736 I/TestRunner( 5942): started: a_typingInAnotherApp(com.urujlabs.unplain.DayTest)
+01-01 18:05:41.269 I/Tour    ( 5942): good typing in a chat, home button
+01-01 18:05:44.338 I/Tour    ( 5942): good typing in a chat, home button again
+01-01 18:05:52.225 I/Tour    ( 5942): good typing in a chat, back
+01-01 18:06:05.859 I/Tour    ( 5942): good typing in a chat, recent apps and then home
+01-01 18:06:25.956 I/Tour    ( 5942): good typing in a chat, swipe home
+01-01 18:06:36.489 I/Tour    ( 5942): good typing in a chat, swipe home twice
+01-01 18:06:46.991 I/TestRunner( 5942): finished: a_typingInAnotherApp(com.urujlabs.unplain.DayTest)
+01-01 18:06:47.821 I/TestRunner( 5942): started: c2_everyAppAfterASearch(com.urujlabs.unplain.DayTest)
+01-01 18:07:09.757 I/Tour    ( 5942): good button: home after a searched app
+01-01 18:07:12.789 I/Tour    ( 5942): good button: home again
+01-01 18:07:18.004 I/Tour    ( 5942): good button: home after an app without a keyboard
+01-01 18:07:25.069 I/Tour    ( 5942): good button: home after a chat
+01-01 18:07:32.381 I/Tour    ( 5942): good button: home after a chat whose keyboard was closed
+01-01 18:07:37.267 I/Tour    ( 5942): good button: screen off and on
+01-01 18:08:01.923 I/Tour    ( 5942): Android let that swipe pass, so once more
+01-01 18:08:07.027 I/Tour    ( 5942): good swipe: home after a searched app
+01-01 18:08:14.266 I/Tour    ( 5942): that swipe ended in the recent apps
+01-01 18:08:23.138 I/Tour    ( 5942): good swipe: home again
+01-01 18:08:30.793 I/Tour    ( 5942): good swipe: home after an app without a keyboard
+01-01 18:08:39.625 I/Tour    ( 5942): good swipe: home after a chat
+01-01 18:08:49.051 I/Tour    ( 5942): good swipe: home after a chat whose keyboard was closed
+01-01 18:08:53.929 I/Tour    ( 5942): good swipe: screen off and on
+01-01 18:09:04.803 I/TestRunner( 5942): finished: c2_everyAppAfterASearch(com.urujlabs.unplain.DayTest)
+01-01 18:09:05.622 I/TestRunner( 5942): started: d_filmSideSplit(com.urujlabs.unplain.DayTest)
+01-01 18:09:17.805 I/Tour    ( 5942): good a film in full screen, home button
+01-01 18:09:20.800 I/Tour    ( 5942): good a film in full screen, home button again
+01-01 18:09:26.662 I/Tour    ( 5942): good a film in full screen, back
+01-01 18:09:37.682 I/Tour    ( 5942): good a film in full screen, recent apps and then home
+01-01 18:09:52.041 I/Tour    ( 5942): Android let that swipe pass, so once more
+01-01 18:09:57.356 I/Tour    ( 5942): good a film in full screen, swipe home
+01-01 18:10:02.008 I/Tour    ( 5942): Android let that swipe pass, so once more
+01-01 18:10:08.205 I/Tour    ( 5942): good a film in full screen, swipe home twice
+01-01 18:10:26.999 I/Tour    ( 5942): good a game on its side, home button
+01-01 18:10:35.606 I/Tour    ( 5942): good typing on the side, home button
+01-01 18:10:56.170 I/Tour    ( 5942): good a film on its side, swipe home
+01-01 18:11:20.448 I/Tour    ( 5942): good after a split screen
+01-01 18:11:20.635 I/TestRunner( 5942): finished: d_filmSideSplit(com.urujlabs.unplain.DayTest)
+01-01 18:11:21.417 I/TestRunner( 5942): started: g_appsComeAndGo(com.urujlabs.unplain.DayTest)
+01-01 18:11:44.144 I/Tour    ( 5942): updating com.google.android.calendar: Success
+01-01 18:11:49.113 I/Tour    ( 5942): good after an app was updated
+01-01 18:12:00.962 I/Tour    ( 5942): good after an app was off and on
+01-01 18:12:01.193 I/TestRunner( 5942): finished: g_appsComeAndGo(com.urujlabs.unplain.DayTest)
+01-01 18:12:02.032 I/TestRunner( 5942): started: i_backEverywhere(com.urujlabs.unplain.DayTest)
+01-01 18:12:20.397 I/Tour    ( 5942): good back button from Explore
+01-01 18:12:30.112 I/Tour    ( 5942): good back button from Finished sets
+01-01 18:12:39.717 I/Tour    ( 5942): good back button from Gestures
+01-01 18:12:49.281 I/Tour    ( 5942): good back button from Icons and badges
+01-01 18:12:58.425 I/Tour    ( 5942): good back button from Scenes
+01-01 18:13:08.188 I/Tour    ( 5942): good back button from Power tools
+01-01 18:13:17.671 I/Tour    ( 5942): good back button from Over other apps
+01-01 18:13:27.297 I/Tour    ( 5942): good back button from Hidden apps
+01-01 18:13:35.684 I/Tour    ( 5942): good back button from Apps on home
+01-01 18:13:40.256 I/Tour    ( 5942): good back button from the list
+01-01 18:13:43.849 I/Tour    ( 5942): good back button from the dials
+01-01 18:13:47.647 I/Tour    ( 5942): good back button from a held app
+01-01 18:13:52.095 I/Tour    ( 5942): good back button from the widgets page
+01-01 18:13:55.354 I/Tour    ( 5942): good back button on home itself
+01-01 18:14:19.137 I/Tour    ( 5942): good back swipe from Explore
+01-01 18:14:29.548 I/Tour    ( 5942): good back swipe from Finished sets
+01-01 18:14:38.311 I/Tour    ( 5942): good back swipe from Gestures
+01-01 18:14:48.187 I/Tour    ( 5942): good back swipe from Icons and badges
+01-01 18:14:58.301 I/Tour    ( 5942): good back swipe from Scenes
+01-01 18:15:07.718 I/Tour    ( 5942): good back swipe from Power tools
+01-01 18:15:17.313 I/Tour    ( 5942): good back swipe from Over other apps
+01-01 18:15:26.145 I/Tour    ( 5942): good back swipe from Hidden apps
+01-01 18:15:35.716 I/Tour    ( 5942): good back swipe from Apps on home
+01-01 18:15:41.463 I/Tour    ( 5942): good back swipe from the list
+01-01 18:15:45.147 I/Tour    ( 5942): good back swipe from the dials
+01-01 18:15:49.334 I/Tour    ( 5942): good back swipe from a held app
+01-01 18:15:53.678 I/Tour    ( 5942): good back swipe from the widgets page
+01-01 18:15:57.799 I/Tour    ( 5942): good back swipe on home itself
+01-01 18:16:08.238 I/TestRunner( 5942): finished: i_backEverywhere(com.urujlabs.unplain.DayTest)
+01-01 18:16:08.905 I/TestRunner( 5942): run finished: 5 tests, 0 failed, 0 ignored
