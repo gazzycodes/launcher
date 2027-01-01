@@ -1,0 +1,13 @@
+--------- beginning of main
+01-01 17:35:35.410 I/TestRunner( 6295): run started: 1 tests
+01-01 17:35:35.411 I/TestRunner( 6295): started: e_everythingOpensSomething(com.urujlabs.unplain.ElevenTest)
+01-01 17:35:45.710 I/Tour    ( 6295): battery opens com.android.settings
+01-01 17:35:49.730 I/Tour    ( 6295): storage opens com.android.settings
+01-01 17:35:52.027 I/Tour    ( 6295): memory opens com.android.settings
+01-01 17:35:54.226 I/Tour    ( 6295): net opens com.android.settings
+01-01 17:35:56.326 I/Tour    ( 6295): temp opens com.android.settings
+01-01 17:35:59.763 I/Tour    ( 6295): alarms opens com.google.android.deskclock
+01-01 17:36:02.604 I/Tour    ( 6295): alarm opens com.google.android.deskclock
+01-01 17:39:42.227 I/Tour    ( 6295): good after the search
+01-01 17:39:42.232 I/TestRunner( 6295): finished: e_everythingOpensSomething(com.urujlabs.unplain.ElevenTest)
+01-01 17:39:42.920 I/TestRunner( 6295): run finished: 1 tests, 0 failed, 0 ignored
