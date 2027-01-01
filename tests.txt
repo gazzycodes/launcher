@@ -1,0 +1,8 @@
+
+com.urujlabs.unplain.EdgeTest:..
+
+Time: 185.849
+
+OK (2 tests)
+
+
