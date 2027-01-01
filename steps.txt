@@ -1,0 +1,7 @@
+--------- beginning of main
+01-01 16:17:00.268 I/TestRunner( 2812): run started: 1 tests
+01-01 16:17:00.269 I/TestRunner( 2812): started: b_after(com.urujlabs.unplain.RestartTest)
+01-01 16:17:08.531 I/Tour    ( 2812): good Some tunes, missed notifications
+01-01 16:17:18.430 I/Tour    ( 2812): good Some tunes
+01-01 16:17:19.048 I/TestRunner( 2812): finished: b_after(com.urujlabs.unplain.RestartTest)
+01-01 16:17:19.352 I/TestRunner( 2812): run finished: 1 tests, 0 failed, 0 ignored
