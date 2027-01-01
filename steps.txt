@@ -1,0 +1,9 @@
+--------- beginning of main
+01-01 18:14:36.543 I/TestRunner( 5084): run started: 2 tests
+01-01 18:14:36.544 I/TestRunner( 5084): started: c_rewind(com.urujlabs.unplain.TenTest)
+01-01 18:15:50.423 I/Tour    ( 5084): good home from the past
+01-01 18:16:03.550 I/TestRunner( 5084): finished: c_rewind(com.urujlabs.unplain.TenTest)
+01-01 18:16:04.791 I/TestRunner( 5084): started: b_loose(com.urujlabs.unplain.TenTest)
+01-01 18:20:25.854 I/Tour    ( 5084): good after everything lay around
+01-01 18:20:25.857 I/TestRunner( 5084): finished: b_loose(com.urujlabs.unplain.TenTest)
+01-01 18:20:27.218 I/TestRunner( 5084): run finished: 2 tests, 0 failed, 0 ignored
