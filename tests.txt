@@ -1,0 +1,9 @@
+
+com.urujlabs.unplain.ElevenTest:
+com.urujlabs.unplain.ElevenTest:.
+
+Time: 72.8
+
+OK (2 tests)
+
+
