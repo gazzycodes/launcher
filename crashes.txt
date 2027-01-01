@@ -1,0 +1,34 @@
+--------- beginning of crash
+E/AndroidRuntime( 5343): FATAL EXCEPTION: UiAutomation
+E/AndroidRuntime( 5343): PID: 5343
+E/AndroidRuntime( 5343): java.lang.RuntimeException: Bad file descriptor
+E/AndroidRuntime( 5343): 	at android.os.BinderProxy.transactNative(Native Method)
+E/AndroidRuntime( 5343): 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+E/AndroidRuntime( 5343): 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:925)
+E/AndroidRuntime( 5343): 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:494)
+E/AndroidRuntime( 5343): 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1005)
+E/AndroidRuntime( 5343): 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:681)
+E/AndroidRuntime( 5343): 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:239)
+E/AndroidRuntime( 5343): 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:861)
+E/AndroidRuntime( 5343): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.executeMessage(AccessibilityService.java:2371)
+E/AndroidRuntime( 5343): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+E/AndroidRuntime( 5343): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/AndroidRuntime( 5343): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/AndroidRuntime( 5343): 	at android.os.Looper.loop(Looper.java:288)
+E/AndroidRuntime( 5343): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/AndroidRuntime( 5343): Error reporting crash
+E/AndroidRuntime( 5343): java.lang.RuntimeException: Bad file descriptor
+E/AndroidRuntime( 5343): 	at android.os.BinderProxy.transactNative(Native Method)
+E/AndroidRuntime( 5343): 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+E/AndroidRuntime( 5343): 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+E/AndroidRuntime( 5343): 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+E/AndroidRuntime( 5343): 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+E/AndroidRuntime( 5343): 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+E/AndroidRuntime( 5343): 	at android.app.ActivityManager$1.create(ActivityManager.java:4353)
+E/AndroidRuntime( 5343): 	at android.app.ActivityManager$1.create(ActivityManager.java:4350)
+E/AndroidRuntime( 5343): 	at android.util.Singleton.get(Singleton.java:43)
+E/AndroidRuntime( 5343): 	at android.app.ActivityManager.getService(ActivityManager.java:4341)
+E/AndroidRuntime( 5343): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+E/AndroidRuntime( 5343): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+E/AndroidRuntime( 5343): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+E/AndroidRuntime( 5343): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)

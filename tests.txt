@@ -1,0 +1,22 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+pressing Save a backup [0, 0, 0, 0]
+pressed once more: Save a backup [0, 0, 0, 0] W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+I/ActivityManager(  521): Killing 4962:com.google.android.apps.maps/u0a111 (adj 975): empty #17
+I/ActivityManager(  521): Killing 5100:com.google.android.googlequicksearchbox/u0a101 (adj 975): empty #17
+W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+pressing Save a backup [0, 0, 0, 0]
+pressed once more: Save a backup [0, 0, 0, 0] W/ActivityManager(  521): Unbind failed: could not find connection for android.os.BinderProxy@840c547
+W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+I/ActivityManager(  521): Killing 1364:com.google.android.apps.wellbeing/u0a97 (adj 975): empty #17
+I/ActivityManager(  521): Killing 5874:com.google.android.gm/u0a122 (adj 985): empty #17
+W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+pressing Save a backup [0, 0, 0, 0]
+pressed once more: Save a backup [0, 0, 0, 0] W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/ActivityManager(  521): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+FAIL: not on screen: {'text': 'save'} but ['24-hour clock', 'Accessibility extras', "All of it stays on this phone. The app can't go online at all.", 'Allowed', 'Apps for this hour', 'Apps on home', 'Back', 'Calendar', 'Display over other apps', 'Drag, group, add or take out', 'Find a setting', 'Load a backup', 'Lock with a double tap, screenshots, and taps right on the ring. Google Pay and some other payment apps may refuse to pay while it is on', 'Needs usage access. Press to allow it', 'Notification badges', 'Off', 'Only for a scene that waits for a place', 'Rough location', 'Save a backup', 'Screen time, the bar under each icon, what you use most, which apps grew, and marks that go once you opened an app', 'Seconds in the clock', 'Settings', 'Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones', 'Shows the camera ring, the edge lights, the edge panel and your own shade on top of other apps', 'Style', 'Usage access', 'What it may read', 'Your next event on home', 'Your setup', 'android:id/content']
