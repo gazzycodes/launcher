@@ -1,0 +1,9 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+01-01 15:57:01.367 I/TestRunner( 4171): run started: 1 tests
+01-01 15:57:01.370 I/TestRunner( 4171): started: b_after(com.urujlabs.unplain.RestartTest)
+01-01 15:57:09.789 I/Tour    ( 4171): good Some tunes, missed notifications
+01-01 15:57:18.831 I/Tour    ( 4171): good Some tunes
+01-01 15:57:19.610 I/TestRunner( 4171): finished: b_after(com.urujlabs.unplain.RestartTest)
+01-01 15:57:20.154 I/TestRunner( 4171): run finished: 1 tests, 0 failed, 0 ignored
