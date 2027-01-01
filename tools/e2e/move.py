@@ -38,6 +38,15 @@ def down(id, pkg=None):
             return m or n
         sh(f'input swipe {W // 2} {int(H * .68)} {W // 2} {int(H * .42)} 400'); time.sleep(.6)
     shot('missing'); print('FAIL: can\'t be scrolled to:', id); sys.exit(1)
+def leave(id, pkg=None):
+    """Presses something that opens a window of Android's. A press right after a scroll can be lost on a slow phone, so it is tried again."""
+    focus = lambda: sh('dumpsys window | grep mCurrentFocus | head -1'); was = focus()
+    for _ in range(3):
+        down(id, pkg).tap()
+        for _ in range(8):
+            if focus() != was and 'null' not in focus(): time.sleep(1); return
+            time.sleep(.6)
+        print('pressed once more:', id)
 def home(): sh('input keyevent HOME'); time.sleep(2.2)
 def pick(name):
     time.sleep(1.5); n = see(text=re.escape(name) + '|' + re.escape(name.rsplit('.', 1)[0])); shot('picker')
@@ -45,7 +54,7 @@ def pick(name):
     n.tap(); time.sleep(2)
 def save(pkg, name):
     """Saves a backup through the app's own settings, and brings the file here."""
-    sh(f'rm -f /sdcard/Download/{name}'); home(); sh(f'am start -n {pkg}/{pkg}.MainActivity'); time.sleep(2.5); need(id='Apps', pkg=pkg).tap(); need(id='Settings', pkg=pkg).tap(); down('Save a backup', pkg).tap(); time.sleep(1.5); need(text='save').tap(); time.sleep(2); return json.loads(sh(f'cat /sdcard/Download/{name}'))
+    sh(f'rm -f /sdcard/Download/{name}'); home(); sh(f'am start -n {pkg}/{pkg}.MainActivity'); time.sleep(2.5); need(id='Apps', pkg=pkg).tap(); need(id='Settings', pkg=pkg).tap(); leave('Save a backup', pkg); time.sleep(1.5); need(text='save').tap(); time.sleep(2); return json.loads(sh(f'cat /sdcard/Download/{name}'))
 def overlays(p): return sum(1 for w in sh('dumpsys window windows').split('Window #') if f'package={p} ' in w and 'ty=APPLICATION_OVERLAY' in w and 'mHasSurface=true' in w)
 def default(): return sh('cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN').split('\n')[-1].split('/')[0]
 for s in ('secure immersive_mode_confirmations confirmed', 'global heads_up_notifications_enabled 0'): sh('settings put ' + s)
@@ -62,7 +71,7 @@ for _ in range(12):
 home(); first = save(OLD, 'unplain-backup.json'); k = first['home']; print('starts with', len(k), 'apps')
 rich = dict(first); rich.update({'home': [k[0], 'folder:1'] + k[4:9], 'folders': {'folder:1': {'name': 'Daily', 'apps': [k[1], k[2]]}}, 'hidden': [k[3]], 'own': {k[0]: {'label': 'Mine', 'color': 2}}, 'scenes': [{'id': 's1', 'name': 'Night', 'look': {'d': 4, 'e': 22, 's': 66, 'seed': 3, 'pins': {'palette': 1}}, 'from': 180, 'to': 181}], 'clockColor': 3394730})
 p = dict(rich.get('prefs', {})); p.update({'edge': True, 'edgeAt': 62, 'edgeItems': [k[0], 'tool:torch'], 'ring': True, 'ringKind': 3, 'ringColor': 16746496, 'badges': 1, 'clock24': True, 'lights': True, 'gestures': {**{'up': 'apps', 'down': 'notifications', 'double': 'lock', 'left': 'board', 'right': 'none', 'hold': 'style', 'clock': 'alarms'}, 'right': 'search'}, 'met': sorted(set(p.get('met', [])) | {'guide', 'news13', 'pay', 'ring', 'edge', 'apps', 'board', 'dials', 'shade'})}); rich['prefs'] = p
-open('/tmp/rich.json', 'w').write(json.dumps(rich)); adb('push', '/tmp/rich.json', '/sdcard/Download/rich.json'); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/rich.json'); home(); need(id='Apps', pkg=OLD).tap(); need(id='Settings', pkg=OLD).tap(); down('Load a backup', OLD).tap()
+open('/tmp/rich.json', 'w').write(json.dumps(rich)); adb('push', '/tmp/rich.json', '/sdcard/Download/rich.json'); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/rich.json'); home(); need(id='Apps', pkg=OLD).tap(); need(id='Settings', pkg=OLD).tap(); leave('Load a backup', OLD)
 pick('rich.json'); home(); shot('old-home'); was = None
 
 print('--- today\'s build beside it ---'); print(adb('install', new_apk)); check(f'package:{OLD}\n' in adb('shell', 'pm list packages') + '\n' and NEW in adb('shell', 'pm list packages'), 'both are on the phone'); check(overlays(OLD) > 0, 'build 13 draws its ring and panel'); sh(f'am start -n {NEW}/.MainActivity'); time.sleep(4); check(see(id='move') is not None, 'it finds the old Unplain by itself'); shot('bring')
@@ -71,14 +80,14 @@ if api >= 29:
     l = [n for n in nodes() if n.text == 'Unplain']; cur = find(text='Current default.*'); mine = max(l, key=lambda n: abs(n.box[1] - cur.box[1]) if cur else 0); mine.tap(); (find(id='android:id/button1') or need(text='Set as default')).tap(); time.sleep(2)
 else: sh(f'cmd package set-home-activity {NEW}/.MainActivity')
 home(); check(default() == NEW, 'it is the home screen: ' + default()); check(see(id='move') is not None, 'Home leads back to the page')
-down('Open the old Unplain').tap(); time.sleep(2); need(id='Apps', pkg=OLD).tap(); need(id='Settings', pkg=OLD).tap(); sh('rm -f /sdcard/Download/unplain-backup.json'); down('Save a backup', OLD).tap(); time.sleep(1.5); need(text='save').tap(); time.sleep(2); was = json.loads(sh('cat /sdcard/Download/unplain-backup.json')); home(); need(id='move'); down('Pick the backup').tap(); pick('unplain-backup.json'); check(see(id='came') is not None, 'the setup came over'); shot('came')
+leave('Open the old Unplain'); time.sleep(2); need(id='Apps', pkg=OLD).tap(); need(id='Settings', pkg=OLD).tap(); sh('rm -f /sdcard/Download/unplain-backup.json'); leave('Save a backup', OLD); time.sleep(1.5); need(text='save').tap(); time.sleep(2); was = json.loads(sh('cat /sdcard/Download/unplain-backup.json')); home(); need(id='move'); leave('Pick the backup'); pick('unplain-backup.json'); check(see(id='came') is not None, 'the setup came over'); shot('came')
 # broken off right here
 sh(f'am force-stop {NEW}'); home(); time.sleep(2); check(see(id='hint') is not None, 'after a stop in the middle, home says how to go on'); shot('home'); check(any(n.desc.startswith('Daily') for n in nodes()) and any(n.desc.startswith('Mine') for n in nodes()), 'the folder and the renamed app are there')
 need(id='Go on').tap(); down("It's all there").tap(); home(); sh(f'appops set {NEW} SYSTEM_ALERT_WINDOW allow'); sh(f'am start -n {NEW}/.MainActivity'); time.sleep(1.5); check(overlays(NEW) == 0, 'ours rest while the old one is here')
 need(id='Apps', pkg=NEW).tap(); need(id='App or command').tap(); sh('input text old%sunplain'); time.sleep(1.5); check(any('Old Unplain' in (n.text + n.desc) for n in nodes()), 'the app list calls the other one Old Unplain'); shot('list'); home()
 if find(id='hint'): need(id='Go on').tap()
 else: need(id='Apps', pkg=NEW).tap(); need(id='Settings', pkg=NEW).tap(); need(id='Finish moving').tap()
-down('Remove the old one').tap(); time.sleep(1.5); shot('android-asks'); (find(id='android:id/button1') or need(text='ok|uninstall')).tap(); time.sleep(6); check(OLD + '\n' not in adb('shell', 'pm list packages') + '\n', 'the old one is gone'); shot('gone'); check(overlays(NEW) > 0, 'ring and panel start at once'); home(); shot('home-after'); check(default() == NEW, 'home is still ours')
+leave('Remove the old one'); time.sleep(1.5); shot('android-asks'); (find(id='android:id/button1') or need(text='ok|uninstall')).tap(); time.sleep(6); check(OLD + '\n' not in adb('shell', 'pm list packages') + '\n', 'the old one is gone'); shot('gone'); check(overlays(NEW) > 0, 'ring and panel start at once'); home(); shot('home-after'); check(default() == NEW, 'home is still ours')
 got = save(NEW, 'unplain-backup.json')
 def same(at, a, b):
     if at in ('.version', '.prefs.met'): return [] if at == '.version' or set(a) <= set(b or []) else [f'{at} lost {set(a) - set(b or [])}']
