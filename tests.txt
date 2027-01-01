@@ -1,0 +1,30 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+starts with 17 apps
+--- today's build beside it ---
+Performing Streamed Install
+Success
+
+ok: both are on the phone
+ok: build 13 draws its ring and panel
+ok: it finds the old Unplain by itself
+ok: it is the home screen: com.urujlabs.unplain
+ok: Home leads back to the page
+ok: the setup came over
+ok: after a stop in the middle, home says how to go on
+ok: the folder and the renamed app are there
+ok: ours rest while the old one is here
+ok: the app list calls the other one Old Unplain
+ok: the old one is gone
+ok: ring and panel start at once
+ok: home is still ours
+ok: the backup of both is the same, 1611 letters
+ok: home after a restart
+ok: with the setup on it
+Performing Streamed Install
+Success
+
+ok: an update over it keeps everything
+0 wrong
