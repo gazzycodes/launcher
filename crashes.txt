@@ -1,0 +1,24 @@
+--------- beginning of system
+E/ActivityManager(  550): Unable to freeze binder for 3173: -11
+--------- beginning of main
+E/ActivityManager(  550): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_UNPLUGGING from system 899:com.android.systemui/u0a181 pkg com.android.systemui
+E/ActivityManager(  550): java.lang.Throwable
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15245)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:16115)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15311)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16325)
+E/ActivityManager(  550): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2840)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+E/ActivityManager(  550): 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+E/ActivityManager(  550): 	at android.os.Binder.execTransact(Binder.java:1444)
+E/ActivityManager(  550): Sending non-protected broadcast com.android.settings.battery.action.ACTION_BATTERY_PLUGGING from system 899:com.android.systemui/u0a181 pkg com.android.systemui
+E/ActivityManager(  550): java.lang.Throwable
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15245)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:16115)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15311)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16325)
+E/ActivityManager(  550): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2840)
+E/ActivityManager(  550): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+E/ActivityManager(  550): 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+E/ActivityManager(  550): 	at android.os.Binder.execTransact(Binder.java:1444)
+E/ActivityManager(  550): Unable to freeze binder for 4279: -11
