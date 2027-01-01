@@ -3,9 +3,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application>
-        <activity android:name="com.uruj.launcher.Typer" android:exported="true" android:label="Some chat" android:resizeableActivity="true" android:allowEmbedded="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden" android:windowSoftInputMode="stateAlwaysVisible|adjustResize" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
-        <activity-alias android:name="com.uruj.launcher.Front" android:targetActivity="com.uruj.launcher.Typer" android:enabled="false" android:exported="true" android:label="Some tunes"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
-        <service android:name="com.uruj.launcher.Watcher" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter></service>
-        <receiver android:name="com.uruj.launcher.Poster" android:exported="true" />
+        <activity android:name="com.urujlabs.unplain.Typer" android:exported="true" android:label="Some chat" android:resizeableActivity="true" android:allowEmbedded="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden" android:windowSoftInputMode="stateAlwaysVisible|adjustResize" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+        <activity-alias android:name="com.urujlabs.unplain.Front" android:targetActivity="com.urujlabs.unplain.Typer" android:enabled="false" android:exported="true" android:label="Some tunes"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+        <service android:name="com.urujlabs.unplain.Watcher" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter></service>
+        <receiver android:name="com.urujlabs.unplain.Poster" android:exported="true" />
     </application>
 </manifest>

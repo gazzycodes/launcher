@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.uruj.launcher"
+    namespace = "com.urujlabs.unplain"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.uruj.launcher"
+        applicationId = "com.urujlabs.unplain"
         minSdk = 26
         targetSdk = 36
         // Cloud builds number themselves, so the phone sees each one as a newer version.

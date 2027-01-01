@@ -1,6 +1,6 @@
 # Product spec
 
-Name: Unplain (until build 6 it was called Facet). App id: `com.uruj.launcher`.
+Name: Unplain (until build 6 it was called Facet). Made by URUJ Labs. App id: `com.urujlabs.unplain` (until build 13: `com.uruj.launcher`).
 
 ## What it is
 A home screen that looks like nobody else's after about a minute, with nothing to design by hand.
@@ -167,10 +167,19 @@ Tracker Map and Storage X-ray would each offer a small read-only provider that o
 - Storage X-ray: for each package, its size and how much it grew in the last 7 days.
 Android only lets same-key apps talk like this when all of them are signed with one key, or when each app checks the other's certificate. The second way fits here, because the apps have their own keys.
 
+### Moving in
+- A new app id makes a new app. Android lets neither read the other, so the old one's own backup file carries the setup. The new one leads through it, step by step, and each step can be left and taken up again.
+- The old one can only be removed once its setup is here, someone has looked at home and said so, and this one is the home screen. Android asks once more.
+- While the old one is installed and not stopped, the ring, lights, panel and shade of the new one rest, so nobody sees two of each.
+- Widgets of other apps belong to the app that added them. Their places and sizes stay as spots with a plus.
+- Permissions have to be given anew. The page lists only those that the setup uses.
+- The code that knows the old id is `Old.kt`.
+
 ## How it is checked
 - `core`: rules and share codes, on every build.
 - Emulator run (`.github/workflows/emulator.yml`): the app is used like a person would, with a picture of every screen, then the real build is stopped on purpose, hammered with random taps and measured while idle.
 - An ordinary day, on Android 9, 12, 14, 15 and 16: leaving home and coming back in every usual way, while typing, in full screen, on its side, in a split screen, after a call, a lock or a restart. Home has to be clean each time: no keyboard, no page, card or panel left over.
 - Badges are checked with real notifications of every kind against what Android itself holds: in every look and list, while apps are paused or stopped, the screen is off, and after Android let go of the connection.
 - Updates are tried from older builds that were set up and used. Nothing may be lost.
+- The move from build 13, which has another app id, is walked through with the real build 13 from the release page: set up richly, backup, new app, home, old one removed, restart. Also broken off in the middle, and done twice.
 - Only a real phone can show: battery over a day, how the brand's own gesture bar behaves, real icon packs, and feel.

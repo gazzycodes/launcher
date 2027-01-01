@@ -1,0 +1,3 @@
+Unplain now comes from URUJ Labs, under a new app id. It installs next to the old one and leads you through the move: your setup comes over in a backup, and the old one goes when you say so.
+Backups now hold the picture behind your home and know which widgets you had.
+Ring, lights, panel and shade rest until the old Unplain is gone, so you never see two.

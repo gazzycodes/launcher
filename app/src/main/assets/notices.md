@@ -1,5 +1,5 @@
 # Licences
-Unplain, copyright 2026 gazzycodes. It is free software under the GNU General Public License, version 3. You may use, study, share and change it under that licence. It comes without any warranty. The source is at github.com/gazzycodes/launcher.
+Unplain, copyright 2026 URUJ Labs (gazzycodes on GitHub). It is free software under the GNU General Public License, version 3. You may use, study, share and change it under that licence. It comes without any warranty. The source is at github.com/gazzycodes/launcher.
 
 ## What it is built with
 - AndroidX and Jetpack Compose, The Android Open Source Project: Apache License 2.0

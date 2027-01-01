@@ -36,4 +36,4 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release create "build-${{ github.run_number }}" out/*.apk --title "Unplain, build ${{ github.run_number }}" --latest \
-            --notes "Open this page on your phone and tap the .apk file to download and install it. It installs over any earlier build and keeps your setup."
+            --notes-file .github/release-notes.md

@@ -1,7 +1,7 @@
 # Unplain privacy policy
-From 26 December 2026.
+From 1 January 2027.
 
-Unplain is a home screen for Android. It has no internet permission, so it can't send anything anywhere. Nothing is collected, sold or shared, there are no ads, no accounts and no tracking.
+Unplain is a home screen for Android, made by URUJ Labs. It has no internet permission, so it can't send anything anywhere. Nothing is collected, sold or shared, there are no ads, no accounts and no tracking.
 
 ## What it reads, and why
 Everything here is optional, asked for when it's needed, and stays on your phone.
@@ -21,7 +21,8 @@ Everything here is optional, asked for when it's needed, and stays on your phone
 - The camera: Unplain can't use it. "Scan with the camera" opens your camera app, reads the code in the one picture you take, and deletes it. If you make a photo button for a chat, your camera app takes the picture and Unplain hands it to that chat. The next one takes its place.
 
 ## What it saves
-Your setup, in one file in the app's own storage, with a copy of a wallpaper picture if you chose one, and which power tools you switched on. If Android's own backup is on for your phone, Android puts that file in your Google account's backup, under Google's terms. A backup you save yourself goes where you choose.
+Your setup, in one file in the app's own storage, with a copy of a wallpaper picture if you chose one, and which power tools you switched on. If Android's own backup is on for your phone, Android puts that file in your Google account's backup, under Google's terms. A backup you save yourself goes where you choose. It holds your setup, the picture behind home if you chose one, and the names of your widgets. When you load one, Unplain reads only the file you pick.
+Until build 13, Unplain was called com.uruj.launcher on your phone. This one looks whether that one is still there, to help you bring your setup over. It can't read anything in it.
 If the app stops unexpectedly, it writes down why, for you to send or not.
 
 ## What leaves the phone

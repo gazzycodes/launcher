@@ -88,7 +88,7 @@
             android:launchMode="singleInstance"
             android:noHistory="true"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|uiMode|locale|layoutDirection"
-            android:taskAffinity="com.uruj.launcher.lights"
+            android:taskAffinity="com.urujlabs.unplain.lights"
             android:theme="@style/Dark" />
         <!-- Opened from the gear in Android's own accessibility list. -->
         <activity-alias android:name=".OverSettings" android:exported="true" android:targetActivity=".MainActivity" />

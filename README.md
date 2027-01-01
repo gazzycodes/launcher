@@ -39,7 +39,18 @@ A home screen for Android that restyles itself from three dials: minimal to geek
 2. Allow your browser to install apps if Android asks. In some countries Play Protect stops apps from outside a store when they can ask for accessibility or notifications. That is about where the app comes from. Turn Play Protect back on after installing.
 3. Open it, keep the looks you like, then press **Make it my home screen**.
 
-Needs Android 8 or newer. New builds install over old ones and keep your setup.
+Needs Android 8 or newer. From build 14 on, new builds install over old ones and keep your setup.
+
+## Coming from build 13 or older
+Unplain now comes from URUJ Labs, and its name to Android changed from `com.uruj.launcher` to `com.urujlabs.unplain`. To Android that is a second app, so it doesn't install over the old one. Keep the old one until the new one has everything:
+1. Install the new build and open it. It finds your old Unplain and shows these steps, too.
+2. Press **Make it my home screen**.
+3. Press **Open the old Unplain**. There, open your apps, press the gear, scroll down to **Your setup** and press **Save a backup**, then **Save**. Press Home.
+4. Press **Pick the backup** and choose that file.
+5. Look at your home. If it's all there, say so, and allow what your setup uses.
+6. Press **Remove it**, and Android uninstalls the old one.
+
+What an old backup doesn't hold: widgets of other apps (their places and sizes are kept, tap the plus to choose them again), the picture behind your home if you chose one, and which readings you picked for the small widgets. Backups from build 14 on hold the picture and the readings, and know which widgets there were.
 
 ## Go back to your old home screen
 Open **Apps**, then **Settings**, then **Switch home screen**, and pick your old one. Uninstalling also brings the old one back.

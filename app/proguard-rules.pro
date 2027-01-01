@@ -1,6 +1,6 @@
 -keepattributes *Annotation*, InnerClasses, Signature, SourceFile, LineNumberTable
 -renamesourcefileattribute SourceFile
--keepclassmembers class com.uruj.launcher.** { *** Companion; }
--keepclasseswithmembers class com.uruj.launcher.** { kotlinx.serialization.KSerializer serializer(...); }
+-keepclassmembers class com.urujlabs.unplain.** { *** Companion; }
+-keepclasseswithmembers class com.urujlabs.unplain.** { kotlinx.serialization.KSerializer serializer(...); }
 -dontwarn org.slf4j.**
 -keep class rikka.shizuku.** { *; }

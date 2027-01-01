@@ -71,6 +71,6 @@ Not a rejection, but it takes time: a new personal developer account first needs
 - Builds from source with `./gradlew :app:assembleOpenRelease`, with no secret: without the key it signs with a test key.
 - Libraries: AndroidX and Compose, Kotlin, kotlinx (all Apache 2.0), ZXing core (Apache 2.0), Shizuku API (MIT). The fonts are under the SIL Open Font License. No trackers, no ads, no Google Play services.
 - One of the download addresses in `settings.gradle.kts` is Google's copy of Maven Central. F-Droid may want only the original.
-- F-Droid advises an app id from a domain the developer owns. `com.uruj.launcher` stands for uruj.com. If that domain belongs to someone else, ask F-Droid before submitting. Changing the id later means that nobody's setup moves over by an update.
+- F-Droid advises an app id from a domain the developer owns. `com.urujlabs.unplain` stands for urujlabs.com. If URUJ Labs doesn't own that domain, ask F-Droid before submitting. The id changed once already, with build 14, and everyone had to move by hand. It should stay from here on.
 - The version number comes from the build server. F-Droid needs it written in `app/build.gradle.kts` for each release.
 - F-Droid signs with its own key, unless its build comes out identical to ours. Someone who changes between the two has to install again, so save a backup first.
