@@ -1,0 +1,31 @@
+--------- beginning of main
+01-01 18:09:53.501 I/TestRunner( 5961): run started: 3 tests
+01-01 18:09:53.502 I/TestRunner( 5961): started: b2_nothingHiddenTakesTheKeys(com.urujlabs.unplain.DayTest)
+01-01 18:10:11.272 I/Tour    ( 5961): good typed, then home
+01-01 18:10:14.225 I/Tour    ( 5961): good the Tab key on home
+01-01 18:10:16.536 I/Tour    ( 5961): good a letter from a real keyboard on home
+01-01 18:10:22.777 I/Tour    ( 5961): good home from an app that was used with keys
+01-01 18:10:27.559 I/TestRunner( 5961): finished: b2_nothingHiddenTakesTheKeys(com.urujlabs.unplain.DayTest)
+01-01 18:10:28.621 I/TestRunner( 5961): started: c_openedFromSearch(com.urujlabs.unplain.DayTest)
+01-01 18:10:50.515 I/Tour    ( 5961): good opened from search, home button
+01-01 18:11:03.073 I/Tour    ( 5961): good opened from search, back
+01-01 18:11:17.647 I/Tour    ( 5961): good opened from search, swipe home
+01-01 18:11:38.892 I/Tour    ( 5961): good opened with the keyboard's own button
+01-01 18:11:38.905 I/TestRunner( 5961): finished: c_openedFromSearch(com.urujlabs.unplain.DayTest)
+01-01 18:11:39.706 I/TestRunner( 5961): started: f_everyWayToOpen(com.urujlabs.unplain.DayTest)
+01-01 18:11:51.813 I/Tour    ( 5961): good opened from the list
+01-01 18:11:59.047 I/Tour    ( 5961): good opened from home
+01-01 18:12:07.642 I/Tour    ( 5961): good opened from a folder
+01-01 18:12:21.352 I/Tour    ( 5961): good home with the edge panel open
+01-01 18:12:39.439 I/Tour    ( 5961): good swipe home with the edge panel open
+01-01 18:12:45.779 I/Tour    ( 5961): good home with the ring's card open
+01-01 18:12:50.040 I/Tour    ( 5961): good home pressed on home with the card open
+01-01 18:13:00.604 I/Tour    ( 5961): good home with the shade open
+01-01 18:13:11.670 I/Tour    ( 5961): that swipe ended in the recent apps
+01-01 18:13:19.289 I/Tour    ( 5961): good swipe home with the shade open
+01-01 18:13:30.571 I/Tour    ( 5961): good home while answering in the shade
+01-01 18:13:42.257 I/Tour    ( 5961): good opened from a notification
+01-01 18:13:46.113 I/Tour    ( 5961): good home on home with the shade open
+01-01 18:13:57.313 I/Tour    ( 5961): good a widget on home
+01-01 18:13:57.472 I/TestRunner( 5961): finished: f_everyWayToOpen(com.urujlabs.unplain.DayTest)
+01-01 18:13:58.244 I/TestRunner( 5961): run finished: 3 tests, 0 failed, 0 ignored
