@@ -1,0 +1,32 @@
+--------- beginning of main
+01-01 17:55:44.537 I/TestRunner( 6399): run started: 5 tests
+01-01 17:55:44.538 I/TestRunner( 6399): started: c_chargeAndCalls(com.urujlabs.unplain.EdgeTest)
+01-01 17:55:56.874 I/Tour    ( 6399): lit 0 ms after the charger
+01-01 17:55:59.526 I/Tour    ( 6399): c0-charging 425:0/3 680:0/4 1007:0/8 1279:0/15 1419:0/17 1591:0/21 1811:0/28 2049:4/38 2378:47/47 2651:68/55 
+01-01 17:56:01.225 I/Tour    ( 6399): sound mode 1
+01-01 17:56:05.748 I/Tour    ( 6399): c1-ringing 151:0/105 270:32/109 513:78/117 745:100/126 962:100/132 1151:60/137 1368:62/145 1573:85/152 1814:93/160 1958:96/165 2208:100/174 2354:100/180 2577:70/186 2803:60/192 3050:87/199 3344:93/209 3572:98/219 3804:100/225 4085:87/235 4251:70/241 4363:85/244 4522:92/248 
+01-01 17:56:09.653 I/Tour    ( 6399): asleep after 496 ms, gone 2033 ms later
+01-01 17:56:12.919 I/Tour    ( 6399): good after the screen went off
+01-01 17:56:13.094 I/TestRunner( 6399): finished: c_chargeAndCalls(com.urujlabs.unplain.EdgeTest)
+01-01 17:56:15.108 I/TestRunner( 6399): started: f_asksFirst(com.urujlabs.unplain.EdgeTest)
+01-01 17:57:50.043 I/TestRunner( 6399): finished: f_asksFirst(com.urujlabs.unplain.EdgeTest)
+01-01 17:57:50.505 I/TestRunner( 6399): started: g_codesFromPictures(com.urujlabs.unplain.EdgeTest)
+01-01 17:57:56.510 I/Tour    ( 6399): setup code 265 letters, picture 900
+01-01 17:57:56.844 I/Tour    ( 6399): setup straight: true in 44 ms
+01-01 17:57:57.204 I/Tour    ( 6399): setup tilted: true in 59 ms
+01-01 17:57:57.533 I/Tour    ( 6399): setup soft: true in 45 ms
+01-01 17:57:57.849 I/Tour    ( 6399): setup dark: true in 47 ms
+01-01 17:57:58.149 I/Tour    ( 6399): setup upside down: true in 25 ms
+01-01 17:57:58.423 I/Tour    ( 6399): look straight: true in 24 ms
+01-01 17:57:58.718 I/Tour    ( 6399): look tilted: true in 37 ms
+01-01 17:57:59.029 I/Tour    ( 6399): look soft: true in 47 ms
+01-01 17:57:59.336 I/Tour    ( 6399): look dark: true in 60 ms
+01-01 17:57:59.616 I/Tour    ( 6399): look upside down: true in 26 ms
+01-01 17:58:20.040 I/Tour    ( 6399): camera: com.android.camera2
+01-01 17:58:26.039 I/Tour    ( 6399): good after scanning
+01-01 17:58:26.122 I/TestRunner( 6399): finished: g_codesFromPictures(com.urujlabs.unplain.EdgeTest)
+01-01 17:58:26.394 I/TestRunner( 6399): started: h_pro(com.urujlabs.unplain.EdgeTest)
+01-01 18:00:12.998 I/TestRunner( 6399): finished: h_pro(com.urujlabs.unplain.EdgeTest)
+01-01 18:00:13.254 I/TestRunner( 6399): started: i_icon(com.urujlabs.unplain.EdgeTest)
+01-01 18:00:27.370 I/TestRunner( 6399): finished: i_icon(com.urujlabs.unplain.EdgeTest)
+01-01 18:00:27.588 I/TestRunner( 6399): run finished: 5 tests, 0 failed, 0 ignored
