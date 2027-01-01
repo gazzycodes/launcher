@@ -1,0 +1,47 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+pressing Save a backup [42, 1610, 527, 1906]
+starts with 20 apps
+pressing Load a backup [553, 1366, 1038, 1662]
+--- today's build beside it ---
+Performing Streamed Install
+Success
+
+ok: both are on the phone
+ok: build 13 draws its ring and panel
+ok: it finds the old Unplain by itself
+ok: it is the home screen: com.urujlabs.unplain
+ok: Home leads back to the page
+pressing Open the old Unplain [205, 1059, 780, 1185]
+pressing Save a backup [42, 1514, 527, 1810]
+pressing Pick the backup [205, 1468, 679, 1594]
+ok: the setup came over
+ok: after a stop in the middle, home says how to go on
+ok: the folder and the renamed app are there
+ok: ours rest while the old one is here
+ok: the app list calls the other one Old Unplain
+pressing Remove the old one [205, 1892, 567, 2018]
+ok: the old one is gone
+ok: ring and panel start at once
+ok: home is still ours
+pressing Save a backup [0, 0, 0, 0]
+pressed once more: Save a backup [0, 0, 0, 0] I/Input   ( 8700): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1098.48, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=316130, downTime=316130, deviceId=0, source=0x1002 }
+I/Input   ( 8700): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1008.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=316213, downTime=316213, deviceId=0, source=0x1002 }
+D/AndroidRuntime( 8747): Calling main entry com.android.commands.input.Input
+I/Input   ( 8747): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=320456, downTime=320456, deviceId=0, source=0x1002 }
+I/Input   ( 8747): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=320456, downTime=320456, deviceId=0, source=0x1002 }
+pressing Save a backup [0, 0, 0, 0]
+pressed once more: Save a backup [0, 0, 0, 0] I/Input   ( 8747): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=320456, downTime=320456, deviceId=0, source=0x1002 }
+I/Input   ( 8747): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=320456, downTime=320456, deviceId=0, source=0x1002 }
+D/AndroidRuntime( 8875): Calling main entry com.android.commands.input.Input
+I/Input   ( 8875): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=331811, downTime=331811, deviceId=0, source=0x1002 }
+I/Input   ( 8875): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=331811, downTime=331811, deviceId=0, source=0x1002 }
+pressing Save a backup [0, 0, 0, 0]
+pressed once more: Save a backup [0, 0, 0, 0] W/ActivityManager( 1986): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+W/ActivityManager( 1986): Unbind failed: could not find connection for android.os.BinderProxy@b105585
+D/AndroidRuntime( 9043): Calling main entry com.android.commands.input.Input
+I/Input   ( 9043): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=343214, downTime=343214, deviceId=0, source=0x1002 }
+I/Input   ( 9043): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=0.0, y[0]=0.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=343214, downTime=343214, deviceId=0, source=0x1002 }
+FAIL: not on screen: {'text': 'save'} but ['24-hour clock', 'Accessibility extras', "All of it stays on this phone. The app can't go online at all.", 'Allowed', 'Apps for this hour', 'Apps on home', 'Back', 'Calendar', 'Display over other apps', 'Find a setting', 'Load a backup', 'Lock with a double tap, screenshots, and taps right on the ring. Google Pay and some other payment apps may refuse to pay while it is on', 'Notification badges', 'Off', 'On', 'Only for a scene that waits for a place', 'Rough location', 'Save a backup', 'Screen time, the bar under each icon, what you use most, which apps grew, and marks that go once you opened an app', 'Seconds in the clock', 'Settings', 'Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones', 'Shows the camera ring, the edge lights, the edge panel and your own shade on top of other apps', 'Style', 'Usage access', 'What it may read', 'Your next event on home', 'Your setup', 'android:id/content']
