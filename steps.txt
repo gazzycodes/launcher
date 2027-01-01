@@ -1,0 +1,36 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:37:22.781 I/TestRunner( 5715): run started: 1 tests
+01-01 17:37:22.784 I/TestRunner( 5715): started: f_howItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 17:37:22.937 I/Tour    ( 5715): bubbles: Unknown command: set_bubbles
+01-01 17:37:38.010 I/Tour    ( 5715): good its app took one back: Some tunes, 1 notification
+01-01 17:37:38.725 I/Tour    ( 5715): good and the other: it was dealt with: Some tunes
+01-01 17:37:39.701 I/Tour    ( 5715): good one that ends by itself: Some tunes, 1 notification
+01-01 17:37:44.476 I/Tour    ( 5715): good its time ran out: Some tunes, missed notifications
+01-01 17:37:45.066 I/Tour    ( 5715): good forgotten: Some tunes
+01-01 17:37:45.987 I/Tour    ( 5715): good one to tap: Some tunes, 1 notification
+01-01 17:37:50.756 I/Tour    ( 5715): good tapped in the shade: Some tunes
+01-01 17:37:52.086 I/Tour    ( 5715): good a group: Some tunes, 3 notifications
+01-01 17:38:00.924 I/Tour    ( 5715): good a whole group swiped away: Some tunes, missed notifications
+01-01 17:38:06.256 I/Tour    ( 5715): good holding it doesn't say 3 came since you last opened it, .*: [3 came since you last opened it, the newest today, 5:37 PM, Why?]
+01-01 17:38:07.725 I/Tour    ( 5715): good Android can't tell that this one was read: Some tunes, missed notifications
+01-01 17:38:08.679 I/Tour    ( 5715): good a new one: Some tunes, 1 notification
+01-01 17:38:09.326 I/Tour    ( 5715): good taken back, and the ring is as before: Some tunes, missed notifications
+01-01 17:38:10.241 I/Tour    ( 5715): good seven hours later: Some tunes, missed notifications
+01-01 17:38:11.656 I/Tour    ( 5715): good twenty hours later: Some tunes, missed notifications
+01-01 17:38:17.375 I/Tour    ( 5715): good holding it doesn't say 3 came since you last opened it, the newest yesterday, .*: [3 came since you last opened it, the newest yesterday, 9:37 PM, Why?]
+01-01 17:38:19.267 I/Tour    ( 5715): good a new one on the next day: Some tunes, 1 notification
+01-01 17:38:24.511 I/Tour    ( 5715): good holding it doesn't say 1 notification waits\. 4 came since you last opened it, the newest today, .*: [1 notification waits. 4 came since you last opened it, the newest today, 5:38 PM, Why?]
+01-01 17:38:30.190 I/Tour    ( 5715): good cleared: the ring is fresh again: Some tunes, missed notifications
+01-01 17:38:31.602 I/Tour    ( 5715): good a day later it is gone: Some tunes
+01-01 17:38:38.048 I/Tour    ( 5715): good two wait, one was missed: Some tunes, 2 notifications
+01-01 17:38:38.886 I/Tour    ( 5715): good no access, no marks: Some tunes
+01-01 17:38:40.277 I/Tour    ( 5715): good access again: one is left: Some tunes, 1 notification
+01-01 17:38:45.462 I/Tour    ( 5715): good holding it doesn't say 1 notification waits\. 3 came since you last opened it, .*: [1 notification waits. 3 came since you last opened it, the newest today, 5:38 PM, Why?]
+01-01 17:38:47.100 I/Tour    ( 5715): good the rest was missed: Some tunes, missed notifications
+01-01 17:38:47.100 I/Tour    ( 5715): kept: {since=330c7c7b495c9aa5 com.urujlabs.unplain.debug.test#0 1798825111615 1798825111613 1 1798825119424
+01-01 17:38:47.100 I/Tour    ( 5715): 426fc739170e1a27 com.urujlabs.unplain.debug.test#0 1798825111619 1798825111618 1 1798825114796}
+01-01 17:38:47.100 I/Tour    ( 5715): good words are kept
+01-01 17:38:49.619 I/Tour    ( 5715): good after every way
+01-01 17:38:51.638 I/TestRunner( 5715): finished: f_howItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 17:38:53.655 I/TestRunner( 5715): run finished: 1 tests, 0 failed, 0 ignored
