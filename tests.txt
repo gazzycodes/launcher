@@ -1,0 +1,186 @@
+
+com.uruj.launcher.OldSave:.
+
+Time: 16.059
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 39.29
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 42.993
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:
+Error in c_looksAround(com.urujlabs.unplain.MoveTest):
+java.lang.AssertionError: "Finish moving" can't be scrolled to
+	at com.urujlabs.unplain.MoveTest.down(MoveTest.kt:23)
+	at com.urujlabs.unplain.MoveTest.c_looksAround(MoveTest.kt:51)
+
+
+Time: 51.362
+There was 1 failure:
+1) c_looksAround(com.urujlabs.unplain.MoveTest)
+java.lang.AssertionError: "Finish moving" can't be scrolled to
+	at com.urujlabs.unplain.MoveTest.down(MoveTest.kt:23)
+	at com.urujlabs.unplain.MoveTest.c_looksAround(MoveTest.kt:51)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+FAIL: MoveTest#c_looksAround
+
+com.urujlabs.unplain.MoveTest:
+Error in d_fillsTheSpots(com.urujlabs.unplain.MoveTest):
+java.lang.AssertionError: 
+the widget didn't land
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.urujlabs.unplain.MoveTest.all(MoveTest.kt:21)
+
+
+Time: 20.51
+There was 1 failure:
+1) d_fillsTheSpots(com.urujlabs.unplain.MoveTest)
+java.lang.AssertionError: 
+the widget didn't land
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.urujlabs.unplain.MoveTest.all(MoveTest.kt:21)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+FAIL: MoveTest#d_fillsTheSpots
+
+com.urujlabs.unplain.MoveTest:
+Error in e_lettingGo(com.urujlabs.unplain.MoveTest):
+java.lang.AssertionError: 
+now the old one can go
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.urujlabs.unplain.MoveTest.all(MoveTest.kt:21)
+
+
+Time: 30.209
+There were 2 failures:
+1) e_lettingGo(com.urujlabs.unplain.MoveTest)
+java.lang.AssertionError: "cancel" isn't on screen, in front: com.urujlabs.unplain.debug
+	at com.urujlabs.unplain.MoveTest.text(MoveTest.kt:22)
+	at com.urujlabs.unplain.MoveTest.text$default(MoveTest.kt:22)
+	at com.urujlabs.unplain.MoveTest.e_lettingGo(MoveTest.kt:65)
+2) e_lettingGo(com.urujlabs.unplain.MoveTest)
+java.lang.AssertionError: 
+now the old one can go
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.urujlabs.unplain.MoveTest.all(MoveTest.kt:21)
+
+FAILURES!!!
+Tests run: 1,  Failures: 2
+
+
+FAIL: MoveTest#e_lettingGo
+FAIL: build 10 is still there
+
+com.uruj.launcher.OldSave:.
+
+Time: 14.263
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 32.953
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 41.482
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 33.221
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.MoveTest:
+Error in d_fillsTheSpots(com.urujlabs.unplain.MoveTest):
+java.lang.AssertionError: 
+the widget didn't land
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.urujlabs.unplain.MoveTest.all(MoveTest.kt:21)
+
+
+Time: 22.072
+There was 1 failure:
+1) d_fillsTheSpots(com.urujlabs.unplain.MoveTest)
+java.lang.AssertionError: 
+the widget didn't land
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.urujlabs.unplain.MoveTest.all(MoveTest.kt:21)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+FAIL: MoveTest#d_fillsTheSpots
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 33.19
+
+OK (1 test)
+
+
+it was still running while away
+ok: home after Android stopped the launcher, from a chat
+ok: home after it crashed once
+ok: home after the phone restarted
+
+com.urujlabs.unplain.MoveTest:.
+
+Time: 7.318
+
+OK (1 test)
+
+
+
+com.urujlabs.unplain.RestartTest:.
+
+Time: 20.613
+
+OK (1 test)
+
+
+ok: home after another restart
+ok: and home again
+
+com.urujlabs.unplain.RestartTest:.
+
+Time: 16.803
+
+OK (1 test)
+
+
