@@ -1,0 +1,60 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:37:25.233 I/TestRunner( 5343): run started: 3 tests
+01-01 17:37:25.255 I/TestRunner( 5343): started: b_clearsWhatIsStuck(com.urujlabs.unplain.ThirteenTest)
+01-01 17:37:25.377 I/Tour    ( 5343): bubbles: Unknown command: set_bubbles
+01-01 17:37:40.439 I/Tour    ( 5343): good two that wait and one that runs: Some tunes, 2 notifications
+01-01 17:37:46.021 I/Tour    ( 5343): good the page doesn't say two
+01-01 17:37:46.036 I/Tour    ( 5343): good no time
+01-01 17:37:46.050 I/Tour    ( 5343): good no reason
+01-01 17:37:46.066 I/Tour    ( 5343): good it doesn't say silent
+01-01 17:37:46.101 I/Tour    ( 5343): good what runs can't be cleared, the others can: 2
+01-01 17:37:47.374 I/Tour    ( 5343): good no details
+01-01 17:37:47.795 I/Tour    ( 5343): good the details give words away
+01-01 17:37:49.156 I/Tour    ( 5343): good clearing one
+01-01 17:37:51.314 I/Tour    ( 5343): good clearing both
+01-01 17:37:53.785 I/Tour    ( 5343): good all cleared: Some tunes, missed notifications
+01-01 17:37:59.407 I/Tour    ( 5343): good forgetting it
+01-01 17:38:01.335 I/Tour    ( 5343): good forgotten: Some tunes
+01-01 17:38:11.321 I/Tour    ( 5343): good one that can be answered: Some tunes, 1 notification
+01-01 17:38:24.831 I/Tour    ( 5343): answered: nothing
+01-01 17:38:27.315 I/Tour    ( 5343): Android's own shade shows it: true
+01-01 17:38:27.652 I/Tour    ( 5343): good the badge goes by what Android tells of the shade: Some tunes
+01-01 17:38:35.640 I/Tour    ( 5343): still there: false
+01-01 17:38:39.222 I/Tour    ( 5343): good after clearing
+01-01 17:38:41.213 I/TestRunner( 5343): finished: b_clearsWhatIsStuck(com.urujlabs.unplain.ThirteenTest)
+01-01 17:38:43.264 I/TestRunner( 5343): started: c_saysWhatItIs(com.urujlabs.unplain.ThirteenTest)
+01-01 17:38:45.304 I/Tour    ( 5343): bubbles: Unknown command: set_bubbles
+01-01 17:38:57.775 I/Tour    ( 5343): good one: Some tunes, 1 notification
+01-01 17:39:03.328 I/Tour    ( 5343): good holding it doesn't say 1 notification waits
+01-01 17:39:03.341 I/Tour    ( 5343): good holding it doesn't say Used 42m today\.
+01-01 17:39:03.353 I/Tour    ( 5343): good holding it doesn't say Grew .* in 5 days\.
+01-01 17:39:05.018 I/Tour    ( 5343): good Why doesn't lead to the page
+01-01 17:39:06.535 I/Tour    ( 5343): good back doesn't lead to the menu
+01-01 17:39:10.381 I/Tour    ( 5343): good the list doesn't say how many apps
+01-01 17:39:13.642 I/Tour    ( 5343): good a search doesn't say found
+01-01 17:39:32.905 I/Tour    ( 5343): good after the words
+01-01 17:39:34.883 I/TestRunner( 5343): finished: c_saysWhatItIs(com.urujlabs.unplain.ThirteenTest)
+01-01 17:39:36.889 I/TestRunner( 5343): started: d_whyItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 17:39:38.925 I/Tour    ( 5343): bubbles: Unknown command: set_bubbles
+01-01 17:39:53.963 I/Tour    ( 5343): NOW swiped away in the shade
+01-01 17:39:56.171 I/Tour    ( 5939): WENT null/1 reason 2
+01-01 17:40:02.846 I/Tour    ( 5343): NOW clear all
+01-01 17:40:04.421 I/Tour    ( 5343): the button: true
+01-01 17:40:05.647 I/Tour    ( 5939): WENT null/2 reason 3
+01-01 17:40:05.650 I/Tour    ( 5939): WENT null/3 reason 3
+01-01 17:40:09.086 I/Tour    ( 5343): NOW tapped
+01-01 17:40:10.777 I/Tour    ( 5939): WENT null/6 reason 1
+01-01 17:40:17.817 I/Tour    ( 5343): NOW taken away by its app
+01-01 17:40:17.832 I/Tour    ( 5939): WENT null/3 reason 8
+01-01 17:40:22.958 I/Tour    ( 5343): NOW all taken away by its app
+01-01 17:40:22.974 I/Tour    ( 5939): WENT null/4 reason 9
+01-01 17:40:28.617 I/Tour    ( 5343): NOW a whole group swiped away
+01-01 17:40:34.611 I/Tour    ( 5939): WENT null/11 of group g reason 2
+01-01 17:40:34.626 I/Tour    ( 5939): WENT null/12 of group g reason 12
+01-01 17:40:34.636 I/Tour    ( 5939): WENT null/13 of group g reason 12
+01-01 17:40:34.646 I/Tour    ( 5939): WENT null/14 of group g reason 12
+01-01 17:40:41.539 I/Tour    ( 5343): NOW cleared by the launcher
+01-01 17:40:41.547 I/Tour    ( 5939): WENT null/5 reason 10
+01-01 17:40:48.562 I/TestRunner( 5343): finished: d_whyItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 17:40:50.582 I/TestRunner( 5343): run finished: 3 tests, 0 failed, 0 ignored
