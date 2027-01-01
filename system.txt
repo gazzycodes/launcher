@@ -1,0 +1,30 @@
+01-01 18:13:52.474 W/Watchdog(  615):     at android.os.Looper.loop(Looper.java:338)
+01-01 18:13:52.475 W/Watchdog(  615):     at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.ServiceThread.run(ServiceThread.java:49)
+01-01 18:13:52.475 W/Watchdog(  615): ActivityManager annotated stack trace:
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.pm.PackageManagerService.snapshotComputer(PackageManagerService.java:1202)
+01-01 18:13:52.475 W/Watchdog(  615):     - waiting to lock <0x0cf04f31> (a java.lang.Object)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.pm.PackageManagerService.snapshotComputer(PackageManagerService.java:1162)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.pm.IPackageManagerBase.snapshot(IPackageManagerBase.java:144)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.pm.IPackageManagerBase.getPackagesForUid(IPackageManagerBase.java:648)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.appop.AppOpsService.getPackagesForUid(AppOpsService.java:7369)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.appop.AppOpsService.onUidStateChanged(AppOpsService.java:1537)
+01-01 18:13:52.475 W/Watchdog(  615):     - locked <0x0df845da> (a com.android.server.appop.AppOpsService)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.appop.AppOpsService.-$$Nest$monUidStateChanged(AppOpsService.java:0)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.appop.AppOpsService$2.onUidStateChanged(AppOpsService.java:471)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.appop.AppOpsUidStateTrackerImpl$$ExternalSyntheticLambda1.accept(R8$$SyntheticClass:0)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.internal.util.function.pooled.PooledLambdaImpl.doInvoke(PooledLambdaImpl.java:310)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.internal.util.function.pooled.PooledLambdaImpl.invoke(PooledLambdaImpl.java:204)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.internal.util.function.pooled.OmniFunction.run(OmniFunction.java:87)
+01-01 18:13:52.475 W/Watchdog(  615):     at android.os.Handler.handleCallback(Handler.java:995)
+01-01 18:13:52.475 W/Watchdog(  615):     at android.os.Handler.dispatchMessage(Handler.java:103)
+01-01 18:13:52.475 W/Watchdog(  615):     at android.os.Looper.loopOnce(Looper.java:248)
+01-01 18:13:52.475 W/Watchdog(  615):     at android.os.Looper.loop(Looper.java:338)
+01-01 18:13:52.475 W/Watchdog(  615):     at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 18:13:52.475 W/Watchdog(  615):     at com.android.server.ServiceThread.run(ServiceThread.java:49)
+01-01 18:13:52.475 W/Watchdog(  615): *** GOODBYE!
+01-01 18:13:53.090 I/Zygote  (  448): Process 615 exited due to signal 9 (Killed)
+01-01 18:13:53.090 E/Zygote  (  448): Exit zygote because system server (pid 615) has terminated
+01-01 18:13:53.257 I/init    (    0): Service 'zygote' (pid 448) received signal 9
+01-01 18:13:54.078 D/AndroidRuntime( 5848): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-01 18:13:54.103 I/zygote64( 5848): option[1]=exit

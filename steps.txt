@@ -1,0 +1,70 @@
+--------- beginning of main
+01-01 18:12:06.750 I/TestRunner( 5054): run started: 2 tests
+01-01 18:12:06.751 I/TestRunner( 5054): started: e_workProfile(com.urujlabs.unplain.TwelveTest)
+01-01 18:12:22.538 I/Tour    ( 5054): a second profile: Success: created user id 10
+01-01 18:13:53.105 I/Tour    ( 5054): cmd: Failure calling service package: Broken pipe (32)
+01-01 18:15:13.095 I/TestRunner( 8586): run started: 2 tests
+01-01 18:15:13.096 I/TestRunner( 8586): started: e_workProfile(com.urujlabs.unplain.TwelveTest)
+01-01 18:15:29.539 I/Tour    ( 8586): a second profile: 
+01-01 18:15:30.702 E/TestRunner( 8586): assumption failed: e_workProfile(com.urujlabs.unplain.TwelveTest)
+01-01 18:15:30.702 E/TestRunner( 8586): ----- begin exception -----
+01-01 18:15:30.702 E/TestRunner( 8586): org.junit.AssumptionViolatedException: got: <[null]>, expected: every item is not null
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.Assume.assumeThat(Assume.java:106)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.Assume.assumeNotNull(Assume.java:84)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at com.urujlabs.unplain.TwelveTest.e_workProfile(TwelveTest.kt:88)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+01-01 18:15:30.702 E/TestRunner( 8586): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+01-01 18:15:30.702 E/TestRunner( 8586): ----- end exception -----
+01-01 18:15:30.702 I/TestRunner( 8586): finished: e_workProfile(com.urujlabs.unplain.TwelveTest)
+01-01 18:15:32.735 I/TestRunner( 8586): started: d_pages(com.urujlabs.unplain.TwelveTest)
+01-01 18:15:57.118 I/Tour    ( 8586): good the app isn't on the page
+01-01 18:15:57.145 I/Tour    ( 8586): good the page doesn't say what it counts
+01-01 18:15:58.200 I/Tour    ( 8586): good the page doesn't follow
+01-01 18:15:59.469 I/Tour    ( 8586): good leaving it out does nothing
+01-01 18:16:01.092 I/Tour    ( 8586): good left out: Some tunes
+01-01 18:16:13.061 I/Tour    ( 8586): good counted again: Some tunes, 2 notifications
+01-01 18:16:15.087 I/Tour    ( 8586): good look 0: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+01-01 18:16:16.493 I/Tour    ( 8586): good look 1: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+01-01 18:16:18.570 I/Tour    ( 8586): good look 2: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+01-01 18:16:20.569 I/Tour    ( 8586): good look 3: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+01-01 18:16:21.987 I/Tour    ( 8586): good look 4: levels [(Phone, 1.0), (Some tunes, null), (Messages, 0.5), (Camera, 0.33333334), (Chrome, 0.25), (Maps, 0.2)]
+01-01 18:16:32.288 I/Tour    ( 8586): good one switch changes another
+01-01 18:16:34.431 I/Tour    ( 8586): good the arrow: [(Phone, true), (Some tunes, false), (Messages, false), (Camera, false), (Chrome, false), (Maps, false)]
+01-01 18:16:42.047 I/Tour    ( 8586): good the bar can't be switched off alone
+01-01 18:16:45.510 I/Tour    ( 8586): good nothing says that Android is silent
+01-01 18:16:49.695 I/TestRunner( 8586): finished: d_pages(com.urujlabs.unplain.TwelveTest)
+01-01 18:16:51.731 I/TestRunner( 8586): run finished: 2 tests, 0 failed, 0 ignored
