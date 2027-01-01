@@ -1,0 +1,8 @@
+
+com.urujlabs.unplain.TenTest:.
+
+Time: 59.739
+
+OK (1 test)
+
+
