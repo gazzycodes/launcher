@@ -1,0 +1,65 @@
+--------- beginning of main
+01-01 18:30:53.636 I/TestRunner( 5183): run started: 3 tests
+01-01 18:30:53.637 I/TestRunner( 5183): started: b_clearsWhatIsStuck(com.urujlabs.unplain.ThirteenTest)
+01-01 18:30:53.881 I/Tour    ( 5183): bubbles: 
+01-01 18:31:10.099 I/Tour    ( 5183): good two that wait and one that runs: Some tunes, 2 notifications
+01-01 18:31:16.909 I/Tour    ( 5183): good the page doesn't say two
+01-01 18:31:16.929 I/Tour    ( 5183): good no time
+01-01 18:31:16.943 I/Tour    ( 5183): good no reason
+01-01 18:31:16.966 I/Tour    ( 5183): good it doesn't say silent
+01-01 18:31:17.007 I/Tour    ( 5183): good what runs can't be cleared, the others can: 2
+01-01 18:31:18.204 I/Tour    ( 5183): good no details
+01-01 18:31:18.650 I/Tour    ( 5183): good the details give words away
+01-01 18:31:20.500 I/Tour    ( 5183): good clearing one
+01-01 18:31:22.209 I/Tour    ( 5183): good clearing both
+01-01 18:31:24.094 I/Tour    ( 5183): good all cleared: Some tunes, missed notifications
+01-01 18:31:30.013 I/Tour    ( 5183): good forgetting it
+01-01 18:31:31.830 I/Tour    ( 5183): good forgotten: Some tunes
+01-01 18:31:42.710 I/Tour    ( 5183): good one that can be answered: Some tunes, 1 notification
+01-01 18:31:56.579 I/Tour    ( 5183): answered: null flags 0x10000 bubble false can false hidden null clearable true
+01-01 18:31:59.066 I/Tour    ( 5183): Android's own shade shows it: true
+01-01 18:31:59.573 I/Tour    ( 5183): good the badge goes by what Android tells of the shade: Some tunes, 1 notification
+01-01 18:32:04.752 I/Tour    ( 5183): still there: true
+01-01 18:32:08.644 I/Tour    ( 5183): good an answered one can't be cleared
+01-01 18:32:08.662 I/Tour    ( 5183): Android kept it: true
+01-01 18:32:09.300 I/Tour    ( 5183): cleared here: null flags 0x10000 bubble false can false hidden null clearable true
+01-01 18:32:10.581 I/Tour    ( 5183): good answered and cleared: Some tunes
+01-01 18:32:12.021 I/Tour    ( 5183): good and its app says something new: Some tunes, 1 notification
+01-01 18:32:16.957 I/Tour    ( 5183): good after clearing
+01-01 18:32:19.104 I/TestRunner( 5183): finished: b_clearsWhatIsStuck(com.urujlabs.unplain.ThirteenTest)
+01-01 18:32:21.016 I/TestRunner( 5183): started: c_saysWhatItIs(com.urujlabs.unplain.ThirteenTest)
+01-01 18:32:21.559 I/Tour    ( 5183): bubbles: 
+01-01 18:32:35.393 I/Tour    ( 5183): good one: Some tunes, 1 notification
+01-01 18:32:40.517 I/Tour    ( 5183): good holding it doesn't say 1 notification waits
+01-01 18:32:40.529 I/Tour    ( 5183): good holding it doesn't say Used 42m today\.
+01-01 18:32:40.541 I/Tour    ( 5183): good holding it doesn't say Grew .* in 5 days\.
+01-01 18:32:42.188 I/Tour    ( 5183): good Why doesn't lead to the page
+01-01 18:32:43.869 I/Tour    ( 5183): good back doesn't lead to the menu
+01-01 18:32:47.176 I/Tour    ( 5183): good the list doesn't say how many apps
+01-01 18:32:51.373 I/Tour    ( 5183): good a search doesn't say found
+01-01 18:33:12.316 I/Tour    ( 5183): good after the words
+01-01 18:33:14.318 I/TestRunner( 5183): finished: c_saysWhatItIs(com.urujlabs.unplain.ThirteenTest)
+01-01 18:33:15.505 I/TestRunner( 5183): started: d_whyItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 18:33:15.666 I/Tour    ( 5183): bubbles: 
+01-01 18:33:30.601 I/Tour    ( 5183): NOW swiped away in the shade
+01-01 18:33:33.014 I/Tour    ( 5978): WENT null/1 reason 2
+01-01 18:33:39.776 I/Tour    ( 5183): NOW clear all
+01-01 18:33:41.669 I/Tour    ( 5183): the button: true
+01-01 18:33:41.977 I/Tour    ( 5978): WENT null/2 reason 3
+01-01 18:33:41.977 I/Tour    ( 5978): WENT null/3 reason 3
+01-01 18:33:41.977 I/Tour    ( 5978): WENT 0|com.urujlabs.unplain.debug.test|g:Aggregate_AlertingSection/0 of group 0|com.urujlabs.unplain.debug.test|g:Aggregate_AlertingSection reason 3
+01-01 18:33:46.381 I/Tour    ( 5183): NOW tapped
+01-01 18:33:48.017 I/Tour    ( 5978): WENT null/6 reason 1
+01-01 18:33:56.184 I/Tour    ( 5183): NOW taken away by its app
+01-01 18:33:56.207 I/Tour    ( 5978): WENT null/3 reason 8
+01-01 18:34:01.449 I/Tour    ( 5183): NOW all taken away by its app
+01-01 18:34:01.473 I/Tour    ( 5978): WENT null/4 reason 9
+01-01 18:34:07.157 I/Tour    ( 5183): NOW a whole group swiped away
+01-01 18:34:13.294 I/Tour    ( 5978): WENT null/11 of group g reason 2
+01-01 18:34:13.294 I/Tour    ( 5978): WENT null/12 of group g reason 12
+01-01 18:34:13.297 I/Tour    ( 5978): WENT null/13 of group g reason 12
+01-01 18:34:13.305 I/Tour    ( 5978): WENT null/14 of group g reason 12
+01-01 18:34:20.076 I/Tour    ( 5183): NOW cleared by the launcher
+01-01 18:34:20.082 I/Tour    ( 5978): WENT null/5 reason 10
+01-01 18:34:27.056 I/TestRunner( 5183): finished: d_whyItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 18:34:28.788 I/TestRunner( 5183): run finished: 3 tests, 0 failed, 0 ignored
