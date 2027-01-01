@@ -1,0 +1,20 @@
+--------- beginning of main
+01-01 15:48:02.558 I/TestRunner( 5070): run started: 5 tests
+01-01 15:48:02.559 I/TestRunner( 5070): started: b_grid(com.urujlabs.unplain.TidyTest)
+01-01 15:49:43.807 I/Tour    ( 5070): good the list over a tidy grid
+01-01 15:49:43.812 I/TestRunner( 5070): finished: b_grid(com.urujlabs.unplain.TidyTest)
+01-01 15:49:44.865 I/TestRunner( 5070): started: h_otherWays(com.urujlabs.unplain.TidyTest)
+01-01 15:50:40.244 I/Tour    ( 5070): good the grid at the end
+01-01 15:50:40.249 I/TestRunner( 5070): finished: h_otherWays(com.urujlabs.unplain.TidyTest)
+01-01 15:50:41.301 I/TestRunner( 5070): started: g_guide(com.urujlabs.unplain.TidyTest)
+01-01 15:51:44.558 I/Tour    ( 5070): good after the guide
+01-01 15:52:04.514 I/TestRunner( 5070): finished: g_guide(com.urujlabs.unplain.TidyTest)
+01-01 15:52:05.675 I/TestRunner( 5070): started: a_placesStay(com.urujlabs.unplain.TidyTest)
+01-01 15:52:25.775 I/Tour    ( 5070): good after a place was filled
+01-01 15:52:45.472 I/Tour    ( 5070): good after a place was filled
+01-01 15:53:05.534 I/Tour    ( 5070): good after a place was filled
+01-01 15:55:32.709 I/TestRunner( 5070): finished: a_placesStay(com.urujlabs.unplain.TidyTest)
+01-01 15:55:33.578 I/TestRunner( 5070): started: c_gridByHand(com.urujlabs.unplain.TidyTest)
+01-01 15:56:23.458 I/Tour    ( 5070): good after editing the grid
+01-01 15:56:31.839 I/TestRunner( 5070): finished: c_gridByHand(com.urujlabs.unplain.TidyTest)
+01-01 15:56:33.420 I/TestRunner( 5070): run finished: 5 tests, 0 failed, 0 ignored
