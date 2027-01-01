@@ -1,0 +1,8 @@
+
+com.urujlabs.unplain.RushTest:..
+
+Time: 334.468
+
+OK (2 tests)
+
+
