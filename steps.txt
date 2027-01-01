@@ -1,0 +1,34 @@
+--------- beginning of main
+01-01 17:50:56.532 I/TestRunner( 5784): run started: 1 tests
+01-01 17:50:56.533 I/TestRunner( 5784): started: g_ringEverywhere(com.urujlabs.unplain.ThirteenTest)
+01-01 17:50:56.699 I/Tour    ( 5784): bubbles: 
+01-01 17:51:17.282 I/Tour    ( 5784): good missed: Some tunes, missed notifications
+01-01 17:51:18.835 I/Tour    ( 5784): good layout 0: Some tunes, missed notifications
+01-01 17:51:21.834 I/Tour    ( 5784): good the list of layout 0 says Some tunes, missed notifications
+01-01 17:51:24.639 I/Tour    ( 5784): good layout 1: Some tunes, missed notifications
+01-01 17:51:27.437 I/Tour    ( 5784): good the list of layout 1 says Some tunes, missed notifications
+01-01 17:51:30.417 I/Tour    ( 5784): good layout 2: Some tunes, missed notifications
+01-01 17:51:34.942 I/Tour    ( 5784): good the list of layout 2 says Some tunes, missed notifications
+01-01 17:51:38.419 I/Tour    ( 5784): good layout 3: Some tunes, missed notifications
+01-01 17:51:43.071 I/Tour    ( 5784): good the list of layout 3 says Some tunes, missed notifications
+01-01 17:51:45.893 I/Tour    ( 5784): good layout 4: Some tunes, missed notifications
+01-01 17:51:49.923 I/Tour    ( 5784): good the list of layout 4 says Some tunes, missed notifications
+01-01 17:51:52.786 I/Tour    ( 5784): good layout 5: Some tunes, missed notifications
+01-01 17:51:55.893 I/Tour    ( 5784): good the list of layout 5 says Some tunes, missed notifications
+01-01 17:51:58.686 I/Tour    ( 5784): good layout 6: Some tunes, missed notifications
+01-01 17:52:01.703 I/Tour    ( 5784): good the list of layout 6 says Some tunes, missed notifications
+01-01 17:52:04.854 I/Tour    ( 5784): good layout 7: Some tunes, missed notifications
+01-01 17:52:07.815 I/Tour    ( 5784): good the list of layout 7 says Some tunes, missed notifications
+01-01 17:52:10.976 I/Tour    ( 5784): good layout 8: Some tunes, missed notifications
+01-01 17:52:14.079 I/Tour    ( 5784): good the list of layout 8 says Some tunes, missed notifications
+01-01 17:52:16.723 I/Tour    ( 5784): good layout 9: Some tunes, missed notifications
+01-01 17:52:19.536 I/Tour    ( 5784): good the list of layout 9 says Some tunes, missed notifications
+01-01 17:52:22.242 I/Tour    ( 5784): good layout 10: Some tunes, missed notifications
+01-01 17:52:25.002 I/Tour    ( 5784): good the list of layout 10 says Some tunes, missed notifications
+01-01 17:52:27.718 I/Tour    ( 5784): good layout 11: Some tunes, missed notifications
+01-01 17:52:30.396 I/Tour    ( 5784): good the list of layout 11 says Some tunes, missed notifications
+01-01 17:52:33.425 I/Tour    ( 5784): good a folder has no ring
+01-01 17:52:34.995 I/Tour    ( 5784): good in the open folder
+01-01 17:52:38.939 I/Tour    ( 5784): good after every place
+01-01 17:52:41.079 I/TestRunner( 5784): finished: g_ringEverywhere(com.urujlabs.unplain.ThirteenTest)
+01-01 17:52:43.133 I/TestRunner( 5784): run finished: 1 tests, 0 failed, 0 ignored
