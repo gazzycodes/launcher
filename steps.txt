@@ -1,0 +1,27 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:39:37.597 I/TestRunner( 5685): run started: 3 tests
+01-01 17:39:37.627 I/TestRunner( 5685): started: a_fingerOutlivesHome(com.urujlabs.unplain.RushTest)
+01-01 17:39:51.946 I/Tour    ( 5685): good home after list, home, taken
+01-01 17:39:59.153 I/Tour    ( 5685): good home after list, back, taken
+01-01 17:40:06.244 I/Tour    ( 5685): good home after list, home, lifted
+01-01 17:40:13.258 I/Tour    ( 5685): good home after list, back, lifted
+01-01 17:40:20.633 I/Tour    ( 5685): good home after board, home, taken
+01-01 17:40:27.514 I/Tour    ( 5685): good home after board, back, taken
+01-01 17:40:34.776 I/Tour    ( 5685): good home after board, home, lifted
+01-01 17:40:42.263 I/Tour    ( 5685): good home after board, back, lifted
+01-01 17:40:49.394 I/Tour    ( 5685): good home after shade, home, taken
+01-01 17:40:56.056 I/Tour    ( 5685): good home after shade, back, taken
+01-01 17:41:03.351 I/Tour    ( 5685): good home after shade, home, lifted
+01-01 17:41:10.484 I/Tour    ( 5685): good home after shade, back, lifted
+01-01 17:41:15.728 I/Tour    ( 5685): good home after half a pull, taken
+01-01 17:41:21.021 I/Tour    ( 5685): good home after half a pull, lifted
+01-01 17:41:21.248 I/TestRunner( 5685): finished: a_fingerOutlivesHome(com.urujlabs.unplain.RushTest)
+01-01 17:41:23.271 I/TestRunner( 5685): started: aa_longScreenshots(com.urujlabs.unplain.RushTest)
+01-01 17:41:25.293 I/TestRunner( 5685): finished: aa_longScreenshots(com.urujlabs.unplain.RushTest)
+01-01 17:41:27.314 I/TestRunner( 5685): started: b_sheets(com.urujlabs.unplain.RushTest)
+01-01 17:41:44.263 I/Tour    ( 5685): good home after the sheet of a held app
+01-01 17:41:51.812 I/Tour    ( 5685): good home after the dials
+01-01 17:42:01.906 I/Tour    ( 5685): good home after a settings page
+01-01 17:42:01.957 I/TestRunner( 5685): finished: b_sheets(com.urujlabs.unplain.RushTest)
+01-01 17:42:04.000 I/TestRunner( 5685): run finished: 3 tests, 0 failed, 0 ignored
