@@ -1,0 +1,11 @@
+--------- beginning of main
+01-01 18:06:09.831 I/TestRunner( 4192): run started: 2 tests
+01-01 18:06:09.832 I/TestRunner( 4192): started: d_theCard(com.urujlabs.unplain.ElevenTest)
+01-01 18:06:35.314 I/Tour    ( 4192): the battery: com.android.settings
+01-01 18:06:41.981 I/Tour    ( 4192): the alarm: com.google.android.deskclock
+01-01 18:06:54.307 I/Tour    ( 4192): a notification: com.urujlabs.unplain.debug.test
+01-01 18:07:49.171 I/TestRunner( 4192): finished: d_theCard(com.urujlabs.unplain.ElevenTest)
+01-01 18:07:49.963 I/TestRunner( 4192): started: c_edgePanel(com.urujlabs.unplain.ElevenTest)
+01-01 18:09:00.619 I/Tour    ( 4192): good after the edge panel
+01-01 18:09:02.032 I/TestRunner( 4192): finished: c_edgePanel(com.urujlabs.unplain.ElevenTest)
+01-01 18:09:02.701 I/TestRunner( 4192): run finished: 2 tests, 0 failed, 0 ignored
