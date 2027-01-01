@@ -1,0 +1,37 @@
+--------- beginning of system
+--------- beginning of main
+01-01 17:38:06.154 I/TestRunner( 5820): run started: 4 tests
+01-01 17:38:06.184 I/TestRunner( 5820): started: b_typingInTheList(com.urujlabs.unplain.DayTest)
+01-01 17:38:20.162 I/Tour    ( 5820): good typing in the list, home button
+01-01 17:38:22.922 I/Tour    ( 5820): good typing in the list, home button again
+01-01 17:38:30.180 I/Tour    ( 5820): good typing in the list, back
+01-01 17:38:37.344 I/Tour    ( 5820): good typing in the list, recent apps and then home
+01-01 17:38:37.348 I/TestRunner( 5820): finished: b_typingInTheList(com.urujlabs.unplain.DayTest)
+01-01 17:38:37.926 I/TestRunner( 5820): started: e_lock(com.urujlabs.unplain.DayTest)
+01-01 17:38:50.556 I/Tour    ( 5820): good locked while on home
+01-01 17:38:58.292 I/Tour    ( 5820): good locked while typing in the list
+01-01 17:39:04.719 I/Tour    ( 5820): good locked while the list is open
+01-01 17:39:13.826 I/Tour    ( 5820): good home after unlocking into the chat
+01-01 17:39:20.551 I/Tour    ( 5820): good locked with half a swipe up
+01-01 17:39:27.331 I/Tour    ( 5820): good locked with half a swipe left
+01-01 17:39:35.040 I/Tour    ( 5820): good locked while pushing the list away
+01-01 17:39:41.495 I/Tour    ( 5820): good locked while an app is held
+01-01 17:39:48.437 I/Tour    ( 5820): good home from a settings page
+01-01 17:39:56.557 I/Tour    ( 5820): good after a call on the lock screen
+01-01 17:40:00.620 I/Tour    ( 5820): good home during a call
+01-01 17:40:00.802 I/TestRunner( 5820): finished: e_lock(com.urujlabs.unplain.DayTest)
+01-01 17:40:01.369 I/TestRunner( 5820): started: h_theirPhone(com.urujlabs.unplain.DayTest)
+01-01 17:40:11.894 I/Tour    ( 5820): good dark mode on
+01-01 17:40:14.666 I/Tour    ( 5820): good dark mode off
+01-01 17:40:22.461 I/Tour    ( 5820): good dark mode while typing
+01-01 17:40:45.688 I/Tour    ( 5820): good text size back to normal
+01-01 17:41:00.926 I/Tour    ( 5820): good display size back to normal
+01-01 17:41:01.299 I/TestRunner( 5820): finished: h_theirPhone(com.urujlabs.unplain.DayTest)
+01-01 17:41:02.629 I/TestRunner( 5820): started: j_searchStillTypes(com.urujlabs.unplain.DayTest)
+01-01 17:41:16.073 I/Tour    ( 5820): good home from search, time 1
+01-01 17:41:21.973 I/Tour    ( 5820): good home from search, time 2
+01-01 17:41:27.900 I/Tour    ( 5820): good home from search, time 3
+01-01 17:41:33.048 I/Tour    ( 5820): good from a chat
+01-01 17:41:40.312 I/Tour    ( 5820): good home at the end
+01-01 17:41:47.162 I/TestRunner( 5820): finished: j_searchStillTypes(com.urujlabs.unplain.DayTest)
+01-01 17:41:47.843 I/TestRunner( 5820): run finished: 4 tests, 0 failed, 0 ignored
