@@ -1,0 +1,56 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of main
+--------- beginning of system
+E/ActivityManager( 2004): ANR in com.google.android.googlequicksearchbox:search
+E/ActivityManager( 2004): PID: 2804
+E/ActivityManager( 2004): Reason: Broadcast of Intent { act=com.google.android.systemui.smartspace.EXPIRE_EVENT flg=0x10000010 pkg=com.google.android.googlequicksearchbox cmp=com.google.android.googlequicksearchbox/com.google.android.apps.gsa.broadcastreceiver.external.PixelLauncherBroadcastReceiver }
+E/ActivityManager( 2004): Load: 0.0 / 0.0 / 0.0
+E/ActivityManager( 2004): CPU usage from 5179ms to 115ms ago (2027-01-01 17:25:16.752 to 2027-01-01 17:25:21.816):
+E/ActivityManager( 2004):   68% 1957/surfaceflinger: 4.3% user + 64% kernel / faults: 15 minor
+E/ActivityManager( 2004):   38% 2835/zygote64: 6.3% user + 32% kernel / faults: 4693 minor 7 major
+E/ActivityManager( 2004):   26% 2804/com.google.android.googlequicksearchbox:search: 12% user + 13% kernel / faults: 9712 minor 47 major
+E/ActivityManager( 2004):   16% 2004/system_server: 10% user + 5.9% kernel / faults: 2176 minor 1 major
+E/ActivityManager( 2004):   7.7% 2964/com.google.android.inputmethod.latin: 6.5% user + 1.2% kernel / faults: 6463 minor 7 major
+E/ActivityManager( 2004):   4.7% 2640/com.google.android.dialer: 3.2% user + 1.5% kernel / faults: 5698 minor
+E/ActivityManager( 2004):   4% 2170/com.google.android.gms.persistent: 2.6% user + 1.3% kernel / faults: 1032 minor
+E/ActivityManager( 2004):   3.2% 2525/com.google.android.gms: 2.4% user + 0.7% kernel / faults: 1294 minor 1 major
+E/ActivityManager( 2004):   1.5% 1601/android.hardware.sensors@1.0-service: 0.3% user + 1.1% kernel
+E/ActivityManager( 2004):   1.5% 1724/kworker/u5:2: 0% user + 1.5% kernel
+E/ActivityManager( 2004):   1.5% 1785/android.hardware.graphics.composer@2.1-service: 0% user + 1.5% kernel
+E/ActivityManager( 2004):   1.1% 1723/kworker/u5:1: 0% user + 1.1% kernel
+E/ActivityManager( 2004):   1.1% 1868/dhcpclient: 0.1% user + 0.9% kernel
+E/ActivityManager( 2004):   0.9% 1729/jbd2/dm-1-8: 0% user + 0.9% kernel
+E/ActivityManager( 2004):   0.7% 1092/kworker/u4:4: 0% user + 0.7% kernel
+E/ActivityManager( 2004):   0.7% 2209/com.android.systemui: 0.5% user + 0.1% kernel / faults: 6 minor
+E/ActivityManager( 2004):   0.7% 2291/com.android.phone: 0.3% user + 0.3% kernel / faults: 118 minor 1 major
+E/ActivityManager( 2004):   0.3% 2358/com.google.android.setupwizard: 0.3% user + 0% kernel / faults: 264 minor
+E/ActivityManager( 2004):   0.7% 2679/com.google.process.gservices: 0.5% user + 0.1% kernel / faults: 487 minor
+E/ActivityManager( 2004):   0.8% 2923/android.process.acore: 0.6% user + 0.2% kernel / faults: 188 minor
+E/ActivityManager( 2004):   0.5% 16/kworker/u4:1: 0% user + 0.5% kernel
+E/ActivityManager( 2004):   0.5% 1527/kworker/0:1H: 0% user + 0.5% kernel
+E/ActivityManager( 2004):   0.5% 1716/dmcrypt_write: 0% user + 0.5% kernel
+E/ActivityManager( 2004):   0.3% 1615/logcat: 0.1% user + 0.1% kernel
+E/ActivityManager( 2004):   0.3% 1621/adbd: 0% user + 0.3% kernel / faults: 1604 minor
+E/ActivityManager( 2004):   0.1% 1932/audioserver: 0% user + 0.1% kernel / faults: 4 minor
+E/ActivityManager( 2004):   0.3% 1958/zygote64: 0% user + 0.3% kernel / faults: 781 minor
+E/ActivityManager( 2004):   0.3% 2426/com.android.settings: 0.3% user + 0% kernel / faults: 93 minor
+E/ActivityManager( 2004):   0.1% 516/kworker/1:1: 0% user + 0.1% kernel
+E/ActivityManager( 2004):   0.1% 1533/logd: 0.1% user + 0% kernel / faults: 16 minor
+E/ActivityManager( 2004):   0.1% 1534/servicemanager: 0.1% user + 0% kernel
+E/ActivityManager( 2004):   0.1% 1597/android.hardware.graphics.allocator@2.0-service: 0% user + 0.1% kernel / faults: 3 minor
+E/ActivityManager( 2004):   0.1% 1607/lmkd: 0% user + 0.1% kernel
+E/ActivityManager( 2004):   0.1% 1741/installd: 0.1% user + 0% kernel / faults: 49 minor
+E/ActivityManager( 2004):   0.1% 2825/zygote64: 0.1% user + 0% kernel / faults: 91 minor
+E/ActivityManager( 2004):   0.1% 2849/com.google.process.gapps: 0.1% user + 0% kernel / faults: 30 minor
+E/ActivityManager( 2004):   0.2% 3064/com.android.keychain: 0.2% user + 0% kernel / faults: 68 minor
+E/ActivityManager( 2004):   0.2% 3110/com.android.defcontainer: 0% user + 0.2% kernel / faults: 29 minor
+E/ActivityManager( 2004):  +0% 3157/com.google.android.partnersetup: 0% user + 0% kernel
+E/ActivityManager( 2004):  +0% 3180/com.google.android.calendar: 0% user + 0% kernel
+E/ActivityManager( 2004):  +0% 3194/com.google.process.gapps: 0% user + 0% kernel
+E/ActivityManager( 2004):  +0% 3227/com.google.android.gm: 0% user + 0% kernel
+E/ActivityManager( 2004):  +0% 3245/com.android.providers.calendar: 0% user + 0% kernel
+E/ActivityManager( 2004):  +0% 3276/app_process: 0% user + 0% kernel
+E/ActivityManager( 2004): 100% TOTAL: 30% user + 68% kernel + 1.1% softirq
+E/ActivityManager( 2004): CPU usage from 78972ms to 78972ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+E/ActivityManager( 2004): 0% TOTAL: 0% user + 0% kernel
