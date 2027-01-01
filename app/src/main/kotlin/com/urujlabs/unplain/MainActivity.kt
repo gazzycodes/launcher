@@ -132,12 +132,14 @@ class MainActivity : ComponentActivity() {
     private fun take(i: Intent?): Boolean { val page = if (i?.component?.className?.endsWith(".OverSettings") == true) "over" else i?.takeIf { it.action == EDIT }?.getStringExtra("page"); if (page != null && page in setOf("over", "ring", "lights", "edge", "extras", "wear card", "wear edge", "wear shade", "wear pages")) { i!!.action = Intent.ACTION_MAIN; if (store.state.value.setupDone) { val now = android.os.SystemClock.elapsedRealtime(); panel = Panel.Setting(page, if (!shown || now - shownAt < 900) Panel.Away else panel.let { if (it is Panel.Setting) it.from else it }) }; return store.state.value.setupDone }
         val t = i?.takeIf { it.action == Intent.ACTION_VIEW }?.dataString ?: return false; com.urujlabs.unplain.core.Setup.find(t)?.let { n -> if (store.state.value.setupDone) panel = Panel.LoadSetup(n, Panel.None) else store.update { com.urujlabs.unplain.core.Setup.wear(it, n) }; i.action = Intent.ACTION_MAIN; i.data = null; return true }; val k = ShareCode.find(t.removePrefix(Minis.SCHEME)) ?: return false; if (store.state.value.setupDone) panel = Panel.Load(k) else store.update { it.copy(look = k) }; i.action = Intent.ACTION_MAIN; i.data = null; return true }
     /** Android's own settings are open for the page that asked, so coming back by Home still lands on that page. */
-    private var away = false
+    private var away = false; set(v) { field = v; if (v) window.decorView.removeCallbacks(back) }
+    private val back = Runnable { if (hasWindowFocus()) away = false }
+    private fun looked() { window.decorView.removeCallbacks(back); window.decorView.postDelayed(back, 400) }
     private var shown = false; private var shownAt = 0L
     override fun onStart() { super.onStart(); if (!started) return; shown = true; shownAt = android.os.SystemClock.elapsedRealtime(); window.decorView.post { away = false }; desk.visible.value = true; home.seen(true); widgets.listen(true); check(); alone(); if (panel is Panel.None) quietly() }
     // while this window is still in front, a keyboard of ours can be put away for certain. An app that opens next then starts without it
     /** Android's small questions never cover this window whole, so there is no start after them, and the way home would stay shut. */
-    override fun onResume() { super.onResume(); if (started) window.decorView.postDelayed({ if (hasWindowFocus()) away = false }, 300) }
+    override fun onResume() { super.onResume(); if (started) looked() }
     override fun onPause() { super.onPause(); if (started && panel is Panel.All && keysShown()) keys.hideSoftInputFromWindow(window.decorView.windowToken, 0) }
     override fun onStop() { super.onStop(); if (!started) return; val held = pull.touched; touch(false); pull.deaf = held; shown = false; desk.visible.value = false; home.seen(false); widgets.listen(false); leave() }
     /** Nobody is looking any more. What was open for a moment is gone when they come back. */
@@ -147,7 +149,7 @@ class MainActivity : ComponentActivity() {
     /** Whether the phone uses Android's swipes in place of its three buttons. */
     private fun swipesHome() = resources.getIdentifier("config_navBarInteractionMode", "integer", "android").let { it > 0 && resources.getInteger(it) == 2 }
     private fun blink(f: Boolean) { val now = android.os.SystemClock.elapsedRealtime(); if (!f) lostAt = if (panel is Panel.All && (typing || now - typedAt < 700)) now else 0L else { val quick = lostAt > 0 && now - lostAt < 1500; lostAt = 0L; if (quick && shown && panel is Panel.All && swipesHome()) goHome() } }
-    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (started) { blink(f); if (!f) touch(false) }; if (f && started) { if (panel is Panel.None) quietly() else stray() }; if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku() } }
+    override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (started) { blink(f); if (!f) touch(false) }; if (f && started) { if (panel is Panel.None) quietly() else stray() }; if (f && started) { frame.rootWindowInsets?.let { read(it) }; check(); desk.seeShizuku(); looked() } }
 
     // ---- bars and room ----
     private fun read(i: WindowInsets) { if (panel is Panel.None && keysShown(i) && hasWindowFocus()) window.decorView.post { quiet() }; if (Build.VERSION.SDK_INT >= 30) { val on = i.isVisible(WindowInsets.Type.ime()); if (typing && !on) typedAt = android.os.SystemClock.elapsedRealtime(); typing = on; val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); insetTop = b.top; insetBottom = b.bottom } else @Suppress("DEPRECATION") { val r = frame.rootWindowInsets ?: i; insetTop = maxOf(r.systemWindowInsetTop, r.stableInsetTop.takeIf { store.state.value.prefs.showStatusBar } ?: 0); insetBottom = maxOf(r.stableInsetBottom, r.systemWindowInsetBottom.takeIf { it < 100 * resources.displayMetrics.density } ?: 0) }; pads(store.state.value) }
