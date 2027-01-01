@@ -1,0 +1,45 @@
+--------- beginning of system
+--------- beginning of main
+01-01 17:42:32.021 I/TestRunner( 5706): run started: 5 tests
+01-01 17:42:32.042 I/TestRunner( 5706): started: a_typingInAnotherApp(com.urujlabs.unplain.DayTest)
+01-01 17:42:45.269 I/Tour    ( 5706): good typing in a chat, home button
+01-01 17:42:48.040 I/Tour    ( 5706): good typing in a chat, home button again
+01-01 17:42:54.535 I/Tour    ( 5706): good typing in a chat, back
+01-01 17:43:01.884 I/Tour    ( 5706): good typing in a chat, recent apps and then home
+01-01 17:43:01.893 I/TestRunner( 5706): finished: a_typingInAnotherApp(com.urujlabs.unplain.DayTest)
+01-01 17:43:02.627 I/TestRunner( 5706): started: c2_everyAppAfterASearch(com.urujlabs.unplain.DayTest)
+01-01 17:43:21.526 I/Tour    ( 5706): good button: home after a searched app
+01-01 17:43:24.291 I/Tour    ( 5706): good button: home again
+01-01 17:43:28.056 I/Tour    ( 5706): good button: home after an app without a keyboard
+01-01 17:43:32.883 I/Tour    ( 5706): good button: home after a chat
+01-01 17:43:38.480 I/Tour    ( 5706): good button: home after a chat whose keyboard was closed
+01-01 17:43:43.367 I/Tour    ( 5706): good button: screen off and on
+01-01 17:43:43.370 I/TestRunner( 5706): finished: c2_everyAppAfterASearch(com.urujlabs.unplain.DayTest)
+01-01 17:43:44.000 I/TestRunner( 5706): started: d_filmSideSplit(com.urujlabs.unplain.DayTest)
+01-01 17:43:56.607 I/Tour    ( 5706): good a film in full screen, home button
+01-01 17:43:59.375 I/Tour    ( 5706): good a film in full screen, home button again
+01-01 17:44:03.658 I/Tour    ( 5706): good a film in full screen, back
+01-01 17:44:09.375 I/Tour    ( 5706): good a film in full screen, recent apps and then home
+01-01 17:44:15.665 I/Tour    ( 5706): good a game on its side, home button
+01-01 17:44:28.188 I/Tour    ( 5706): good typing on the side, home button
+01-01 17:44:28.349 I/TestRunner( 5706): finished: d_filmSideSplit(com.urujlabs.unplain.DayTest)
+01-01 17:44:29.087 I/TestRunner( 5706): started: g_appsComeAndGo(com.urujlabs.unplain.DayTest)
+01-01 17:44:58.682 I/Tour    ( 5706): good after an app was off and on
+01-01 17:44:58.686 I/TestRunner( 5706): finished: g_appsComeAndGo(com.urujlabs.unplain.DayTest)
+01-01 17:44:59.604 I/TestRunner( 5706): started: i_backEverywhere(com.urujlabs.unplain.DayTest)
+01-01 17:45:17.948 I/Tour    ( 5706): good back button from Explore
+01-01 17:45:26.029 I/Tour    ( 5706): good back button from Finished sets
+01-01 17:45:33.741 I/Tour    ( 5706): good back button from Gestures
+01-01 17:45:41.680 I/Tour    ( 5706): good back button from Icons and badges
+01-01 17:45:50.656 I/Tour    ( 5706): good back button from Scenes
+01-01 17:45:59.522 I/Tour    ( 5706): good back button from Power tools
+01-01 17:46:07.344 I/Tour    ( 5706): good back button from Over other apps
+01-01 17:46:15.081 I/Tour    ( 5706): good back button from Hidden apps
+01-01 17:46:24.446 I/Tour    ( 5706): good back button from Apps on home
+01-01 17:46:28.765 I/Tour    ( 5706): good back button from the list
+01-01 17:46:31.930 I/Tour    ( 5706): good back button from the dials
+01-01 17:46:35.616 I/Tour    ( 5706): good back button from a held app
+01-01 17:46:40.559 I/Tour    ( 5706): good back button from the widgets page
+01-01 17:46:43.514 I/Tour    ( 5706): good back button on home itself
+01-01 17:46:43.518 I/TestRunner( 5706): finished: i_backEverywhere(com.urujlabs.unplain.DayTest)
+01-01 17:46:44.463 I/TestRunner( 5706): run finished: 5 tests, 0 failed, 0 ignored

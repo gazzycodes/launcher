@@ -1,0 +1,8 @@
+
+com.urujlabs.unplain.DayTest:.....
+
+Time: 252.442
+
+OK (5 tests)
+
+
