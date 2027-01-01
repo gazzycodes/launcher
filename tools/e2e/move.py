@@ -19,7 +19,7 @@ def nodes():
         time.sleep(1)
     return []
 W, H = [int(x) for x in re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]]
-def find(id=None, text=None, pkg=None): return next((n for n in nodes() if (id is None or n.id == id) and (text is None or re.fullmatch(text, n.text, re.I | re.S)) and (pkg is None or n.pkg == pkg)), None)
+def find(id=None, text=None, pkg=None): return next((n for n in nodes() if (id is None or n.id == id) and (text is None or re.fullmatch(text, n.text, re.I | re.S)) and (pkg is None or n.pkg == pkg) and n.box[2] > n.box[0] and n.box[3] > n.box[1]), None) # what lies out of sight has no size
 def see(id=None, text=None, pkg=None, s=14):
     end = time.time() + s
     while True:
@@ -33,7 +33,7 @@ def need(**k):
 def down(id, pkg=None):
     for _ in range(16):
         n = find(id, None, pkg)
-        if n and n.box[3] < H * .9:
+        if n and 0 < n.box[3] < H * .9:
             time.sleep(1); m = find(id, None, pkg) # it may still have been gliding
             return m or n
         sh(f'input swipe {W // 2} {int(H * .68)} {W // 2} {int(H * .42)} 400'); time.sleep(.6)
