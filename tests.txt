@@ -1,0 +1,23 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+starts with 17 apps
+--- today's build beside it ---
+Performing Streamed Install
+Success
+
+ok: both are on the phone
+ok: build 13 draws its ring and panel
+ok: it finds the old Unplain by itself
+ok: it is the home screen: com.urujlabs.unplain
+ok: Home leads back to the page
+ok: the setup came over
+ok: after a stop in the middle, home says how to go on
+ok: the folder and the renamed app are there
+ok: ours rest while the old one is here
+ok: the app list calls the other one Old Unplain
+ok: the old one is gone
+ok: ring and panel start at once
+ok: home is still ours
+FAIL: not on screen: {'id': 'Apps', 'pkg': 'com.urujlabs.unplain'} but ['1 app', '1 app with its own style, name or size', '1 scene', '2', 'Accessibility extras', 'All of them', 'Allow', 'Allow what your setup uses', 'Android asks anew for a new app. All of it is optional and stays on this phone.', 'Back', 'Done', 'Gestures and settings', 'Hidden', 'Icons', 'Lock with a double tap, screenshots, and taps right on the ring. Google Pay and some other payment apps may refuse to pay while it is on', 'Notification badges', 'Ring, lights, panel on, as you set them', 'Ring, lights, panel, shade', 'Scenes', 'Screen time, the bar under each icon, what you use most, which apps grew, and marks that go once you opened an app', 'See my home', 'Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones', 'The backup file is still where you saved it. Keep it in case you ever need it, or delete it in your files.', 'Usage access', 'You checked it', "You've moved in", 'allow alerts', 'allow lock', 'allow usage', 'android:id/content', 'came', 'move', 'step 2']
