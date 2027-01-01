@@ -1,0 +1,20 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+starts with 20 apps
+--- today's build beside it ---
+Performing Streamed Install
+Success
+
+ok: both are on the phone
+ok: build 13 draws its ring and panel
+ok: it finds the old Unplain by itself
+ok: it is the home screen: com.urujlabs.unplain
+ok: Home leads back to the page
+ok: the setup came over
+ok: after a stop in the middle, home says how to go on
+ok: the folder and the renamed app are there
+ok: ours rest while the old one is here
+ok: the app list calls the other one Old Unplain
+FAIL: not on screen: {'text': 'ok|uninstall'} but ['1 scene', '2', '3', 'Accessibility extras', 'All of them', 'Allow', 'Allow what your setup uses', 'Android asks anew for a new app. All of it is optional and stays on this phone.', "Android asks you once more. Nothing here changes, and your ring, lights, panel and shade start as soon as it's gone.", 'Back', 'Gestures and settings', 'Later', 'Lock with a double tap, screenshots, and taps right on the ring. Google Pay and some other payment apps may refuse to pay while it is on', 'Moving in', 'Notification badges', 'Remove it', 'Remove the old Unplain', 'Remove the old one', 'Ring, lights, panel on, as you set them', 'Ring, lights, panel, shade', 'Screen time, the bar under each icon, what you use most, which apps grew, and marks that go once you opened an app', 'See my home', 'Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones', 'Starting anew here: the hollow rings, the day you can turn back, how big apps were, and which readings you picked for small widgets.', 'Usage access', 'You checked it', 'allow alerts', 'allow lock', 'allow usage', 'android:id/content', 'came', 'move', 'step 2', 'step 3']
