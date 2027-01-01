@@ -1,0 +1,40 @@
+--------- beginning of main
+01-01 18:01:47.713 I/TestRunner( 6063): run started: 4 tests
+01-01 18:01:47.714 I/TestRunner( 6063): started: b_typingInTheList(com.urujlabs.unplain.DayTest)
+01-01 18:02:15.206 I/Tour    ( 6063): good typing in the list, home button
+01-01 18:02:18.142 I/Tour    ( 6063): good typing in the list, home button again
+01-01 18:02:25.973 I/Tour    ( 6063): good typing in the list, back
+01-01 18:02:39.941 I/Tour    ( 6063): good typing in the list, recent apps and then home
+01-01 18:03:01.689 I/Tour    ( 6063): that swipe ended in the recent apps
+01-01 18:03:09.804 I/Tour    ( 6063): good typing in the list, swipe home
+01-01 18:03:19.720 I/Tour    ( 6063): good typing in the list, swipe home twice
+01-01 18:03:30.155 I/TestRunner( 6063): finished: b_typingInTheList(com.urujlabs.unplain.DayTest)
+01-01 18:03:31.485 I/TestRunner( 6063): started: e_lock(com.urujlabs.unplain.DayTest)
+01-01 18:03:42.495 I/Tour    ( 6063): good locked while on home
+01-01 18:03:50.548 I/Tour    ( 6063): good locked while typing in the list
+01-01 18:03:56.962 I/Tour    ( 6063): good locked while the list is open
+01-01 18:04:06.948 I/Tour    ( 6063): good home after unlocking into the chat
+01-01 18:04:13.087 I/Tour    ( 6063): good locked with half a swipe up
+01-01 18:04:18.799 I/Tour    ( 6063): good locked with half a swipe left
+01-01 18:04:26.152 I/Tour    ( 6063): good locked while pushing the list away
+01-01 18:04:32.437 I/Tour    ( 6063): good locked while an app is held
+01-01 18:04:40.045 I/Tour    ( 6063): good home from a settings page
+01-01 18:04:48.694 I/Tour    ( 6063): good after a call on the lock screen
+01-01 18:04:54.745 I/Tour    ( 6063): good home during a call
+01-01 18:04:55.036 I/TestRunner( 6063): finished: e_lock(com.urujlabs.unplain.DayTest)
+01-01 18:04:56.158 I/TestRunner( 6063): started: h_theirPhone(com.urujlabs.unplain.DayTest)
+01-01 18:05:05.779 I/Tour    ( 6063): good dark mode on
+01-01 18:05:08.934 I/Tour    ( 6063): good dark mode off
+01-01 18:05:17.362 I/Tour    ( 6063): good dark mode while typing
+01-01 18:05:40.575 I/Tour    ( 6063): good text size back to normal
+01-01 18:05:55.570 I/Tour    ( 6063): good display size back to normal
+01-01 18:06:31.238 I/Tour    ( 6063): good language back
+01-01 18:06:31.429 I/TestRunner( 6063): finished: h_theirPhone(com.urujlabs.unplain.DayTest)
+01-01 18:06:32.289 I/TestRunner( 6063): started: j_searchStillTypes(com.urujlabs.unplain.DayTest)
+01-01 18:06:44.428 I/Tour    ( 6063): good home from search, time 1
+01-01 18:06:50.382 I/Tour    ( 6063): good home from search, time 2
+01-01 18:06:56.052 I/Tour    ( 6063): good home from search, time 3
+01-01 18:07:03.816 I/Tour    ( 6063): good from a chat
+01-01 18:07:12.077 I/Tour    ( 6063): good home at the end
+01-01 18:07:19.315 I/TestRunner( 6063): finished: j_searchStillTypes(com.urujlabs.unplain.DayTest)
+01-01 18:07:20.260 I/TestRunner( 6063): run finished: 4 tests, 0 failed, 0 ignored
