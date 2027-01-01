@@ -46,7 +46,7 @@ Unplain now comes from URUJ Labs, and its name to Android changed from `com.uruj
 1. Install the new build and open it. It finds your old Unplain and shows these steps, too.
 2. Press **Make it my home screen**.
 3. Press **Open the old Unplain**. There, open your apps, press the gear, scroll down to **Your setup** and press **Save a backup**, then **Save**. Press Home.
-4. Press **Pick the backup** and choose that file.
+4. Press **Pick the backup** and choose that file, the newest if there are several. The page says when it was saved.
 5. Look at your home. If it's all there, say so, and allow what your setup uses.
 6. Press **Remove it**, and Android uninstalls the old one.
 

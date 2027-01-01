@@ -29,10 +29,10 @@ object Old {
     fun frozen(c: Context, keys: Collection<String>): List<String> = keys.map { it.substringBefore('/') }.distinct().filter { p -> runCatching { c.packageManager.getApplicationEnabledSetting(p) == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER }.getOrDefault(false) }
 
     /** How far someone is with moving in. [fresh] means that they chose to start anew. */
-    data class Move(/** When the old setup came in, 0 for not yet. */ val came: Long = 0, /** They looked at home and said that it is all there. */ val sure: Boolean = false, val fresh: Boolean = false, /** The reminder on home was put away. */ val later: Boolean = false)
+    data class Move(/** When the old setup came in, 0 for not yet. */ val came: Long = 0, /** They looked at home and said that it is all there. */ val sure: Boolean = false, val fresh: Boolean = false, /** The reminder on home was put away. */ val later: Boolean = false, /** When the backup that came in was saved, 0 if its folder doesn't say. */ val of: Long = 0)
     private val _move = MutableStateFlow(Move()); val move: StateFlow<Move> = _move; private var read = false
     private fun book(c: Context) = c.getSharedPreferences("move", 0)
-    fun start(c: Context) { if (read) return; read = true; book(c).let { _move.value = Move(it.getLong("came", 0), it.getBoolean("sure", false), it.getBoolean("fresh", false), it.getBoolean("later", false)) } }
+    fun start(c: Context) { if (read) return; read = true; book(c).let { _move.value = Move(it.getLong("came", 0), it.getBoolean("sure", false), it.getBoolean("fresh", false), it.getBoolean("later", false), it.getLong("of", 0)) } }
     /** Written at once, so a phone that stops in the middle goes on from there. */
-    fun set(c: Context, f: (Move) -> Move) { val m = f(_move.value); _move.value = m; book(c).edit().putLong("came", m.came).putBoolean("sure", m.sure).putBoolean("fresh", m.fresh).putBoolean("later", m.later).commit() }
+    fun set(c: Context, f: (Move) -> Move) { val m = f(_move.value); _move.value = m; book(c).edit().putLong("came", m.came).putBoolean("sure", m.sure).putBoolean("fresh", m.fresh).putBoolean("later", m.later).putLong("of", m.of).commit() }
 }

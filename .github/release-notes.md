@@ -3,7 +3,7 @@
 1. Tap the `.apk` file below to download and install it, then open it.
 2. Press **Make it my home screen**.
 3. Press **Open the old Unplain**. Open your apps there, press the gear, scroll down to **Your setup** and press **Save a backup**, then **Save**. Press Home.
-4. Press **Pick the backup** and choose **unplain-backup**.
+4. Press **Pick the backup** and choose **unplain-backup**, the newest if there are several.
 5. Look at your home, press **It's all there**, and allow what your setup uses.
 6. Press **Remove it**. The old Unplain goes, and your ring, lights, panel and shade start.
 
