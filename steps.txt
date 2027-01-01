@@ -1,0 +1,14 @@
+--------- beginning of main
+01-01 17:32:45.175 I/TestRunner( 6153): run started: 2 tests
+01-01 17:32:45.177 I/TestRunner( 6153): started: c_grow(com.urujlabs.unplain.NineTest)
+01-01 17:33:13.929 I/Tour    ( 6153): good after a message was opened
+01-01 17:33:29.524 I/Tour    ( 6153): good after an answer
+01-01 17:33:42.993 I/Tour    ( 6153): tapping the song at Rect(280, 1650 - 800, 1970), playing A tune, home finds NewsHit-1
+01-01 17:33:45.073 I/Tour    ( 6153): in front: com.urujlabs.unplain.debug.test
+01-01 17:33:50.676 I/Tour    ( 6153): tapping the song at Rect(280, 1650 - 800, 1970), playing A tune, home finds NewsHit-1
+01-01 17:33:52.797 I/Tour    ( 6153): in front: com.urujlabs.unplain.debug.test
+01-01 17:34:00.611 I/Tour    ( 6153): good news off
+01-01 17:34:04.404 I/TestRunner( 6153): finished: c_grow(com.urujlabs.unplain.NineTest)
+01-01 17:34:05.477 I/TestRunner( 6153): started: b_sizingFree(com.urujlabs.unplain.NineTest)
+01-01 17:36:33.653 I/TestRunner( 6153): finished: b_sizingFree(com.urujlabs.unplain.NineTest)
+01-01 17:36:34.370 I/TestRunner( 6153): run finished: 2 tests, 0 failed, 0 ignored
