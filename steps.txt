@@ -1,0 +1,75 @@
+--------- beginning of main
+01-01 18:12:17.933 I/TestRunner( 4197): run started: 5 tests
+01-01 18:12:17.934 I/TestRunner( 4197): started: a_typingInAnotherApp(com.urujlabs.unplain.DayTest)
+01-01 18:12:43.377 I/Tour    ( 4197): good typing in a chat, home button
+01-01 18:12:46.294 I/Tour    ( 4197): good typing in a chat, home button again
+01-01 18:12:53.707 I/Tour    ( 4197): good typing in a chat, back
+01-01 18:13:05.626 I/Tour    ( 4197): good typing in a chat, recent apps and then home
+01-01 18:13:25.499 I/Tour    ( 4197): that swipe ended in the recent apps
+01-01 18:13:33.405 I/Tour    ( 4197): good typing in a chat, swipe home
+01-01 18:13:41.571 I/Tour    ( 4197): good typing in a chat, swipe home twice
+01-01 18:13:51.788 I/TestRunner( 4197): finished: a_typingInAnotherApp(com.urujlabs.unplain.DayTest)
+01-01 18:13:52.402 I/TestRunner( 4197): started: c2_everyAppAfterASearch(com.urujlabs.unplain.DayTest)
+01-01 18:14:11.529 I/Tour    ( 4197): good button: home after a searched app
+01-01 18:14:14.416 I/Tour    ( 4197): good button: home again
+01-01 18:14:18.766 I/Tour    ( 4197): good button: home after an app without a keyboard
+01-01 18:14:25.235 I/Tour    ( 4197): good button: home after a chat
+01-01 18:14:30.842 I/Tour    ( 4197): good button: home after a chat whose keyboard was closed
+01-01 18:14:35.525 I/Tour    ( 4197): good button: screen off and on
+01-01 18:14:59.130 I/Tour    ( 4197): good swipe: home after a searched app
+01-01 18:15:03.217 I/Tour    ( 4197): good swipe: home again
+01-01 18:15:12.264 I/Tour    ( 4197): that swipe ended in the recent apps
+01-01 18:15:19.795 I/Tour    ( 4197): good swipe: home after an app without a keyboard
+01-01 18:15:26.371 I/Tour    ( 4197): good swipe: home after a chat
+01-01 18:15:33.584 I/Tour    ( 4197): good swipe: home after a chat whose keyboard was closed
+01-01 18:15:38.364 I/Tour    ( 4197): good swipe: screen off and on
+01-01 18:15:48.620 I/TestRunner( 4197): finished: c2_everyAppAfterASearch(com.urujlabs.unplain.DayTest)
+01-01 18:15:49.304 I/TestRunner( 4197): started: d_filmSideSplit(com.urujlabs.unplain.DayTest)
+01-01 18:15:59.843 I/Tour    ( 4197): good a film in full screen, home button
+01-01 18:16:01.974 I/Tour    ( 4197): good a film in full screen, home button again
+01-01 18:16:07.187 I/Tour    ( 4197): good a film in full screen, back
+01-01 18:16:17.969 I/Tour    ( 4197): good a film in full screen, recent apps and then home
+01-01 18:16:31.520 I/Tour    ( 4197): Android let that swipe pass, so once more
+01-01 18:16:35.529 I/Tour    ( 4197): good a film in full screen, swipe home
+01-01 18:16:38.684 I/Tour    ( 4197): Android let that swipe pass, so once more
+01-01 18:16:44.629 I/Tour    ( 4197): good a film in full screen, swipe home twice
+01-01 18:17:00.929 I/Tour    ( 4197): good a game on its side, home button
+01-01 18:17:09.420 I/Tour    ( 4197): good typing on the side, home button
+01-01 18:17:27.021 I/Tour    ( 4197): good a film on its side, swipe home
+01-01 18:17:37.346 I/TestRunner( 4197): finished: d_filmSideSplit(com.urujlabs.unplain.DayTest)
+01-01 18:17:38.117 I/TestRunner( 4197): started: g_appsComeAndGo(com.urujlabs.unplain.DayTest)
+01-01 18:18:00.405 I/Tour    ( 4197): updating com.google.android.calendar: Success
+01-01 18:18:05.274 I/Tour    ( 4197): good after an app was updated
+01-01 18:18:16.867 I/Tour    ( 4197): good after an app was off and on
+01-01 18:18:16.871 I/TestRunner( 4197): finished: g_appsComeAndGo(com.urujlabs.unplain.DayTest)
+01-01 18:18:17.592 I/TestRunner( 4197): started: i_backEverywhere(com.urujlabs.unplain.DayTest)
+01-01 18:18:35.344 I/Tour    ( 4197): good back button from Explore
+01-01 18:18:44.356 I/Tour    ( 4197): good back button from Finished sets
+01-01 18:18:53.368 I/Tour    ( 4197): good back button from Gestures
+01-01 18:19:02.483 I/Tour    ( 4197): good back button from Icons and badges
+01-01 18:19:10.827 I/Tour    ( 4197): good back button from Scenes
+01-01 18:19:19.245 I/Tour    ( 4197): good back button from Power tools
+01-01 18:19:28.294 I/Tour    ( 4197): good back button from Over other apps
+01-01 18:19:37.548 I/Tour    ( 4197): good back button from Hidden apps
+01-01 18:19:45.607 I/Tour    ( 4197): good back button from Apps on home
+01-01 18:19:49.791 I/Tour    ( 4197): good back button from the list
+01-01 18:19:53.000 I/Tour    ( 4197): good back button from the dials
+01-01 18:19:56.768 I/Tour    ( 4197): good back button from a held app
+01-01 18:20:01.387 I/Tour    ( 4197): good back button from the widgets page
+01-01 18:20:04.469 I/Tour    ( 4197): good back button on home itself
+01-01 18:20:24.365 I/Tour    ( 4197): good back swipe from Explore
+01-01 18:20:32.247 I/Tour    ( 4197): good back swipe from Finished sets
+01-01 18:20:40.337 I/Tour    ( 4197): good back swipe from Gestures
+01-01 18:20:48.492 I/Tour    ( 4197): good back swipe from Icons and badges
+01-01 18:20:56.529 I/Tour    ( 4197): good back swipe from Scenes
+01-01 18:21:04.747 I/Tour    ( 4197): good back swipe from Power tools
+01-01 18:21:12.873 I/Tour    ( 4197): good back swipe from Over other apps
+01-01 18:21:20.992 I/Tour    ( 4197): good back swipe from Hidden apps
+01-01 18:21:28.828 I/Tour    ( 4197): good back swipe from Apps on home
+01-01 18:21:33.321 I/Tour    ( 4197): good back swipe from the list
+01-01 18:21:36.956 I/Tour    ( 4197): good back swipe from the dials
+01-01 18:21:41.066 I/Tour    ( 4197): good back swipe from a held app
+01-01 18:21:45.797 I/Tour    ( 4197): good back swipe from the widgets page
+01-01 18:21:49.768 I/Tour    ( 4197): good back swipe on home itself
+01-01 18:21:59.998 I/TestRunner( 4197): finished: i_backEverywhere(com.urujlabs.unplain.DayTest)
+01-01 18:22:01.471 I/TestRunner( 4197): run finished: 5 tests, 0 failed, 0 ignored
