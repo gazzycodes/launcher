@@ -1,0 +1,27 @@
+--------- beginning of main
+01-01 18:01:56.403 I/TestRunner( 6005): run started: 3 tests
+01-01 18:01:56.404 I/TestRunner( 6005): started: a_fingerOutlivesHome(com.urujlabs.unplain.RushTest)
+01-01 18:02:11.551 I/Tour    ( 6005): good home after list, home, taken
+01-01 18:02:18.429 I/Tour    ( 6005): good home after list, back, taken
+01-01 18:02:25.311 I/Tour    ( 6005): good home after list, home, lifted
+01-01 18:02:32.074 I/Tour    ( 6005): good home after list, back, lifted
+01-01 18:02:38.827 I/Tour    ( 6005): good home after board, home, taken
+01-01 18:02:45.168 I/Tour    ( 6005): good home after board, back, taken
+01-01 18:02:51.624 I/Tour    ( 6005): good home after board, home, lifted
+01-01 18:02:57.863 I/Tour    ( 6005): good home after board, back, lifted
+01-01 18:03:04.669 I/Tour    ( 6005): good home after shade, home, taken
+01-01 18:03:11.285 I/Tour    ( 6005): good home after shade, back, taken
+01-01 18:03:17.684 I/Tour    ( 6005): good home after shade, home, lifted
+01-01 18:03:24.392 I/Tour    ( 6005): good home after shade, back, lifted
+01-01 18:03:29.391 I/Tour    ( 6005): good home after half a pull, taken
+01-01 18:03:34.499 I/Tour    ( 6005): good home after half a pull, lifted
+01-01 18:03:34.732 I/TestRunner( 6005): finished: a_fingerOutlivesHome(com.urujlabs.unplain.RushTest)
+01-01 18:03:35.258 I/TestRunner( 6005): started: aa_longScreenshots(com.urujlabs.unplain.RushTest)
+01-01 18:04:26.431 I/Tour    ( 6005): good home after screenshots on the way
+01-01 18:04:26.686 I/TestRunner( 6005): finished: aa_longScreenshots(com.urujlabs.unplain.RushTest)
+01-01 18:04:27.175 I/TestRunner( 6005): started: b_sheets(com.urujlabs.unplain.RushTest)
+01-01 18:04:41.026 I/Tour    ( 6005): good home after the sheet of a held app
+01-01 18:04:48.113 I/Tour    ( 6005): good home after the dials
+01-01 18:04:57.208 I/Tour    ( 6005): good home after a settings page
+01-01 18:04:57.412 I/TestRunner( 6005): finished: b_sheets(com.urujlabs.unplain.RushTest)
+01-01 18:04:58.029 I/TestRunner( 6005): run finished: 3 tests, 0 failed, 0 ignored
