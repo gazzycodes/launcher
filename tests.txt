@@ -1,0 +1,37 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+pressing Save a backup [42, 1803, 527, 2099]
+starts with 20 apps
+pressing Load a backup [553, 1825, 1038, 2121]
+--- today's build beside it ---
+Performing Streamed Install
+Success
+
+ok: both are on the phone
+ok: build 13 draws its ring and panel
+ok: it finds the old Unplain by itself
+ok: it is the home screen: com.urujlabs.unplain
+ok: Home leads back to the page
+pressing Open the old Unplain [205, 1059, 780, 1185]
+pressing Save a backup [42, 1365, 527, 1661]
+pressing Pick the backup [205, 1520, 679, 1646]
+ok: the setup came over
+ok: after a stop in the middle, home says how to go on
+ok: the folder and the renamed app are there
+ok: ours rest while the old one is here
+ok: the app list calls the other one Old Unplain
+pressing Remove the old one [205, 1954, 567, 2080]
+ok: the old one is gone
+ok: ring and panel start at once
+ok: home is still ours
+pressing Save a backup [42, 1491, 527, 1787]
+ok: the backup of both is the same, 1611 letters
+ok: home after a restart
+ok: with the setup on it
+Performing Streamed Install
+Success
+
+ok: an update over it keeps everything
+0 wrong
