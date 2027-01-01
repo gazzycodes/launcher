@@ -1,0 +1,34 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:35:43.324 I/TestRunner( 5863): run started: 5 tests
+01-01 17:35:43.357 I/TestRunner( 5863): started: c_chargeAndCalls(com.urujlabs.unplain.EdgeTest)
+01-01 17:35:55.830 I/Tour    ( 5863): lit 0 ms after the charger
+01-01 17:35:58.382 I/Tour    ( 5863): c0-charging 372:0/0 643:0/0 783:0/1 932:0/3 1327:0/8 1490:0/12 1659:0/15 1959:0/21 2232:0/29 2552:26/40 
+01-01 17:36:01.048 I/Tour    ( 5863): sound mode 1
+01-01 17:36:05.583 I/Tour    ( 5863): c1-ringing 162:51/104 376:96/109 592:100/117 705:95/120 915:74/126 1092:58/129 1244:86/132 1414:87/136 1519:88/137 1750:94/144 1867:97/147 2069:100/153 2230:100/157 2371:64/161 2570:58/164 2773:76/170 2958:93/174 3090:94/179 3283:95/183 3457:99/186 3639:100/192 3884:100/199 4054:57/203 4225:68/206 4345:89/210 4535:89/216 
+01-01 17:36:10.263 I/Tour    ( 5863): asleep after 527 ms, gone 1784 ms later
+01-01 17:36:13.552 I/Tour    ( 5863): good after the screen went off
+01-01 17:36:13.760 I/TestRunner( 5863): finished: c_chargeAndCalls(com.urujlabs.unplain.EdgeTest)
+01-01 17:36:15.807 I/TestRunner( 5863): started: f_asksFirst(com.urujlabs.unplain.EdgeTest)
+01-01 17:38:24.094 I/TestRunner( 5863): finished: f_asksFirst(com.urujlabs.unplain.EdgeTest)
+01-01 17:38:24.977 I/TestRunner( 5863): started: g_codesFromPictures(com.urujlabs.unplain.EdgeTest)
+01-01 17:38:33.678 I/Tour    ( 5863): setup code 265 letters, picture 900
+01-01 17:38:34.152 I/Tour    ( 5863): setup straight: true in 75 ms
+01-01 17:38:34.498 I/Tour    ( 5863): setup tilted: true in 48 ms
+01-01 17:38:34.867 I/Tour    ( 5863): setup soft: true in 54 ms
+01-01 17:38:35.214 I/Tour    ( 5863): setup dark: true in 57 ms
+01-01 17:38:35.548 I/Tour    ( 5863): setup upside down: true in 33 ms
+01-01 17:38:35.864 I/Tour    ( 5863): look straight: true in 29 ms
+01-01 17:38:36.202 I/Tour    ( 5863): look tilted: true in 46 ms
+01-01 17:38:36.562 I/Tour    ( 5863): look soft: true in 51 ms
+01-01 17:38:36.926 I/Tour    ( 5863): look dark: true in 75 ms
+01-01 17:38:37.250 I/Tour    ( 5863): look upside down: true in 37 ms
+01-01 17:38:58.935 I/Tour    ( 5863): camera: com.google.android.packageinstaller
+01-01 17:39:06.162 I/Tour    ( 5863): after the camera: Setting(page=give, from=Style(page=com.urujlabs.unplain.ui.Page$Share@878253d, from=com.urujlabs.unplain.Panel$None@d6ab5f1, entry=com.urujlabs.unplain.ui.Page$Dials@f60dfcf), trail=[]) over null at 0.0 com.google.android.packageinstaller
+01-01 17:39:09.609 I/Tour    ( 5863): good after scanning
+01-01 17:39:09.612 I/TestRunner( 5863): finished: g_codesFromPictures(com.urujlabs.unplain.EdgeTest)
+01-01 17:39:10.307 I/TestRunner( 5863): started: h_pro(com.urujlabs.unplain.EdgeTest)
+01-01 17:41:44.257 I/TestRunner( 5863): finished: h_pro(com.urujlabs.unplain.EdgeTest)
+01-01 17:41:44.855 I/TestRunner( 5863): started: i_icon(com.urujlabs.unplain.EdgeTest)
+01-01 17:42:01.647 I/TestRunner( 5863): finished: i_icon(com.urujlabs.unplain.EdgeTest)
+01-01 17:42:02.767 I/TestRunner( 5863): run finished: 5 tests, 0 failed, 0 ignored
