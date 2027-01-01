@@ -42,11 +42,11 @@ def leave(id, pkg=None):
     """Presses something that opens a window of Android's. A press right after a scroll can be lost on a slow phone, so it is tried again."""
     focus = lambda: sh('dumpsys window | grep mCurrentFocus | head -1'); was = focus()
     for _ in range(3):
-        down(id, pkg).tap()
+        n = down(id, pkg); shot('press'); print('pressing', id, n.box, flush=True); n.tap()
         for _ in range(8):
             if focus() != was and 'null' not in focus(): time.sleep(1); return
             time.sleep(.6)
-        print('pressed once more:', id)
+        m = find(id, None, pkg); shot('pressed'); print('pressed once more:', id, m and m.box, sh('logcat -d -t 400 -v brief | grep -E "ActivityManager|ActivityTaskManager|Input" | tail -5'), flush=True)
 def home(): sh('input keyevent HOME'); time.sleep(2.2)
 def pick(name):
     time.sleep(1.5); n = see(text=re.escape(name) + '|' + re.escape(name.rsplit('.', 1)[0])); shot('picker')
