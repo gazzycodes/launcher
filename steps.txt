@@ -1,0 +1,6 @@
+--------- beginning of main
+01-01 17:50:15.041 I/TestRunner( 6317): run started: 1 tests
+01-01 17:50:15.042 I/TestRunner( 6317): started: d_widgetsOnTheGrid(com.urujlabs.unplain.TidyTest)
+01-01 17:51:12.651 I/Tour    ( 6317): good a widget on the grid
+01-01 17:51:30.222 I/TestRunner( 6317): finished: d_widgetsOnTheGrid(com.urujlabs.unplain.TidyTest)
+01-01 17:51:31.477 I/TestRunner( 6317): run finished: 1 tests, 0 failed, 0 ignored
