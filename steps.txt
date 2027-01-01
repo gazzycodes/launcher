@@ -1,0 +1,32 @@
+--------- beginning of main
+01-01 17:46:13.478 I/TestRunner( 5955): run started: 5 tests
+01-01 17:46:13.479 I/TestRunner( 5955): started: c_chargeAndCalls(com.urujlabs.unplain.EdgeTest)
+01-01 17:46:26.248 I/Tour    ( 5955): lit 40 ms after the charger
+01-01 17:46:28.953 I/Tour    ( 5955): c0-charging 301:0/2 1176:0/7 1714:0/13 2338:0/19 2705:92/21 
+01-01 17:46:30.545 I/Tour    ( 5955): sound mode 1
+01-01 17:46:35.112 I/Tour    ( 5955): c1-ringing 231:29/66 572:95/72 733:97/77 1004:61/88 1204:60/92 1533:83/97 1770:92/108 2128:100/119 2378:100/125 2566:65/131 2796:63/140 3029:88/145 3193:94/153 3371:99/159 3548:100/163 3802:100/169 4087:67/182 4247:88/190 4560:87/199 
+01-01 17:46:38.688 I/Tour    ( 5955): asleep after 220 ms, gone 1442 ms later
+01-01 17:46:41.949 I/Tour    ( 5955): good after the screen went off
+01-01 17:46:42.130 I/TestRunner( 5955): finished: c_chargeAndCalls(com.urujlabs.unplain.EdgeTest)
+01-01 17:46:44.146 I/TestRunner( 5955): started: f_asksFirst(com.urujlabs.unplain.EdgeTest)
+01-01 17:48:35.042 I/TestRunner( 5955): finished: f_asksFirst(com.urujlabs.unplain.EdgeTest)
+01-01 17:48:35.993 I/TestRunner( 5955): started: g_codesFromPictures(com.urujlabs.unplain.EdgeTest)
+01-01 17:48:42.372 I/Tour    ( 5955): setup code 265 letters, picture 900
+01-01 17:48:44.552 I/Tour    ( 5955): setup straight: true in 109 ms
+01-01 17:48:46.890 I/Tour    ( 5955): setup tilted: true in 65 ms
+01-01 17:48:49.027 I/Tour    ( 5955): setup soft: true in 76 ms
+01-01 17:48:51.218 I/Tour    ( 5955): setup dark: true in 79 ms
+01-01 17:48:53.437 I/Tour    ( 5955): setup upside down: true in 34 ms
+01-01 17:48:55.502 I/Tour    ( 5955): look straight: true in 30 ms
+01-01 17:48:57.578 I/Tour    ( 5955): look tilted: true in 49 ms
+01-01 17:48:59.824 I/Tour    ( 5955): look soft: true in 71 ms
+01-01 17:49:02.115 I/Tour    ( 5955): look dark: true in 93 ms
+01-01 17:49:04.172 I/Tour    ( 5955): look upside down: true in 31 ms
+01-01 17:50:20.442 I/Tour    ( 5955): camera: com.android.camera2
+01-01 17:50:26.749 I/Tour    ( 5955): good after scanning
+01-01 17:50:26.816 I/TestRunner( 5955): finished: g_codesFromPictures(com.urujlabs.unplain.EdgeTest)
+01-01 17:50:27.983 I/TestRunner( 5955): started: h_pro(com.urujlabs.unplain.EdgeTest)
+01-01 17:52:17.089 I/TestRunner( 5955): finished: h_pro(com.urujlabs.unplain.EdgeTest)
+01-01 17:52:18.024 I/TestRunner( 5955): started: i_icon(com.urujlabs.unplain.EdgeTest)
+01-01 17:52:33.550 I/TestRunner( 5955): finished: i_icon(com.urujlabs.unplain.EdgeTest)
+01-01 17:52:34.206 I/TestRunner( 5955): run finished: 5 tests, 0 failed, 0 ignored
