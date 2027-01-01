@@ -1,0 +1,14 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:21:10.240 I/TestRunner( 5656): run started: 5 tests
+01-01 17:21:10.240 I/TestRunner( 5656): started: b_looks(com.urujlabs.unplain.TourTest)
+01-01 17:21:36.614 I/TestRunner( 5656): finished: b_looks(com.urujlabs.unplain.TourTest)
+01-01 17:21:38.658 I/TestRunner( 5656): started: e_apps(com.urujlabs.unplain.TourTest)
+01-01 17:21:58.912 I/TestRunner( 5656): finished: e_apps(com.urujlabs.unplain.TourTest)
+01-01 17:21:59.233 I/TestRunner( 5656): started: u_ring(com.urujlabs.unplain.TourTest)
+01-01 17:22:29.279 I/TestRunner( 5656): finished: u_ring(com.urujlabs.unplain.TourTest)
+01-01 17:22:29.585 I/TestRunner( 5656): started: w_doubleTap(com.urujlabs.unplain.TourTest)
+01-01 17:23:58.577 I/TestRunner( 5656): finished: w_doubleTap(com.urujlabs.unplain.TourTest)
+01-01 17:23:58.941 I/TestRunner( 5656): started: za_thumb(com.urujlabs.unplain.TourTest)
+01-01 17:24:46.520 I/TestRunner( 5656): finished: za_thumb(com.urujlabs.unplain.TourTest)
+01-01 17:24:46.915 I/TestRunner( 5656): run finished: 5 tests, 0 failed, 0 ignored
