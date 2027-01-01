@@ -1,0 +1,6 @@
+--- build 13 as people have it ---
+Performing Streamed Install
+Success
+
+starts with 17 apps
+FAIL: the picker has no rich.json ['24-hour clock', 'Accessibility extras', "All of it stays on this phone. The app can't go online at all.", 'Allowed', 'Calendar', 'Display over other apps', 'Drag, group, add or take out', 'Find a setting', 'Lock with a double tap, screenshots, and taps right on the ring. Google Pay and some other payment apps may refuse to pay while it is on', 'Needs usage access. Press to allow it', 'Notification badges', 'Off', 'Only for a scene that waits for a place', 'Rough location', 'Screen time, the bar under each icon, what you use most, which apps grew, and marks that go once you opened an app', 'Seconds in the clock', 'Settings', 'Shows on each app how much is waiting, and lets the ring and the edge lights notice new ones', 'Shows the camera ring, the edge lights, the edge panel and your own shade on top of other apps', 'Usage access', 'What it may read', 'Your next event on home', 'Your setup']
