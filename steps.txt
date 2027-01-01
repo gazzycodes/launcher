@@ -1,0 +1,8 @@
+--------- beginning of main
+01-01 18:18:53.277 I/TestRunner( 5152): run started: 2 tests
+01-01 18:18:53.279 I/TestRunner( 5152): started: d_familiar(com.urujlabs.unplain.NineTest)
+01-01 18:20:20.631 I/TestRunner( 5152): finished: d_familiar(com.urujlabs.unplain.NineTest)
+01-01 18:20:21.490 I/TestRunner( 5152): started: a_sizing(com.urujlabs.unplain.NineTest)
+01-01 18:20:56.804 I/Tour    ( 5152): good after sizing
+01-01 18:21:04.892 I/TestRunner( 5152): finished: a_sizing(com.urujlabs.unplain.NineTest)
+01-01 18:21:05.785 I/TestRunner( 5152): run finished: 2 tests, 0 failed, 0 ignored
