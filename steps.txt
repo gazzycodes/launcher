@@ -1,0 +1,59 @@
+--------- beginning of main
+01-01 17:27:25.509 I/TestRunner( 5994): run started: 3 tests
+01-01 17:27:25.510 I/TestRunner( 5994): started: b_clearsWhatIsStuck(com.urujlabs.unplain.ThirteenTest)
+01-01 17:27:25.592 I/Tour    ( 5994): bubbles: 
+01-01 17:27:39.074 I/Tour    ( 5994): good two that wait and one that runs: Some tunes, 2 notifications
+01-01 17:27:44.068 I/Tour    ( 5994): good the page doesn't say two
+01-01 17:27:44.077 I/Tour    ( 5994): good no time
+01-01 17:27:44.082 I/Tour    ( 5994): good no reason
+01-01 17:27:44.088 I/Tour    ( 5994): good it doesn't say silent
+01-01 17:27:44.103 I/Tour    ( 5994): good what runs can't be cleared, the others can: 2
+01-01 17:27:45.245 I/Tour    ( 5994): good no details
+01-01 17:27:45.659 I/Tour    ( 5994): good the details give words away
+01-01 17:27:47.193 I/Tour    ( 5994): good clearing one
+01-01 17:27:48.504 I/Tour    ( 5994): good clearing both
+01-01 17:27:50.358 I/Tour    ( 5994): good all cleared: Some tunes, missed notifications
+01-01 17:27:55.484 I/Tour    ( 5994): good forgetting it
+01-01 17:27:57.207 I/Tour    ( 5994): good forgotten: Some tunes
+01-01 17:28:06.107 I/Tour    ( 5994): good one that can be answered: Some tunes, 1 notification
+01-01 17:28:18.789 I/Tour    ( 5994): answered: nothing
+01-01 17:28:21.213 I/Tour    ( 5994): Android's own shade shows it: true
+01-01 17:28:21.580 I/Tour    ( 5994): good the badge goes by what Android tells of the shade: Some tunes
+01-01 17:28:29.077 I/Tour    ( 5994): still there: false
+01-01 17:28:32.719 I/Tour    ( 5994): good after clearing
+01-01 17:28:34.673 I/TestRunner( 5994): finished: b_clearsWhatIsStuck(com.urujlabs.unplain.ThirteenTest)
+01-01 17:28:35.134 I/TestRunner( 5994): started: c_saysWhatItIs(com.urujlabs.unplain.ThirteenTest)
+01-01 17:28:35.203 I/Tour    ( 5994): bubbles: 
+01-01 17:28:46.623 I/Tour    ( 5994): good one: Some tunes, 1 notification
+01-01 17:28:51.520 I/Tour    ( 5994): good holding it doesn't say 1 notification waits
+01-01 17:28:52.117 I/Tour    ( 5994): good holding it doesn't say Used 42m today\.
+01-01 17:28:52.120 I/Tour    ( 5994): good holding it doesn't say Grew .* in 5 days\.
+01-01 17:28:53.653 I/Tour    ( 5994): good Why doesn't lead to the page
+01-01 17:28:55.197 I/Tour    ( 5994): good back doesn't lead to the menu
+01-01 17:28:58.342 I/Tour    ( 5994): good the list doesn't say how many apps
+01-01 17:29:02.054 I/Tour    ( 5994): good a search doesn't say found
+01-01 17:29:20.026 I/Tour    ( 5994): good after the words
+01-01 17:29:21.979 I/TestRunner( 5994): finished: c_saysWhatItIs(com.urujlabs.unplain.ThirteenTest)
+01-01 17:29:22.468 I/TestRunner( 5994): started: d_whyItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 17:29:22.532 I/Tour    ( 5994): bubbles: 
+01-01 17:29:35.820 I/Tour    ( 5994): NOW swiped away in the shade
+01-01 17:29:37.639 I/Tour    ( 6788): WENT null/1 reason 2
+01-01 17:29:44.275 I/Tour    ( 5994): NOW clear all
+01-01 17:29:45.801 I/Tour    ( 5994): the button: true
+01-01 17:29:47.111 I/Tour    ( 6788): WENT null/3 reason 2
+01-01 17:29:47.111 I/Tour    ( 6788): WENT null/2 reason 2
+01-01 17:29:50.471 I/Tour    ( 5994): NOW tapped
+01-01 17:29:52.069 I/Tour    ( 6788): WENT null/6 reason 1
+01-01 17:29:59.065 I/Tour    ( 5994): NOW taken away by its app
+01-01 17:29:59.076 I/Tour    ( 6788): WENT null/3 reason 8
+01-01 17:30:04.197 I/Tour    ( 5994): NOW all taken away by its app
+01-01 17:30:04.206 I/Tour    ( 6788): WENT null/4 reason 9
+01-01 17:30:09.841 I/Tour    ( 5994): NOW a whole group swiped away
+01-01 17:30:15.203 I/Tour    ( 6788): WENT null/11 of group g reason 2
+01-01 17:30:15.203 I/Tour    ( 6788): WENT null/12 of group g reason 12
+01-01 17:30:15.203 I/Tour    ( 6788): WENT null/13 of group g reason 12
+01-01 17:30:15.203 I/Tour    ( 6788): WENT null/14 of group g reason 12
+01-01 17:30:22.011 I/Tour    ( 5994): NOW cleared by the launcher
+01-01 17:30:22.015 I/Tour    ( 6788): WENT null/5 reason 10
+01-01 17:30:28.953 I/TestRunner( 5994): finished: d_whyItWent(com.urujlabs.unplain.ThirteenTest)
+01-01 17:30:29.550 I/TestRunner( 5994): run finished: 3 tests, 0 failed, 0 ignored
