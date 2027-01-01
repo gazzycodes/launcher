@@ -1,0 +1,6 @@
+--------- beginning of main
+01-01 17:39:34.723 I/TestRunner( 6210): run started: 1 tests
+01-01 17:39:34.725 I/TestRunner( 6210): started: b_lock(com.urujlabs.unplain.ElevenTest)
+01-01 17:42:53.173 I/Tour    ( 6210): good after the lock
+01-01 17:42:53.175 I/TestRunner( 6210): finished: b_lock(com.urujlabs.unplain.ElevenTest)
+01-01 17:42:53.755 I/TestRunner( 6210): run finished: 1 tests, 0 failed, 0 ignored
