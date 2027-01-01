@@ -1,0 +1,6 @@
+--------- beginning of system
+--------- beginning of main
+01-01 17:21:23.942 I/TestRunner( 5524): run started: 1 tests
+01-01 17:21:23.944 I/TestRunner( 5524): started: a_fuse(com.urujlabs.unplain.TenTest)
+01-01 17:22:27.486 I/TestRunner( 5524): finished: a_fuse(com.urujlabs.unplain.TenTest)
+01-01 17:22:29.529 I/TestRunner( 5524): run finished: 1 tests, 0 failed, 0 ignored
