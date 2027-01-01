@@ -1,0 +1,8 @@
+
+com.urujlabs.unplain.TwelveTest:.
+
+Time: 197.897
+
+OK (1 test)
+
+
