@@ -1,0 +1,28 @@
+--------- beginning of main
+--------- beginning of system
+01-01 17:21:27.615 I/TestRunner( 5498): run started: 3 tests
+01-01 17:21:27.617 I/TestRunner( 5498): started: b2_nothingHiddenTakesTheKeys(com.urujlabs.unplain.DayTest)
+01-01 17:21:41.108 I/Tour    ( 5498): good typed, then home
+01-01 17:21:44.180 I/Tour    ( 5498): good the Tab key on home
+01-01 17:21:46.419 I/Tour    ( 5498): good a letter from a real keyboard on home
+01-01 17:21:50.527 I/Tour    ( 5498): good home from an app that was used with keys
+01-01 17:21:53.450 I/TestRunner( 5498): finished: b2_nothingHiddenTakesTheKeys(com.urujlabs.unplain.DayTest)
+01-01 17:21:54.581 I/TestRunner( 5498): started: c_openedFromSearch(com.urujlabs.unplain.DayTest)
+01-01 17:22:13.506 I/Tour    ( 5498): good opened from search, home button
+01-01 17:22:22.781 I/Tour    ( 5498): good opened from search, back
+01-01 17:22:31.208 I/Tour    ( 5498): good opened with the keyboard's own button
+01-01 17:22:31.212 I/TestRunner( 5498): finished: c_openedFromSearch(com.urujlabs.unplain.DayTest)
+01-01 17:22:32.099 I/TestRunner( 5498): started: f_everyWayToOpen(com.urujlabs.unplain.DayTest)
+01-01 17:22:44.502 I/Tour    ( 5498): good opened from the list
+01-01 17:22:50.837 I/Tour    ( 5498): good opened from home
+01-01 17:22:58.588 I/Tour    ( 5498): good opened from a folder
+01-01 17:23:11.223 I/Tour    ( 5498): good home with the edge panel open
+01-01 17:23:16.051 I/Tour    ( 5498): good swipe home with the edge panel open
+01-01 17:23:21.642 I/Tour    ( 5498): good home with the shade open
+01-01 17:23:27.642 I/Tour    ( 5498): good swipe home with the shade open
+01-01 17:23:34.870 I/Tour    ( 5498): good home while answering in the shade
+01-01 17:23:42.675 I/Tour    ( 5498): good opened from a notification
+01-01 17:23:47.114 I/Tour    ( 5498): good home on home with the shade open
+01-01 17:23:55.870 I/Tour    ( 5498): good a widget on home
+01-01 17:23:55.969 I/TestRunner( 5498): finished: f_everyWayToOpen(com.urujlabs.unplain.DayTest)
+01-01 17:23:56.558 I/TestRunner( 5498): run finished: 3 tests, 0 failed, 0 ignored
