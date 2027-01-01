@@ -1,0 +1,25 @@
+--------- beginning of main
+01-01 18:08:57.309 I/TestRunner( 4146): run started: 8 tests
+01-01 18:08:57.310 I/TestRunner( 4146): started: g_dragToReorder(com.urujlabs.unplain.TourTest)
+01-01 18:09:13.117 I/TestRunner( 4146): finished: g_dragToReorder(com.urujlabs.unplain.TourTest)
+01-01 18:09:15.138 I/TestRunner( 4146): started: i_settings(com.urujlabs.unplain.TourTest)
+01-01 18:09:42.193 I/TestRunner( 4146): finished: i_settings(com.urujlabs.unplain.TourTest)
+01-01 18:09:44.230 I/TestRunner( 4146): started: l_power(com.urujlabs.unplain.TourTest)
+01-01 18:10:04.317 I/Tour    ( 4146): pop-ups
+01-01 18:10:04.535 I/Tour    ( 4146): icons
+01-01 18:10:06.283 I/Tour    ( 4146): colours
+01-01 18:10:18.603 I/Tour    ( 4146): freeze
+01-01 18:10:22.869 I/Tour    ( 4146): limit
+01-01 18:10:22.974 I/Tour    ( 4146): clear all
+01-01 18:10:32.412 I/TestRunner( 4146): finished: l_power(com.urujlabs.unplain.TourTest)
+01-01 18:10:34.423 I/TestRunner( 4146): started: m_overOtherApps(com.urujlabs.unplain.TourTest)
+01-01 18:11:46.149 I/TestRunner( 4146): finished: m_overOtherApps(com.urujlabs.unplain.TourTest)
+01-01 18:11:47.217 I/TestRunner( 4146): started: o_swipes(com.urujlabs.unplain.TourTest)
+01-01 18:12:38.986 I/TestRunner( 4146): finished: o_swipes(com.urujlabs.unplain.TourTest)
+01-01 18:12:40.149 I/TestRunner( 4146): started: q_widgets(com.urujlabs.unplain.TourTest)
+01-01 18:13:23.839 I/TestRunner( 4146): finished: q_widgets(com.urujlabs.unplain.TourTest)
+01-01 18:13:24.724 I/TestRunner( 4146): started: r_badgesAndPages(com.urujlabs.unplain.TourTest)
+01-01 18:13:52.649 I/TestRunner( 4146): finished: r_badgesAndPages(com.urujlabs.unplain.TourTest)
+01-01 18:13:53.428 I/TestRunner( 4146): started: x_sameSpot(com.urujlabs.unplain.TourTest)
+01-01 18:15:05.187 I/TestRunner( 4146): finished: x_sameSpot(com.urujlabs.unplain.TourTest)
+01-01 18:15:06.689 I/TestRunner( 4146): run finished: 8 tests, 0 failed, 0 ignored
